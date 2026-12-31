@@ -43,7 +43,7 @@ def head(n,title,subtitle):
  lab(40,27,'Design by Hans Saefkow   /   Theatre NorthWest   /   16 Dec 2026   /   Sheets 2, 5, 6, 7 and 8',10,steel,'r')
  lab(1184,27,'Scenic face blanks only   /   Dimensions in inches   /   Do not scale these diagrams',10,steel,'b','r')
 def frac(x):
- f=Fraction(round(x*8),8); i=f.numerator//f.denominator
+ f=Fraction(round(x*16),16); i=f.numerator//f.denominator
  return str(i) if f.denominator==1 else (str(i)+' ' if i else '')+str(f-i)
 def dim(w,h):return frac(w)+' × '+frac(h)
 def tint(w):
@@ -73,15 +73,25 @@ def arch(x,y,w,h,r):
  p.lineTo(x+w,y);p.close()
  c.setFillColor(hx(white));c.setStrokeColor(hx(gold));c.setLineWidth(.9)
  c.drawPath(p,fill=1,stroke=1);c.restoreState()
-# Keep gross stock in skinlayout.py. Dashed lines show only the trial fit on W09.
-fit_width=16.125
-pillar_ends=('W5B','W5BT','W11A','W11AT')
+# Widths are gross on the stock cards. Trim only after fitting the bare walls.
+# Each entry is (trial width, edge to trim as seen from the audience).
+fits={}
+for wall,n,edge in [
+ ('W1B',24.125,'R'),('W15A',24.125,'L'),
+ ('W3A',6.125,'L'),('W13C',6.125,'R'),
+ ('W5B',16.125,'R'),('W11A',16.125,'L'),
+ ('W7A',13.4375,'L'),('W7C',26.875,'R'),
+ ('W9A',26.875,'L'),('W9C',13.4375,'R'),
+ ('M1B',19.375,'R'),('M4A',19.375,'L')]:
+ for suffix in ('','T'):
+  if wall+suffix in pieces:fits[wall+suffix]=(n,edge)
+
 def fitline(ident,x,y,w,h,rotated=False):
- if ident not in pillar_ends:return
- piece=pieces[ident]
- delta=piece['w']-fit_width
- assert delta>0
- r=(fit_width if ident.startswith('W5') else delta)/piece['w']
+ if ident not in fits:return
+ fw,edge=fits[ident]
+ gross=pieces[ident]['w']
+ assert 0<fw<gross
+ r=(fw if edge=='R' else gross-fw)/gross
  if rotated:
   ln(x,y+h*r,x+w,y+h*r,gold,1.1,[2,1.8])
  else:
@@ -91,11 +101,12 @@ def face(wall,X,Y,s):
  for p in [v for v in layout if v['wall']==wall]:
   x,y=X+p['x']*s,Y+p['y']*s;w,h=s*p['w'],s*p['h']
   box(x,y,w,h,tint(wall),steel,.78)
-  if p['id'] in pillar_ends:
-   fw=fit_width*s
-   box(x+fw if wall=='W5' else x+.5,y+.5,w-fw-.5,h-1,hot)
+  if p['id'] in fits:
+   fw,edge=fits[p['id']]
+   fw*=s
+   if w-fw>1:box(x+fw if edge=='R' else x+.4,y+.4,w-fw-.4,h-.8,hot)
    fitline(p['id'],x,y,w,h)
-   badge(x if wall=='W5' else x+w-fw,y,fw,h,p['id'],str(p['sheet']).zfill(2),9.4)
+   badge(x if edge=='R' else x+w-fw,y,fw,h,p['id'],str(p['sheet']).zfill(2),9.4)
   elif p['id'] in ['W8C','W8G']:
    badge(x,y,w,s*38,p['id'],str(p['sheet']).zfill(2))
   else:badge(x,y,w,h,p['id'],str(p['sheet']).zfill(2))
@@ -110,8 +121,12 @@ def face(wall,X,Y,s):
   lab(X+126.625*s,Y+48*s-15,'ALCOVE OPENING',9,gold,'b','c')
   lab(X+126.625*s,Y+48*s-29,'Back and returns excluded',9.5,steel,'r','c')
  lab(X+W*s*.5,Y-16,wall,11.6,ink,'b','c')
- if wall in ('W5','W11'):
+ if wall in ('W7','W9'):
+  lab(X+W*s*.5,Y-30,'72 7/16″ frame × 153″',9.5,gold,'b','c')
+ elif wall in ('W5','W11'):
   lab(X+W*s*.5,Y-30,'69¼″ gross   /   64⅛″ trial',9.6,gold,'b','c')
+ elif wall in ('M1','M4'):
+  lab(X+W*s*.5,Y-30,'71″ × 96″ gross',9.8,gold,'b','c')
  else:lab(X+W*s*.5,Y-30,dim(W,H),10.2,steel,'r','c')
 def face_row(arr,y,s):
  span=sum(walls[n][0] for n in arr)*s
@@ -119,13 +134,13 @@ def face_row(arr,y,s):
  x=40
  for n in arr:face(n,x,y,s); x+=s*walls[n][0]+gap
 def wallpage():
- head(1,f"Flats and masks  /  {sum('face' not in item for item in layout)} blanks",'Read from the front. T marks the top blank, M a mask. Match IDs to S02–03. Amber dashes show the W09 trial fit. Template against the pillars before any cuts.')
+ head(1,f"Flats and masks  /  {sum('face' not in item for item in layout)} blanks",'Audience view. T marks a top blank and M a mask. Numbers refer to stock sheets on S02–03. Amber dashes mark trial trim lines on gross blanks. Fit first.')
  face_row(['W1','W3','W5','W7','W9','W11','W13','W15'],435,1.44)
  ln(40,389,1184,389,rule,.65)
  face_row(['W8','M1','M2','M3','M4'],160,1.44)
- textblock(40,61,361,60,'TEMPLATE THE FOUR ARCHES','Blank starts at 72 1/4. Spring at 75 3/4 per G03. Lay out the 32-inch opening and 84 1/4-inch peak on the finished face.',hot,gold,10.3)
- textblock(411,61,375,60,'W5 AND W11   /   HOLD FOR W09','Keep the 48″ bay. Trial-fit W5B, W11A and both tops at 16⅛″ from 21¼″ blanks. Confirm both 64⅛″ faces against the pillars.',hot,gold,10.3)
- textblock(796,61,388,60,'CHECK THE BACKING','Check joint backing and W8 niche templates. W9 allows ¼″ extra over sheet 8. Keep the 32″ entrance clear.',hot,gold,10.3)
+ textblock(40,61,361,60,'ARCHES   /   FOUR 32″ OPENINGS','The head blank starts at 72¼″. Spring at 75¾″ and peak at 84¼″. For the 8½″ rise see G03. Keep the opening clear.',hot,gold,10.3)
+ textblock(411,61,375,60,'W7 AND W9   /   72 5/16″ FITTED SKIN','W7 jambs finish at 13 7/16″ left and 26⅞″ right. Reverse for W9. The skin stops ⅛″ short of the 72 7/16″ frame at W8.',hot,gold,10.3)
+ textblock(796,61,388,60,'MASKS   /   TRIAL FIT ON W14','From the audience, trim 3⅝″ off the right end of M1 and the left end of M4. Confirm against W3 and W13.',hot,gold,10.3)
  c.showPage()
 wallpage()
 

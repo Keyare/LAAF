@@ -1,61 +1,89 @@
-"""Verified crosscut groups for Study 10, all dimensions in inches."""
+"""Stock cuts in inches from the individual Study 11 frame rectangles."""
 from collections import Counter
 from fractions import Fraction
 
-# Each line starts with quantity. Allow one crosscut per piece.
-A_PATTERNS = """6 94.5 34.5 13
-4 78.5 55.75 9
-4 94.5 23.0625 13 12.75
-2 71 71
-2 94.5 32 9 7.75
-4 64.125 28.125 23.0625 23.0625
-5 94.5 23.0625 23.0625
-2 96.25 23.0625 23.0625
-5 58.5 55.5 29.375
-2 94.5 23.0625 18.375 6.625
-1 55.5 55.5 32
-6 94.5 30.5 18.375
-2 64.125 44.25 23.0625 7.5
-8 94.5 25.5 23.0625
-4 94.5 34.5 7.75 6.625
-2 94.5 23 18.375 7.5
-6 94.5 27 21.875
-3 94.5 34.5 14.5
-3 94.5 34.5 14.25
-6 94.5 34.5 14
-4 77.25 23.0625 23.0625 15
-6 78.5 55.5 9.25
-1 65.25 32 23.0625 23.0625
-1 29.375 23.25 23.25 22.5 19.75 14.125 10.25
-2 94.5 44.25
-2 78.5 64.125
-1 73.5 65.25
-1 73.25 65.25
-1 65.25 55.5 15 7.5
-1 55.5 55.5 23.0625 7.5
-1 55.5 50.25 15 10.25 10.25
-1 50.25 34.5 34.5 23.0625"""
 WIDE = ('W4F', 'W12F')
-C_PATTERNS = [[94.5,34.5,7.875,6.375] for _ in range(4)]
-# Cut these six shorts from the 47¼ in. full-width W8 drop on W06.
-C_SHORTS = [7.875]*4 + [6.375]*2
+# Front returns at W4 and W12. Rip the first two boards to 2 inches.
+# On the next pair take a 7-inch rail before profiling the full-width post.
+C_PATTERNS = [[94.5, 34.5, 7, 7], [94.5, 34.5, 7, 7], [7, 132], [7, 132]]
+C_SHORTS = [7]*2 + [6.25]*5   # 2-inch rip from the 47¼-inch W06 shelf drop
+C_K03 = [6.25]                # 2-inch rip from the 16⅝-inch end of contact board 03
+KERF = Fraction(1, 8)
+
 
 def cut_length(row):
-    return sum(row) + len(row)*.125
+    return sum(row) + len(row) * KERF
+
+
+def _pack(lengths, stock):
+    """Compare repeatable cutting orders, using exact sixteenths including kerf.
+
+    Try longest first, and group similar lengths by demand to repeat patterns.
+    Select the fewest boards found, then favour trim allowance and fewer setups.
+    """
+    cuts = [Fraction(v) for v in lengths]
+    if not cuts:
+        return []
+    assert all(0 < x <= stock - KERF and (16*x).denominator == 1 for x in cuts)
+    widths = Counter(int(16*(x+KERF)) for x in cuts)
+    orders = {tuple(sorted(widths, reverse=True))}
+    for inches in (1, 4, 8, 12, 24):
+        for sign in (-1, 1):
+            orders.add(tuple(sorted(widths, key=lambda x: (x//(16*inches), sign*widths[x], x), reverse=True)))
+
+    best = None
+    for order in sorted(orders):
+        for allowance in (2, 0):  # ⅛ inch of optional trim beyond the last kerf
+            limit = 16*stock - allowance
+            if max(widths) > limit:
+                continue
+            for best_fit in (False, True):
+                rows, free = [], []
+                for length in order:
+                    for _ in range(widths[length]):
+                        fits = (i for i, room in enumerate(free) if room >= length)
+                        i = min(fits, key=free.__getitem__, default=len(rows)) if best_fit else next(fits, len(rows))
+                        if i == len(rows):
+                            rows.append([])
+                            free.append(limit)
+                        rows[i].append(length)
+                        free[i] -= length
+                layout = tuple(sorted((tuple(sorted(row, reverse=True)) for row in rows), reverse=True))
+                score = (len(rows), -allowance, len(set(layout)), -max(free), layout)
+                if best is None or score < best:
+                    best = score
+    assert best, 'No valid cutting pattern for this stock.'
+    boards = [[Fraction(x, 16)-KERF for x in row] for row in best[-1]]
+    assert Counter(cuts) == Counter(x for row in boards for x in row)
+    assert max(map(cut_length, boards)) <= stock
+    return boards
+
+
+def seam_patterns(parts):
+    """Eight-foot 2×4s for skin seams, separate from the platform and B03."""
+    return _pack([length for key, kind, length, *_ in parts if kind == 'seam'], 96)
+
+
+def _check_fronts(parts, cuts, recess):
+    import contacts
+    for wall in WIDE:
+        actual = Counter((kind, length) for key, kind, length, *_ in parts if key == wall)
+        assert actual == Counter({('closure', 132): 1, ('stile', 94.5): 1, ('stile', 34.5): 1,
+                                  ('rail', 7): 4, ('toggle', 6.25): 3}), (wall, actual)
+    assert Counter(cuts) == Counter([x for row in C_PATTERNS for x in row]+C_SHORTS+C_K03)
+    assert [144-cut_length(row) for row in C_PATTERNS] == [.5, .5, 4.75, 4.75]
+    tails = [144-cut_length([p['length'] for p in row]) for row in recess.whole]
+    assert tails == [47.25] and tails[0]-cut_length(C_SHORTS) == 1.125
+    assert contacts.offcuts[2] == 16.625 and contacts.offcuts[2]-cut_length(C_K03) == 10.25
+
 
 def stock_groups(parts, recess):
     a, b, c = [], [], []
     for key,kind,length,*coords in parts:
-        target = c if key in WIDE else b if key.endswith(('F','S')) else a
+        if kind == 'seam':
+            continue
+        target = c if key in WIDE else b if key.endswith(('F','S')) and key not in ('W6F','W10F') else a
         target.append(length)
-    groups = []
-    for line in A_PATTERNS.splitlines():
-        n, *values = line.split()
-        groups.extend([[Fraction(x) for x in values] for _ in range(int(n))])
-    assert Counter(a) == Counter(x for row in groups for x in row), 'Revise A patterns for the new flat geometry'
-    assert len(groups)==99 and max(map(cut_length,groups))<=143.875
-    assert Counter(c) == Counter([x for row in C_PATTERNS for x in row]+C_SHORTS), 'Revise C for W4F / W12F'
-    assert max(map(cut_length,C_PATTERNS))<=144
-    tails=[144-cut_length([part['length'] for part in row]) for row in recess.whole]
-    assert tails==[47.25] and cut_length(C_SHORTS)==45 and min(tails)>=cut_length(C_SHORTS)
+    groups = _pack(a, 144)
+    _check_fronts(parts, c, recess)
     return groups, b, c

@@ -37,7 +37,7 @@ async function compareModes(){
   if(!walls.every(m=>m.beauty.visible&&m.frames.visible&&!m.skins.visible))throw Error('Dressed framing');
   const meshes=[];w8.g.traverseVisible(q=>{if(q.isMesh)meshes.push(q)});
   for(const sign of [1,-1]){
-   const ray=new T.Raycaster(V(.625,113,US+sign*18),V(0,0,-sign),0,40);
+   const ray=new T.Raycaster(V(-23.375,113,US+sign*18),V(0,0,-sign),0,40);
    const first=ray.intersectObjects(meshes,false)[0]?.object;
    if(!first||(sign===1?!first.userData.finish:first.parent!==w8.frames))throw Error('W8 front/back material order')
   }
@@ -54,7 +54,7 @@ async function verifyStructure(){
   const kind=name=>list.filter(q=>q.userData.kind===name),role=name=>list.filter(q=>q.userData.role===name);
   if(deckData.option!=='B'||kind('diagonal').length!==2||kind('joint').length!==1||kind('chord').length||role('edge').length!==13||role('post').length!==4||role('interior').length!==19)throw Error('Option B geometry');
   const count=k=>{let n=0;scene.traverseVisible(q=>{if(q.userData[k])n++});return n};
-  if(count('contact')!==38||count('surround')!==54||count('splice')||count('wedge')!==16)throw Error('Unexpected splice or missing triangular blocks');
+  if(count('contact')!==20||count('surround')!==54||count('splice')||count('wedge')!==16)throw Error('Unexpected splice or missing triangular blocks');
   let web=new T.Box3().setFromObject(kind('joint')[0]);
   if(Math.abs(web.min.x+.375)>.001||Math.abs(web.max.x-.375)>.001||Math.abs(web.min.y)>.001||Math.abs(web.max.y-8.25)>.001||Math.abs(web.min.z-US-96.75)>.001)throw Error('Centre joint position');
   if(![...role('post'),...role('edge'),...role('interior')].every(q=>{const box=new T.Box3().setFromObject(q);return Math.abs(box.min.y)<.001&&Math.abs(box.max.y-8.25)<.001}))throw Error('Post height');
@@ -83,14 +83,16 @@ await p.evaluate(()=>{
   const m=wallBy(key),parts=[];
   for(const root of [m.skins,m.frames])root.traverse(o=>{
    if(!o.isMesh)return;
-   if(o.userData.wedge){
+   if(o.userData.wedge||o.userData.profile||o.userData.closureSkin){
     const pts=[],a=o.geometry.attributes.position;
     for(let i=0;i<a.count;i++){
      let q=new T.Vector3().fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld);
      if(!pts.some(([x,z])=>Math.hypot(q.x-x,q.z-z)<1e-5))pts.push([q.x,q.z]);
     }
-    if(pts.length!==3)throw Error('Block shape');
-    parts.push({poly:pts,wood:true});return
+    if(pts.length!==(o.userData.wedge?3:4))throw Error('Section shape');
+    const mid=pts.reduce((m,[x,z])=>[m[0]+x/pts.length,m[1]+z/pts.length],[0,0]);
+    pts.sort(([x,z],[u,v])=>Math.atan2(z-mid[1],x-mid[0])-Math.atan2(v-mid[1],u-mid[0]));
+    parts.push({poly:pts,wood:root===m.frames});return
    }
    const b=new T.Box3().setFromObject(o),x=b.min.x,z=b.min.z,u=b.max.x,v=b.max.z;
    parts.push({poly:[[x,z],[u,z],[u,v],[x,v]],wood:root===m.frames});
@@ -128,11 +130,25 @@ await p.evaluate(()=>{
  const back=boxes(w8);
  for(const id of [7,9]){
   const end=boxes(wallBy('W'+id));
-  for(const q of end.filter(a=>a.id))if(!end.some(a=>!a.id&&meets(a,q))||!back.some(a=>meets(a,q)))throw Error('Rear corner '+q.id)
+  if(!end.some(a=>back.some(b=>meets(a,b))))throw Error('Rear corner '+id)
+ }
+ for(const [k,keys] of Object.entries({M1:['W3','W4'],M2:['W7'],M3:['W9'],M4:['W12','W13']})){
+  const mask=boxes(wallBy(k));
+  for(const key of keys){
+   const timber=boxes(wallBy(key));
+   if(!mask.some(a=>timber.some(b=>meets(a,b))))throw Error(k+' unsupported at '+key)
+  }
  }
 });
 console.log('Timber contact at straight walls and both W8 corners verified');
 const visibleBackings=()=>p.evaluate(()=>{let groups={};scene.traverseVisible(q=>{const k=q.userData.back;if(k)groups[k]=(groups[k]||0)+1});return groups});
+await p.locator('#switches').getByText('Mask joints',{exact:true}).click();
+for(const key of ['M1','M2','M3','M4']){
+ await p.locator('#switches').getByText(key,{exact:true}).click();
+ if(!await p.evaluate(k=>maskJoint===k&&plan&&maskPaths[k].every(j=>wallBy(j).g.visible),key))throw Error('Mask view '+key);
+ if(key==='M1'||key==='M2')await p.screenshot({path:'check-Plan-'+key+'.jpg',quality:92});
+}
+await p.evaluate(()=>showMode('frame'));
 await p.locator('#switches').getByText('W8 alcoves',{exact:true}).click();
 const boxCount=()=>p.evaluate(()=>{let keys=new Set();scene.traverseVisible(q=>{if(q.userData.recess)keys.add(q.userData.recess)});return keys.size});
 const pickDetail=async label=>p.locator('#partTools').getByText(label,{exact:true}).click({timeout:4000});
@@ -190,7 +206,7 @@ for (const key of ['W2','W4','W6','W10','W12','W14']){
  const ok=await p.evaluate(key=>{
   const visible=[],packs=[],depths={};
   scene.traverseVisible(q=>{if(q.userData.pillarFace){visible.push(q.userData.pillarFace);depths[q.userData.pillarFace]=q.scale.z;}if(q.userData.packing)packs.push(q)});
-  return choice.key===key&&visible.includes(key+'F')&&visible.includes(key+'S')&&visible.length===sticks.filter(s=>s[0]===key+'F'||s[0]===key+'S').length&&packs.length===0&&depths[key+'F']===(choice.step?2:1.5)&&depths[key+'S']===1.5;
+  return choice.key===key&&visible.includes(key+'F')&&visible.includes(key+'S')&&visible.length===sticks.filter(s=>s[0]===key+'F'||s[0]===key+'S').length&&packs.length===0&&depths[key+'F']===(choice.step?2:choice.turn?3.5:1.5)&&depths[key+'S']===1.5;
  },key);
  if(!ok)throw Error('Pillar framing '+key);
  if(!await p.evaluate(()=>adjacentWalls[choice.id].every(id=>wallBy('W'+id).g.visible&&wallBy('W'+id).frames.visible&&!wallBy('W'+id).skins.visible)))throw Error('Wall assembly '+key);

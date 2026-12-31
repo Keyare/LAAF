@@ -24,7 +24,7 @@ for i,unit in enumerate(units[:2]):
         board('rail',(x+.875,level-.375,-3.375,w-1.75,.75,3.5),7.5,3.5,'A','Between uprights')
     cover('face',(x,y,-3.5,w,h,.125),h,w,'N','Column front')
     for off in (0,w-.125):
-        cover('return',(x+off,y,-3.375,.125,h,3.5),h,3.5,'5' if i==0 else '6','Column side')
+        cover('return',(x+off,y,-3.375,.125,h,3.5),h,3.5,'17' if i==0 else '13','Column side')
     # Base projects forward and outward only, preserving the clear opening.
     bx=x-1.25 if i==0 else x
     ox=bx if i==0 else x+w

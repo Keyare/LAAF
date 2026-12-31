@@ -40,7 +40,7 @@ $node = (Get-Command node.exe -CommandType Application -ErrorAction Stop | Selec
 Invoke-LAAFCommand $node @('-e',"if (Number(process.versions.node.split('.')[0]) < 20) throw Error('Node 20 or newer required')")
 $common = @('build.cjs','model.tpl','inspect.js','deck.json','layout.json','platform.json','skins.json','house.jpg')
 $study = @('package.json','package-lock.json','test.cjs','curve3.py','dispo.py','skinlayout.py','recess.py','bends.py','archbacks.py','bendstock.py','joinpage.py','pillarpage.py','contacts.py','contactpage.py','surround.py','surroundpage.py','alcoves.py',
-           'platformlayout.py','platform.py','layout.py','flatangles.json','recovery.py','skinpdf.py','skinpages.py','walls.py','stock08.py','final.py')
+           'platformlayout.py','platform.py','layout.py','flatangles.json','recovery.py','skinpdf.py','skinpages.py','walls.py','stock08.py','sightlines.py','standards.json','plan4-detail.pdf','returnpage.py','final.py')
 $inputs = $common
 if ($Target -ne 'Quick') {
     $inputs += $study
@@ -129,8 +129,8 @@ try {
         foreach ($file in 'walls.py','dispo.py','skinpages.py','platform.py','recovery.py','bends.py','archbacks.py','bendstock.py','alcoves.py','final.py') {
             Invoke-LAAFCommand $PythonExe @('-B',"work/$file")
         }
-        $deliver += @('outputs/Liars-Carpentry-Study.pdf','work/skins.json','work/sticks.json',
-                       'work/layout.pdf','work/layout.json','work/recovery.pdf','work/platform.pdf','work/platform.json','work/walls.pdf','work/deck.pdf','work/skins.pdf','work/intro.pdf','work/bends.pdf','work/archbacks.pdf','work/bendstock.pdf','work/alcoves.pdf')
+        $deliver += @('outputs/Liars-Carpentry-Study.pdf','outputs/Standard-Flats.pdf','work/skins.json','work/sticks.json',
+                       'work/layout.pdf','work/layout.json','work/recovery.pdf','work/platform.pdf','work/platform.json','work/walls.pdf','work/deck.pdf','work/skins.pdf','work/intro.pdf','work/bends.pdf','work/archbacks.pdf','work/bendstock.pdf','work/alcoves.pdf','work/maskplan.pdf')
         foreach ($view in 'house','high','framing','platform','secret','entrance','seat','side','ui','mobile') {
             $deliver += "work/$view.jpg"
         }

@@ -1,4 +1,4 @@
-# Editing Study 10
+# Editing Study 11
 
 Consult [the shop record](PROJECT.md) for source dimensions and decisions. Keep the original sheets intact and edit the files under `work/`. Recheck related diagrams and viewer text after each change.
 
@@ -9,7 +9,7 @@ Consult [the shop record](PROJECT.md) for source dimensions and decisions. Keep 
 | Stage, openings and wall sizes | `model.tpl` definitions `catalogue`, `cutout`, `pillarPlan` and `alcove` | `walls.py`, `skinlayout.py`, `skinpdf.py`, `final.py` and `flatangles.json` |
 | Angled wall fit and square pillar returns | `model.tpl` fitRun, `pillarpage.py` and `walls.py` | W09, S01–04, `skinpdf.py`, `skinpages.py`, F01 and B03 |
 | W8 recesses, shelves and H01 | `recess.py` via `platformlayout.py` | `alcoves.py` for W05–08, `recessParts` in `model.tpl`, B02, F02, rear access and lighting |
-| W8 decorative columns and stepped mantel | `surround.py` and `surroundpage.py` | W10–11, skin sheet N (the 36th sheet), column cutouts from sheets 5 and 6, and **W8 alcoves** |
+| W8 decorative columns and stepped mantel | `surround.py` and `surroundpage.py` | W10–11, skin sheet N (the 36th sheet), column cutouts from sheets 17 and 13, and **W8 alcoves** |
 | Pillar contacts and covered skin edges | `contacts.py` and `model.tpl` | W12, F03, S04, **Both walls** and **Fit skins** |
 | W8 unit rails | `joinpage.py` and `model.tpl` | W08, F02 and the separate top rails in `sticks.json` |
 | Part inspection | `inspect.js` and `model.tpl` | Hold **I** over boards, skins and supports. Verify that closing the inspection preserves the current view. |
@@ -20,17 +20,20 @@ Consult [the shop record](PROJECT.md) for source dimensions and decisions. Keep 
 | Perimeter wrap, arch liners and grain | `bends.py`, `archbacks.py` and `bendstock.py` | B01–03, `platformlayout.py`, G01–03, F02, W05–08 and sheet 35 in `recess.py` |
 | Casket, occupancy and sightlines | `model.tpl` definitions `coffin`, `aZone`, `seatCheck` and `map` | Both dressed and cutaway views, A01–02, W03, `test.cjs` and venue review |
 | Skin blanks and kerf | `skinlayout.py` | `skinpdf.py` and `skinpages.py` for IDs, offcuts, orientation and S01–04 |
-| Flat framing | `model.tpl` function `sketch` | `final.py`, F01–07, stock packing and `Verify.py` |
+| Flat framing | `model.tpl` function `sketch` | `final.py`, F01–09, stock packing and `Verify.py` |
 | Colour, props or tour | `model.tpl` lighting, builders, `views` and `tourList` | Browser views and stills captured by `test.cjs` |
+| Reusable 48″ frames | `standards.json` via `platformlayout.py` and `model.tpl` | `final.py` prints F09 and the standalone standard sheet. Check project exceptions and the stock list. |
+| W4 and W12 returns | `sightlines.py` and `returnpage.py` | W13, F03, B03, sheets 32, 33 and 35, both sightlines and the 30° scribe |
+| Mask joints | `model.tpl` and `returnpage.py` | W14, `test.cjs` and Page 4 dressed plan |
 
 ## Coordinate systems
 
 - **World in the model.** Inches. The origin is the stage lip at centreline. X is positive to house right (stage left), Y is height above the stage, and Z increases downstage. The upstage wall face uses `US = -232.187` by scale. The centreline nose is therefore about 117.84 in. upstage by the model versus 117¾ in. labelled on sheet 3. Preserve the written reference when setting out.
 - **Curve.** `deck.json` contains 63 ordered pairs `[X,D]`. D is depth downstage from the W8 face. Use `Z = US + D`. The straight rear corners `[-84,0]` and `[84,0]` are added by the scripts. For the original sheet 3 only, the saved PDF line endpoints in `dl.json` are in points measured from the upper left. Subtract 1308.3569532 from PDF X and 285.4584936 from downward PDF Y, then divide each result by 3 to get X and D. All 63 saved points match this transform to within 0.000007 in. This precision reflects coordinate rounding only.
 - **Walls.** In `catalogue` a row is `[id,width,height,worldX,worldZ,yaw,doorOffset,name]`. Yaw is radians. Local X runs from the viewer’s left across the wall when facing its finished side. The 32 in. arch starts at the door offset. Top-view location keys and trim are partly schematic.
-- **Skins.** In `skins.json`, each record gives the wall, blank ID, lower-left installed `x,y`, gross blank width and height `w,h`, and source sheet number. W7AT means wall 7, strip A, upper blank above the 96 in. seam. Arch heads start at 72¼ in. before shaping. W8 centre blanks start at 93 in. Only the Python `sheets` tuples carry the actual cutting coordinates and rotation. W13CT stays upright on sheet 25. W8CT2 is the fourth upper left blank. Keep the two 8 × 21 patches on sheets 26 and 27. M1–M4 in the skin records mean entrance masks. M1–M2 on the deck pages mean centre modules.
-- **Pillars.** Use `pillarPlan` in `model.tpl` for position and handedness. Skin coordinates are unfolded. The face field selects front, side or back. W4/12 turn at two edges, with the setback parallel to the front. Compare the F03 top views and S04 with **Pillars** → **Above** and **Separate**. Keep the 5½ in. setback skin independent of the 9¼ and 9½ in. rear frame widths. If W12 changes, update the width and overlap in the viewer, W04, F03 and Verify.py. Preserve the sheet 7 vs 8 hold until confirmed.
-- **Frame estimate.** `sticks.json` rows are `[wall,kind,length,x0,y0,x1,y1]`. The last four values bound a rectangle on that wall in local inches. A pillar frame key ends in F (front) or S (side or setback). Frame keys and skin IDs are separate. Keep three stock groups. `stock08.py` checks the A and C cutting patterns against the frame lengths. Revise the patterns when the lengths change. B uses first fit in `final.py`. Check the 24 in. grid in `sketch` and `Verify.py`. The 96 in. double rail replaces one row of toggles. Check the B02 formers and header elevations at all six curved openings.
+- **Skins.** In `skins.json`, each record gives the wall, blank ID, lower-left installed `x,y`, gross blank width and height `w,h`, and source sheet number. W7AT means wall 7, strip A, upper blank above the 96 in. seam. Arch heads start at 72¼ in. before shaping. W8 centre blanks start at 93 in. Only the Python `sheets` tuples carry the actual cutting coordinates and rotation. W8CT stays on sheet 37. W8GT and GT2 share a jamb on the right. On the skin sheets M1–M4 mean masks. On the deck sheets M1–M2 mean centre modules.
+
+- **Frame estimate.** `sticks.json` rows are `[wall,kind,length,x0,y0,x1,y1]`. The last four values bound a rectangle on that wall in local inches. A pillar frame key ends in F (front) or S (side or setback). Frame keys and skin IDs are separate. Use `stock08.py` for A, C and seam packing and `final.py` for B. Keep the 96″ 2×4 seam distinct from ordinary toggle rows and the separate narrow pillar rails. Recheck the B02 formers and opening heights.
 
 ## Model and viewer checks
 
@@ -40,9 +43,21 @@ The top buttons keep the camera position, direction and zoom when changing layer
 
 W4F and W12F use ¾ × 2 in. stock. Each meets its 1½ in. setback frame directly at 2⅛ in. behind the finished face. The 5½ in. width describes the exposed skin. W4 uses a 9¼ in. setback and W12 shows 9½ in. for review. Hold cuts on pillar W12 until source sheets 7 and 8 are reconciled.
 
-Stock A uses 99 full-width 1×4s. Stock B uses 12 boards ripped into 24 strips at 1½″. Stock C uses four boards ripped to 2″ plus the shelf offcut from W06. For C02 on F07, rip that 47¼″ offcut to 2″ and cut four 7⅞″ rails and two 6⅜″ toggles. With six ⅛″ kerfs they take 45″, leaving 2¼″. The seven recess boards are separate from the eight surround boards and six pillar connection boards. Check end trim, kerf and usable length before cutting. Some A patterns leave only ⅛″.
+## Mask joints from the dressed plan
 
-The W8 centre head has continuous 60 in. skins between 93 and 153 in. Only the wings have a 96 in. joint. Over the centre opening keep the 120 in. row. The four upright spacings are 23¾, 24, 24 and 23¾ in. on centre. W8D, W8E and W8F are 24⅛, 48 and 24⅛ in. wide. See S01, S03 and F02.
+Use **Liars at a Funeral Pg 4 Plan View Dressed** for the four masking flats. The designer’s top view is on [W14, page 45](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=11#page=45). The joint dimensions and fittings are shop proposals. In the walkthrough, choose **Frames → Mask joints**. Select M1 through M4 and toggle **Fit skins** to see the covered edges.
+
+- M1 runs behind W3 and ends against the W4 setback. M4 mirrors it behind W13 to W12. Each 71″ frame leaves 3⅝″ of bare face for the entrance wall to meet. The upper setback continues behind the wall above the 96″ mask.
+- M2 and M3 are 55¾″ masks that butt against the backs of W7 and W9. Check the timber contacts at 24″, 48″ and 72″. Keep the openings at 32″.
+- W8 runs 3⅝″ behind each of W7 and W9. Its frame spans 259¼″ with 252″ visible. The frames meet directly at the corners. The old twelve corner blocks have been removed.
+
+The model checks timber contact. The venue still needs to review fasteners, restraint, floor anchorage, bracing, actor routes and stability before construction or use.
+
+The retained vector crop is `work/plan4-detail.pdf`. Run `python work/plan4crop.py` from the root only if the designer revises Page 4. Check the sheet size, crop and overlay registration after any revision. The Study target uses the saved crop. The original sheet remains unchanged. The wall elevations show source sizes. The fitted geometry is explained on W09 and W12–14.
+
+**Hold for a full-size fit.** The trial lengths of W7 and W9 are both 72 7/16″, with 72 5/16″ fitted faces. W5 and W11 are both 64⅛″ in the trial. Keep the gross blanks. Resolve the 9¼″ versus 9½″ W12 setback from sheets 7 and 8. Check the 30° scribe on the new W4 and W12 returns before cutting.
+
+**W8 on W08 and F02.** Five frames have individual continuous top rails measuring 48″, 34⅛″, 96¼″, 32⅞″ and 48″ from audience left. Taking the visible left edge as zero, they span −3⅝″ to 255⅝″. W8D, E and F are 60″ high over the centre opening from 93″ to 153″. Keep rows at 120″ and 144″ and uprights at sheet edges. The wings have 96″ seams. W8CT is one piece on sheet 37. Split GT and GT2 over the niche jamb at 189⅞″. W3, W7, W9 and W13 each have a single top rail.
 
 ## W12 · Pillar connections
 
@@ -53,10 +68,12 @@ Relative to Study 09, shift W2 and W14 each ½″ outward and ½″ upstage. Mov
 | Corner pair | Added timber on drawing W12 | Where it meets the adjoining wall |
 | --- | --- | --- |
 | W2 and W14 | Ten 1½″ infills | At the return ends beside the end stiles of W3 and W13 |
-| W4 and W12 | Two 132″ cleats, ¾″ × 1½″, plus ten 2″ infills | Cleats behind W3 and W13. Infills between toggles back the triangular blocks at W5 and W11. |
-| W6 and W10 | Four full-width 1×4 battens, 96″ and 57″ at each pillar | Against the end stiles of W7 and W9 |
+| W4 and W12 | Ten 2″ infills | Inside the fronts behind the angled blocks. The upper setback overlaps each entrance wall. |
+| W6 and W10 | Full-depth 1×4 front frames | Direct contact with W7 and W9 |
 
-The contact boxes in `contacts.py` start at minimum world X, bottom height and distance upstage from the stage lip. The wall-based W8 boxes use the finished W8 face as their depth reference. Keep the 26 contact pieces in `contacts.py` separate from the original pillar frames and the 16 triangular 2×4 blocks on W09. Verify the contact faces before fitting skins. Check the gross blanks in `skinlayout.py` and `skins.json` against the original stock schedule. Apply the local trim only to the fitted faces where another piece covers them.
+**W12 and W13 details, pages 34–35.** Fit the pillars against both bare wall frames before skinning. W2 and W14 keep 1½″ rips. W6 and W10 use full-depth 1×4 fronts in contact with W7 and W9, with 4⅜″ return frames. W4 and W12 have 2″ front rips and a full-height profiled 1×4 at the exposed edge. Each supports 3¼″ wide return blanks at 96″ and 36″ high. Use sheets 32, 33 and 35. Scribe to W5 and W11 and check from both extreme audience seats.
+
+The contact boxes in `contacts.py` start at minimum world X, bottom height and distance upstage from the stage lip. Keep the 20 contact pieces in `contacts.py` separate from the original pillar frames and the 16 triangular 2×4 blocks on W09. Verify the contact faces before fitting skins. Check the gross blanks in `skinlayout.py` and `skins.json` against the original stock schedule. Apply the local trim only to the fitted faces where another piece covers them.
 
 ## W09 · Angled wall fit
 
@@ -64,9 +81,9 @@ The contact boxes in `contacts.py` start at minimum world X, bottom height and d
 
 The elevations give 69¼″ for W5 and 69″ for W11. Both gross skin layouts allow 69¼″. The trial frame and fitted face are 64⅛″ on each wall. Keep the 48″ outer bay. The proposed inner bay at W6 or W10 is 16⅛″ for W5B, W11A and both tops, leaving 5⅛″ for fitting from each 21¼″ blank.
 
-Keep the gross widths in `skinlayout.py` and `skins.json`. In the viewer, `fitRun` controls the trial span. In `skinpdf.py`, `fit_width` controls the dashed lines on the four inner skin blanks. Match it to `fitRun - 48`. S02 sheets 16 and 17 carry W5B and W11A. S03 sheets 26 and 27 carry W5BT and W11AT, rotated 90°. Keep both 48″ outer tops. W02 retains the actual elevations, so W11 differs from that drawing by 4⅞″ even though its gross skin allowance is 5⅛″.
+Keep the gross widths in `skinlayout.py` and `skins.json`. In the viewer, `fitRun` controls the trial span. In `skinpdf.py`, `fit_width` controls the dashed lines on the four inner skin blanks. Match it to `fitRun - 48`. Locate W5B and W11A on 16 and 28. Both upper blanks are on 24.
 
-Check W09 in `pillarpage.py`, W01–04 in `walls.py` and both handed assemblies in the viewer. Keep square pillar returns and square flat ends. Check four blocks per joint at centres 12″, 48″, 84″ and 114″ above stage. The 30° triangle has a 3⅝″ hypotenuse and legs of 1 13/16″ and approximately 3⅛″. Blocks are 1½″ thick. Recheck all 16 against the remainder of 2×4 board 09 after H01 on B03. Keep the earlier ⅛″ upstage shift of W3 and W13. Check their contact against W1 and W15.
+Check W09 in `pillarpage.py`, W01–04 in `walls.py` and both handed assemblies in the viewer. Keep square flat ends. Check W13 at the exposed pillar returns. Check four blocks per joint at centres 12″, 48″, 84″ and 114″ above stage. The 30° triangle has a 3⅝″ hypotenuse and legs of 1 13/16″ and approximately 3⅛″. Blocks are 1½″ thick. Recheck all 16 against the remainder of 2×4 board 09 after H01 on B03. Keep the earlier ⅛″ upstage shift of W3 and W13. Check their contact against W1 and W15.
 
 ## W8 recesses
 
@@ -78,15 +95,13 @@ Sheet 6 gives an 8½″ gap between the front frame and rear skin. The finished 
 - **Pot shelf.** Use one full-width 1×4 for six 16″ planks flat under the returns. The front rail backs the first 3½″. Each shelf then uses widths of 3½″, 3½″ and 3⅛″. Preserve the 47¼″ offcut for C02. Check actual pot loads, connections and bracing without assigning structural capacity to the skins.
 - **Door head.** H01 is a proposed 36″ 2×4 on edge for a top hinge. Its bottom is 36″ above stage level and its top is 39½″. Preserve the 36″ × 36″ rear opening for the access mock-up. In `recess.py`, H01 has `rip=None` so it stays outside both 1×4 groups. The 56 narrow pieces use 12 strips from six boards. The six planks use one more board.
 
-**W08 · W8 top rails.** Each of the three units has its own top rail. From the audience’s left they measure 78½″, 96¼″ and 77¼″, for a total of 252″. The joints at 78½″ and 174¾″ are ordinary unit boundaries. Only a single continuous 1×4 longer than 12′ calls for a splice. W3, W7, W9 and W13 each use one continuous upper rail. Combining three short rails into one at each entrance removes eight pieces. The longest scheduled 1×4 parts are the 132″ cleats behind W4 and W12. All fit the 144″ stock. When editing the schedule, check the longest individual piece against 144″. Keep the combined length of adjoining units separate from that check.
-
 `platformlayout.py` embeds frames, skins and liners under `recess` in `platform.json`. Keep these quantities separate from the flat schedules in `sticks.json` and `skins.json`. Compare **W8 alcoves** under **Frames** and **Skins** with W05–08 after B03. The audience and **Access** views include the linings. The Edge test checks which surface is visible along sample rays and counts the components for all six pillar pairs.
 
 ## W10–11 · W8 surround
 
-**W8 alcoves → Surround** shows the bare frames of two decorative columns and two stepped mantel boxes. Choose **Finished surround** to see the skins. Drawings W10–11 cover these four assemblies on wall W8. Reserve the two 9¼″ × 84″ column cutouts from W8C and W8G on sheets 5 and 6 for the four 3½″ × 84″ column returns.
+**W8 alcoves → Surround** shows the bare frames of two decorative columns and two stepped mantel boxes. Choose **Finished surround** to see the skins. Drawings W10–11 cover these four assemblies on wall W8. Reserve the two 9¼″ × 84″ column cutouts from W8C and W8G on sheets 17 and 13 for the four 3½″ × 84″ column returns.
 
-Keep the four `cutouts` in `surround.py` confined to the W8 face skin. Match the two columns and stepped boxes to the timber behind them. Check the 54 framing pieces against the eight additional boards. Reconcile the 20 skin blanks with sheet N (the 36th sheet) and the actual column cutouts from sheets 5 and 6. Compare `surroundpage.py` with both viewer states. Confirm that the recess frame, the light wells and the actor route remain clear.
+Keep the four `cutouts` in `surround.py` confined to the W8 face skin. Match the two columns and stepped boxes to the timber behind them. Check the 54 framing pieces against the eight additional boards. Reconcile the 20 skin blanks with sheet N (the 36th sheet) and the actual column cutouts from sheets 17 and 13. Compare `surroundpage.py` with both viewer states. Confirm that the recess frame, the light wells and the actor route remain clear.
 
 ## Platform and curved skins
 
@@ -116,8 +131,11 @@ Use the [PowerShell targets](../README.md#rebuild-on-windows) from the repositor
 
 1. Regenerate `skins.json`, `platform.json` and `layout.json` before building the viewer. The earlier `skinopt.py` experiment uses different W8 pieces and stays out of this build.
 2. `build.cjs` embeds Three.js, the template, data and poster. `test.cjs` opens the HTML in Edge, captures stills and writes `sticks.json`. A second build refreshes the poster.
-3. The drawing scripts produce the sections. `final.py` uses the helpers before `def head(` in `dispo.py` and assembles the 41-page PDF.
-4. Run `python Verify.py` with assertions enabled. Check 459 main 1×4 pieces and 62 W8 1×4 pieces on 115 plus seven boards. The 122 base boards split into 100 full and 22 ripped. The 521 base pieces include 203 toggles, 19 in the recesses. Add 54 surround and 26 pillar contact pieces for 613 scheduled pieces on 136 boards. H01 brings the W8 recess count to 63. Verify 86 flat blanks on sheets 1–30, 13 W8 recess blanks on sheets 32–35 and 20 surround blanks on sheet N (the 36th sheet) plus the saved cutouts from sheets 5 and 6. Keep 24 in. centres across the field. Only omit a support close to a panel edge if the gap to that edge remains at most 36 in. Keep all seam, sill and opening backing. On 132 in. flats omit the 120 row. On 153 in. flats keep 120 and omit 144. On 96 in. masks retain 24, 48 and 72. The W8 rear panel above H01 and the niche backs and returns above the 38¾″ sills go directly to the 72″ row.
-5. Inspect the PDF at print size and compare it with **Frames** → **Wrap detail**, **Platform** → **Framing** and **Legs**, **W8 alcoves** and **Layout**. Compare the three W08 rail dimensions with the individual parts in **Frames**. Check entrances, the seat view and the actor route. Geometry checks cannot establish capacity, bearing or safe passage.
 
-**Rear corners at W8.** RC01–12 are twelve additional 4″ blocks already included in the 613 parts. Use the full-width ends of A02, A19, A25 and A26. Fit six at each perpendicular return before skinning. See F01 and F05. Check fasteners, anchorage and bracing.
+3. `final.py` assembles the 45-page study, including F09 and W14. F09 is also a standalone PDF.
+4. Run `python Verify.py` with assertions enabled. Check the ten standard flats, stock counts and offcut allocations below.
+5. Inspect W08, W09, W12–14 and F01–09 at print size. Compare all five rails, the four mask contacts, pillar corners, arch liners and sightline returns in the viewer. Recheck desktop and mobile inspection, the platform leg and wrap views and the actor route.
+
+**Provisional stock.** Allow seven 4′ × 8′ sheets of ¾″ plywood, 37 sheets of ⅛″ skin, 133 twelve-foot 1×4s and 15 eight-foot 2×4s. Eight 2×4s cover the platform, one covers H01 and the angled blocks and six cover 21 skin seams. The counts assume usable drops as drawn. Check kerf, grain, end trim and recovery. Allow separately for restraint, bracing, hardware, finish and waste.
+
+The 453 frame parts include 182 toggles, 17 splice backers and 21 seam supports. Excluding the 2×4 seams gives 432 pieces of 1×4 on 115 boards. Stock A uses 102 full boards. B gives 18 strips from nine boards. C uses four boards plus the 47¼″ W06 shelf drop and the 16⅝″ K03 drop. Recover 15 arch ties from B12 and three from B11. The recesses use seven more boards, the surround eight and the 20 pillar infills three. That gives 568 scheduled 1×4 pieces, plus 18 short recovered ties.

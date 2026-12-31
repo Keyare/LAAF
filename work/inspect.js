@@ -7,7 +7,7 @@ const inspect=(()=>{
  const rear=new Map([...deckData.recess.frames,...deckData.recess.skins].map(p=>[p.id,p]));
  const blanks=new Map(cuts.map(p=>[p.id,p])),angles=new Map(shopLayout.angles.map(a=>[a.id,a.angle]));
  const tops=new Map([...mod.children,...alt.children].map(g=>[g.userData.id,g.children[0]]));
- const sectionNames={rail:'Rail',stile:'Upright',infill:'Intermediate upright',toggle:'Skin support',header:'Door header',plank:'Shelf board',corner:'Shared corner upright'};
+ const sectionNames={rail:'Rail',seam:'Skin joint',backer:'Stile splice',closure:'Sightline post',stile:'Upright',infill:'Intermediate upright',toggle:'Skin support',header:'Door header',plank:'Shelf board',corner:'Shared corner upright'};
  function inch(v){
   const n=Math.round(Math.abs(v)*16),i=Math.floor(n/16);let r=n%16,d=16;
   while(r&&r%2===0){r/=2;d/=2}
@@ -23,14 +23,20 @@ const inspect=(()=>{
  const checkFit=k=>['W5','W11'].includes(k)?'Trial fit. Template both ends before cutting.':k==='W12'?'Confirm setback. Drawings differ at 9¼″ and 9½″.':'';
  function stick(o){
   const [key,kind,len,x,y,x1,y1]=sticks[o.userData.stickIndex],depth=o.scale.z,front=key.endsWith('F'),ret=key.endsWith('S');
-  const wall=(front||ret)?key.slice(0,-1):key,step=['W4','W12'].includes(wall),up=kind==='stile'||kind==='infill';
+  const wall=(front||ret)?key.slice(0,-1):key,step=['W4','W12'].includes(wall),up=['stile','infill','backer'].includes(kind);
   const face=ret?(step?'Setback':'Return'):front?'Front':'Wall';
   const angle=ret&&!step?['Return','90° to front']:orientation(wall);
-  const note=checkFit(wall)||(key==='W8'&&y1===153?'One continuous rail on this panel. Fits a 12′ board.':kind==='toggle'?'Horizontal backing for the face skin.':kind==='rail'&&(y===96||y1===96)?'Rail at the 96″ sheet seam.':'');
+  if(kind==='closure')return desc(key+' · Sightline post',inch(len)+' high',[
+   ['Stock','Full 1×4 blank'],['Bevel','30° along rear edge'],['Depths',deckData.sightlines.depths.slice(1).map(inch).join(' / ')]],
+   'Support both return skins. Scribe against '+(key==='W4F'?'W5':'W11')+' before cutting.','W13');
+  const seam=kind==='seam',splice=kind==='backer';
+  const atJoint=kind==='stile'&&[36,108].find(z=>z===y||z===y1);
+  const note=seam?'Centre both sheet edges on the 1½″ face at 96″.':splice?'Back the proposed joint at '+inch((y+y1)/2)+'. Confirm splice details before building.':atJoint?'Staggered joint at '+inch(atJoint)+'. See the 16″ backing piece.':checkFit(wall)||(key==='W8'&&y1===153?'One continuous rail on this panel. Fits a 12′ board.':kind==='toggle'?'Horizontal backing for the face skin.':kind==='rail'&&(y===96||y1===96)?'Rail at the 96″ sheet seam.':'');
   return desc(key+' · '+sectionNames[kind],inch(len)+' long',[
-   ['Stock',depth===3.5?'1×4 · '+dims(.75,depth):'1×4 ripped to '+dims(.75,depth)],
+   ['Stock',seam?'2×4 · '+dims(1.5,3.5):depth===3.5?'1×4 · '+dims(.75,depth):'1×4 ripped to '+dims(.75,depth)],
+   o.userData.standard&&['Reusable flat',dims(48,o.userData.standard)],
    [up?'Upright centre':'Span',up?inch((x+x1)/2)+' from '+face.toLowerCase()+' start':inch(x)+' – '+inch(x1)],
-   [up?'Above floor':'Centre height',up?inch(y)+' – '+inch(y1):inch((y+y1)/2)],angle],note,front||ret?'F03':wall==='W8'||wall.startsWith('M')?'F02':'F01')
+   [up?'Above floor':'Centre height',up?inch(y)+' – '+inch(y1):inch((y+y1)/2)],angle],note,seam||splice||atJoint?'F08':front||ret?'F03':wall==='W8'||wall.startsWith('M')?'F02':'F01')
  }
  function wallSkin(p){
   const blank=blanks.get(p.id),m=wallBy(p.wall),trim=blank.w!==p.w;
@@ -45,7 +51,7 @@ const inspect=(()=>{
     niche&&['Niche','13″ wide · 6½″ radius']],
     arch?'Half ellipse. Spring at 75¾″, rise 8½″. Bend the liner across the grain.':
     niche?'Spring at 78½″. Sill at 38¾″. Leave the top open for lighting.':checkFit(p.wall),
-    arch||niche?'B02':p.face?'S04':trim?'W09':'S01–03')
+    arch||niche?'B02':p.face?'S04':trim?(['W7','W9'].includes(p.wall)?'W14':'W09'):'S01–03')
  }
  function inset(k){
   const p=rear.get(k),[x,y,d,w,h,t]=p.box, bay={F:'Alcove',N1:'Left niche',N2:'Right niche'}[p.bay];
@@ -124,6 +130,12 @@ const inspect=(()=>{
   if(u.stickIndex!=null)return stick(o);
   if(u.arch)return archPart(u);
   if(u.recess)return inset(u.recess);
+  if(u.closureSkin){
+   const p=deckData.sightlines.skins.find(v=>v.id===u.closureSkin);
+   return desc(p.id+' · Sightline return',dims(p.w,p.h)+' blank',[
+    ['Skin','⅛″ · sheet '+p.sheet],['Base',inch(p.y)],['Long edge',inch(deckData.sightlines.depths[0])],['Rear bevel','30°']],
+    'Scribe to the angled flat. The post backs the strip all the way to the wall.','W13')
+  }
   if(u.pillarSkin)return wallSkin(blanks.get(u.pillarSkin));
   if(u.faceWall){
    const m=wallBy(u.faceWall),{x,y}=o.worldToLocal(q.clone());
@@ -133,9 +145,9 @@ const inspect=(()=>{
    const record=wallSkin(p);
    if(cut<p.w-.001){
     record.size=dims(cut,p.h);record.rows.push(['Gross blank',dims(p.w,p.h)]);
-    record.note='Fit to the pillar after framing. Trim '+inch(p.w-cut)+' from the '+(p.x<l?'left':'right')+' end.';record.sheet='W12'
+    record.note='Fit to the pillar after framing. Trim '+inch(p.w-cut)+' from the '+(p.x<l?'left':'right')+' end.';record.sheet=p.wall.startsWith('M')?'W14':'W12'
    }
-   if(p.wall==='W8'&&['W8C','W8G','W8CT2','W8D','W8E','W8F','W8GT'].includes(p.id)){
+   if(p.wall==='W8'&&deckData.surround.cutouts.some(([x,y,w,h])=>p.x<x+w&&p.x+p.w>x&&p.y<y+h&&p.y+p.h>y)){
     record.size+=' blank';record.note+=' Leave the column or mantel contact area bare. See W10–11.'
    }
    return {...record,clip:[p.x,p.x+p.w,p.y,p.y+p.h]}

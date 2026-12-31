@@ -1,4 +1,192 @@
 {
+  "standards": {
+    "name": "Theatre NorthWest standard flats",
+    "units": "inches",
+    "view": "Back view. The left stile has the higher joint. Measure from the bottom rail's outside edge.",
+    "width": 48,
+    "stileThickness": 0.75,
+    "depth": 3.5,
+    "skinThickness": 0.125,
+    "seamThickness": 1.5,
+    "stockLength": 144,
+    "heights": {
+      "96": {
+        "toggleCentres": [
+          24,
+          48,
+          72
+        ],
+        "skinHeights": [
+          96
+        ]
+      },
+      "132": {
+        "toggleCentres": [
+          24,
+          48,
+          72,
+          120
+        ],
+        "skinHeights": [
+          96,
+          36
+        ]
+      },
+      "144": {
+        "toggleCentres": [
+          24,
+          48,
+          72,
+          120
+        ],
+        "skinHeights": [
+          96,
+          48
+        ]
+      },
+      "153": {
+        "toggleCentres": [
+          24,
+          48,
+          72,
+          120,
+          144
+        ],
+        "skinHeights": [
+          96,
+          57
+        ],
+        "jointCentresBackView": [
+          108,
+          36
+        ],
+        "backerLength": 16
+      }
+    },
+    "notes": [
+      "Top and bottom 1\u00d74 rails run across the full width. On-edge 1\u00d74 stiles sit between them. Centre a 2\u00d74 at each horizontal seam of two skins for the wider stapling face. 1\u00d74 toggles fit between stiles.",
+      "The 36 and 108 inch stagger and 16 inch backers are inferred from Brad's CorelDRAW sketch. Verify before fabrication. This template does not specify fixings, bracing or capacity."
+    ]
+  },
+  "modules": {
+    "M1": [
+      [
+        0,
+        48
+      ]
+    ],
+    "M2": [
+      [
+        0,
+        48
+      ]
+    ],
+    "M3": [
+      [
+        7.75,
+        55.75
+      ]
+    ],
+    "M4": [
+      [
+        23,
+        71
+      ]
+    ],
+    "W1": [
+      [
+        0,
+        48
+      ]
+    ],
+    "W5": [
+      [
+        0,
+        48
+      ]
+    ],
+    "W11": [
+      [
+        16.125,
+        64.125
+      ]
+    ],
+    "W15": [
+      [
+        30.5,
+        78.5
+      ]
+    ],
+    "W8": [
+      [
+        -3.625,
+        44.375
+      ],
+      [
+        207.625,
+        255.625
+      ]
+    ]
+  },
+  "sightlines": {
+    "depths": [
+      3.1742605983550183,
+      3.102091814706315,
+      2.669079112814096
+    ],
+    "skins": [
+      {
+        "wall": "W4",
+        "id": "W4R",
+        "w": 3.25,
+        "h": 96,
+        "y": 0,
+        "face": "closure",
+        "sheet": 32,
+        "sx": 42.375,
+        "sy": 0,
+        "rotated": false
+      },
+      {
+        "wall": "W4",
+        "id": "W4RT",
+        "w": 3.25,
+        "h": 36,
+        "y": 96,
+        "face": "closure",
+        "sheet": 35,
+        "sx": 0,
+        "sy": 66.625,
+        "rotated": true
+      },
+      {
+        "wall": "W12",
+        "id": "W12R",
+        "w": 3.25,
+        "h": 96,
+        "y": 0,
+        "face": "closure",
+        "sheet": 33,
+        "sx": 42.375,
+        "sy": 0,
+        "rotated": false
+      },
+      {
+        "wall": "W12",
+        "id": "W12RT",
+        "w": 3.25,
+        "h": 36,
+        "y": 96,
+        "face": "closure",
+        "sheet": 35,
+        "sx": 0,
+        "sy": 70.0,
+        "rotated": true
+      }
+    ],
+    "bevel": 30,
+    "tip": 187.28387901767712
+  },
   "recess": {
     "frames": [
       {
@@ -1642,139 +1830,10 @@
         "stock": "\u00be\u2033 \u00d7 2\u2033",
         "role": "infill",
         "note": "Fit in the front frame behind the W11 blocks. Keep the back flush with the toggles."
-      },
-      {
-        "id": "K21",
-        "wall": "W4",
-        "box": [
-          -199.5,
-          0,
-          124.375,
-          0.75,
-          132,
-          1.5
-        ],
-        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
-        "role": "cleat",
-        "note": "Continuous outer cleat on the setback. Its front meets the end of W3 over \u215d\u2033."
-      },
-      {
-        "id": "K22",
-        "wall": "W12",
-        "box": [
-          198.75,
-          0,
-          124.375,
-          0.75,
-          132,
-          1.5
-        ],
-        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
-        "role": "cleat",
-        "note": "Continuous outer cleat on the setback. Its front meets the end of W13 over \u215d\u2033."
-      },
-      {
-        "id": "K23",
-        "wall": "W6",
-        "box": [
-          -126.125,
-          0,
-          157.855,
-          0.75,
-          96,
-          3.5
-        ],
-        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
-        "role": "bridge",
-        "note": "Full-width 1\u00d74 on edge between the return and the W7 end stile. Meet at the 96\u2033 rails."
-      },
-      {
-        "id": "K24",
-        "wall": "W6",
-        "box": [
-          -126.125,
-          96,
-          157.855,
-          0.75,
-          57,
-          3.5
-        ],
-        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
-        "role": "bridge",
-        "note": "Full-width 1\u00d74 on edge between the return and the W7 end stile. Meet at the 96\u2033 rails."
-      },
-      {
-        "id": "K25",
-        "wall": "W10",
-        "box": [
-          125.375,
-          0,
-          157.855,
-          0.75,
-          96,
-          3.5
-        ],
-        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
-        "role": "bridge",
-        "note": "Full-width 1\u00d74 on edge between the return and the W9 end stile. Meet at the 96\u2033 rails."
-      },
-      {
-        "id": "K26",
-        "wall": "W10",
-        "box": [
-          125.375,
-          96,
-          157.855,
-          0.75,
-          57,
-          3.5
-        ],
-        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
-        "role": "bridge",
-        "note": "Full-width 1\u00d74 on edge between the return and the W9 end stile. Meet at the 96\u2033 rails."
       }
     ],
-    "boards": 6,
+    "boards": 3,
     "patterns": [
-      [
-        [
-          "K23"
-        ],
-        [
-          "K12"
-        ],
-        [
-          "K13"
-        ]
-      ],
-      [
-        [
-          "K25"
-        ],
-        [
-          "K17"
-        ],
-        [
-          "K18"
-        ]
-      ],
-      [
-        [
-          "K24"
-        ],
-        [
-          "K26"
-        ],
-        [
-          "K11"
-        ]
-      ],
-      [
-        [
-          "K21",
-          "K22"
-        ]
-      ],
       [
         [
           "K01",
@@ -1799,212 +1858,45 @@
       ],
       [
         [
-          "K15"
+          "K11"
         ],
         [
-          "K20"
+          "K12"
+        ],
+        [
+          "K13"
         ],
         [
           "K14"
         ],
         [
+          "K15"
+        ]
+      ],
+      [
+        [
           "K16"
         ],
         [
+          "K17"
+        ],
+        [
+          "K18"
+        ],
+        [
           "K19"
+        ],
+        [
+          "K20"
         ]
       ]
     ],
     "offcuts": [
-      1.125,
-      1.125,
-      6.75,
-      11.875,
       16.625,
-      5.75
+      16.625,
+      16.625
     ],
-    "rear": [
-      {
-        "id": "RC01",
-        "wall": "W7",
-        "role": "corner block",
-        "box": [
-          -129.5,
-          10,
-          232.2,
-          3.5,
-          4,
-          0.75
-        ],
-        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
-        "note": "Between the end of W7 and the side of W8. Recover from stock A."
-      },
-      {
-        "id": "RC02",
-        "wall": "W7",
-        "role": "corner block",
-        "box": [
-          -129.5,
-          34,
-          232.2,
-          3.5,
-          4,
-          0.75
-        ],
-        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
-        "note": "Between the end of W7 and the side of W8. Recover from stock A."
-      },
-      {
-        "id": "RC03",
-        "wall": "W7",
-        "role": "corner block",
-        "box": [
-          -129.5,
-          58,
-          232.2,
-          3.5,
-          4,
-          0.75
-        ],
-        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
-        "note": "Between the end of W7 and the side of W8. Recover from stock A."
-      },
-      {
-        "id": "RC04",
-        "wall": "W7",
-        "role": "corner block",
-        "box": [
-          -129.5,
-          82,
-          232.2,
-          3.5,
-          4,
-          0.75
-        ],
-        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
-        "note": "Between the end of W7 and the side of W8. Recover from stock A."
-      },
-      {
-        "id": "RC05",
-        "wall": "W7",
-        "role": "corner block",
-        "box": [
-          -129.5,
-          106,
-          232.2,
-          3.5,
-          4,
-          0.75
-        ],
-        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
-        "note": "Between the end of W7 and the side of W8. Recover from stock A."
-      },
-      {
-        "id": "RC06",
-        "wall": "W7",
-        "role": "corner block",
-        "box": [
-          -129.5,
-          130,
-          232.2,
-          3.5,
-          4,
-          0.75
-        ],
-        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
-        "note": "Between the end of W7 and the side of W8. Recover from stock A."
-      },
-      {
-        "id": "RC07",
-        "wall": "W9",
-        "role": "corner block",
-        "box": [
-          126,
-          10,
-          232.187,
-          3.5,
-          4,
-          0.75
-        ],
-        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
-        "note": "Between the end of W9 and the side of W8. Recover from stock A."
-      },
-      {
-        "id": "RC08",
-        "wall": "W9",
-        "role": "corner block",
-        "box": [
-          126,
-          34,
-          232.187,
-          3.5,
-          4,
-          0.75
-        ],
-        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
-        "note": "Between the end of W9 and the side of W8. Recover from stock A."
-      },
-      {
-        "id": "RC09",
-        "wall": "W9",
-        "role": "corner block",
-        "box": [
-          126,
-          58,
-          232.187,
-          3.5,
-          4,
-          0.75
-        ],
-        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
-        "note": "Between the end of W9 and the side of W8. Recover from stock A."
-      },
-      {
-        "id": "RC10",
-        "wall": "W9",
-        "role": "corner block",
-        "box": [
-          126,
-          82,
-          232.187,
-          3.5,
-          4,
-          0.75
-        ],
-        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
-        "note": "Between the end of W9 and the side of W8. Recover from stock A."
-      },
-      {
-        "id": "RC11",
-        "wall": "W9",
-        "role": "corner block",
-        "box": [
-          126,
-          106,
-          232.187,
-          3.5,
-          4,
-          0.75
-        ],
-        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
-        "note": "Between the end of W9 and the side of W8. Recover from stock A."
-      },
-      {
-        "id": "RC12",
-        "wall": "W9",
-        "role": "corner block",
-        "box": [
-          126,
-          130,
-          232.187,
-          3.5,
-          4,
-          0.75
-        ],
-        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
-        "note": "Between the end of W9 and the side of W8. Recover from stock A."
-      }
-    ]
+    "rear": []
   },
   "surround": {
     "parts": [
@@ -2177,7 +2069,7 @@
         "length": 84,
         "width": 3.5,
         "note": "Column side",
-        "source": "5"
+        "source": "17"
       },
       {
         "id": "SR010",
@@ -2196,7 +2088,7 @@
         "length": 84,
         "width": 3.5,
         "note": "Column side",
-        "source": "5"
+        "source": "17"
       },
       {
         "id": "SR011",
@@ -2500,7 +2392,7 @@
         "length": 84,
         "width": 3.5,
         "note": "Column side",
-        "source": "6"
+        "source": "13"
       },
       {
         "id": "SR027",
@@ -2519,7 +2411,7 @@
         "length": 84,
         "width": 3.5,
         "note": "Column side",
-        "source": "6"
+        "source": "13"
       },
       {
         "id": "SR028",

@@ -72,14 +72,15 @@ def contact_page():
     # the position of the new upright relative to the front stay the same.
     label(435,619,'Stepped corner    /    W12 and W4',15,ink,'b')
     P,piece,new,joint,cap,lead=plan(185.25,122.375,457,464,18.6)
-    piece(185.25,122.375,7.875,2,'pale')
-    piece(189.25,124.375,9.5,1.5,'pale')
+    piece(185.375,122.375,7.75,2,'pale')
+    piece(189.25,124.375,13.125,1.5,'pale')
     piece(198.875,120.5,3.5,3.875,'ghost')
-    for x in (185.25,192.375):piece(x,122.375,.75,2)
-    for x in (189.25,198):piece(x,124.375,.75,1.5)
+    for x in (185.375,192.375):piece(x,122.375,.75,2)
+    poly([P(185.375,124.375),P(186.125,124.375),P(186.125,125.044),P(185.375,125.477)],post,post_edge,.75)
+    for x in (189.25,201.625):piece(x,124.375,.75,1.5)
     piece(198.875,123.625,3.5,.75,'flat')
     new('K20')
-    new('K22')
+
     co=math.cos(math.pi/6)
     tip=131.75+64.125*co
     top=124.375+3.625*co
@@ -91,42 +92,33 @@ def contact_page():
     poly([angle(s,t) for s,t in [(0,.125),(.75,.125),(.75,3.625),(0,3.625)]],
          end,end_edge,.85)
     joint(187.875,124.375,188.625,124.375)
-    joint(198.75,124.375,198.75,125.875)
-    joint(198.875,124.375,199.5,124.375)
+
+    joint(201.625,124.375,202.375,124.375)
     cap(186.55,126.75,'W11',end_edge,10)
     cap(190.5,123.375,'W12',post_edge)
     cap(194.25,125.125,'Setback',post_edge)
     cap(200.625,121.95,'W13',end_edge)
     lead(188.25,123.15,544,434,'K20')
-    lead(199.125,125.1,720,569,'K22')
-    line(*P(199.2,124.375),767,553,touch,.8)
-    label(769,559,'⅝″',11.4,touch,'b','c')
+    lead(202,125.1,727,566,'Over W13')
     line(*P(185.25,122.375),457,440,steel,.7,[2,2])
     line(*P(187.875,122.375),P(187.875,122.375)[0],440,steel,.7,[2,2])
     dimension(457,P(187.875,122.375)[0],443,'2⅝″',False,10.6)
-    label(435,407,'W4   K11–15 + K21      /      W12   K16–20 + K22',12.3,outline,'b')
-    assert paragraph(435,387,351,'Fit the five 2″ infills behind the angled blocks. The 48″ toggle also backs a block. The 132″ cleat at the other end meets W3 or W13 over ⅝″. Verify that contact in the shop.',11.4,ink,15.5)>=350
+    label(435,407,'W4   K11–15      /      W12   K16–20',12.3,outline,'b')
+    assert paragraph(435,387,351,'Fit the five 2″ infills behind the angled blocks. The upper setback runs across the end of W3 or W13. Below 96″ the mask does that job. See W13–14.',11.4,ink,15.5)>=350
 
-    # Only the W9 start differs from its mirror. The bridge remains
-    # square to the pillar and the end stiles have full ¾″ contact.
     label(822,619,'Inner corner    /    W10 and W6',15,ink,'b')
-    P,piece,new,joint,cap,lead=plan(123.875,156.355,903,444,18.6)
-    piece(123.875,156.355,7.875,1.5,'pale')
-    piece(123.875,157.855,1.5,6.375,'pale')
-    piece(126.125,158.937,3.5,5.293,'ghost')
-    for x in (123.875,131):piece(x,156.355,.75,1.5)
-    for d in (157.855,163.48):piece(123.875,d,1.5,.75)
-    piece(126.125,158.937,3.5,.75,'flat')
-    new('K26')
-    joint(125.375,157.855,125.375,158.605)
-    joint(126.125,158.937,126.125,159.687)
-    cap(127.875,157.105,'W10 front',post_edge)
+    P,piece,new,joint,cap,lead=plan(123.875,156.375,903,444,18.6)
+    piece(123.875,156.375,7.875,3.5,'pale')
+    piece(123.875,159.875,1.5,4.375,'pale')
+    piece(126.125,159.875,3.5,4.375,'ghost')
+    for x in (123.875,131):piece(x,156.375,.75,3.5)
+    for d in (159.875,163.5):piece(123.875,d,1.5,.75)
+    piece(126.125,159.875,3.5,.75,'flat')
+    cap(127.875,158,'W10 front',post_edge)
     cap(127.875,162.3,'W9',end_edge)
-    lead(125.75,160.6,891,563,'K26')
-    for d in (157.855,161.355):
+    for d in (156.375,159.875):
         line(*P(123.875,d),859,P(123.875,d)[1],steel,.7,[2,2])
-    dimension(P(123.875,157.855)[1],P(123.875,161.355)[1],865,'3½″',True,11)
-    # The W11 end and triangular block sit opposite the straight bridge.
+    dimension(P(123.875,156.375)[1],P(123.875,159.875)[1],865,'3½″',True,11)
     def angle(s,t):return P(131.75+co*s+t*.5,156.4375-.5*s+co*t)
     poly([angle(0,0),P(131.75,156.4375+3.625*co),angle(0,3.625)],wedge,wedgeline,.9)
     poly([angle(s,t) for s,t in [(0,.125),(4,.125),(4,3.625),(0,3.625)]],
@@ -134,8 +126,8 @@ def contact_page():
     poly([angle(s,t) for s,t in [(0,.125),(.75,.125),(.75,3.625),(0,3.625)]],
          end,end_edge,.85)
     cap(134.8,156.9,'W11',end_edge)
-    label(822,407,'W6   K23–24      /      W10   K25–26',12.3,outline,'b')
-    assert paragraph(822,387,359,'Stand a full 1×4 on edge between the return and W7 or W9. Put the 96″ length below the 57″ length. Scribe skins to the bridge edge. Trim about 2⅝″ at W7 and 2 7/16″ at W9.',11.4,ink,15.5)>=350
+    label(822,407,'Full-width 1×4 across the wall end',12.3,outline,'b')
+    assert paragraph(822,387,359,'Run the front across W7 or W9. The wall end lands on the rails and toggles. The return behind the front is 4⅜″ long. Keep the 7⅞″ side skin.',11.4,ink,15.5)>=350
 
     line(36,334,1188,334,rule,.9)
     label(36,308,'Infill heights   /   Four sets of five',15.4,ink,'b')
@@ -147,16 +139,16 @@ def contact_page():
     label(36,96,'K01–10   /   ¾″ × 1½″ return infills',11.4,outline,'b')
     label(36,76,'K11–20   /   ¾″ × 2″ front infills',11.4,outline,'b')
     line(425,62,425,317,rule,.8)
-    label(443,308,'26 additional pieces   /   Six 12 ft 1×4s',15.4,ink,'b')
+    label(443,308,'20 additional pieces   /   Three 12 ft 1×4s',15.4,ink,'b')
     label(443,287,'Crosscut first. Allow ⅛″ per saw cut. Rip each paired blank into two 1½″ strips.',11.4,steel)
     rows=[]
     for i,groups in enumerate(ct.patterns):
         cuts=' + '.join(inch(ct.lookup[g[0]]['box'][4]) for g in groups)
         ids='   '.join('/'.join(g) for g in groups)
-        if i==4:ids='K01–05 paired with K06–10'
+        if i==0:ids='K01–05 paired with K06–10'
         rows.append([str(i+1),cuts,ids,inch(ct.offcuts[i])])
-    table(443,269,745,[9,64,351,649],['BOARD','BLANK LENGTHS','PARTS IN CUT ORDER','END LEFT'],rows,22,11.1)
-    label(443,95,'K21 and K22 are paired cleats. Leave K23–26 full width. Rip the other single blanks to 2″.',11.4,ink)
+    table(443,269,745,[9,64,351,649],['BOARD','BLANK LENGTHS','PARTS IN CUT ORDER','END LEFT'],rows,28,11.1)
+    label(443,95,'Cut paired 1½″ rips from board 1. Rip boards 2 and 3 to 2″. Use 6¼″ of the last drop on F07.',11.4,ink)
     label(443,74,'End drops exclude narrow rip waste. Confirm stock width, fit and fastening before cutting.',11.2,gold,'b')
     c.showPage()
 

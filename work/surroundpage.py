@@ -135,7 +135,7 @@ def surround_pages():
         top-=(row[0][1]+.125)*z
     paragraph(1084,342,102,'Trim the short base pieces to the listed widths.',10.7,steel,14.5)
     paragraph(1084,258,102,'The last three rows are 1 3/4″ wide for the lip strips. Cut both inner returns after the 57″ strip.',10.7,steel,14.5)
-    callout(608,60,580,68,'SHEETS 5 AND 6    /    SAVE THE COLUMN CUTOUTS',
+    callout(608,60,580,68,'SHEETS 17 AND 13    /    SAVE THE COLUMN CUTOUTS',
             'Each 9 1/4″ × 84″ area yields two 3 1/2″ × 84″ returns. Keep the full length intact. Check the blanks before cutting sheet N. Counts exclude decorative finish trim.',False,11.1)
     c.showPage()
 

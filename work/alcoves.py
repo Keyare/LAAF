@@ -392,7 +392,7 @@ paragraph(36,93,546,'Reserve the 47¼ in. remainder of the shelf board for C02 o
 
 # Skin diagrams follow sheet coordinates, including the turned niche backs.
 label(619,651,'Skin layout   /   Four 48 × 96 sheets',14.5,ink,'b')
-label(619,630,'Grain follows 96 in. Reserve the purple rows on sheet 35 for all six liners on B03.',11.25,steel)
+label(619,630,'Purple rows are liners. Gold strips on 32, 33 and 35 are the sightline returns on W13.',11.25,steel)
 k = 2.58
 for index, sheet in enumerate(sheets):
     sx = 620 + index*147
@@ -409,6 +409,11 @@ for index, sheet in enumerate(sheets):
         turn = w<h*.6
         label(sx+(x+w/2)*k+(3.8 if turn else 0),sy-(y+h/2)*k-(0 if turn else 3.5),
               s['id'],10.6 if min(w,h)<14 else 12,ink,'b','c',90 if turn else 0)
+    import sightlines
+    for p in sightlines.skins:
+        if p['sheet']!=sheet:continue
+        w,h=(p['h'],p['w']) if p['rotated'] else (p['w'],p['h'])
+        rect(sx+p['sx']*k,sy-(p['sy']+h)*k,w*k,h*k,'#edb45a',ink,.5)
     rect(sx,sy-96*k,k*48,k*96,None,ink,.9)
     if sheet == 35:
         for j in r.liners:
@@ -576,5 +581,6 @@ exec((here/'joinpage.py').read_text(encoding='utf8'))
 exec((here/'pillarpage.py').read_text(encoding='utf8'))
 exec((here/'surroundpage.py').read_text(encoding='utf8'))
 exec((here/'contactpage.py').read_text(encoding='utf8'))
+exec((here/'returnpage.py').read_text(encoding='utf8'))
 c.save()
-print(f'W05-12: {len(r.frames)} pieces, {boards} boards, {len(r.skins)} skins, {len(sheets)} sheets.')
+print(f'W05-13: {len(r.frames)} pieces, {boards} boards, {len(r.skins)} skins, {len(sheets)} sheets.')

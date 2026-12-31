@@ -8,6 +8,29 @@ for(let [k,s] of [['house',"go('aud')"],['high',"go('bird')"],['framing',"showMo
 let d=await p.evaluate(s=>{document.body.classList.add("clean");size();eval(s);paint();return renderer.domElement.toDataURL('image/jpeg',.94)},s);fs.writeFileSync(k+'.jpg',Buffer.from(d.split(',')[1],'base64'));console.log(k,d.length)}
 await p.evaluate(()=>{document.body.classList.remove('clean');size();showMode('show')});
 for(let sel of ['frame','skin','deck','access','show']){await p.locator('[data-mode="'+sel+'"]').click();await p.waitForTimeout(100);console.log(sel,await p.locator('#title').innerText())}
+async function compareModes(){
+ const camera=()=>p.evaluate(()=>{paint();return [cam.matrixWorld.toArray(),cam.projectionMatrix.toArray(),focus.toArray(),dist,orthW,plan,walk]});
+ for(const shot of ['back','plan','eye']){
+  await p.evaluate(shot=>{showMode('show');go(shot);if(!walk){focus.x+=11;az+=.28;el-=.09;zoom(.77)}},shot);
+  const before=JSON.stringify(await camera());
+  for(const sel of ['frame','skin','pillars','deck','access','show']){
+   await p.locator(sel==='pillars'?'#pillars':'[data-mode="'+sel+'"]').click();
+   if(JSON.stringify(await camera())!==before)throw Error('Camera moved '+shot+' / '+sel)
+  }
+ }
+ await p.evaluate(()=>{
+  go('back');paint();
+  if(!walls.every(m=>m.beauty.visible&&m.frames.visible&&!m.skins.visible))throw Error('Dressed framing');
+  const meshes=[];w8.g.traverseVisible(q=>{if(q.isMesh)meshes.push(q)});
+  for(const sign of [1,-1]){
+   const ray=new T.Raycaster(V(.625,113,US+sign*18),V(0,0,-sign),0,40);
+   const first=ray.intersectObjects(meshes,false)[0]?.object;
+   if(!first||(sign===1?!first.userData.finish:first.parent!==w8.frames))throw Error('W8 front/back material order')
+  }
+ });
+ console.log('Camera kept for all tabs from orbit, plan and walking views. Dressed W8 finished face and timber rear checked.');
+}
+await compareModes();
 async function verifyStructure(){
  await p.locator('[data-mode="frame"]').click();
  const r=await p.evaluate(()=>{
@@ -67,9 +90,9 @@ await p.locator('#pillars').click();
 for (const key of ['W2','W4','W6','W10','W12','W14']){
  await pickDetail(key);
  const ok=await p.evaluate(key=>{
-  const visible=[],packs=[];
-  scene.traverseVisible(q=>{if(q.userData.pillarFace)visible.push(q.userData.pillarFace);if(q.userData.packing)packs.push(q)});
-  return choice.key===key&&visible.includes(key+'F')&&visible.includes(key+'S')&&visible.length===sticks.filter(s=>s[0]===key+'F'||s[0]===key+'S').length&&packs.length===(choice.step?7:0);
+  const visible=[],packs=[],depths={};
+  scene.traverseVisible(q=>{if(q.userData.pillarFace){visible.push(q.userData.pillarFace);depths[q.userData.pillarFace]=q.scale.z;}if(q.userData.packing)packs.push(q)});
+  return choice.key===key&&visible.includes(key+'F')&&visible.includes(key+'S')&&visible.length===sticks.filter(s=>s[0]===key+'F'||s[0]===key+'S').length&&packs.length===0&&depths[key+'F']===(choice.step?2:1.5)&&depths[key+'S']===1.5;
  },key);
  if(!ok)throw Error('Pillar framing '+key);
 }
@@ -136,5 +159,5 @@ await p.evaluate(()=>{showMode('frame');isolate('W5')});
 if(!((await p.locator('#description').innerText()).includes('-30°')))throw Error('Missing W5 angle');
 await p.evaluate(()=>{showMode('show');go('aud')});
 console.log('Layout G01-G04 and W5 angle verified');
-await p.locator('#walk').click();await p.keyboard.down('w');await p.waitForTimeout(300);await p.keyboard.up('w');console.log('walk',await p.evaluate(()=>[walk,focus.z]));await p.locator('#tour').click();await p.waitForTimeout(500);console.log('tour',await p.evaluate(()=>tour));await p.locator('#tour').click();await p.setViewportSize({width:412,height:815});await p.locator('#close').click();await p.locator('#home').click();await p.screenshot({path:'mobile.jpg',quality:90})
+await p.locator('#walk').click();await p.keyboard.down('w');await p.waitForTimeout(300);await p.keyboard.up('w');console.log('walk',await p.evaluate(()=>[walk,focus.z]));await p.locator('#tour').click();await p.waitForTimeout(500);console.log('tour',await p.evaluate(()=>tour));await p.locator('#tour').click();await p.setViewportSize({width:412,height:815});await p.locator('#close').click();await p.locator('#home').click();await p.screenshot({path:'mobile.jpg',quality:90});await compareModes()
 }finally{await b.close()}})()

@@ -1,14 +1,14 @@
-name: Check the Study 08 shop drawings
+name: Build Study 08 drawings
 on:
   push:
     branches: ['build/study-08']
 permissions:
   contents: read
 jobs:
-  study:
-    if: github.repository == 'Keyare/LAAF'
+  render:
+    if: github.repository == 'Keyare/LAAF' && github.ref == 'refs/heads/build/study-08'
     runs-on: windows-2025
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,12 +16,59 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Check the Windows build tools
+      - name: Render standalone files, verify model and make review proofs
         shell: pwsh
         run: |
-          python --version
-          node --version
-          Get-Item 'C:\Windows\Fonts\segoeui.ttf', 'C:\Windows\Fonts\georgia.ttf', 'C:\Windows\Fonts\consola.ttf'
-          python -m pip install --only-binary=:all: -r requirements.txt
-          npm ci --prefix work --ignore-scripts --no-audit --no-fund
+          $env:PYTHONUTF8 = '1'
+          python -m pip install --only-binary=:all: -r requirements.txt pypdfium2
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./Rebuild.ps1 -Target Study -PythonExe (Get-Command python.exe).Source
           python -B Verify.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          @'
+          import pypdfium2 as pdf, io, base64, pathlib
+          from PIL import Image
+          def proof(pic,key):
+              pic.thumbnail((990,675))
+              data=io.BytesIO()
+              pic.convert('RGB').save(data,'JPEG',quality=83)
+              b=base64.b64encode(data.getvalue()).decode()
+              for i in range(0,len(b),7000):print('PRINT_'+str(key)+'_DATA_'+b[i:i+7000])
+          doc=pdf.PdfDocument('outputs/Liars-Carpentry-Study.pdf')
+          assert len(doc)==36,len(doc)
+          for n in [21,22,31,32,35,36]:
+              proof(doc[n-1].render(scale=.9).to_pil(),n)
+          for file in pathlib.Path.home().joinpath('AppData/Local/Temp/LAAF-build').glob('*/render-*/work/check-W4-Above.jpg'):
+              proof(Image.open(file),'W4')
+          '@ | python -
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: study08
+          retention-days: 1
+          path: |
+            outputs/Liars-Set-Walkthrough.html
+            outputs/Liars-Carpentry-Study.pdf
+            work/*.pdf
+            work/*.jpg
+            work/skins.json
+            work/sticks.json
+            work/platform.json
+            work/layout.json
+  save:
+    needs: render
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: study08
+      - name: Save verified outputs on this build branch
+        run: |
+          git add -u -- outputs work
+          git diff --cached --stat
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Save verified Study 08 drawings and model data'
+          git push origin HEAD:refs/heads/build/study-08

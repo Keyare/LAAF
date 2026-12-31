@@ -20,7 +20,7 @@ def unsplit(x,y):
  ln(x+10,y+32,x+cw-10,y+32,rule,.65)
  lab(x+10,y+13,'Shape W8C and W8G after layout.',10.3,gold,'b')
 def cutcard(x,y,n):
- hint='RIP FIRST' if n<20 or n==26 or n>=29 else 'CROSSCUT FIRST'
+ hint='RIP FIRST' if n<20 or n>=29 else 'CROSSCUT FIRST'
  frame(x,y,'Sheet '+str(n),hint)
  dx=x+10;dy=y+12
  box(dx,dy,S*48,S*96,white,steel,.8)
@@ -41,7 +41,7 @@ def cutcard(x,y,n):
   lab(x+116,by,id+(' *' if r else ''),10.6 if step<35 else 11.7,col,'b')
   lab(x+116,by-12.2,dim(p['w'],p['h']),10.25 if step<35 else 10.95,steel,'r',maxw=96)
   if i<len(sheets[n])-1:ln(x+116,by-16.25,x+cw-10,by-16.25,rule,.55)
- if n in (16,17,22,23):
+ if n in (16,17,23):
   para(x+116,y+54,95,'Purple line marks the 2-inch reveal strip.',10.2,'#734895',13)
 def salvage(x,y):
  frame(x,y,'Keep list','FIVE OFFCUTS')
@@ -54,12 +54,12 @@ def salvage(x,y):
  ln(x+11,y+82,x+cw-11,y+82,rule,.65)
  keep=sum(w*h for ps in offcuts.values() for a,b,w,h in ps)/144
  lab(x+11,y+62,('%.1f ft² in usable rectangles'%keep),11.3,ink,'b')
- para(x+11,y+44,cw-22,'On sheet 26, set aside two 8 × 21 patches for the upper returns on W6 and W10. Check fit first.',10.3,steel,13)
+ para(x+11,y+44,cw-22,'Keep one 8 × 21 patch each on sheets 26 and 27 for W6 and W10. Check fit first.',10.3,steel,13)
 def slot(i):return (40+(i%5)*(cw+10),417-257*(i//5))
 head(2,'Sheet assignments 01–19','Use 1/8-inch scenic skin on 48 × 96 sheets. Cut sizes show width × height as hung. The layout includes a 1/8-inch kerf. Purple marks the pillar pieces shown on S04.')
 unsplit(*slot(0))
 for j in range(11,20):cutcard(*slot(j-10),j)
-textblock(40,62,361,82,'30 SHEETS  /  85 RECTANGULAR BLANKS','The blanks use 920.81 of 960 ft² before shaping, or 95.9%. Sixteen pillar pieces share stock with the flats and masks. The other twelve use sheets 29 and 30.')
+textblock(40,62,361,82,'30 SHEETS  /  86 RECTANGULAR BLANKS','The blanks use 920.81 of 960 ft² before shaping, or 95.9%. Sixteen pillar pieces share stock with the flats and masks. The other twelve use sheets 29 and 30.')
 textblock(411,62,375,82,'SCOPE OF THIS ESTIMATE','Includes nine broad walls, four masks and six pillars. Allow separately for alcove and arch linings, trim, extra fascia, spares and the walkable surface.')
 textblock(796,62,388,82,'CHECK THE STOCK BEFORE RELEASING CUTS','The layout assumes full-size sheets, square factory edges and no trimming allowance. Verify actual kerf, surface direction, edge condition and joint backing.',hot,gold)
 c.showPage()
@@ -67,7 +67,7 @@ head(3,'Sheet assignments 20–28','An asterisk (*) marks a blank turned 90° on
 for j in range(20,29):cutcard(*slot(j-20),j)
 salvage(*slot(9))
 textblock(40,62,361,82,'SHEETS 20 AND 21  /  CLOSE FIT','Separate the 59 3/4 section first. Trim the remaining 36 1/8 to 36. Cut the 14 1/2-wide strip to 57 after ripping. Check for undersized stock.')
-textblock(411,62,375,82,'SHEETS 26–28  /  CUT ORDER','On 26, rip 30 1/2 first for W8HT and W15AT. On 27 and 28, crosscut 60 first. Take a 36-wide strip from the remainder for the turned pieces. Keep the 11 7/8-wide drop.')
+textblock(411,62,375,82,'SHEETS 26–28  /  CUT ORDER','Crosscut 60 first. W8E takes the full 48 in. width on 26. Rip 36 in. from each remainder for the turned pieces. Save a patch from each of 26 and 27.')
 textblock(796,62,388,82,'PLATFORM FASCIA  /  SEE B01 AND B03','Reserve both patches. Use sheet 31 for the continuous fascia runs. Keep these small drops for bend tests and fitting at the openings.',hot,gold)
 c.showPage()
 def pillar_page():
@@ -104,7 +104,7 @@ def pillar_page():
  lab(720,307,'S   7 7/8',10.8,ink,'b')
  lab(671,251,'Audience side',10,steel,'r','c')
  para(517,225,308,'Allow the full 8-inch front to cover the side edge. The 7 7/8-inch side butts behind it, leaving an 8-inch outer dimension with the 1/8-inch skin.',10.8,ink,14.7)
- para(517,170,308,'W6 and W10 extend 21 inches above the lower flats. Fit the extra return patches from sheet 26 on site.',10.3,gold,13.6,'b')
+ para(517,170,308,'W6 and W10 extend 21 inches above the lower flats. Fit the extra return patches from 26 and 27 on site.',10.3,gold,13.6,'b')
  # Offset corner. The side is a scribe allowance between two parallel faces.
  box(931,270,108,6,'#e0d5f1',ink,.8)
  box(1033,276,6,38,'#c6dae9',ink,.8)
@@ -115,9 +115,9 @@ def pillar_page():
  lab(1017,251,'Audience side',10,steel,'r','c')
  para(863,225,308,'The 8-inch front and 5 1/2-inch setback run parallel. Allow 2 inches for the reveal. Scribe it between the two faces, accounting for both skin edges.',10.8,ink,14.7)
  para(863,170,308,'The 5½ in. skin covers only the exposed face. Confirm W12 rear width on sheets 7 and 8.',10.3,gold,13.6,'b')
- textblock(40,62,452,65,'PROPOSED PILLAR FRAMES','Use two frames of 3/4 × 1 1/2 ripped stock on edge per pillar. Keep 24 in. centres, up to 36 in. at an edge only. Back the 96 in. seam.',pale,teal,10.5)
+ textblock(40,62,452,65,'PROPOSED PILLAR FRAMES','Rip W4F and W12F to 2 in. All other pillar frames use 1½ in. rips. Keep 24 in. centres and back the 96 in. seam.',pale,teal,10.5)
  textblock(504,62,334,65,'L-SHAPED CORNERS','Pair a front frame with a perpendicular return. Mirror the assembly to suit its position on stage.',pale,teal,10.3)
- textblock(850,62,334,65,'STEPPED CORNERS','Pair the front frame with a parallel setback frame. Verify the reveal backing and corner angles before cutting.',pale,teal,10.3)
+ textblock(850,62,334,65,'STEPPED CORNERS','The 2 in. front meets the setback directly. Check the reveal and W12 width before cutting.',pale,teal,10.3)
  c.showPage()
 pillar_page()
 c.save()

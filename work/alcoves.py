@@ -383,7 +383,7 @@ for stock,bins in [('1×4',r.whole), ('1½ rip',r.rips)]:
         runs.append([stock,qty,lengths(pattern),number(left)])
 table(36,358,546,[8,79,128,472],['STOCK','QTY','CUT LENGTHS IN ORDER','LEFT'],runs,
       min(22.6,246/(len(runs)+1)),11.3)
-paragraph(36,93,546,'Each 3½ in. board yields two 1½ in. rips. Check actual width and blade kerf. This allowance excludes bracing, hardware, shelf reinforcement and finish trim.',11.3,steel,15.4)
+paragraph(36,93,546,'Reserve the 93 in. full-width remainder for the six short 2 in. rips on F07. Each narrow-stock board yields two 1½ in. strips. Check kerf and width.',11.3,steel,15.4)
 
 # Skin diagrams follow sheet coordinates, including the turned niche backs.
 label(619,651,'Skin layout   /   Four 48 × 96 sheets',14.5,ink,'b')

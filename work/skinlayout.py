@@ -28,7 +28,14 @@ define(3,132,[9,(32,72.25),9.25])
 define(13,132,[9.25,(32,72.25),9])
 define(7,153,[14.5,(32,72.25),27])
 define(9,153,[27,(32,72.25),14.5])
-define(8,153,[19.5,11,48,(39.75,93),(16.75,93),(39.75,93),48,29.25])
+define(8,153,[19.5,11,48,(24.125,93),(48,93),(24.125,93),48,29.25])
+# Reuse the same four bays on the upper left. A separate upper layout
+# frees a 48 in. wide centre blank for W8E without buying another sheet.
+x=0
+for key,width in [('W8AT',19.5),('W8BT',20.5),('W8CT',23.25),('W8CT2',15.25)]:
+ pieces[key]=dict(wall='W8',id=key,x=x,y=96,w=width,h=57)
+ x+=width
+assert x==78.5
 define('M1',96,[48,23])
 define('M4',96,[23,48])
 define('M2',96,[48,7.75])
@@ -75,7 +82,7 @@ row(20,0,'W3B','W7AT')
 row(20,59.875,'W1AT')
 row(21,0,'W13B','W9CT')
 row(21,59.875,'W15BT')
-row(22,0,'W8CT')
+row(22,0,'W8HT','W6ST','W10ST')
 row(22,57.125,'W5AT')
 add(22,'W4ST',0,93.25,True)
 row(23,0,'W8GT')
@@ -83,14 +90,12 @@ row(23,57.125,'W11BT')
 add(23,'W12ST',0,93.25,True)
 row(24,0,'W7CT','W8AT')
 row(24,57.125,'W1BT','W3AT','W14FT')
-row(25,0,'W9AT','W8BT','W10FT')
-row(25,57.125,'W5BT','W11AT')
-row(26,0,'W8HT')
-row(26,57.125,'W15AT')
-add(26,'W8E',30.625,0)
-row(27,0,'W8D','W6ST')
-row(28,0,'W8F','W10ST')
-for s,ids in [(27,['W13CT','W3CT','W13AT','W2ST']),(28,['W4FT','W12FT','W14ST','W4BT','W12BT'])]:
+row(25,0,'W9AT','W8BT')
+row(25,57.125,'W15AT','W13CT','W14ST')
+row(26,0,'W8E')
+row(27,0,'W8D','W8CT')
+row(28,0,'W8F','W8CT2','W10FT')
+for s,ids in [(26,['W5BT','W4FT','W4BT']),(27,['W11AT','W12FT','W12BT']),(28,['W3CT','W13AT','W2ST'])]:
  y=60.125
  for key in ids:
   add(s,key,0,y,True)
@@ -99,7 +104,7 @@ for s,ids in [(27,['W13CT','W3CT','W13AT','W2ST']),(28,['W4FT','W12FT','W14ST','
 row(29,0,'W2F','W4F','W6F','W2S','W6S','W4B')
 row(30,0,'W14F','W12F','W10F','W14S','W10S','W12B')
 offcuts={14:[(0,80.875,32,15.125)],15:[(0,80.875,32,15.125)],
-         26:[(30.625,60.125,16.75,35.875)],
+         26:[(36.125,60.125,11.875,35.875)],
          27:[(36.125,60.125,11.875,35.875)],28:[(36.125,60.125,11.875,35.875)]}
 for s,drops in offcuts.items():
  for x,y,w,h in drops:
@@ -118,9 +123,9 @@ for wall,(width,height) in walls.items():
 assert all('sheet' in b for b in pieces.values())
 layout=list(pieces.values())
 area=sum(i['w']*i['h'] for i in layout)/144
-assert len(sheets)==30 and len(layout)==85
+assert len(sheets)==30 and len(layout)==86
 assert sum(1 for b in layout if 'face' in b)==28
-assert 2*8+2*K<=offcuts[26][0][2] and 21+K+9<=offcuts[26][0][3]
+assert all(8+K<=offcuts[n][0][2] and 21+K<=offcuts[n][0][3] for n in (26,27))
 if __name__=='__main__':
  print(walls,len(pieces),area,area/(32*len(sheets)))
  Path("skins.json").write_text(json.dumps(layout,indent=2))

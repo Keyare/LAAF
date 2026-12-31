@@ -21,14 +21,14 @@ def pillar_page():
     # Coordinates in the model's plan. X increases to house right, Z downstage.
     co, si = math.cos(math.pi / 6), math.sin(math.pi / 6)
     fit, depth, sheet = 64.125, 3.625, .125
-    x0, z0 = 131.799, -156.4375
+    x0, z0 = 131.75, -156.4375
     def wall(t, d=0):
         return x0 + t*co + d*si, z0 + t*si - d*co
 
     A, B = wall(0), wall(0, depth)
     D, E = wall(fit), wall(fit, depth)
     C, F = (A[0], B[1]), (E[0], D[1])
-    assert abs(A[0] - (123.799+8)) < 1e-7 and D[1] == -124.375
+    assert abs(A[0] - (123.75+8)) < 1e-7 and D[1] == -124.375
     assert abs(math.dist(A, B)-depth) < 1e-7
     assert 185.25 < D[0] < E[0] < 189.25
     assert -157.855 < A[1] < -156.355 and B[1] < -157.855
@@ -82,26 +82,27 @@ def pillar_page():
     # W10's return turns back on the LEFT. W9 ends short of the front.
     def part(*args):
         draw_piece(inner,*args)
-    part(123.924,-156.355,131.799,-157.855,frame,frame_edge)
-    part(123.799,-156.23,131.799,-156.355,skin,skin)
-    part(123.799,-156.355,123.924,-164.23,skin,skin)
-    part(123.924,-157.855,125.424,-164.23,ret,ret_edge)
-    part(126,-158.937,126.125,-164.23,skin,skin)
+    part(123.875,-156.355,131.75,-157.855,frame,frame_edge)
+    part(123.75,-156.23,131.75,-156.355,skin,skin)
+    part(123.75,-156.355,123.875,-164.23,skin,skin)
+    part(123.875,-157.855,125.375,-164.23,ret,ret_edge)
+    part(125.375,-157.855,126.125,-161.355,'#F3CF69',frame_edge)
+    part(126,-161.355,126.125,-164.23,skin,skin)
     part(126.125,-158.937,129.625,-164.23,mist,steel)
     draw_wall(inner,0,9.2,True)
     poly([inner(*p) for p in (A,B,C)],wedge,border,1.3)
     label(219,459,'W10   /   Front',12.3,ink,'b','c')
     label(159,548,'Return',11.5,ink,'b','c',90)
     label(221,560,'W9',12,steel,'b','c')
-    label(221,543,'Context',10.4,steel,'r','c')
-    label(221,527,'only',10.4,steel,'r','c')
+    label(221,543,'Bridge',10.4,steel,'r','c')
+    label(221,527,'W12',10.4,steel,'r','c')
     for u in (-.12,.12):
         line(*inner(125.86,-163.52+u-.2),*inner(129.76,-163.52+u+.2),white,2.5)
     dim(136,304,413,444,'8″ face')
     vdim(inner(0,-156.23)[1],inner(0,-164.23)[1],108,134,'8″ overall')
     lead(inner(132.38,-158.91),373,573,'Inner block','Long leg meets the W10 frame.',border)
     lead(inner(*wall(.375,1.7)),400,505,'Square end stile','3 1/2″ frame + 1/8″ skin',edge)
-    label(45,371,'W9 stays clear of the block.',11.2,ink,'b')
+    label(45,371,'Gold connects the W10 return to W9. See W12.',11.2,ink,'b')
     label(45,351,'Check about 1 7/16″ of contact at the W10 frame edge.',11,steel)
 
     # W12 has a 2″ front rip and 1 1/2″ setback rip. The outer block
@@ -109,6 +110,7 @@ def pillar_page():
     def step(*args):
         draw_piece(outer,*args)
     step(185.25,-122.375,193.125,-124.375,frame,frame_edge)
+    step(187.875,-122.375,188.625,-124.375,'#F3CF69',frame_edge)
     step(185.25,-122.25,193.25,-122.375,skin,skin)
     step(193.125,-122.375,193.25,-124.25,skin,skin)
     step(193.25,-124.25,198.75,-124.375,skin,skin)
@@ -121,7 +123,7 @@ def pillar_page():
     dim(outer(193.25,0)[0],outer(198.75,0)[0],357,385,'5 1/2″ exposed')
     vdim(outer(0,-122.375)[1],outer(0,-124.375)[1],779,804,'2″')
     lead(outer(E[0]-.38,D[1]-.82),931,563,'Outer block','Seats behind the W12 front.',border)
-    lead(outer(189.25,-124.375),949,507,'Check setback clearance','About 1/8″ on this trial layout.',ret_edge)
+    lead(outer(189.25,-124.375),949,507,'Check setback clearance','About 3/16″ on this trial layout.',ret_edge)
     label(619,376,'Keep W12 square.',11.3,ink,'b')
     label(619,357,'Check 9 1/2″ against',11,steel)
     label(619,342,'the 9 1/4″ drawing.',11,steel)

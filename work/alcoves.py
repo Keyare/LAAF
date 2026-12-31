@@ -206,10 +206,6 @@ for bay in bays:
 for x in (108.625,144.625):
     line(X(x),D(12.125),X(x),D(13.75),gold,.9,[2,1])
 rect(X(108.625),D(12.25),36*k,1.5*k,hot,orange,.75)
-for plate in r.plates:
-    if plate['role']=='rear':
-        a,b,d,w,h,t=plate['box']
-        rect(X(a),D(d),w*k,t*k,'#8057B3',ink,.4)
 label(X(126.625),D(15.1),'Rear opening below',9.8,gold,'b','c')
 dimension(D(0),D(13.75),47,'13¾',True)
 for d_mark in (0,13.75):
@@ -283,7 +279,7 @@ label(36,67,'H01 spans between the jambs. Bottom 36″ above stage, top 39½″.
 # Side projections with the return skins omitted. Depth is positive upstage.
 label(796,654,'Return frames   /   Skins removed',14,ink,'b')
 label(796,632,'Front at left. L and R are as seen from the audience.',11.6,steel)
-paragraph(796,611,386,'One 1½″ rip at each rear corner takes the side and back supports. See W07 for the joint. The back frame ends at 13¾″. The two rear plates reach 14½″. See W08.',11.4,steel,15.6)
+paragraph(796,611,386,'One 1½″ rip at each rear corner takes the side and back supports. See W07 for the joint. The back frame ends 13¾″ behind the finished face. See W08 for the upper panels.',11.4,steel,15.6)
 line(796,560,1188,560,rule,.75)
 for bay, x0, title in [('F',837,'F   /   Both returns'),('N1',1037,'N1 and N2')]:
     z = 3.40
@@ -578,5 +574,7 @@ callout(720,63,468,89,'FIT THE INSIDE FACES',
 c.showPage()
 exec((here/'joinpage.py').read_text(encoding='utf8'))
 exec((here/'pillarpage.py').read_text(encoding='utf8'))
+exec((here/'surroundpage.py').read_text(encoding='utf8'))
+exec((here/'contactpage.py').read_text(encoding='utf8'))
 c.save()
-print(f'W05-09: {len(r.frames)} pieces, {boards} boards, {len(r.skins)} skins, {len(sheets)} sheets.')
+print(f'W05-12: {len(r.frames)} pieces, {boards} boards, {len(r.skins)} skins, {len(sheets)} sheets.')

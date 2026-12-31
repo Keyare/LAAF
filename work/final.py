@@ -1,5 +1,5 @@
 from pathlib import Path
-import os,json,collections,recess
+import os,json,collections,recess,contacts,surround
 os.chdir(Path(__file__).parent)
 exec(Path('dispo.py').read_text(encoding='utf8').split('def head(')[0].replace("'deck.pdf'","'intro.pdf'"))
 from pypdf import PdfReader,PdfWriter
@@ -106,7 +106,7 @@ for code,keys,bins in [('A',flats+masks,boards),('B',returns,strips)]:
         for kind,width in [('rail',211),('upright',267),('toggle',440)]:
             lengths=[length_num(p[2]) for p in items if (p[1] if p[1] in ('rail','toggle') else 'upright')==kind]
             cols.append(wrap_cells(pieces_text(lengths,True),width,11.8,'    /    '))
-        cut_rows.append((key,cols,len(items),29+15*(max(map(len,cols))-1)))
+        cut_rows.append((key,cols,len(items),27+15*(max(map(len,cols))-1)))
     cut_pages=pages_of(cut_rows,455)
     patterns=collections.Counter(tuple(row) for row in bins)
     pattern_rows=[]
@@ -131,7 +131,7 @@ sections=[
     ('bends','B01','Full-height edge legs and bent fascia'),
     ('archbacks','B02','Arch backing and bent liners'),
     ('bendstock','B03','Stock for bent surfaces'),
-    ('alcoves','W05–09','W8 recesses, joints and pillar blocks')]
+    ('alcoves','W05–12','W8, mantel and pillar connections')]
 section_names={name:code+'    '+title for name,code,title in sections}
 frame_title=section_range('F',frame_pages)+'    Skin supports and 1×4 stock patterns'
 total_pages=3+frame_pages+sum(len(PdfReader(name+'.pdf').pages) for name,_,_ in sections)
@@ -174,7 +174,7 @@ def tab(x,y,w,cols,head,rows,hh=27,sz=12):
    lab(x+off,yy+.31*hh,str(l),sz,ink if j else teal,'r' if j else 'b',maxw=(cols+[w])[j+1]-off-4)
 box(0,724,1224,68,ink)
 lab(40,748,'THEATRE NORTHWEST     /     SCENIC CARPENTRY',13,'#9ed8cb','b')
-lab(1184,748,f'SCENIC STUDY 09      /      {total_pages} PAGES      /      FOR REVIEW ONLY',12,'#ffc894','b','r')
+lab(1184,748,f'SCENIC STUDY 10      /      {total_pages} PAGES      /      FOR REVIEW ONLY',12,'#ffc894','b','r')
 photo('house',0,392,1224,332)
 lab(40,337,'Liars at a Funeral',40,ink,'title')
 lab(40,309,'Scenic design by Hans Saefkow     /     Directed by Joshua Beaudry     /     Based on the 12 sheets dated 16 December 2026',13,steel)
@@ -184,12 +184,12 @@ recess_boards=len(recess.whole)+(len(recess.rips)+1)//2
 for x,n,title,body in [
  (40,'07','¾ in. plywood sheets','Five for tops and one for framing if the P02 offcuts are usable. Allow one more for the B02 arch formers.'),
  (332,'09','8 ft lengths of 2×4','Eight for the platform, including six posts cut from rib tails. One for the W8 head and 16 triangular blocks. See B03.'),
- (624,str(skin_count+5),'⅛ in. skin sheets',f'{skin_count} for flat faces, masks and pillars. Sheet 31 covers the fascia. W8 uses 32–35 with short-grain liners on 35.'),
- (916,str(board_count+recess_boards),'12 ft lengths of 1×4',f'{board_count} for flat and pillar frames, plus {recess_boards} for W8 recesses. Cut 18 arch ties from drops.')]:
+ (624,str(skin_count+5+surround.data['sheets']),'⅛ in. skin sheets',f'{skin_count} for flat faces, masks and pillars. 31 for fascia, 32–35 for W8 and liners. Sheet N for the surround. Save W8C and W8G drops.'),
+ (916,str(board_count+recess_boards+contacts.data['boards']+surround.data['boards']),'12 ft lengths of 1×4',f'{board_count} for flats and pillars, {recess_boards} for recesses, 8 for the surround and 6 for connections. Cut 18 arch ties from drops.')]:
  lab(x,231,n,31,teal,'b');lab(x+fm.stringWidth(n,'b',31)+12,234,title,14,ink,'b')
  assert para(x,205,264,body,11.7,steel,15.5)>=141
 note(40,67,736,78,'ACTOR PLATFORM   /   STRUCTURAL DESIGN OPEN','The five actors and casket could total 1,900 lb before movement or deck weight. The surface plan gives no load rating. Hold the support design and hidden entrance for venue and engineering review.',True)
-lab(40,42,'W8 stock is included. Coordinate the sheet 35 return and liner cuts on W06 and B03.',12.4,gold,'b')
+lab(40,42,'Frame the corners before skinning. See W10–11 for the surround and W12 for pillar contacts.',12.4,gold,'b')
 lab(805,137,'FIND A DRAWING',11,teal,'b')
 for i,t in enumerate(['A01–02    Platform section and actor route','P01–08    Deck, framing and 2×4 cross-ribs',section_names['layout'],section_names['walls'],section_names['skins'],'B01–03    Bent fascia, arch liners and stock',section_names['alcoves'],frame_title]):
     lab(805,121-12*i,t,10.5,ink)
@@ -293,13 +293,6 @@ def elevation(key,x,y,k,scale_marks=True):
             lab(x-8,yy-3,fmt(n),9.5,steel,'r','r')
     for _,kind,L,a,b,d,e in by_face[key]:
         box(x+a*k,y+b*k,(d-a)*k,(e-b)*k,member_color(kind))
-    # Dashed outlines indicate rear plates hidden by the face framing.
-    for plate in recess.plates:
-        if plate['wall']!=key or plate['role']=='rear':continue
-        a,b,_,width,height,_=plate['box']
-        for dx,dy,dx2,dy2 in [(0,0,width,0),(0,height,width,height),(0,0,0,height),(width,0,width,height)]:
-            ln(x+(a+dx)*k,y+(b+dy)*k,x+(a+dx2)*k,y+(b+dy2)*k,'#8057B3',.85,[2,1])
-        ln(x+plate['x']*k,y+b*k-1.5,x+plate['x']*k,y+(b+height)*k+1.5,ink,1.2)
     if key in entrance_offsets:
         off=entrance_offsets[key]
         opening(x+off*k,y,32,84.25,8.5,k)
@@ -312,7 +305,7 @@ def elevation(key,x,y,k,scale_marks=True):
         ln(x+78.5*k,y+93*k,x+174.75*k,y+93*k,open_col,1.1)
     return w,h
 
-hdr('F01','Skin supports on the side flats','Keep the 24 in. grid and the 96 in. seam. Allow up to 36 in. only at an edge. Purple outlines mark rear splice plates on W08.')
+hdr('F01','Skin supports on the side flats','One continuous top rail over each entrance. W3 and W13 use 50¼″, W7 uses 73½″ and W9 uses 73¼″. See W12 for pillar contacts.')
 frame_key(645)
 sides=[('W1','Front wall'),('W3','Entrance 1'),('W5','Table wall'),('W7','Entrance 2'),
        ('W15','Front wall'),('W13','Entrance 4'),('W11','Chair wall'),('W9','Entrance 3')]
@@ -336,13 +329,13 @@ for i,(key,name) in enumerate(sides):
         lab(tx,y+35,'84¼   /   86¼',11.5,ink)
         lab(tx,y+16,'Lined head   /   B02',10,teal,'b')
     else:
-        lab(tx,y+53,'FRAME JOINT',10,steel,'b')
-        lab(tx,y+35,'96 above floor',11.5,ink)
-note(40,64,552,61,'ARCH HEADS   /   B02','Three ties bridge each pair of formers. Fit ⅛ in. skin inside each arch.',False)
+        lab(tx,y+53,'PANEL SEAM',10,steel,'b')
+        lab(tx,y+35,'96″ above floor',11.5,ink)
+note(40,64,552,61,'REAR CORNERS   /   W7 AND W9 TO W8','Centre six 4″ blocks per corner at 12, 36, 60, 84, 108 and 132″. See F05.',False)
 note(610,64,574,61,'VERIFY THE MIRRORED PAIRS','Template W5 and W11 at 64⅛″ per W09. Check W7 vs W9 before cutting.',True)
 c.showPage()
 
-hdr('F02','W8 alcove and entrance masking','See W05–07 for the recesses, W08 for the splice plates and B02 for curved heads. Keep the casket route clear. The masks stand behind the entrances.')
+hdr('F02','W8 alcove and entrance masking','See W05–07 for the recesses, W08 for the upper panels and B02 for curved heads. Keep the casket route clear. The masks stand behind the entrances.')
 frame_key(645)
 lab(40,617,'W8   /   Upstage wall',15,ink,'b')
 for left,right,dim in [(0,78.5,'78½'),(78.5,174.75,'96¼'),(174.75,252,'77¼')]:
@@ -507,7 +500,7 @@ for code,keys,bins,cut_pages,pattern_columns in runs:
         text=(f'Allow {rip_boards} boards for {unit_count} B strips plus four boards for stock C. Each 3½ in. board yields two 1½ in. strips after two ⅛ in. rip cuts. '
               if strip else 'Use full-width boards here. Keep the pillar rips separate. ')
         text+=(f'Cut nine 2 in. arch ties from each of two {fmt(tie_left)} in. drops from {tie_stock}. Each leaves {fmt(tie_left-9*(2+kerf))} in. after nine ⅛ in. cuts. See B02.'
-               if strip else 'Several patterns leave only ⅛ in. Check actual board lengths, end trim and blade kerf. Allow extra stock for defects, bracing and connections.')
+               if strip else 'RC01–12 at W8. Cut one 4″ × 3½″ × ¾″ block per A02, A19, A25 and A26 drop. Butt the 3½″ face to the end of W7 or W9 and the ¾″ edge to the side of W8 before skinning. Check fixings and bracing.')
         para(40,94,1130,text,11.5,steel,15.4)
         c.showPage()
 assert next_frame==frame_pages+1
@@ -523,7 +516,7 @@ add('intro',range(3),'Overview, platform section and actor route')
 for name,_,_ in sections:
     add(name,range(len(PdfReader(name+'.pdf').pages)),section_names[name])
 add('intro',range(3,3+frame_pages),frame_title)
-w.add_metadata({'/Title':'Liars at a Funeral • Study 09 • Option B • Structural review required','/Author':'Scenic study based on the design by Hans Saefkow for Theatre NorthWest'})
+w.add_metadata({'/Title':'Liars at a Funeral • Study 10 • Option B • Structural review required','/Author':'Scenic study based on the design by Hans Saefkow for Theatre NorthWest'})
 out='../outputs/Liars-Carpentry-Study.pdf'
 w.write(out)
 doc=PdfReader(out)

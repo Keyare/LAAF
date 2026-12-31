@@ -203,17 +203,20 @@ for row,door in enumerate(('W3','W7','W9','W13')):
         formers.blank(j*(32+kerf),y,32,10.5,sky,f'{door} {face}  /  32 × 10½',10.2)
     a=2*(32+kerf)
     formers.blank(a,y,13,8.5,oak,'13 × 8½',10.4)
-    for j in range(2):
-        formers.blank(77.375,y+j*3.625,12,3.5,'#d7c5f1',recess.plates[2*row+j]['id'],8.5)
-for i in range(6):
-    formers.blank(i*12.125,42.5,12,3.5,'#d7c5f1',recess.plates[i+8]['id'],8.5)
 formers.border()
-assert len(formers.parts)==12+len(recess.plates)==26
-label(1140,400,'23¼ left',9.5,steel,'b','c')
+# Take the full-width end off first. Its kerf is the last cut in each row.
+run=2*(32+kerf)+13
+drop=length-run-kerf
+height_used=4*(10.5+kerf)
+assert len(formers.parts)==12 and (run,drop,width-height_used)==(77.25,18.625,5.5)
+line(824+(run+kerf)*k,Y,824+(run+kerf)*k,Y-width*k,rule,.7)
+label(824+(length-drop/2)*k,488,'Keep',11.5,steel,'b','c')
+label(824+(length-drop/2)*k,470,'18⅝″ × 48″',10.8,steel,'b','c')
+label(824+run*k/2,399,'Keep   /   77¼″ × 5½″',10.6,steel,'b','c')
 for x,title,note in [
     (40,'Two sides, two shoulders and two nose halves','Separate the 73 in. block first. Save the full-width end for F2 and F5 across the grain. Check rise and test bends before ripping the 9 in. widths.'),
     (432,'Tight bends    /    Six lengths','Start 48½ in. along sheet 35 after the four W8 returns. The fifth 3½ in. band makes both 23 in. niche liners. Test both profiles and trim in place.'),
-    (824,'Twelve formers and fourteen splice plates','Blue and amber blanks form the arch pairs on B02. Cut fourteen purple 12 × 3½ in. splice plates from the drops. See W08.')
+    (824,'Twelve formers for six arch heads','Cut the sheet at 77¼″ to save the full-width end. The eight blue blanks make the four entrance pairs. Use the four amber blanks for the two W8 niches. See B02.')
 ]:
     label(x,366,title,13.4,teal,'b',width=360)
     assert paragraph(x,346,358,note,11.55,steel,16)>=294
@@ -252,7 +255,7 @@ for j in range(blocks):
     rect(x,193,7*blank,27,ply if j//4%2==0 else sky,teal,.5)
     label(x+7*blank/2,203,str(j+1),9,ink,'b','c')
 label(712-7*left09/2,202,'25⅞″ left',11.3,steel,'b','c')
-assert paragraph(40,171,672,'W09 shows four blocks at each end of W5 and W11. Each 1½″ thick triangle has a 1 13/16″ short leg and a 3⅝″ hypotenuse. The other leg runs about 3⅛″ across the board.',11.5,ink,15.5)>=151
+assert paragraph(40,171,672,'Allow four blocks at each end of W5 and W11. Each 1½″ thick triangle has a 1 13/16″ short leg and a 3⅝″ hypotenuse. The other leg runs about 3⅛″ across the board.',11.5,ink,15.5)>=151
 label(40,134,'If the rib offcuts are lost, the 29″ on board 08 and 25⅞″ on board 09 each yield three 8¼″ legs.',11.2,teal,'b',width=672)
 line(730,132,730,270,rule,.8)
 label(752,256,'B02    /    18 ties for six heads',16.3,ink,'b')
@@ -264,4 +267,4 @@ callout(748,61,436,60,'W06    /    SHARED STOCK',
         'Count sheet 35 once. Its liners use the return offcut.',True,11.1)
 c.showPage()
 c.save()
-print('B03 checked 4 long runs, 2 cross-grain shoulders, 6 cross-grain liners, 12 formers, 14 plates, H01,',blocks,'corner blocks and',len(legs),'trial full-height legs.')
+print('B03 checked 4 long runs, 2 cross-grain shoulders, 6 cross-grain liners, 12 formers, H01,',blocks,'corner blocks and',len(legs),'trial full-height legs.')

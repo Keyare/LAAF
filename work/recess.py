@@ -63,18 +63,6 @@ for i,(bay,x,w,y,h) in enumerate([('F',78.5,96.25,0,93),('N1',50,13,38.75,47.75)
             frames.append(dict(id='A%02d'%(len(frames)+1),bay=bay,face='sill',kind='plank',
                                box=[x-1.5,38,d,w+3,.75,t],length=w+3,rip=False))
 
-# 3/4 in. plywood plates, separate from 1x4 counts. See W08 and B03.
-# Local X from the left of each elevation. Y at bottom, D upstage.
-plates=[]
-def splice(wall,role,x,y,d):
-    plates.append(dict(id='JP%02d'%(len(plates)+1),wall=wall,role=role,x=x,
-                       box=[x-6,y,d,12,3.5,.75]))
-for wall,h,xs in [('W3',132,[9,41]),('W7',153,[14.5,46.5]),('W8',153,[78.5,174.75]),
-                  ('W9',153,[27,59]),('W13',132,[9.25,41.25])]:
-    for x in xs:splice(wall,'top',x,h-3.5,3.625)
-for x in (78.5,174.75):splice('W8','shoulder',x,93,3.625)
-for x in (108.625,144.625):splice('W8','rear',x,89.5,13.75)
-
 # Short-grain liners share 35 with the four straight returns.
 # Face grain follows Y (96 in.). Liner lengths go across X (48 in.).
 liners=[dict(id=k,sheet=35,sx=0,sy=48.5+3.625*i,blank=[42,3.5],grain="short")
@@ -104,7 +92,7 @@ for a,b in combinations(frames,2):assert clear(a['box'],b['box']),(a,b)
 for p in frames+skins:
     assert clear(p['box'],[108.625,0,0,36,36,16]),p
     for x in [50,190.25]:assert clear(p['box'],[x+.125,38.875,3.625,12.75,115,8.5]),p
-data=dict(frames=frames,skins=skins,liners=liners,plates=plates)
+data=dict(frames=frames,skins=skins,liners=liners)
 if __name__=='__main__':
     print(len(frames),'pieces',len(whole),'whole',len(rips),'rip runs',len(skins),'skins')
     for row in whole+rips:print(*(p['length'] for p in row))

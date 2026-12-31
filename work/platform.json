@@ -1339,204 +1339,2216 @@
         ],
         "grain": "short"
       }
-    ],
-    "plates": [
+    ]
+  },
+  "contacts": {
+    "parts": [
       {
-        "id": "JP01",
-        "wall": "W3",
-        "role": "top",
-        "x": 9,
+        "id": "K01",
+        "wall": "W2",
         "box": [
-          3,
-          128.5,
-          3.625,
-          12,
-          3.5,
+          -198.875,
+          0.75,
+          74.125,
+          1.5,
+          22.875,
           0.75
-        ]
+        ],
+        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
+        "role": "infill",
+        "note": "Fit between the return rails and toggles, tight to the end stile of W3."
       },
       {
-        "id": "JP02",
-        "wall": "W3",
-        "role": "top",
-        "x": 41,
+        "id": "K02",
+        "wall": "W2",
         "box": [
-          35,
-          128.5,
-          3.625,
-          12,
-          3.5,
+          -198.875,
+          24.375,
+          74.125,
+          1.5,
+          23.25,
           0.75
-        ]
+        ],
+        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
+        "role": "infill",
+        "note": "Fit between the return rails and toggles, tight to the end stile of W3."
       },
       {
-        "id": "JP03",
-        "wall": "W7",
-        "role": "top",
-        "x": 14.5,
+        "id": "K03",
+        "wall": "W2",
         "box": [
-          8.5,
-          149.5,
-          3.625,
-          12,
-          3.5,
+          -198.875,
+          48.375,
+          74.125,
+          1.5,
+          23.25,
           0.75
-        ]
+        ],
+        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
+        "role": "infill",
+        "note": "Fit between the return rails and toggles, tight to the end stile of W3."
       },
       {
-        "id": "JP04",
-        "wall": "W7",
-        "role": "top",
-        "x": 46.5,
+        "id": "K04",
+        "wall": "W2",
         "box": [
-          40.5,
-          149.5,
-          3.625,
-          12,
-          3.5,
+          -198.875,
+          72.375,
+          74.125,
+          1.5,
+          22.875,
           0.75
-        ]
+        ],
+        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
+        "role": "infill",
+        "note": "Fit between the return rails and toggles, tight to the end stile of W3."
       },
       {
-        "id": "JP05",
-        "wall": "W8",
-        "role": "top",
-        "x": 78.5,
+        "id": "K05",
+        "wall": "W2",
         "box": [
-          72.5,
-          149.5,
-          3.625,
-          12,
-          3.5,
+          -198.875,
+          96.75,
+          74.125,
+          1.5,
+          34.5,
           0.75
-        ]
+        ],
+        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
+        "role": "infill",
+        "note": "Fit between the return rails and toggles, tight to the end stile of W3."
       },
       {
-        "id": "JP06",
-        "wall": "W8",
-        "role": "top",
-        "x": 174.75,
+        "id": "K06",
+        "wall": "W14",
         "box": [
-          168.75,
-          149.5,
-          3.625,
-          12,
-          3.5,
+          197.375,
+          0.75,
+          74.125,
+          1.5,
+          22.875,
           0.75
-        ]
+        ],
+        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
+        "role": "infill",
+        "note": "Fit between the return rails and toggles, tight to the end stile of W13."
       },
       {
-        "id": "JP07",
-        "wall": "W9",
-        "role": "top",
-        "x": 27,
+        "id": "K07",
+        "wall": "W14",
         "box": [
-          21,
-          149.5,
-          3.625,
-          12,
-          3.5,
+          197.375,
+          24.375,
+          74.125,
+          1.5,
+          23.25,
           0.75
-        ]
+        ],
+        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
+        "role": "infill",
+        "note": "Fit between the return rails and toggles, tight to the end stile of W13."
       },
       {
-        "id": "JP08",
-        "wall": "W9",
-        "role": "top",
-        "x": 59,
+        "id": "K08",
+        "wall": "W14",
         "box": [
-          53,
-          149.5,
-          3.625,
-          12,
-          3.5,
+          197.375,
+          48.375,
+          74.125,
+          1.5,
+          23.25,
           0.75
-        ]
+        ],
+        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
+        "role": "infill",
+        "note": "Fit between the return rails and toggles, tight to the end stile of W13."
       },
       {
-        "id": "JP09",
-        "wall": "W13",
-        "role": "top",
-        "x": 9.25,
+        "id": "K09",
+        "wall": "W14",
         "box": [
-          3.25,
-          128.5,
-          3.625,
-          12,
-          3.5,
+          197.375,
+          72.375,
+          74.125,
+          1.5,
+          22.875,
           0.75
-        ]
+        ],
+        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
+        "role": "infill",
+        "note": "Fit between the return rails and toggles, tight to the end stile of W13."
       },
       {
-        "id": "JP10",
-        "wall": "W13",
-        "role": "top",
-        "x": 41.25,
+        "id": "K10",
+        "wall": "W14",
         "box": [
-          35.25,
-          128.5,
-          3.625,
-          12,
-          3.5,
+          197.375,
+          96.75,
+          74.125,
+          1.5,
+          34.5,
           0.75
-        ]
+        ],
+        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
+        "role": "infill",
+        "note": "Fit between the return rails and toggles, tight to the end stile of W13."
       },
       {
-        "id": "JP11",
-        "wall": "W8",
-        "role": "shoulder",
-        "x": 78.5,
+        "id": "K11",
+        "wall": "W4",
         "box": [
-          72.5,
-          93,
-          3.625,
-          12,
-          3.5,
-          0.75
-        ]
+          -188.625,
+          0.75,
+          122.375,
+          0.75,
+          22.875,
+          2
+        ],
+        "stock": "\u00be\u2033 \u00d7 2\u2033",
+        "role": "infill",
+        "note": "Fit in the front frame behind the W5 blocks. Keep the back flush with the toggles."
       },
       {
-        "id": "JP12",
-        "wall": "W8",
-        "role": "shoulder",
-        "x": 174.75,
+        "id": "K12",
+        "wall": "W4",
         "box": [
-          168.75,
-          93,
-          3.625,
-          12,
-          3.5,
-          0.75
-        ]
+          -188.625,
+          24.375,
+          122.375,
+          0.75,
+          23.25,
+          2
+        ],
+        "stock": "\u00be\u2033 \u00d7 2\u2033",
+        "role": "infill",
+        "note": "Fit in the front frame behind the W5 blocks. Keep the back flush with the toggles."
       },
       {
-        "id": "JP13",
-        "wall": "W8",
-        "role": "rear",
-        "x": 108.625,
+        "id": "K13",
+        "wall": "W4",
         "box": [
-          102.625,
-          89.5,
-          13.75,
-          12,
-          3.5,
-          0.75
-        ]
+          -188.625,
+          48.375,
+          122.375,
+          0.75,
+          23.25,
+          2
+        ],
+        "stock": "\u00be\u2033 \u00d7 2\u2033",
+        "role": "infill",
+        "note": "Fit in the front frame behind the W5 blocks. Keep the back flush with the toggles."
       },
       {
-        "id": "JP14",
-        "wall": "W8",
-        "role": "rear",
-        "x": 144.625,
+        "id": "K14",
+        "wall": "W4",
         "box": [
-          138.625,
-          89.5,
-          13.75,
-          12,
-          3.5,
-          0.75
-        ]
+          -188.625,
+          72.375,
+          122.375,
+          0.75,
+          22.875,
+          2
+        ],
+        "stock": "\u00be\u2033 \u00d7 2\u2033",
+        "role": "infill",
+        "note": "Fit in the front frame behind the W5 blocks. Keep the back flush with the toggles."
+      },
+      {
+        "id": "K15",
+        "wall": "W4",
+        "box": [
+          -188.625,
+          96.75,
+          122.375,
+          0.75,
+          34.5,
+          2
+        ],
+        "stock": "\u00be\u2033 \u00d7 2\u2033",
+        "role": "infill",
+        "note": "Fit in the front frame behind the W5 blocks. Keep the back flush with the toggles."
+      },
+      {
+        "id": "K16",
+        "wall": "W12",
+        "box": [
+          187.875,
+          0.75,
+          122.375,
+          0.75,
+          22.875,
+          2
+        ],
+        "stock": "\u00be\u2033 \u00d7 2\u2033",
+        "role": "infill",
+        "note": "Fit in the front frame behind the W11 blocks. Keep the back flush with the toggles."
+      },
+      {
+        "id": "K17",
+        "wall": "W12",
+        "box": [
+          187.875,
+          24.375,
+          122.375,
+          0.75,
+          23.25,
+          2
+        ],
+        "stock": "\u00be\u2033 \u00d7 2\u2033",
+        "role": "infill",
+        "note": "Fit in the front frame behind the W11 blocks. Keep the back flush with the toggles."
+      },
+      {
+        "id": "K18",
+        "wall": "W12",
+        "box": [
+          187.875,
+          48.375,
+          122.375,
+          0.75,
+          23.25,
+          2
+        ],
+        "stock": "\u00be\u2033 \u00d7 2\u2033",
+        "role": "infill",
+        "note": "Fit in the front frame behind the W11 blocks. Keep the back flush with the toggles."
+      },
+      {
+        "id": "K19",
+        "wall": "W12",
+        "box": [
+          187.875,
+          72.375,
+          122.375,
+          0.75,
+          22.875,
+          2
+        ],
+        "stock": "\u00be\u2033 \u00d7 2\u2033",
+        "role": "infill",
+        "note": "Fit in the front frame behind the W11 blocks. Keep the back flush with the toggles."
+      },
+      {
+        "id": "K20",
+        "wall": "W12",
+        "box": [
+          187.875,
+          96.75,
+          122.375,
+          0.75,
+          34.5,
+          2
+        ],
+        "stock": "\u00be\u2033 \u00d7 2\u2033",
+        "role": "infill",
+        "note": "Fit in the front frame behind the W11 blocks. Keep the back flush with the toggles."
+      },
+      {
+        "id": "K21",
+        "wall": "W4",
+        "box": [
+          -199.5,
+          0,
+          124.375,
+          0.75,
+          132,
+          1.5
+        ],
+        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
+        "role": "cleat",
+        "note": "Continuous outer cleat on the setback. Its front meets the end of W3 over \u215d\u2033."
+      },
+      {
+        "id": "K22",
+        "wall": "W12",
+        "box": [
+          198.75,
+          0,
+          124.375,
+          0.75,
+          132,
+          1.5
+        ],
+        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
+        "role": "cleat",
+        "note": "Continuous outer cleat on the setback. Its front meets the end of W13 over \u215d\u2033."
+      },
+      {
+        "id": "K23",
+        "wall": "W6",
+        "box": [
+          -126.125,
+          0,
+          157.855,
+          0.75,
+          96,
+          3.5
+        ],
+        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
+        "role": "bridge",
+        "note": "Full-width 1\u00d74 on edge between the return and the W7 end stile. Meet at the 96\u2033 rails."
+      },
+      {
+        "id": "K24",
+        "wall": "W6",
+        "box": [
+          -126.125,
+          96,
+          157.855,
+          0.75,
+          57,
+          3.5
+        ],
+        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
+        "role": "bridge",
+        "note": "Full-width 1\u00d74 on edge between the return and the W7 end stile. Meet at the 96\u2033 rails."
+      },
+      {
+        "id": "K25",
+        "wall": "W10",
+        "box": [
+          125.375,
+          0,
+          157.855,
+          0.75,
+          96,
+          3.5
+        ],
+        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
+        "role": "bridge",
+        "note": "Full-width 1\u00d74 on edge between the return and the W9 end stile. Meet at the 96\u2033 rails."
+      },
+      {
+        "id": "K26",
+        "wall": "W10",
+        "box": [
+          125.375,
+          96,
+          157.855,
+          0.75,
+          57,
+          3.5
+        ],
+        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
+        "role": "bridge",
+        "note": "Full-width 1\u00d74 on edge between the return and the W9 end stile. Meet at the 96\u2033 rails."
       }
+    ],
+    "boards": 6,
+    "patterns": [
+      [
+        [
+          "K23"
+        ],
+        [
+          "K12"
+        ],
+        [
+          "K13"
+        ]
+      ],
+      [
+        [
+          "K25"
+        ],
+        [
+          "K17"
+        ],
+        [
+          "K18"
+        ]
+      ],
+      [
+        [
+          "K24"
+        ],
+        [
+          "K26"
+        ],
+        [
+          "K11"
+        ]
+      ],
+      [
+        [
+          "K21",
+          "K22"
+        ]
+      ],
+      [
+        [
+          "K01",
+          "K06"
+        ],
+        [
+          "K02",
+          "K07"
+        ],
+        [
+          "K03",
+          "K08"
+        ],
+        [
+          "K04",
+          "K09"
+        ],
+        [
+          "K05",
+          "K10"
+        ]
+      ],
+      [
+        [
+          "K15"
+        ],
+        [
+          "K20"
+        ],
+        [
+          "K14"
+        ],
+        [
+          "K16"
+        ],
+        [
+          "K19"
+        ]
+      ]
+    ],
+    "offcuts": [
+      1.125,
+      1.125,
+      6.75,
+      11.875,
+      16.625,
+      5.75
+    ],
+    "rear": [
+      {
+        "id": "RC01",
+        "wall": "W7",
+        "role": "corner block",
+        "box": [
+          -129.5,
+          10,
+          232.2,
+          3.5,
+          4,
+          0.75
+        ],
+        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
+        "note": "Between the end of W7 and the side of W8. Recover from stock A."
+      },
+      {
+        "id": "RC02",
+        "wall": "W7",
+        "role": "corner block",
+        "box": [
+          -129.5,
+          34,
+          232.2,
+          3.5,
+          4,
+          0.75
+        ],
+        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
+        "note": "Between the end of W7 and the side of W8. Recover from stock A."
+      },
+      {
+        "id": "RC03",
+        "wall": "W7",
+        "role": "corner block",
+        "box": [
+          -129.5,
+          58,
+          232.2,
+          3.5,
+          4,
+          0.75
+        ],
+        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
+        "note": "Between the end of W7 and the side of W8. Recover from stock A."
+      },
+      {
+        "id": "RC04",
+        "wall": "W7",
+        "role": "corner block",
+        "box": [
+          -129.5,
+          82,
+          232.2,
+          3.5,
+          4,
+          0.75
+        ],
+        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
+        "note": "Between the end of W7 and the side of W8. Recover from stock A."
+      },
+      {
+        "id": "RC05",
+        "wall": "W7",
+        "role": "corner block",
+        "box": [
+          -129.5,
+          106,
+          232.2,
+          3.5,
+          4,
+          0.75
+        ],
+        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
+        "note": "Between the end of W7 and the side of W8. Recover from stock A."
+      },
+      {
+        "id": "RC06",
+        "wall": "W7",
+        "role": "corner block",
+        "box": [
+          -129.5,
+          130,
+          232.2,
+          3.5,
+          4,
+          0.75
+        ],
+        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
+        "note": "Between the end of W7 and the side of W8. Recover from stock A."
+      },
+      {
+        "id": "RC07",
+        "wall": "W9",
+        "role": "corner block",
+        "box": [
+          126,
+          10,
+          232.187,
+          3.5,
+          4,
+          0.75
+        ],
+        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
+        "note": "Between the end of W9 and the side of W8. Recover from stock A."
+      },
+      {
+        "id": "RC08",
+        "wall": "W9",
+        "role": "corner block",
+        "box": [
+          126,
+          34,
+          232.187,
+          3.5,
+          4,
+          0.75
+        ],
+        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
+        "note": "Between the end of W9 and the side of W8. Recover from stock A."
+      },
+      {
+        "id": "RC09",
+        "wall": "W9",
+        "role": "corner block",
+        "box": [
+          126,
+          58,
+          232.187,
+          3.5,
+          4,
+          0.75
+        ],
+        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
+        "note": "Between the end of W9 and the side of W8. Recover from stock A."
+      },
+      {
+        "id": "RC10",
+        "wall": "W9",
+        "role": "corner block",
+        "box": [
+          126,
+          82,
+          232.187,
+          3.5,
+          4,
+          0.75
+        ],
+        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
+        "note": "Between the end of W9 and the side of W8. Recover from stock A."
+      },
+      {
+        "id": "RC11",
+        "wall": "W9",
+        "role": "corner block",
+        "box": [
+          126,
+          106,
+          232.187,
+          3.5,
+          4,
+          0.75
+        ],
+        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
+        "note": "Between the end of W9 and the side of W8. Recover from stock A."
+      },
+      {
+        "id": "RC12",
+        "wall": "W9",
+        "role": "corner block",
+        "box": [
+          126,
+          130,
+          232.187,
+          3.5,
+          4,
+          0.75
+        ],
+        "stock": "\u00be\u2033 \u00d7 3\u00bd\u2033",
+        "note": "Between the end of W9 and the side of W8. Recover from stock A."
+      }
+    ]
+  },
+  "surround": {
+    "parts": [
+      {
+        "id": "SR001",
+        "unit": "L",
+        "role": "stile",
+        "box": [
+          69.375,
+          9,
+          -3.375,
+          0.75,
+          84,
+          3.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 84,
+        "width": 3.5,
+        "note": "Column upright",
+        "source": "A"
+      },
+      {
+        "id": "SR002",
+        "unit": "L",
+        "role": "stile",
+        "box": [
+          77.625,
+          9,
+          -3.375,
+          0.75,
+          84,
+          3.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 84,
+        "width": 3.5,
+        "note": "Column upright",
+        "source": "A"
+      },
+      {
+        "id": "SR003",
+        "unit": "L",
+        "role": "rail",
+        "box": [
+          70.125,
+          9.0,
+          -3.375,
+          7.5,
+          0.75,
+          3.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 7.5,
+        "width": 3.5,
+        "note": "Between uprights",
+        "source": "A"
+      },
+      {
+        "id": "SR004",
+        "unit": "L",
+        "role": "rail",
+        "box": [
+          70.125,
+          23.625,
+          -3.375,
+          7.5,
+          0.75,
+          3.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 7.5,
+        "width": 3.5,
+        "note": "Between uprights",
+        "source": "A"
+      },
+      {
+        "id": "SR005",
+        "unit": "L",
+        "role": "rail",
+        "box": [
+          70.125,
+          47.625,
+          -3.375,
+          7.5,
+          0.75,
+          3.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 7.5,
+        "width": 3.5,
+        "note": "Between uprights",
+        "source": "A"
+      },
+      {
+        "id": "SR006",
+        "unit": "L",
+        "role": "rail",
+        "box": [
+          70.125,
+          71.625,
+          -3.375,
+          7.5,
+          0.75,
+          3.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 7.5,
+        "width": 3.5,
+        "note": "Between uprights",
+        "source": "A"
+      },
+      {
+        "id": "SR007",
+        "unit": "L",
+        "role": "rail",
+        "box": [
+          70.125,
+          92.25,
+          -3.375,
+          7.5,
+          0.75,
+          3.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 7.5,
+        "width": 3.5,
+        "note": "Between uprights",
+        "source": "A"
+      },
+      {
+        "id": "SR008",
+        "unit": "L",
+        "role": "face",
+        "box": [
+          69.25,
+          9,
+          -3.5,
+          9.25,
+          84,
+          0.125
+        ],
+        "kind": "skin",
+        "stock": "1/8 skin",
+        "length": 84,
+        "width": 9.25,
+        "note": "Column front",
+        "source": "N"
+      },
+      {
+        "id": "SR009",
+        "unit": "L",
+        "role": "return",
+        "box": [
+          69.25,
+          9,
+          -3.375,
+          0.125,
+          84,
+          3.5
+        ],
+        "kind": "skin",
+        "stock": "1/8 skin",
+        "length": 84,
+        "width": 3.5,
+        "note": "Column side",
+        "source": "5"
+      },
+      {
+        "id": "SR010",
+        "unit": "L",
+        "role": "return",
+        "box": [
+          78.375,
+          9,
+          -3.375,
+          0.125,
+          84,
+          3.5
+        ],
+        "kind": "skin",
+        "stock": "1/8 skin",
+        "length": 84,
+        "width": 3.5,
+        "note": "Column side",
+        "source": "5"
+      },
+      {
+        "id": "SR011",
+        "unit": "L",
+        "role": "base rail",
+        "box": [
+          69.25,
+          9,
+          -4.625,
+          9.125,
+          0.75,
+          1.125
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 9.125,
+        "width": 1.125,
+        "note": "Base front rail",
+        "source": "A"
+      },
+      {
+        "id": "SR012",
+        "unit": "L",
+        "role": "base rail",
+        "box": [
+          68.125,
+          9,
+          -4.625,
+          1.125,
+          0.75,
+          4.625
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 4.625,
+        "width": 1.125,
+        "note": "Base side rail",
+        "source": "A"
+      },
+      {
+        "id": "SR013",
+        "unit": "L",
+        "role": "base rail",
+        "box": [
+          69.25,
+          17.25,
+          -4.625,
+          9.125,
+          0.75,
+          1.125
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 9.125,
+        "width": 1.125,
+        "note": "Base front rail",
+        "source": "A"
+      },
+      {
+        "id": "SR014",
+        "unit": "L",
+        "role": "base rail",
+        "box": [
+          68.125,
+          17.25,
+          -4.625,
+          1.125,
+          0.75,
+          4.625
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 4.625,
+        "width": 1.125,
+        "note": "Base side rail",
+        "source": "A"
+      },
+      {
+        "id": "SR015",
+        "unit": "L",
+        "role": "base",
+        "box": [
+          68.0,
+          9,
+          -4.75,
+          10.5,
+          9,
+          0.125
+        ],
+        "kind": "skin",
+        "stock": "1/8 skin",
+        "length": 10.5,
+        "width": 9,
+        "note": "Base front",
+        "source": "N"
+      },
+      {
+        "id": "SR016",
+        "unit": "L",
+        "role": "base",
+        "box": [
+          68.0,
+          9,
+          -4.625,
+          0.125,
+          9,
+          4.625
+        ],
+        "kind": "skin",
+        "stock": "1/8 skin",
+        "length": 9,
+        "width": 4.625,
+        "note": "Outer base return",
+        "source": "N"
+      },
+      {
+        "id": "SR017",
+        "unit": "L",
+        "role": "base",
+        "box": [
+          78.375,
+          9,
+          -4.625,
+          0.125,
+          9,
+          1.125
+        ],
+        "kind": "skin",
+        "stock": "1/8 skin",
+        "length": 9,
+        "width": 1.125,
+        "note": "Inner base return",
+        "source": "N"
+      },
+      {
+        "id": "SR018",
+        "unit": "R",
+        "role": "stile",
+        "box": [
+          174.875,
+          9,
+          -3.375,
+          0.75,
+          84,
+          3.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 84,
+        "width": 3.5,
+        "note": "Column upright",
+        "source": "A"
+      },
+      {
+        "id": "SR019",
+        "unit": "R",
+        "role": "stile",
+        "box": [
+          183.125,
+          9,
+          -3.375,
+          0.75,
+          84,
+          3.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 84,
+        "width": 3.5,
+        "note": "Column upright",
+        "source": "A"
+      },
+      {
+        "id": "SR020",
+        "unit": "R",
+        "role": "rail",
+        "box": [
+          175.625,
+          9.0,
+          -3.375,
+          7.5,
+          0.75,
+          3.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 7.5,
+        "width": 3.5,
+        "note": "Between uprights",
+        "source": "A"
+      },
+      {
+        "id": "SR021",
+        "unit": "R",
+        "role": "rail",
+        "box": [
+          175.625,
+          23.625,
+          -3.375,
+          7.5,
+          0.75,
+          3.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 7.5,
+        "width": 3.5,
+        "note": "Between uprights",
+        "source": "A"
+      },
+      {
+        "id": "SR022",
+        "unit": "R",
+        "role": "rail",
+        "box": [
+          175.625,
+          47.625,
+          -3.375,
+          7.5,
+          0.75,
+          3.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 7.5,
+        "width": 3.5,
+        "note": "Between uprights",
+        "source": "A"
+      },
+      {
+        "id": "SR023",
+        "unit": "R",
+        "role": "rail",
+        "box": [
+          175.625,
+          71.625,
+          -3.375,
+          7.5,
+          0.75,
+          3.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 7.5,
+        "width": 3.5,
+        "note": "Between uprights",
+        "source": "A"
+      },
+      {
+        "id": "SR024",
+        "unit": "R",
+        "role": "rail",
+        "box": [
+          175.625,
+          92.25,
+          -3.375,
+          7.5,
+          0.75,
+          3.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 7.5,
+        "width": 3.5,
+        "note": "Between uprights",
+        "source": "A"
+      },
+      {
+        "id": "SR025",
+        "unit": "R",
+        "role": "face",
+        "box": [
+          174.75,
+          9,
+          -3.5,
+          9.25,
+          84,
+          0.125
+        ],
+        "kind": "skin",
+        "stock": "1/8 skin",
+        "length": 84,
+        "width": 9.25,
+        "note": "Column front",
+        "source": "N"
+      },
+      {
+        "id": "SR026",
+        "unit": "R",
+        "role": "return",
+        "box": [
+          174.75,
+          9,
+          -3.375,
+          0.125,
+          84,
+          3.5
+        ],
+        "kind": "skin",
+        "stock": "1/8 skin",
+        "length": 84,
+        "width": 3.5,
+        "note": "Column side",
+        "source": "6"
+      },
+      {
+        "id": "SR027",
+        "unit": "R",
+        "role": "return",
+        "box": [
+          183.875,
+          9,
+          -3.375,
+          0.125,
+          84,
+          3.5
+        ],
+        "kind": "skin",
+        "stock": "1/8 skin",
+        "length": 84,
+        "width": 3.5,
+        "note": "Column side",
+        "source": "6"
+      },
+      {
+        "id": "SR028",
+        "unit": "R",
+        "role": "base rail",
+        "box": [
+          174.875,
+          9,
+          -4.625,
+          9.125,
+          0.75,
+          1.125
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 9.125,
+        "width": 1.125,
+        "note": "Base front rail",
+        "source": "A"
+      },
+      {
+        "id": "SR029",
+        "unit": "R",
+        "role": "base rail",
+        "box": [
+          184.0,
+          9,
+          -4.625,
+          1.125,
+          0.75,
+          4.625
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 4.625,
+        "width": 1.125,
+        "note": "Base side rail",
+        "source": "A"
+      },
+      {
+        "id": "SR030",
+        "unit": "R",
+        "role": "base rail",
+        "box": [
+          174.875,
+          17.25,
+          -4.625,
+          9.125,
+          0.75,
+          1.125
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 9.125,
+        "width": 1.125,
+        "note": "Base front rail",
+        "source": "A"
+      },
+      {
+        "id": "SR031",
+        "unit": "R",
+        "role": "base rail",
+        "box": [
+          184.0,
+          17.25,
+          -4.625,
+          1.125,
+          0.75,
+          4.625
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 4.625,
+        "width": 1.125,
+        "note": "Base side rail",
+        "source": "A"
+      },
+      {
+        "id": "SR032",
+        "unit": "R",
+        "role": "base",
+        "box": [
+          174.75,
+          9,
+          -4.75,
+          10.5,
+          9,
+          0.125
+        ],
+        "kind": "skin",
+        "stock": "1/8 skin",
+        "length": 10.5,
+        "width": 9,
+        "note": "Base front",
+        "source": "N"
+      },
+      {
+        "id": "SR033",
+        "unit": "R",
+        "role": "base",
+        "box": [
+          185.125,
+          9,
+          -4.625,
+          0.125,
+          9,
+          4.625
+        ],
+        "kind": "skin",
+        "stock": "1/8 skin",
+        "length": 9,
+        "width": 4.625,
+        "note": "Outer base return",
+        "source": "N"
+      },
+      {
+        "id": "SR034",
+        "unit": "R",
+        "role": "base",
+        "box": [
+          174.75,
+          9,
+          -4.625,
+          0.125,
+          9,
+          1.125
+        ],
+        "kind": "skin",
+        "stock": "1/8 skin",
+        "length": 9,
+        "width": 1.125,
+        "note": "Inner base return",
+        "source": "N"
+      },
+      {
+        "id": "SR035",
+        "unit": "M1",
+        "role": "cap",
+        "box": [
+          65.5,
+          100.25,
+          -3.25,
+          122.25,
+          0.75,
+          3.375
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 122.25,
+        "width": 3.375,
+        "note": "Mantel top",
+        "source": "B"
+      },
+      {
+        "id": "SR036",
+        "unit": "M1",
+        "role": "rail",
+        "box": [
+          65.5,
+          93,
+          -1.375,
+          122.25,
+          0.75,
+          1.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 122.25,
+        "width": 1.5,
+        "note": "Mantel bottom",
+        "source": "C"
+      },
+      {
+        "id": "SR037",
+        "unit": "M1",
+        "role": "lip",
+        "box": [
+          65.5,
+          99.5,
+          -4,
+          122.25,
+          1.5,
+          0.75
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 122.25,
+        "width": 1.5,
+        "note": "Mantel front lip",
+        "source": "C"
+      },
+      {
+        "id": "SR038",
+        "unit": "M1",
+        "role": "upright",
+        "box": [
+          65.5,
+          93.75,
+          -1.375,
+          0.75,
+          6.5,
+          1.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 6.5,
+        "width": 1.5,
+        "note": "Mantel upright",
+        "source": "A"
+      },
+      {
+        "id": "SR039",
+        "unit": "M1",
+        "role": "block",
+        "box": [
+          65.5,
+          99.5,
+          -3.25,
+          0.75,
+          0.75,
+          1.875
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 1.875,
+        "width": 0.75,
+        "note": "Behind lip",
+        "source": "A"
+      },
+      {
+        "id": "SR040",
+        "unit": "M1",
+        "role": "upright",
+        "box": [
+          86.125,
+          93.75,
+          -1.375,
+          0.75,
+          6.5,
+          1.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 6.5,
+        "width": 1.5,
+        "note": "Mantel upright",
+        "source": "A"
+      },
+      {
+        "id": "SR041",
+        "unit": "M1",
+        "role": "block",
+        "box": [
+          86.125,
+          99.5,
+          -3.25,
+          0.75,
+          0.75,
+          1.875
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 1.875,
+        "width": 0.75,
+        "note": "Behind lip",
+        "source": "A"
+      },
+      {
+        "id": "SR042",
+        "unit": "M1",
+        "role": "upright",
+        "box": [
+          107.125,
+          93.75,
+          -1.375,
+          0.75,
+          6.5,
+          1.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 6.5,
+        "width": 1.5,
+        "note": "Mantel upright",
+        "source": "A"
+      },
+      {
+        "id": "SR043",
+        "unit": "M1",
+        "role": "block",
+        "box": [
+          107.125,
+          99.5,
+          -3.25,
+          0.75,
+          0.75,
+          1.875
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 1.875,
+        "width": 0.75,
+        "note": "Behind lip",
+        "source": "A"
+      },
+      {
+        "id": "SR044",
+        "unit": "M1",
+        "role": "upright",
+        "box": [
+          128.125,
+          93.75,
+          -1.375,
+          0.75,
+          6.5,
+          1.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 6.5,
+        "width": 1.5,
+        "note": "Mantel upright",
+        "source": "A"
+      },
+      {
+        "id": "SR045",
+        "unit": "M1",
+        "role": "block",
+        "box": [
+          128.125,
+          99.5,
+          -3.25,
+          0.75,
+          0.75,
+          1.875
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 1.875,
+        "width": 0.75,
+        "note": "Behind lip",
+        "source": "A"
+      },
+      {
+        "id": "SR046",
+        "unit": "M1",
+        "role": "upright",
+        "box": [
+          149.125,
+          93.75,
+          -1.375,
+          0.75,
+          6.5,
+          1.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 6.5,
+        "width": 1.5,
+        "note": "Mantel upright",
+        "source": "A"
+      },
+      {
+        "id": "SR047",
+        "unit": "M1",
+        "role": "block",
+        "box": [
+          149.125,
+          99.5,
+          -3.25,
+          0.75,
+          0.75,
+          1.875
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 1.875,
+        "width": 0.75,
+        "note": "Behind lip",
+        "source": "A"
+      },
+      {
+        "id": "SR048",
+        "unit": "M1",
+        "role": "upright",
+        "box": [
+          169.125,
+          93.75,
+          -1.375,
+          0.75,
+          6.5,
+          1.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 6.5,
+        "width": 1.5,
+        "note": "Mantel upright",
+        "source": "A"
+      },
+      {
+        "id": "SR049",
+        "unit": "M1",
+        "role": "block",
+        "box": [
+          169.125,
+          99.5,
+          -3.25,
+          0.75,
+          0.75,
+          1.875
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 1.875,
+        "width": 0.75,
+        "note": "Behind lip",
+        "source": "A"
+      },
+      {
+        "id": "SR050",
+        "unit": "M1",
+        "role": "upright",
+        "box": [
+          187.0,
+          93.75,
+          -1.375,
+          0.75,
+          6.5,
+          1.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 6.5,
+        "width": 1.5,
+        "note": "Mantel upright",
+        "source": "A"
+      },
+      {
+        "id": "SR051",
+        "unit": "M1",
+        "role": "block",
+        "box": [
+          187.0,
+          99.5,
+          -3.25,
+          0.75,
+          0.75,
+          1.875
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 1.875,
+        "width": 0.75,
+        "note": "Behind lip",
+        "source": "A"
+      },
+      {
+        "id": "SR052",
+        "unit": "M1",
+        "role": "face",
+        "box": [
+          65.5,
+          93,
+          -1.5,
+          84,
+          6.5,
+          0.125
+        ],
+        "kind": "skin",
+        "stock": "1/8 skin",
+        "length": 84,
+        "width": 6.5,
+        "note": "Mantel front",
+        "source": "N"
+      },
+      {
+        "id": "SR053",
+        "unit": "M1",
+        "role": "soffit",
+        "box": [
+          65.5,
+          99.375,
+          -3.25,
+          84,
+          0.125,
+          1.75
+        ],
+        "kind": "skin",
+        "stock": "1/8 skin",
+        "length": 84,
+        "width": 1.75,
+        "note": "Lip underside",
+        "source": "N"
+      },
+      {
+        "id": "SR054",
+        "unit": "M1",
+        "role": "face",
+        "box": [
+          149.5,
+          93,
+          -1.5,
+          38.25,
+          6.5,
+          0.125
+        ],
+        "kind": "skin",
+        "stock": "1/8 skin",
+        "length": 38.25,
+        "width": 6.5,
+        "note": "Mantel front",
+        "source": "N"
+      },
+      {
+        "id": "SR055",
+        "unit": "M1",
+        "role": "soffit",
+        "box": [
+          149.5,
+          99.375,
+          -3.25,
+          38.25,
+          0.125,
+          1.75
+        ],
+        "kind": "skin",
+        "stock": "1/8 skin",
+        "length": 38.25,
+        "width": 1.75,
+        "note": "Lip underside",
+        "source": "N"
+      },
+      {
+        "id": "SR056",
+        "unit": "M2",
+        "role": "cap",
+        "box": [
+          77.375,
+          108.25,
+          -3.25,
+          98.5,
+          0.75,
+          3.375
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 98.5,
+        "width": 3.375,
+        "note": "Mantel top",
+        "source": "B"
+      },
+      {
+        "id": "SR057",
+        "unit": "M2",
+        "role": "rail",
+        "box": [
+          77.375,
+          101,
+          -1.375,
+          98.5,
+          0.75,
+          1.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 98.5,
+        "width": 1.5,
+        "note": "Mantel bottom",
+        "source": "C"
+      },
+      {
+        "id": "SR058",
+        "unit": "M2",
+        "role": "lip",
+        "box": [
+          77.375,
+          107.5,
+          -4,
+          98.5,
+          1.5,
+          0.75
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 98.5,
+        "width": 1.5,
+        "note": "Mantel front lip",
+        "source": "C"
+      },
+      {
+        "id": "SR059",
+        "unit": "M2",
+        "role": "upright",
+        "box": [
+          77.375,
+          101.75,
+          -1.375,
+          0.75,
+          6.5,
+          1.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 6.5,
+        "width": 1.5,
+        "note": "Mantel upright",
+        "source": "A"
+      },
+      {
+        "id": "SR060",
+        "unit": "M2",
+        "role": "block",
+        "box": [
+          77.375,
+          107.5,
+          -3.25,
+          0.75,
+          0.75,
+          1.875
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 1.875,
+        "width": 0.75,
+        "note": "Behind lip",
+        "source": "A"
+      },
+      {
+        "id": "SR061",
+        "unit": "M2",
+        "role": "upright",
+        "box": [
+          96.0,
+          101.75,
+          -1.375,
+          0.75,
+          6.5,
+          1.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 6.5,
+        "width": 1.5,
+        "note": "Mantel upright",
+        "source": "A"
+      },
+      {
+        "id": "SR062",
+        "unit": "M2",
+        "role": "block",
+        "box": [
+          96.0,
+          107.5,
+          -3.25,
+          0.75,
+          0.75,
+          1.875
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 1.875,
+        "width": 0.75,
+        "note": "Behind lip",
+        "source": "A"
+      },
+      {
+        "id": "SR063",
+        "unit": "M2",
+        "role": "upright",
+        "box": [
+          115.0,
+          101.75,
+          -1.375,
+          0.75,
+          6.5,
+          1.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 6.5,
+        "width": 1.5,
+        "note": "Mantel upright",
+        "source": "A"
+      },
+      {
+        "id": "SR064",
+        "unit": "M2",
+        "role": "block",
+        "box": [
+          115.0,
+          107.5,
+          -3.25,
+          0.75,
+          0.75,
+          1.875
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 1.875,
+        "width": 0.75,
+        "note": "Behind lip",
+        "source": "A"
+      },
+      {
+        "id": "SR065",
+        "unit": "M2",
+        "role": "upright",
+        "box": [
+          134.0,
+          101.75,
+          -1.375,
+          0.75,
+          6.5,
+          1.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 6.5,
+        "width": 1.5,
+        "note": "Mantel upright",
+        "source": "A"
+      },
+      {
+        "id": "SR066",
+        "unit": "M2",
+        "role": "block",
+        "box": [
+          134.0,
+          107.5,
+          -3.25,
+          0.75,
+          0.75,
+          1.875
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 1.875,
+        "width": 0.75,
+        "note": "Behind lip",
+        "source": "A"
+      },
+      {
+        "id": "SR067",
+        "unit": "M2",
+        "role": "upright",
+        "box": [
+          155.0,
+          101.75,
+          -1.375,
+          0.75,
+          6.5,
+          1.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 6.5,
+        "width": 1.5,
+        "note": "Mantel upright",
+        "source": "A"
+      },
+      {
+        "id": "SR068",
+        "unit": "M2",
+        "role": "block",
+        "box": [
+          155.0,
+          107.5,
+          -3.25,
+          0.75,
+          0.75,
+          1.875
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 1.875,
+        "width": 0.75,
+        "note": "Behind lip",
+        "source": "A"
+      },
+      {
+        "id": "SR069",
+        "unit": "M2",
+        "role": "upright",
+        "box": [
+          175.125,
+          101.75,
+          -1.375,
+          0.75,
+          6.5,
+          1.5
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 6.5,
+        "width": 1.5,
+        "note": "Mantel upright",
+        "source": "A"
+      },
+      {
+        "id": "SR070",
+        "unit": "M2",
+        "role": "block",
+        "box": [
+          175.125,
+          107.5,
+          -3.25,
+          0.75,
+          0.75,
+          1.875
+        ],
+        "kind": "frame",
+        "stock": "1x4",
+        "length": 1.875,
+        "width": 0.75,
+        "note": "Behind lip",
+        "source": "A"
+      },
+      {
+        "id": "SR071",
+        "unit": "M2",
+        "role": "face",
+        "box": [
+          77.375,
+          101,
+          -1.5,
+          57,
+          6.5,
+          0.125
+        ],
+        "kind": "skin",
+        "stock": "1/8 skin",
+        "length": 57,
+        "width": 6.5,
+        "note": "Mantel front",
+        "source": "N"
+      },
+      {
+        "id": "SR072",
+        "unit": "M2",
+        "role": "soffit",
+        "box": [
+          77.375,
+          107.375,
+          -3.25,
+          57,
+          0.125,
+          1.75
+        ],
+        "kind": "skin",
+        "stock": "1/8 skin",
+        "length": 57,
+        "width": 1.75,
+        "note": "Lip underside",
+        "source": "N"
+      },
+      {
+        "id": "SR073",
+        "unit": "M2",
+        "role": "face",
+        "box": [
+          134.375,
+          101,
+          -1.5,
+          41.5,
+          6.5,
+          0.125
+        ],
+        "kind": "skin",
+        "stock": "1/8 skin",
+        "length": 41.5,
+        "width": 6.5,
+        "note": "Mantel front",
+        "source": "N"
+      },
+      {
+        "id": "SR074",
+        "unit": "M2",
+        "role": "soffit",
+        "box": [
+          134.375,
+          107.375,
+          -3.25,
+          41.5,
+          0.125,
+          1.75
+        ],
+        "kind": "skin",
+        "stock": "1/8 skin",
+        "length": 41.5,
+        "width": 1.75,
+        "note": "Lip underside",
+        "source": "N"
+      }
+    ],
+    "cutouts": [
+      [
+        69.25,
+        9,
+        9.25,
+        84
+      ],
+      [
+        174.75,
+        9,
+        9.25,
+        84
+      ],
+      [
+        65.5,
+        93,
+        122.25,
+        8
+      ],
+      [
+        77.375,
+        101,
+        98.5,
+        8
+      ]
+    ],
+    "units": [
+      "L",
+      "R",
+      "M1",
+      "M2"
+    ],
+    "stations": [
+      [
+        0.375,
+        21,
+        42,
+        63,
+        84,
+        104,
+        121.875
+      ],
+      [
+        0.375,
+        19,
+        38,
+        57,
+        78,
+        98.125
+      ]
+    ],
+    "boards": 8,
+    "sheets": 1,
+    "skin_rows": [
+      [
+        [
+          84,
+          9.25
+        ],
+        [
+          10.5,
+          9
+        ]
+      ],
+      [
+        [
+          84,
+          9.25
+        ],
+        [
+          10.5,
+          9
+        ]
+      ],
+      [
+        [
+          84,
+          6.5
+        ]
+      ],
+      [
+        [
+          57,
+          6.5
+        ],
+        [
+          9,
+          4.625
+        ],
+        [
+          9,
+          4.625
+        ]
+      ],
+      [
+        [
+          38.25,
+          6.5
+        ],
+        [
+          41.5,
+          6.5
+        ]
+      ],
+      [
+        [
+          84,
+          1.75
+        ]
+      ],
+      [
+        [
+          57,
+          1.75
+        ],
+        [
+          9,
+          1.125
+        ],
+        [
+          9,
+          1.125
+        ]
+      ],
+      [
+        [
+          38.25,
+          1.75
+        ],
+        [
+          41.5,
+          1.75
+        ]
+      ]
     ]
   },
   "bends": {

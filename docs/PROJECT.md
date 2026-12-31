@@ -1,8 +1,10 @@
-# Liars at a Funeral · Study 09
+# Liars at a Funeral · Study 10
 
 **Working record for the scenery shop.** Start with the [carpentry study](../outputs/Liars-Carpentry-Study.pdf) and the [interactive model](../outputs/Liars-Set-Walkthrough.html). Use the [change guide](CHANGE-GUIDE.md) to edit them. Preserve the original 12 PDFs in [work/plans](../work/plans/).
 
 **Design study for review.** Dimensions inferred by scale, illustrative frames and sheet layouts still require checks before fabrication. The platform and tall walls have no load rating in this project.
+
+**Inspect a part.** Hold **I** and point to an individual board, skin or support in the walkthrough. Release **I** or press **Escape** to close the inspection and keep your viewpoint.
 
 ## What to trust
 
@@ -16,7 +18,7 @@ Hans Saefkow designed the set for director Joshua Beaudry. The source sheets are
 | 5, 7 and 9 | Trim placement, alcove and profiles. |
 | 10–12 | Colour, furniture and sightline references. The virtual furnishings, lights and cloth are illustrative. |
 
-The [38-page study index](../README.md) maps each task to its sheets. W8 is the upstage wall. W03 is a review sheet.
+The [41-page study index](../README.md) maps each task to its sheets. W8 is the upstage wall. W03 is a review sheet.
 
 ## Shop information supplied by Brad
 
@@ -26,7 +28,7 @@ The [38-page study index](../README.md) maps each task to its sheets. W8 is the 
 
 ## Layout in inches
 
-W1 starts on stage right (audience left), W8 is upstage and W15 ends on stage left. The outer ends sit 277 in. from centreline, 554 in. overall. Entrances W3, W7, W9 and W13 have 32 in. rough openings with half-elliptical heads. The vector profiles give a 16 in. horizontal half-axis and 8½ in. rise. The 84¼ in. peak implies a 75¾ in. spring line.
+W1 starts on stage right (audience left), W8 is upstage and W15 ends on stage left. Sheet 3 shows outer ends 277″ from centreline, 554″ overall. The trial fit moves the ends to 277⅜″ from centreline, 554¾″ overall. Entrances W3, W7, W9 and W13 have 32 in. rough openings with half-elliptical heads. The vector profiles give a 16 in. horizontal half-axis and 8½ in. rise. The 84¼ in. peak implies a 75¾ in. spring line.
 
 | Wall | Bare width × height | Check |
 | --- | --- | --- |
@@ -39,9 +41,23 @@ W1 starts on stage right (audience left), W8 is upstage and W15 ends on stage le
 
 W2/14, W4/12 and W6/10 are corner details. W4 and W12 show rear dimensions of 9¼ and 9½. Check the mitres, return depths and overlaps before duplicating any pair. W8 niches are 13 wide × 46¼ high, sill 38¾. Confirm the second offset and keep the inset tops open for the lighting design.
 
+### Drawing W12 · Connecting pillars before skinning
+
+**Pillars → Both walls** shows a selected corner joined to both neighbouring flats before skinning. Choose **Fit skins** to check the cover. Start with the gross skin blanks and trim only where the pillar covers a flat. Drawing W12 shows timber contact at all six corners. It does not specify hardware or establish structural capacity.
+
+Relative to Study 09, shift W2 and W14 each ½″ outward and ½″ upstage. Move W1 and W15 each ⅜″ outward. Keep W3 and W13 at their Study 09 positions. The inside edges of W6 and W10 now sit 123¾″ either side of centreline. The W5 and W11 trial width stays 64⅛″.
+
+| Corner pair | Added timber on drawing W12 | Where it meets the adjoining wall |
+| --- | --- | --- |
+| W2 and W14 | Ten 1½″ infills | At the return ends beside the end stiles of W3 and W13 |
+| W4 and W12 | Two 132″ cleats, ¾″ × 1½″, plus ten 2″ infills | Cleats behind W3 and W13. Infills between toggles back the triangular blocks at W5 and W11. |
+| W6 and W10 | Four full-width 1×4 battens, 96″ and 57″ at each pillar | Against the end stiles of W7 and W9 |
+
+Dry-fit the timber on both sides of each pillar before attaching the skins. Keep the triangular 2×4 blocks on W09 separate from the 26 additional 1×4 pieces on W12. Confirm actual contact, fastenings, bracing and stability with the technical director and structural reviewer.
+
 ### W09 · Junctions at the angled walls
 
-**Pillars → W10 → Wall joint** shows the inner end of W11. Choose **Joint 3D** or **Lift blocks** to inspect the square ends. Select W12 for the outer end. W5 mirrors these joints at W6 and W4. See W09. Template both flats against the actual pillars with the skins in place before making any cuts.
+**Pillars → W10 → Wall joint** shows the inner end of W11. Choose **Joint 3D** or **Lift blocks** to inspect the square ends. Select W12 for the outer end. W5 mirrors these joints at W6 and W4. See W09. Template both flats against the actual bare pillars before any cuts. Allow for the ⅛″ skins at the exposed faces.
 
 The elevations give 69¼″ for W5 and 69″ for W11. Both gross skin layouts allow 69¼″. The trial frame and fitted face are 64⅛″ on each wall. Keep the 48″ outer bay. The proposed inner bay at W6 or W10 is 16⅛″ for W5B, W11A and both tops, leaving 5⅛″ for fitting from each 21¼″ blank.
 
@@ -56,19 +72,33 @@ The trial face is 5⅛″ shorter than the W5 elevation and 4⅞″ shorter than
 
 Keep the pillar returns square and the flat ends square to their faces. Each of the four joints uses four separate triangular 2×4 blocks laid flat. Their centres are 12″, 48″, 84″ and 114″ above stage. The proposed pattern is 1½″ thick with a 30° angle and a 3⅝″ hypotenuse. The legs measure 1 13/16″ and approximately 3⅛″. Reserve the remainder of 2×4 board 09 after H01 for the 16 blocks. Verify the block contact, fixings and bracing.
 
-At the outer entrances, W3 and W13 move ⅛″ upstage to butt against W1 and W15. Their near ends are 74⅛″ from the downstage edge. Verify the fit against the actual ⅛″ skins.
+At the outer entrances, W3 and W13 retain the Study 09 adjustment of ⅛″ upstage. Their near ends are 74⅛″ from the downstage edge. Verify the fit against the actual ⅛″ skins.
 
 ### W8 recess and niches
 
-Open **Frames** or **Skins** → **W8 alcoves** and compare the finished and **Bare frames** views with W05–08 after B03. In each of the three bays, the returns and rear use ¾″ × 1½″ rips with one shared upright at each rear corner. The rear skin faces the audience. The ⅛″ front skin, 3½″ front frame, 8½″ gap on sheet 6, ⅛″ rear skin and 1½″ rear frame total **13¾″**. Only the two rear splice plates project to **14½″**.
+Open **Frames** or **Skins** → **W8 alcoves** and compare the finished and **Bare frames** views with W05–08 after B03. In each of the three bays, the returns and rear use ¾″ × 1½″ rips with one shared upright at each rear corner. The rear skin faces the audience. The ⅛″ front skin, 3½″ front frame, 8½″ gap on sheet 6, ⅛″ rear skin and 1½″ rear frame total **13¾″**.
 
 Dry-fit the 12″ return skins. Above the 78½″ spring, notch the front 3½″ of each niche return to meet the B02 liner. Keep both lighting wells clear.
 
 - **Pot shelf.** The existing front rail backs the first 3½″. Lay three 16″ 1×4 planks flat beneath both side returns of each niche. Keep the first two at 3½″ wide and rip the rear plank to 3⅛″. The planks span the 13″ opening plus 1½″ each side. Check the actual pots, attachments and bracing. No structural capacity is assigned to the skin.
 - **Door head.** H01 is a proposed 36″ 2×4 on edge for the top hinge, with its bottom 36″ and top 39½″ above stage level. The rear opening stays 36″ × 36″. The front opening stays 96¼″ × 93″. Check hardware, sweep, masking and actor access with a mock-up.
-- **Frames → W8 joints.** The three W8 top rails measure 78½″, 96¼″ and 77¼″. The joints sit 78½″ and 174¾″ from the left as viewed from the house. Choose **Left joint**, **Right joint** or **Whole rear**. Use **Remove plates** and **Fit plates** to see the butt joints and paired uprights.
 
-W08 proposes 14 plywood plates, each ¾″ × 3½″ × 12″ with 6″ each side of a joint. JP01–10 cover two top joints apiece on W3, W7, W8, W9 and W13. JP11–12 span the W8 opening shoulders. JP13–14 span the upper rear joints. Cut the plates from B03 drops if suitable. Confirm the fasteners, wall stability and bracing before release.
+**W08 · W8 top rails.** Each of the three units has its own top rail. From the audience’s left they measure 78½″, 96¼″ and 77¼″, for a total of 252″. The joints at 78½″ and 174¾″ are ordinary unit boundaries. Only a single continuous 1×4 longer than 12′ calls for a splice. W3, W7, W9 and W13 each use one continuous upper rail. Combining three short rails into one at each entrance removes eight pieces. The longest scheduled 1×4 parts are the 132″ cleats behind W4 and W12. All fit the 144″ stock. Confirm the unit connections, wall stability and bracing before release.
+
+### Drawings W10–11 · The W8 surround
+
+**W8 alcoves → Surround** shows the bare frames of two decorative columns and two stepped mantel boxes. Choose **Finished surround** to see the skins. Drawings W10–11 cover these four assemblies on wall W8. Reserve the two 9¼″ × 84″ column cutouts from W8C and W8G on sheets 5 and 6 for the four 3½″ × 84″ column returns.
+
+Lay out four openings in the W8 face skin so the new framing meets the existing timber. Keep the face framing intact. The columns begin 9″ above stage and end at 93″. The two mantel boxes occupy the bands from 93″ to 101″ and 101″ to 109″.
+
+| Surround unit | Width × height | From the left edge of W8, facing the stage |
+| --- | --- | --- |
+| Left column | 9¼″ × 84″ | 69¼″ |
+| Right column | 9¼″ × 84″ | 174¾″ |
+| Lower mantel box | 122¼″ × 8″ | 65½″ |
+| Upper mantel box | 98½″ × 8″ | 77⅜″ |
+
+Frame the columns and both mantel boxes before covering them. Keep these 54 timber pieces separate from the 63 members in the three recesses. The surround uses 20 skin blanks from one additional sheet and the saved cutouts. Confirm the finished profile, fastening and clearance at the recess and lighting wells before cutting.
 
 ## Platform and curved skins
 
@@ -84,7 +114,7 @@ The traced top is 168 in. wide and 114 5/16″ deep at centre, covering 120.504 
 | P06, P08 and B01 · 36 full-height legs | Each 26¾″ offcut from boards 04 and 05 yields three 8¼″ legs. Boards 06–08 yield 30 more. The 19 J legs sit in frame corners, four D posts inside curves and 13 E posts at the perimeter. |
 | W05–09 · H01 and joint blocks | Reserve a ninth 8 ft 2×4 for the 36″ door head on W8 and the 16 triangular blocks on W09. See B03. |
 
-Allow **seven ¾″ plywood sheets**, **nine 8 ft 2×4s**, **35 sheets of ⅛″ skin** and **122 twelve-foot 1×4s**. The 2×4 count includes eight boards for the platform and a ninth for the proposed W8 door head H01 and 16 triangular joint blocks from its remainder. The plywood count assumes five deck sheets and reuse of the drops shown on P02, P07 and B03. Check kerf, grain and usable stock before ordering. Allow extra for bracing, blocking, hardware, finish and waste.
+Allow **seven ¾″ plywood sheets**, **nine 8 ft 2×4s**, **36 sheets of ⅛″ skin** and **136 twelve-foot 1×4s**. The 2×4 count includes eight boards for the platform and a ninth for the proposed W8 door head H01 and 16 triangular joint blocks from its remainder. The plywood count assumes five deck sheets and reuse of the drops shown on P02, P07 and B03. Check kerf, grain and usable stock before ordering. Allow extra for bracing, blocking, hardware, finish and waste.
 
 ### Platform wrap
 
@@ -110,18 +140,20 @@ B02 allows 2 in. above the rough crowns for spandrel formers. Check the full-siz
 
 | Scope | ⅛ in. skin, 48 × 96 sheets | 12 ft 1×4 boards |
 | --- | --- | --- |
-| Flats, masks and pillars · S01–04, F01–07 | Sheets 1–30 for 86 blanks | 99 full and 16 ripped for 467 parts, including 184 toggles |
+| Flats, masks and pillars · S01–04, F01–07 | Sheets 1–30 for 86 blanks | 99 full and 16 ripped for 459 parts, including 184 toggles |
 | Fascia and arch liners · B01–03 | Six fascia runs on sheet 31. Six short-grain liners share sheet 35 with W8 | Recover 18 short ties from pillar offcuts |
 | W8 recess and niches · W05–08 | Sheets 32–35 for 13 blanks | One shelf board and six ripped into 12 strips for 62 parts, including 19 toggles and six planks |
-| **Combined allowance** | **35 sheets** | **122 boards** comprising 100 full and 22 ripped |
+| W8 surround · W10–11 | Sheet N (the 36th sheet) plus saved column cutouts from sheets 5 and 6 for 20 blanks | Eight boards for 54 parts |
+| Pillar connections · W12 | Trim only covered edges of the existing flat blanks | Six boards for 26 parts |
+| **Combined allowance** | **36 sheets** | **136 boards for 613 scheduled 1×4 parts** |
 
-The 115 flat, mask and pillar boards plus seven recess boards yield **529 scheduled 1×4 pieces**, including **203 toggles**. Of the 62 W8 recess pieces, 56 are narrow pieces and six are shelf planks. The 2×4 header H01 brings the W8 recess framing count to 63. Count the 18 recovered ties and 14 plywood plates separately. The broad faces and masks use ¾ × 3½ in. boards on edge. Confirm finished thickness at each joint.
+The base schedule uses 115 flat, mask and pillar boards plus seven recess boards. Of these 122 boards, 100 stay full width and 22 are ripped. The 521 base pieces include 203 toggles. The surround and pillar connections add 80 pieces. Of the 62 W8 recess pieces, 56 are narrow pieces and six are shelf planks. The 2×4 header H01 brings the W8 recess framing count to 63. Count the 18 recovered ties separately. The broad faces and masks use ¾ × 3½ in. boards on edge. Confirm finished thickness at each joint.
 
 - **Flat skins.** The first 30 sheets use 920.81 of 960 sq ft before shaping with a ⅛ in. kerf. Sixteen of 28 pillar blanks share stock with walls and masks. Reserve the two optional 8 × 21 patches.
 - **Flat support spacing.** Keep 24 in. centres across the field. Only omit a support close to a panel edge if the gap to that edge remains at most 36 in. Keep all seam, sill and opening backing. On 132 in. flats omit the 120 row. On 153 in. flats keep 120 and omit 144. On 96 in. masks retain 24, 48 and 72. The W8 rear panel above H01 and the niche backs and returns above the 38¾″ sills go directly to the 72″ row.
 - **Pillars.** Use ¾ × 1½ rips apart from the two stepped fronts. S04 shows 8 in. fronts, 7⅞ in. returns on W2/14 and W6/10, and 2 in. reveals with 5½ in. setbacks on W4/12. Verify the upper step and use W09 for the square-ended trial fit at W5 and W11.
-- **Stepped corners.** W4F and W12F use ¾ × 2 in. stock. Each meets its 1½ in. setback frame directly at 2⅛ in. behind the finished face. The 5½ in. width describes the exposed skin. W4 uses a 9¼ in. setback and W12 shows 9½ in. for review. Hold W12 cuts until sheets 7 and 8 are reconciled.
-- **Stock.** Stock A uses 99 full-width 1×4s. Stock B uses 12 boards ripped into 24 strips at 1½″. Stock C uses four boards ripped to 2″ plus the shelf offcut from W06. For C02 on F07, rip that 47¼″ offcut to 2″ and cut four 7⅞″ rails and two 6⅜″ toggles. With six ⅛″ kerfs they take 45″, leaving 2¼″. W8 adds seven boards for the recesses. Check end trim, kerf and usable length before cutting. Some A patterns leave only ⅛″.
+- **Stepped corners.** W4F and W12F use ¾ × 2 in. stock. Each meets its 1½ in. setback frame directly at 2⅛ in. behind the finished face. The 5½ in. width describes the exposed skin. W4 uses a 9¼ in. setback and W12 shows 9½ in. for review. Hold cuts on pillar W12 until source sheets 7 and 8 are reconciled.
+- **Stock.** Stock A uses 99 full-width 1×4s. Stock B uses 12 boards ripped into 24 strips at 1½″. Stock C uses four boards ripped to 2″ plus the shelf offcut from W06. For C02 on F07, rip that 47¼″ offcut to 2″ and cut four 7⅞″ rails and two 6⅜″ toggles. With six ⅛″ kerfs they take 45″, leaving 2¼″. The seven recess boards are separate from the eight surround boards and six pillar connection boards. Check end trim, kerf and usable length before cutting. Some A patterns leave only ⅛″.
 - **Centre head.** The W8 centre head has continuous 60 in. skins between 93 and 153 in. Only the wings have a 96 in. joint. Over the centre opening keep the 120 in. row. The four upright spacings are 23¾, 24, 24 and 23¾ in. on centre. W8D, W8E and W8F are 24⅛, 48 and 24⅛ in. wide. See S01, S03 and F02.
 - **Alcove finishes.** See W07 for the view from the house. Skin all three rear frames on their audience faces, line both returns on the inside and cover both niche sills. Leave the lighting wells clear. The shown access cutout has no separate jamb or head liners. Check masking, edges and the performer route before fitting trim.
 
@@ -147,3 +179,5 @@ G03 follows the written 13″ niche width for a 6½″ radius. The vector openin
 2. Verify the actual loads and positions with the venue and structural reviewer, including clustered or moving actors, casket feet, ribs, seams, post connections, floor bearing and wall stability.
 3. Mock up the W8 backing opening and the separate prop door. The former scales to about 36 × 36 in. A top 36 in. above stage level would leave just 27 in. above a 9 in. deck. Confirm thresholds, door travel, interior release, air, communication and assisted exit. The orange area in Access marks a question to resolve.
 4. Use **Seat check** with measured eye heights above stage, distances to the stage lip and lateral offsets. The initial 320 in. height, 188 in. distance and zero offset are illustrative. Check actual seats, casket size, open and closed positions, light leaks and masking. The walk camera can pass through objects.
+
+**Rear corners at W8.** RC01–12 are twelve additional 4″ blocks already included in the 613 parts. Use the full-width ends of A02, A19, A25 and A26. Fit six at each perpendicular return before skinning. See F01 and F05. Check fasteners, anchorage and bracing.

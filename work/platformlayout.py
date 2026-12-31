@@ -1,5 +1,5 @@
-"""Study 09. Option B. Editable platform layout, in inches. No structural capacity is inferred."""
-import json,math,recess
+"""Study 10. Option B. Editable platform layout, in inches. No structural capacity is inferred."""
+import json,math,recess,contacts,surround
 from pathlib import Path
 here=Path(__file__).resolve().parent
 curve=json.loads((here/'deck.json').read_text(encoding='utf8'))
@@ -163,7 +163,7 @@ strips=[dict(id=f'F{i+1}',sheet=31,grain='short' if i in (1,4) else 'long',
              length=round(b-a,4),blank=[65,38,73,73,38,65][i],poly=sweep(a,b,0,-.125))
         for i,(a,b) in enumerate(zip(seams,seams[1:]))]
 bends=dict(jointLegs=['E01','E03','E07','E11','E13'],strips=strips,run=round(L,5),seams=seams[1:-1])
-data=dict(recess=recess.data,bends=bends,rise=rise,top=top,frame=frame,thickness=T,
+data=dict(recess=recess.data,contacts=contacts.data,surround=surround.data,bends=bends,rise=rise,top=top,frame=frame,thickness=T,
           legs=legs,members=members,outline=out,option='B',status='Concept only. No load rating. Structural review required.')
 if __name__=='__main__':
     (here/'platform.json').write_bytes(json.dumps(data,indent=2).encode('utf8'))

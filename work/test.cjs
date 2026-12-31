@@ -54,7 +54,7 @@ async function verifyStructure(){
   const kind=name=>list.filter(q=>q.userData.kind===name),role=name=>list.filter(q=>q.userData.role===name);
   if(deckData.option!=='B'||kind('diagonal').length!==2||kind('joint').length!==1||kind('chord').length||role('edge').length!==13||role('post').length!==4||role('interior').length!==19)throw Error('Option B geometry');
   const count=k=>{let n=0;scene.traverseVisible(q=>{if(q.userData[k])n++});return n};
-  if(count('splice')!==14||count('wedge')!==16)throw Error('Rail plates or triangular blocks missing');
+  if(count('contact')!==38||count('surround')!==54||count('splice')||count('wedge')!==16)throw Error('Unexpected splice or missing triangular blocks');
   let web=new T.Box3().setFromObject(kind('joint')[0]);
   if(Math.abs(web.min.x+.375)>.001||Math.abs(web.max.x-.375)>.001||Math.abs(web.min.y)>.001||Math.abs(web.max.y-8.25)>.001||Math.abs(web.min.z-US-96.75)>.001)throw Error('Centre joint position');
   if(![...role('post'),...role('edge'),...role('interior')].every(q=>{const box=new T.Box3().setFromObject(q);return Math.abs(box.min.y)<.001&&Math.abs(box.max.y-8.25)<.001}))throw Error('Post height');
@@ -97,14 +97,41 @@ await p.evaluate(()=>{
   });
   const adjacent={W2:[1,3],W4:[3,5],W6:[5,7],W10:[9,11],W12:[11,13],W14:[13,15]};
   for(const id of adjacent[key]){
-   const f=wallBy('W'+id),footprint=hull(f,0,0,f.w,3.625);
-   if(parts.some(q=>!separated(q.poly,footprint)))throw Error(key+' crosses W'+id);
+   const f=wallBy('W'+id),footprint=hull(f,0,-.125,f.w,3.5);
+   const [l,r]=trimRange(id,f.w),skin=hull(f,l,0,r-l,.125);
+   if(parts.some(q=>!separated(q.poly,footprint)||!separated(q.poly,skin)))throw Error(key+' crosses W'+id);
   }
   for(const s of parts.filter(q=>!q.wood))for(const t of parts.filter(q=>q.wood))
    if(!separated(s.poly,t.poly))throw Error('Frame through skin '+key);
  }
 });
 console.log('All six pillars clear their skins and neighbouring flats');
+await p.evaluate(()=>{
+ // Only boxes have axis-aligned faces here. The 30° joints are checked separately.
+ const boxes=m=>{
+  const arr=[];m.frames.traverse(o=>{
+   if(o.isMesh&&(o.userData.contact||o.userData.stickIndex!=null))arr.push({id:o.userData.contact,b:new T.Box3().setFromObject(o)})
+  });return arr
+ };
+ const meets=(a,b)=>{
+  const d=['x','y','z'].map(k=>Math.min(a.b.max[k],b.b.max[k])-Math.max(a.b.min[k],b.b.min[k])).sort((x,y)=>x-y);
+  return Math.abs(d[0])<.0001&&d[1]>.01
+ };
+ for(const [id,sids] of [[2,[1,3]],[4,[3]],[6,[7]],[10,[9]],[12,[13]],[14,[13,15]]]){
+  const pl=boxes(wallBy('W'+id));
+  for(const other of sids){
+   const f=boxes(wallBy('W'+other));
+   if(!pl.some(a=>f.some(b=>meets(a,b))))throw Error('Gap W'+id+' to W'+other);
+  }
+  for(const q of pl.filter(a=>a.id))if(!pl.some(a=>!a.id&&meets(a,q)))throw Error('Floating '+q.id);
+ }
+ const back=boxes(w8);
+ for(const id of [7,9]){
+  const end=boxes(wallBy('W'+id));
+  for(const q of end.filter(a=>a.id))if(!end.some(a=>!a.id&&meets(a,q))||!back.some(a=>meets(a,q)))throw Error('Rear corner '+q.id)
+ }
+});
+console.log('Timber contact at straight walls and both W8 corners verified');
 const visibleBackings=()=>p.evaluate(()=>{let groups={};scene.traverseVisible(q=>{const k=q.userData.back;if(k)groups[k]=(groups[k]||0)+1});return groups});
 await p.locator('#switches').getByText('W8 alcoves',{exact:true}).click();
 const boxCount=()=>p.evaluate(()=>{let keys=new Set();scene.traverseVisible(q=>{if(q.userData.recess)keys.add(q.userData.recess)});return keys.size});
@@ -144,13 +171,12 @@ await p.screenshot({path:'check-Corner9.jpg',quality:92});
 await pickDetail('Door head');
 if(!(await seen('recess')).includes('H01'))throw Error('Door head');
 await p.screenshot({path:'check-Door9.jpg',quality:92});
-await pickDetail('W8 joints');
-if((await seen('splice')).length!==6||(await seen('topRail')).length!==3)throw Error('W8 splice count');
-await p.screenshot({path:'check-Rails9.jpg',quality:92});
-await pickDetail('Left joint');await p.screenshot({path:'check-Joint9.jpg',quality:92});
-await pickDetail('Remove plates');
-if((await seen('splice')).length)throw Error('Splices left');
-await pickDetail('Fit plates');await pickDetail('Whole rear');
+await pickDetail('Surround');
+if((await seen('surround')).length!==54)throw Error('Surround frame missing');
+await p.screenshot({path:'check-mantel.jpg',quality:92});
+await pickDetail('Finished surround');
+if((await seen('surround')).length!==74)throw Error('Surround skin missing');
+await p.screenshot({path:'check-mantel-skin.jpg',quality:92});
 await pickDetail('Pot shelf');
 if(await boxCount()!==3||(await seen('sillFront')).length!==1)throw Error('Shelf');
 await p.screenshot({path:'check-Shelf9.jpg',quality:92});
@@ -167,6 +193,11 @@ for (const key of ['W2','W4','W6','W10','W12','W14']){
   return choice.key===key&&visible.includes(key+'F')&&visible.includes(key+'S')&&visible.length===sticks.filter(s=>s[0]===key+'F'||s[0]===key+'S').length&&packs.length===0&&depths[key+'F']===(choice.step?2:1.5)&&depths[key+'S']===1.5;
  },key);
  if(!ok)throw Error('Pillar framing '+key);
+ if(!await p.evaluate(()=>adjacentWalls[choice.id].every(id=>wallBy('W'+id).g.visible&&wallBy('W'+id).frames.visible&&!wallBy('W'+id).skins.visible)))throw Error('Wall assembly '+key);
+ if(['W10','W2','W4'].includes(key))await p.screenshot({path:'check-'+key+'-both.jpg',quality:92});
+ await pickDetail('Fit skins');
+ if(!await p.evaluate(()=>adjacentWalls[choice.id].every(id=>wallBy('W'+id).skins.visible)))throw Error('Covered neighbors');
+ await pickDetail('Both walls');
 }
 for(const key of ['W10','W12','W6','W4']){
  await pickDetail(key);
@@ -239,5 +270,33 @@ await p.evaluate(()=>{showMode('frame');isolate('W5')});
 if(!((await p.locator('#description').innerText()).includes('-30°')))throw Error('Missing W5 angle');
 await p.evaluate(()=>{showMode('show');go('aud')});
 console.log('Layout G01-G04 and W5 angle verified');
+async function checkInspector(){
+ const cards=async(k,expected)=>{
+  const coords=await p.evaluate(k=>{
+   if(k===0||k===1){showMode(k?'skin':'frame');isolate('W3')}
+   if(k===2)seeBoxes('head');
+   if(k===3){go('deck');layer='frame';plan=true;fit();update()}
+   if(k===4)seeBoxes('mantel');
+   if(k===5){go('aud');showMode('show');isolate('W8')}
+   if(k===6){go('deck');layer='top';plan=true;fit();update()}
+   paint();
+   const r=can.getBoundingClientRect();
+   const v=[wallBy('W3').g.localToWorld(V(26,131.625,-.125)),wallBy('W3').g.localToWorld(V(27,111,0)),V(.625,37.75,US-13.75),V(-24,8.25,US+24),V(69.75-126,47,US+3.375),V(0,136,US),V(-12,9,US+34)][k].project(cam);
+   return [r.left+(v.x+1)*r.width/2,r.top+(1-v.y)*r.height/2,JSON.stringify([focus,dist,az,el,walk,plan,mode])]
+  },k);
+  await p.mouse.move(coords[0],coords[1]);await p.keyboard.down('i');
+  await p.waitForFunction(()=>!$('inspectCard').hidden,null,{timeout:6000});
+  let label=await p.locator('#inspectCard').innerText();
+  console.log(k,label.split('\n').slice(0,2).join(' '));
+  if(!expected.test(label)||/NaN|undefined/.test(label))throw Error('Wrong inspected part '+label);
+  if(k===0||k===3||k===4)await p.screenshot({path:'check-Inspect'+k+'.jpg',quality:92});
+  if(k===3){await p.mouse.wheel(0,80);await p.keyboard.press('Escape')}
+  await p.keyboard.up('i');
+  if(!await p.evaluate(before=>$('inspectCard').hidden&&!inspect.active&&before===JSON.stringify([focus,dist,az,el,walk,plan,mode]),coords[2]))throw Error('Inspector changed camera or failed to close')
+ };
+ for(const [i,test] of [/50 1\/4″/,/W3B/i,/H01/,/M1-05/,/SR0/i,/W8E/i,/M1/].entries())await cards(i,test);
+ await p.evaluate(()=>{go('aud');showMode('show')})
+}
+await checkInspector();
 await p.locator('#walk').click();await p.keyboard.down('w');await p.waitForTimeout(300);await p.keyboard.up('w');console.log('walk',await p.evaluate(()=>[walk,focus.z]));await p.locator('#tour').click();await p.waitForTimeout(500);console.log('tour',await p.evaluate(()=>tour));await p.locator('#tour').click();await p.setViewportSize({width:412,height:815});await p.locator('#close').click();await p.locator('#home').click();await p.screenshot({path:'mobile.jpg',quality:90});await compareModes()
 }finally{await b.close()}})()

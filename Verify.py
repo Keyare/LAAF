@@ -1,4 +1,4 @@
-"""Check LAAF study 09 without a browser, external packages, or PDF analysis."""
+"""Check LAAF study 10 without a browser, external packages, or PDF analysis."""
 from pathlib import Path
 import json
 import os
@@ -108,9 +108,26 @@ for wall,rows in frames.items():
                 for i,(lo,hi) in enumerate(zip(points,points[1:])):
                     check(hi-lo<=(36 if i in (0,len(points)-2) else 24),wall+' support spacing at '+str(lo))
             check(heights==want, f"{wall} supports between {left} and {right} above {y}: {heights} vs {want}")
-import recess
+import recess,contacts,surround
+contacts.check_frames(pieces)
+# The 12 ft limit applies to each individual 1×4, including ripped stock.
+# Adjacent panel rails are separate members. H01 is a 2×4.
+members_1x4=[(length,wall,kind) for wall,kind,length,*coords in pieces]
+members_1x4.extend((p['length'],'W8',p['id']) for p in recess.frames if p['kind']!='header')
+members_1x4.extend((p['length'],'W8',p['id']) for p in surround.data['parts'] if p['kind']=='frame')
+members_1x4.extend((p['box'][4],p['wall'],p['id']) for p in contacts.data['parts'])
+members_1x4.extend((p['box'][4],p['wall'],p['id']) for p in contacts.data['rear'])
+check(len(members_1x4)==613, '1x4 part count')
+longest,wall,part=max(members_1x4)
+check(longest<=144,f'{wall} {part} is {longest:g} inches and exceeds one 12 ft 1×4')
+print(f'Longest individual 1×4 including W8 is {wall} {part} at {longest:g} inches.')
 from stock08 import stock_groups
 boards,narrow,wide=stock_groups(pieces,recess)
+from collections import Counter
+patterns=sorted(Counter(tuple(row) for row in boards).items(),reverse=True)
+from stock08 import cut_length
+drops=[144-cut_length(row) for idx,(row,n) in enumerate(patterns,1) if idx in (2,19,25,26) for _ in range(n)]
+check(len(drops)==12 and min(drops)>=4.125,'rear corner block recovery')
 bins=[]
 for length in sorted(narrow, reverse=True):
     for i,used in enumerate(bins):
@@ -120,14 +137,17 @@ for length in sorted(narrow, reverse=True):
     else:
         bins.append(length+.125)
 check(max(bins)<=144 and sum(144-used>=19.125 for used in bins)>=2,"stock B and tie drops")
-check((len(pieces),len(boards),len(bins),len(wide))==(467,99,24,22),"frame takeoff")
+check((len(pieces),len(boards),len(bins),len(wide))==(459,99,24,22),"frame takeoff")
+for wall in ('W3','W7','W9','W13'):
+    top=max(v for k,x,y,u,v in frames[wall])
+    check([(x,u) for k,x,y,u,v in frames[wall] if v==top and k=='rail']==[(0,{'W3':50.25,'W7':73.5,'W9':73.25,'W13':50.25}[wall])],wall+' continuous top')
 check(sum(p[1]=="toggle" for p in pieces)==184,"toggle count")
 print(f"{area:.3f} square feet, {len(skin)} blanks on {len(design.sheets)} skins, {len(pieces)} parts on 99 + 12 + 4 boards.")
 print("Checked 24-inch grid and 36-inch edge limit, 6 pillar pairs of frames, W8 openings and rectangle clearances.")
 # Saved platform coordinates must agree with the rules, the viewer and the original trace.
 import platformlayout as plan
 platform_data=read("platform.json")
-check(platform_data == plan.data, "stale platform.json")
+check(platform_data == json.loads(json.dumps(plan.data)), "stale platform.json")
 check(platform_data["outline"]==[[-84,0]]+curve+[[84,0]],"wrong deck trace")
 check((plan.frame,plan.T,plan.top)==(5.25,.75,.75),"shop build-up")
 check(len(plan.members)==31 and len(plan.legs)==36,"platform layout counts")
@@ -275,23 +295,7 @@ for edge in (x-.75,x+w):
 check(all(recess.clear(b,[x,0,0,w,y,16]) for b in w8front+w8rear+[p['box'] for p in recess.skins]),
       'W8 access opening clear')
 check(all(recess.clear(a,b) for a,b in combinations(w8front+w8rear,2)),'W8 frame overlap')
-check(len(recess.plates)==14 and len({p['id'] for p in recess.plates})==14,'14 splice plates')
-for wall in ('W3','W7','W8','W9','W13'):
-    plates=[p for p in recess.plates if p['wall']==wall]
-    roles=sorted(p['role'] for p in plates)
-    check(roles==(['rear']*2+['shoulder']*2 if wall=='W8' else [])+['top']*2,'splice plate locations '+wall)
-    stock=face_boxes(wall)+(w8rear if wall=='W8' else [])
-    for p in plates:
-        x,y,d,w,h,t=p['box']
-        check((w,h,t)==(12,3.5,.75) and x+6==p['x'] and d==(13.75 if p['role']=='rear' else 3.625),
-              'splice placement '+p['id'])
-        check(all(recess.clear(p['box'],b) for b in stock),'splice through frame '+p['id'])
-        # A shoulder butts a stile to a rail. Other plates bridge two rails.
-        contacts=[b for b in stock if b[2]+b[5]==d and (p['role']=='shoulder' or b[4]==.75)]
-        check(any(a[0]+a[3]==p['x']==b[0] and min(y+h,a[1]+a[4],b[1]+b[4])-max(y,a[1],b[1])>=.75
-                  for a in contacts for b in contacts),'splice over abutment '+p['id'])
-    check(all(recess.clear(a['box'],b['box']) for a,b in combinations(plates,2)),'overlapping plates '+wall)
-print("Checked three arcs, fascia, liners, 63 W8 rear parts, 13 rear skins, six sill planks, header and 14 splice plates.")
+print("Checked three arcs, fascia, liners, 63 W8 rear parts, 13 rear skins, six sill planks and the door head.")
 html = (out/"Liars-Set-Walkthrough.html").read_text(encoding="utf8")
 check("Liars-Carpentry-Study.pdf" in html and "Option B" in html, "viewer to print link")
 for source in ("skins.json","deck.json","platform.json","layout.json"):

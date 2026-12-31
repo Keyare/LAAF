@@ -1,107 +1,92 @@
-"""W08. Draw after W07 inside alcoves.py, using its canvas, palette and helpers."""
+"""W08. Draw the three W8 upper panels using the saved face-frame members."""
 import json
 
 
-def joint_page():
-    violet = '#8057B3'
-    lilac = '#F1ECF8'
-    amber = '#E6AE5F'
-    dark_amber = '#A45A13'
-    header(8, 'W8   /   Rail joints and splice plates',
-           'X starts at the left end of each wall as seen from the house. Y is height above the stage. D increases backstage from the finished wall face.',
-           'Plate stock on B03    /    Frames on F01 and F02')
-    label(36, 653, 'Upper W8   /   Three separate top rails', 15.2, ink, 'b')
-    rect(621, 654, 17, 5, violet)
-    label(645, 653, 'Proposed plates on the back, shown through the framing', 11, ink, 'b')
-    label(1188, 653, '252 in. overall', 11.5, teal, 'b', 'r')
+def upper_panel_page():
+    rail, toggle = '#BB6A17', '#4D82A8'
+    header(8, 'W8   /   Three upper panels',
+           'Front elevation from the audience. Measure horizontally from the left edge of W8 and vertically from the stage floor. Each panel has its own full-width rails.',
+           'W8 framing on F02    /    Alcoves on W05–07')
+    label(36, 653, 'Top rails   /   One piece per panel', 15.2, ink, 'b')
+    for x, col, name in [(550, rail, 'Rail'), (633, teal, 'Stile'), (722, toggle, 'Skin support')]:
+        swatch(x, 654, col, name)
+    label(1188, 653, '252″ overall', 11.8, teal, 'b', 'r')
+
+    def inch(value):
+        return number(value) + '″'
+    def dotted(x, y, u, v):
+        line(x,y,u,v,steel,.85,[1.35,2.2])
+
+    face = json.loads((here/'sticks.json').read_text(encoding='utf8'))
+    top = sorted((a,b) for key,kind,_,a,y,b,t in face
+                 if key == 'W8' and kind == 'rail' and t == 153)
+    assert top == [(0,78.5),(78.5,174.75),(174.75,252)]
+    longest = max(piece[2] for piece in face)
+    assert longest == max(b-a for a,b in top) == 96.25 and longest <= 144
+    panels = [('Left wing',96), ('Centre head',93), ('Right wing',96)]
     k = 4.08
     X = lambda x: 612 + (x-126)*k
-    Y = lambda y: 579 + (y-153)*k
-    ends = (0, 78.5, 174.75, 252)
-    face = json.loads((here/'sticks.json').read_text(encoding='utf8'))
-    rails = sorted((a, b) for key, kind, _, a, y, b, t in face
-                   if key == 'W8' and kind == 'rail' and t == 153)
-    assert rails == list(zip(ends, ends[1:]))
-    for i, (a, b) in enumerate(rails):
-        dimension(X(a), X(b), 625, ['78½', '96¼', '77¼'][i], size=12)
-    for x in ends:
-        line(X(x), Y(153)+2, X(x), 628, rule, .7)
-        tag = {0:'0', 78.5:'78½', 174.75:'174¾', 252:'252'}[x]
-        rect(X(x)-31, 592, 62, 20, lilac if x in ends[1:3] else mist)
-        label(X(x), 598, 'X '+tag, 11, violet if x in ends[1:3] else steel, 'b', 'c')
-    for a, b in rails:
-        y = 93 if a == 78.5 else 96
-        rect(X(a), Y(y), (b-a)*k, (153-y)*k, pale if y == 93 else mist)
-    for key, kind, _, a, y, b, t in face:
-        if key != 'W8' or t <= 90:
+    Y = lambda y: 583 + (y-153)*k
+    for a,b in top:
+        dimension(X(a),X(b),620,inch(b-a),size=12.4)
+    for x in [top[0][0]] + [b for a,b in top]:
+        dotted(X(x),Y(153)+2,X(x),624)
+        txt = inch(x)
+        width = measure(txt,10.9,'b') + 11
+        rect(X(x)-width/2,592,width,18,mist)
+        label(X(x),597,txt,10.9,steel,'b','c')
+
+    rows = []
+    for (a,b),(name,base) in zip(top,panels):
+        rect(X(a),Y(base),(b-a)*k,(153-base)*k,pale if base==93 else mist)
+        members = [q for q in face if q[0]=='W8' and a<=q[3] and q[5]<=b and q[4]>=base]
+        rails = [q[2] for q in members if q[1]=='rail']
+        verticals = [q[2] for q in members if q[1] in ('stile','infill')]
+        assert rails == [b-a]*2 and set(verticals) == {153-base-1.5}
+        rows.append([name,inch(153-base),'2 × '+inch(rails[0]),
+                     str(len(verticals))+' × '+inch(verticals[0]),inch(base)])
+    for key,kind,_,a,y,b,t in face:
+        if key != 'W8' or t<=90:
             continue
-        col = {'rail':amber, 'toggle':'#7799B3'}.get(kind, teal)
-        if kind == 'rail' and a == 78.5:
-            col = dark_amber
-        rect(X(a), Y(max(y,90)), (b-a)*k, (t-max(y,90))*k, col,
-             ink if kind != 'toggle' else None, .43)
-    # Rear frame shown in projection at the same elevation as the opening.
-    for p in pieces('F','back'):
-        x,y,d,w,h,t = p['box']
-        if y+h > 90:
-            rect(X(x), Y(max(90,y)), w*k, (y+h-max(90,y))*k, '#9BB9BE', steel, .4)
-    for plate in r.plates:
-        if plate['wall'] == 'W8':
-            x,y,d,w,h,t = plate['box']
-            rect(X(x), Y(y), w*k, h*k, violet, ink, .65)
-            line(X(x+w/2),Y(y),X(x+w/2),Y(y+h),white,1,[2,1.5])
+        color = {'rail':rail,'toggle':toggle}.get(kind,teal)
+        rect(X(a),Y(max(y,90)),(b-a)*k,(t-max(y,90))*k,color,ink,.38)
+    for a,_ in top[1:]:
+        line(X(a),Y(152.25),X(a),Y(153),ink,1.25)
     for y in (153,120,96):
-        line(80,Y(y),X(0)-3,Y(y),steel,.65)
-        label(74,Y(y)-4,'Y '+str(y),10.8,steel,'b','r')
-    for x, name in [(9.75,'Wing'),(114.625,'Centre head'),(237.4,'Wing')]:
-        label(X(x),Y(137)-4,name,11.6,ink,'b','c')
-    for x, name in [(37, 'Paired rails at 96'),(126.625, 'Top of recess frame at 93'),(215,'Paired rails at 96')]:
-        label(X(x), 302, name, 11, steel, 'b', 'c')
-    for x in (108.625,144.625):
-        line(X(x),Y(89.5),X(x),312,violet,.9)
-    for x in (78.5,174.75):
-        line(X(x),Y(93),X(x),315,violet,.9)
-        label(X(x),302,'Shoulder at 93',10.6,violet,'b','c')
+        dotted(77,Y(y),X(0)-3,Y(y))
+        label(72,Y(y)-4,inch(y),11,steel,'b','r')
+    for x,name in [(9.75,'Left wing'),(114.625,'Centre head'),(237.4,'Right wing')]:
+        label(X(x),Y(137)-4,name,11.8,ink,'b','c')
+    for x,base,caption in [(39,96,'Left wing starts at 96″'),
+                           (126.625,93,'Recess opening reaches 93″'),
+                           (214,96,'Right wing starts at 96″')]:
+        dotted(X(x),Y(base)-1,X(x),315)
+        label(X(x),301,caption,11.3,steel,'b','c')
     line(36,285,1188,285,rule,.9)
 
-    label(36,262,'Top view   /   Typical W8 face joint',14.6,ink,'b')
-    mid, s, y0 = 207, 19, 118
-    y1, y2 = y0+3.5*s, y0+4.25*s
-    rect(mid-8*s,y0,8*s,3.5*s,'#FBE4BF',ink,.95)
-    rect(mid,y0,8*s,3.5*s,'#F4C885',ink,.95)
-    rect(mid-8*s,y0-.125*s,16*s,.125*s,teal)
-    rect(mid-6*s,y1,12*s,.75*s,violet,ink,.95)
-    line(mid,y1,mid,y2,white,.9,[2,1.5])
-    for x in (mid-6*s,mid,mid+6*s):
-        line(x,y2+2,x,219,rule,.75)
-    dimension(mid-6*s,mid,216,'6')
-    dimension(mid,mid+6*s,216,'6')
-    label(mid,239,'BACKSTAGE',10,steel,'b','c')
-    label(mid,98,'AUDIENCE',10,teal,'b','c')
-    for x in (mid-4*s,mid+4*s):
-        label(x,y0+1.75*s-4,'3½ in. rail',11.6,ink,'b','c')
-    label(382,231,'¾ × 3½ × 12 in. plywood',12,violet,'b')
-    paragraph(382,212,218,
-              'Centre the proposed plate on the joint. At the top, align its upper edge with the rail. At the shoulder, align its lower edge with the opening.',11.3,ink,14.6)
-    label(382,129,'Plate depth from face',11.1,teal,'b')
-    label(382,112,'Face frame     D 3⅝ to 4⅜',11.2,ink)
-    label(382,95,'Recess back   D 13¾ to 14½',11.2,ink)
-    line(611,86,611,269,rule,.8)
-    label(632,262,'Plate centres   /   Two per row',14.6,ink,'b')
-    label(1188,262,'14 total    /    B03 offcuts',11.2,teal,'b','r')
-    table(632,248,556,[10,212,315,425],['LOCATION','FIRST X','SECOND X','ALIGN EDGE AT Y'],[
-        ['W3   /   Top', '9','41','Top 132'],
-        ['W7   /   Top', '14½','46½','Top 153'],
-        ['W8   /   Top', '78½','174¾','Top 153'],
-        ['W9   /   Top', '27','59','Top 153'],
-        ['W13   /   Top', '9¼','41¼','Top 132'],
-        ['W8   /   Shoulders', '78½','174¾','Bottom 93'],
-        ['W8   /   Recess back', '108⅝','144⅝','Top 93']
-    ], 20.4, 11.2)
-    rect(36,55,1152,23,hot)
-    label(47,62,'FOR REVIEW',10.7,gold,'b')
-    label(143,62,'Keep paired stiles at the frame joints and paired rails at the wing seams. Confirm plate sizes, fastenings, bracing and capacity before building.',11.1,ink)
+    label(36,258,'Cut sizes   /   Upper panels only',14.6,ink,'b')
+    table(36,242,642,[10,135,240,376,520],
+          ['PANEL','HEIGHT','TOP + BOTTOM','VERTICALS','BASE HEIGHT'],
+          rows,26,11.5)
+    paragraph(36,117,636,
+              'The wings sit above the lower frames at 96″. The centre head starts 3″ lower, directly over the recess. All three panels finish at 153″. Keep the paired end stiles where the panels meet.',
+              11.6,ink,16)
+    label(36,64,'The vertical count includes the intermediate uprights. See F02 for the complete wall.',11.1,steel)
+    line(699,61,699,268,rule,.8)
+    label(720,258,'Stock check   /   Longest W8 face rail',14.6,ink,'b')
+    left,right = 735,1174
+    split = left+(right-left)*longest/144
+    for x in (left,right):
+        dotted(x,189,x,229)
+    dimension(left,right,224,'12′ stock   /   144″',size=11.4)
+    rect(left,158,right-left,31,mist,steel,.85)
+    rect(left,158,split-left,31,'#FAD39B',rail,1)
+    label((left+split)/2,170,'Centre head   /   '+inch(longest),11.55,ink,'b','c')
+    label((split+right)/2,170,'Remainder',11,steel,'b','c')
+    callout(720,59,468,80,'CHECK EACH PIECE AGAINST THE STOCK LENGTH',
+            'Every 1×4 in the frame list fits within 12′. The 252″ dimension spans three separate panels. Use the cutting schedule for the board layout.',
+            False,11.25)
     c.showPage()
 
 
-joint_page()
+upper_panel_page()

@@ -1,4 +1,4 @@
-# Liars at a Funeral · Study 05
+# Liars at a Funeral · Study 06
 
 **Working record for the scenery shop.** Start with the [carpentry study](../outputs/Liars-Carpentry-Study.pdf) and the [interactive model](../outputs/Liars-Set-Walkthrough.html). Use the [change guide](CHANGE-GUIDE.md) to edit them. Preserve the original 12 PDFs in [work/plans](../work/plans/).
 
@@ -54,21 +54,21 @@ The traced top is 168 in. wide and 114.34 in. deep at centre, covering 120.504 s
 
 | Five-sheet framing concept | Stock allowance |
 | --- | --- |
-| P07 · 38 plywood parts, comprising 10 rims, 10 rails and 18 chords | 1,375 in. of blanks. Cut from thirteen 96 in. and six 30⅞ in. strips, all 5¼ in. wide. P02 supplies six long and all six short strips if usable. One extra sheet supplies the other seven long strips. |
-| P08 · 26 blue interior ribs | Ten 8 ft nominal 2×4s for 861½ in. of blanks. Actual section 1½ × 3½ in. on edge. |
-| P06 and B01 · 25 proposed edge legs E01–25 | At the 9 in. trial rise, P08 rib offcuts can supply eight 8¼ in. legs. Allow two more 8 ft 2×4s for 17 legs or three for all 25 if offcuts are unsuitable. |
-| P06 · 15 interior support locations J01–15 | Under the frame. Stock, attachment and bearing details remain open. |
+| P07 · 20 standard plywood parts plus CL-01 | The 5¼ in. blanks use 14 long and two short rips. Recover six long and two short rips on P02. Rip the other eight from one sheet. Reserve one nose end for the 8¼ in. centre support. |
+| P08 · 10 blue ribs | Three 8 ft lengths yield six 46½ in. ribs and two more yield four 34½ in. ribs. |
+| B01 and B03 · 17 full-height posts | Both 26¾ in. tails yield three 8¼ in. posts each. One additional board yields 11 more posts. |
+| P06 and P08 · 19 trial short supports | One 8 ft length for nineteen 3 in. supports under the frame. Check actual stage and frame levels. |
 
-**Six plywood sheets** cover the five-sheet top and frame if the P02 strips pass inspection. Allow a seventh for the 12 arch formers unless suitable offcuts cover them. The **twelve 8 ft 2×4s** on the cover assume the P08 offcuts are usable and cover ribs and perimeter legs only. Confirm all leg heights and connections before ordering.
+Allow **seven ¾ in. plywood sheets** for the five-sheet deck, frame and arch formers, **seven 8 ft 2×4s** for the ribs and trial supports, **35 sheets of ⅛ in. skin** and **129 twelve-foot 1×4s**. Check the P02 and P08 offcuts, kerf and grain before ordering. Allow extra for bracing, blocking, hardware, finish and waste.
 
 ### Platform wrap
 
 Choose **Frames** or **Platform** → **Wrap detail**. Follow the four views in order.
 
-1. **Frame.** Set the outer rim back to accommodate the 1½ in. thickness of each perimeter leg. At the trial rise, the plywood frame bottoms are 3 in. above stage. The blue rib bottoms are 4¾ in. above stage.
+1. **Frame.** Option B has two 4 × 8 ft risers and two 36 in. wings. Ten 2×4 ribs stand on edge at 24 in. centres inside straight sections only. The 20 standard ¾ × 5¼ in. plywood parts include one diagonal across each shoulder. No rim or ribs follow the curved nose. CL-01 stands 8¼ in. tall under the nose seam from the straight rail to E07. Its ¾ in. width leaves ⅜ in. nominal bearing under each panel when centred. Check both edges and fixings with the structural reviewer.
 2. **Deck.** Fit the ¾ in. curved plywood. Its edge sets the fascia curve. Both the plywood frame and the ribs meet the underside at 8¼ in.
-3. **Edge legs.** Extend the vertical 2×4s all the way from stage floor to deck underside. Their 3½ in. faces support the skin. Check each leg against its contact member on the inset frame.
-4. **Wrap skin.** Dry-fit the long-grain lengths from sheet 31 around the leg faces and plywood edge. F1–F4 allow 93, 82, 82 and 93 in. before trimming. F1 and F4 include the straight returns. Centre the joints on E07, E13 and E19. The outer joints fall 28 in. along the curve from either end. The middle joint falls on centreline. Test the shoulder bend on the confirmed template.
+3. **Posts.** E01–13 at the edge and D01–04 inside the curved sections reach the underside of the deck. Attach to the frame wherever possible. J01–19 mark trial positions below the straight frame. A 9 in. trial rise puts the deck underside at 8¼ in., the rib bottoms at 4¾ in. and the standard plywood bottoms at 3 in. All locations and connections are pending structural review.
+4. **Wrap.** The ⅛ in. skin follows the curved plywood edge and the narrow 1½ in. post faces. The wrap is air-stapled. No structural capacity is assigned to the skin. F1 through F6 use rough lengths of 65, 38, 73, 73, 38 and 65 in. on sheet 31. Place F2 and F5 across the grain on the shoulders. Keep the straight returns and nose runs along the grain. Joints land at E01, E03, E07, E11 and E13. Dry-test both bends.
 
 ### Arch formers and grain
 
@@ -85,15 +85,15 @@ B02 allows 2 in. above the rough crowns for spandrel formers. Check the full-siz
 
 | Scope | ⅛ in. skin, 48 × 96 sheets | 12 ft 1×4 boards |
 | --- | --- | --- |
-| Flats, masks and pillars · S01–04, F01–07 | Sheets 1–30 for 85 blanks | 107 full and 14 ripped into 28 strips for 522 parts, including 238 toggles |
-| Fascia and arch liners · B01–03 | Sheet 31 for four long-grain fascia strips. Six short-grain liners share sheet 35 with W8 | Recover 18 short ties from pillar offcuts |
-| W8 recess and niches · W05–06 | Sheets 32–35 for 13 blanks | 9 full and 4 ripped into 8 strips for 78 parts, including 26 toggles, six sill supports and two rear sill rails |
-| **Combined allowance** | **35 sheets** | **134 boards** comprising 116 full and 18 ripped |
+| Flats, masks and pillars · S01–04, F01–07 | Sheets 1–30 for 85 blanks | 102 full and 14 ripped into 28 strips for 474 parts, including 190 toggles |
+| Fascia and arch liners · B01–03 | Six fascia runs on sheet 31. Six short-grain liners share sheet 35 with W8 | Recover 18 short ties from pillar offcuts |
+| W8 recess and niches · W05–06 | Sheets 32–35 for 13 blanks | 9 full and 4 ripped into 8 strips for 71 parts, including 19 toggles, six sill supports and two rear sill rails |
+| **Combined allowance** | **35 sheets** | **129 boards** comprising 111 full and 18 ripped |
 
-The two frame schedules cover 600 parts, including 264 toggles. Count the 18 recovered ties separately. Allow for bracing, hardware, fitting and waste. The broad faces and masks use actual ¾ × 3½ in. boards on edge. Confirm finished thickness at each joint.
+The frame schedules cover 545 parts, including 209 toggles. Count the 18 recovered ties separately. The broad faces and masks use ¾ × 3½ in. boards on edge. Confirm finished thickness at each joint.
 
 - **Flat skins.** The first 30 sheets use 920.81 of 960 sq ft before shaping with a ⅛ in. kerf. Sixteen of 28 pillar blanks share stock with walls and masks. Reserve the two optional 8 × 21 patches.
-- **Shop direction.** Every flat gets horizontal support on 24 in. centres from stage level. At 96 in. the two section rails meet and support the skin joint. Leave openings clear and retain the 38¾ in. W8 sill. Use B02 to coordinate curved formers with the revised headers.
+- **Flat support spacing.** Keep 24 in. centres across the field. Only omit a support close to a panel edge if the gap to that edge remains at most 36 in. Keep all seam, sill and opening backing. On 132 in. flats omit the 120 row. On 153 in. flats keep 120 and omit 144. On 96 in. masks retain 24, 48 and 72. The W8 rear panel above the 36 in. access opening and the niche backs and returns above 38¾ in. sills go directly to 72.
 - **Pillars.** Use ¾ × 1½ rips for the F03 frame study. S04 shows 8 in. fronts, 7⅞ in. returns on W2/14 and W6/10, and 2 in. reveals with 5½ in. setbacks on W4/12. Verify the upper step and allow for relief and edge backing at the W5/W6 and W10/W11 joints.
 
 ## Layout on the shop floor
@@ -112,7 +112,7 @@ G03 follows the written 13 in. niche width for R 6½. The vector opening implies
 
 ## Before releasing work
 
-1. Confirm the finished rise, floor finish and module details. At a 9 in. rise, the rim clears the stage by 3 in. Perimeter legs reach the deck underside at 8¼ in. Verify the floor and actual top thickness.
-2. Get the structural reviewer and venue to confirm loads at their actual positions, moving or clustered performers, casket feet, ribs, seams, edges, leg and module connections, stage bearing and wall stability. Price the interior supports separately once the bearing details and lengths are agreed.
+1. Confirm the finished rise, floor finish and module details. Do not infer a 9 in. finished rise from an unlabelled drawing without shop confirmation.
+2. Verify the actual loads and positions with the venue and structural reviewer, including clustered or moving actors, casket feet, ribs, seams, post connections, floor bearing and wall stability.
 3. Mock up the W8 backing opening and the separate prop door. The former scales to about 36 × 36 in. A top 36 in. above stage level would leave just 27 in. above a 9 in. deck. Confirm thresholds, door travel, interior release, air, communication and assisted exit. The orange area in Access marks a question to resolve.
 4. Use **Seat check** with measured eye heights above stage, distances to the stage lip and lateral offsets. The initial 320 in. height, 188 in. distance and zero offset are illustrative. Check actual seats, casket size, open and closed positions, light leaks and masking. The walk camera can pass through objects.

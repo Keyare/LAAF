@@ -2,6 +2,7 @@ const fs=require('fs'),path=require('path'),pw=require('playwright');process.chd
 (async()=>{let b=await pw.chromium.launch({channel:'msedge',args:['--enable-unsafe-swiftshader','--no-first-run','--disable-dev-shm-usage']});try{
 let p=await b.newPage({viewport:{width:1536,height:868}});p.on('pageerror',e=>console.log('ERROR',e));p.on('console',msg=>{if(msg.type()==='error')console.log(msg.text().slice(0,200))});
 await p.goto(require('url').pathToFileURL(path.resolve('../outputs/Liars-Set-Walkthrough.html')).href);await p.waitForTimeout(500);
+if(!await p.evaluate(()=>document.querySelector('#studyPdf')?.getAttribute('href')==='Liars-Carpentry-Study.pdf'&&document.querySelector('#studyPdf')?.target==='_blank'&&document.querySelector('#review')?.innerText.includes('Structural review pending')))throw Error('Missing PDF link or review warning');
 await p.screenshot({path:'ui.jpg',quality:90});let data=await p.evaluate(()=>({sticks,walls:walls.length,objs:renderer.info.render.calls,views:Object.keys(views)}));console.log(data.walls,data.sticks.length,data.objs);fs.writeFileSync('sticks.json',JSON.stringify(data.sticks));
 for(let [k,s] of [['house',"go('aud')"],['high',"go('bird')"],['framing',"showMode('frame');$('number').checked=false;go('structure')"],['platform',"showMode('deck');exploded=true;update()"],['secret',"showMode('access')"],['entrance',"showMode('skin');isolate('W7')"],['seat',"$('eyeY').value='320';$('eyeZ').value='188';seatCheck(true)"],['side',"showMode('show');go('right')"]]){
 let d=await p.evaluate(s=>{document.body.classList.add("clean");size();eval(s);paint();return renderer.domElement.toDataURL('image/jpeg',.94)},s);fs.writeFileSync(k+'.jpg',Buffer.from(d.split(',')[1],'base64'));console.log(k,d.length)}
@@ -12,19 +13,24 @@ async function verifyStructure(){
  const r=await p.evaluate(()=>{
   const list=[]; scene.traverseVisible(o=>{if(o.userData.part)list.push(o)});
   const ribs=list.filter(o=>deckData.members.some(m=>m.id===o.userData.part&&m.material==='2x4'));
+  const kind=name=>list.filter(q=>q.userData.kind===name),role=name=>list.filter(q=>q.userData.role===name);
+  if(deckData.option!=='B'||kind('diagonal').length!==2||kind('joint').length!==1||kind('chord').length||role('edge').length!==13||role('post').length!==4||role('interior').length!==19)throw Error('Option B geometry');
+  let web=new T.Box3().setFromObject(kind('joint')[0]);
+  if(Math.abs(web.min.x+.375)>.001||Math.abs(web.max.x-.375)>.001||Math.abs(web.min.y)>.001||Math.abs(web.max.y-8.25)>.001||Math.abs(web.min.z-US-96.75)>.001)throw Error('Centre joint position');
+  if(![...role('post'),...role('edge')].every(q=>{const box=new T.Box3().setFromObject(q);return Math.abs(box.min.y)<.001&&Math.abs(box.max.y-8.25)<.001}))throw Error('Post height');
   return [list.length, ribs.length, ribs.every(o=>{
     let box=new T.Box3().setFromObject(o);
     return Math.abs(box.min.y-4.75)<.001 && Math.abs(box.max.y-8.25)<.001;
   }), !shell.visible&&!mod.visible&&!alt.visible&&!fascia.visible && built.visible]
  });
- if(JSON.stringify(r)!==JSON.stringify([104,26,true,true]))throw Error('Frame view failed '+r);
- console.log('Frames: 38 plywood, 26 flush 2x4, 25 edge legs + 15 J');
+ if(JSON.stringify(r)!==JSON.stringify([67,10,true,true]))throw Error('Frame view failed '+r);
+ console.log('Frames: 20 plywood plus upright joint, 10 flush 2x4, 13 edge + 4 posts + 19 J');
 }
 await verifyStructure();
 const visibleBackings=()=>p.evaluate(()=>{let groups={};scene.traverseVisible(q=>{const k=q.userData.back;if(k)groups[k]=(groups[k]||0)+1});return groups});
 await p.locator('#switches').getByText('W8 alcoves',{exact:true}).click();
 const boxCount=()=>p.evaluate(()=>{let keys=new Set();scene.traverseVisible(q=>{if(q.userData.recess)keys.add(q.userData.recess)});return keys.size});
-if(await boxCount()!==78)throw Error('W8 box frame count');
+if(await boxCount()!==71)throw Error('W8 box frame count');
 await p.screenshot({path:'check-W8.jpg',quality:92});
 await p.locator('#switches').getByText('Look down',{exact:true}).click();
 await p.screenshot({path:'check-W8-Top.jpg',quality:92});
@@ -38,17 +44,17 @@ await toggle('Wrap detail');
 for(let [i,name] of ['1 Frame','2 Deck','3 Edge legs','4 Wrap skin'].entries()){
  await toggle(name);
  const r=await p.evaluate(()=>{
-   const shown=[]; scene.traverseVisible(q=>{if(q.userData.role)shown.push(q)});
+   const shown=[]; scene.traverseVisible(q=>{if(q.userData.role==='edge')shown.push(q)});
    return [rims.visible,mod.visible,shown.length,fascia.visible,shown.every(q=>{
      const bounds=new T.Box3().setFromObject(q);
      return q.userData.role==='edge'&&Math.abs(bounds.min.y)<.001&&Math.abs(bounds.max.y-8.25)<.001;
    })]
  });
- if(JSON.stringify(r)!==JSON.stringify([true,i>0,i>1?25:0,i===3,true]))throw Error('Wrap step '+name+' '+r);
+ if(JSON.stringify(r)!==JSON.stringify([true,i>0,i>1?13:0,i===3,true]))throw Error('Wrap step '+name+' '+r);
  await p.screenshot({path:'check-Stage'+i+'.jpg',quality:90});
 }
 await toggle('Joint close-up');await toggle('See through');
-if(!await p.evaluate(()=>wrapClose&&showThrough&&fascia.visible&&fascia.children.length===4&&fascia.children.every(m=>m.material.transparent)))throw Error('Fascia');
+if(!await p.evaluate(()=>wrapClose&&showThrough&&fascia.visible&&fascia.children.length===6&&fascia.children.map(m=>m.userData.grain).join()==='long,short,long,long,short,long'&&fascia.children.every(m=>m.material.transparent)))throw Error('Fascia');
 await p.screenshot({path:'check-Joint.jpg',quality:92});
 await toggle('3 Edge legs');await p.screenshot({path:'check-Upright.jpg',quality:92});
 console.log('Wrap detail, upright heights and joint close-up verified');
@@ -60,6 +66,9 @@ await p.screenshot({path:'check-Frames.jpg',quality:92});
 await p.locator('#switches').getByText('Platform frame',{exact:true}).click();
 if(!await p.evaluate(()=>mode==='deck'&&layer==='frame'&&rims.visible&&feet.visible&&!mod.visible))throw Error('Frame closeup');
 await p.screenshot({path:'check-Close.jpg',quality:92});
+await toggle('Centre joint');
+if(!await p.evaluate(()=>layer==='frame'&&rims.visible&&feet.visible&&!mod.visible&&ghostLines.visible&&!plan&&Math.abs(focus.x)<.001&&Math.abs(focus.z-US-104)<.001))throw Error('Nose support detail');
+await p.screenshot({path:'check-Centre.jpg',quality:92});
 await p.locator('#switches').getByText('4 sheets',{exact:true}).click();
 await verifyStructure();
 await p.locator('[data-mode="deck"]').click();
@@ -68,7 +77,7 @@ await p.locator('[data-mode="deck"]').click();
 for(const k of ['Framing','Plan','Legs','3D','4 sheets','5 sheets']){
  await p.locator('#switches').getByText(k,{exact:true}).click({timeout:3000});
  let [n,l,f,top,alt,plan]=await p.evaluate(()=>[rims.children.length,feet.children.length,layer,mod.visible,altTop,window.document.querySelector('#switches').textContent]);
- if(n!==64||l!==40||(k==='Legs'&&f!=='feet')||(k==='Framing'&&f!=='frame')||(k==='5 sheets'&&!top)||(k==='4 sheets'&&!alt))throw Error('Platform view failed '+k);
+ if(n!==31||l!==36||(k==='Legs'&&f!=='feet')||(k==='Framing'&&f!=='frame')||(k==='5 sheets'&&!top)||(k==='4 sheets'&&!alt))throw Error('Platform view failed '+k);
  if(k==='Legs'||k==='Plan')await p.screenshot({path:'check-'+k+'.jpg',quality:90});
 }
 await p.locator('[data-mode="show"]').click();

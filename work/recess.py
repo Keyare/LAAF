@@ -1,6 +1,9 @@
 """W8. X from left, Y above stage, D positive UPSTAGE. Include both 1/8 skins."""
 from itertools import combinations
 frames=[];skins=[]
+# Stage-referenced elevations. All panels retain rail and stile pairs at
+# their boundaries, including the opening, vertical seams and niche returns.
+support_levels=(24,48,72)
 def skin(id,bay,face,box,blank,sheet,sx,sy):
     skins.append(dict(id=id,bay=bay,face=face,box=box,blank=blank,sheet=sheet,sx=sx,sy=sy))
 def panel(bay,face,x,y,d,width,h):
@@ -10,9 +13,16 @@ def panel(bay,face,x,y,d,width,h):
         frames.append(dict(id='A%02d'%(len(frames)+1),bay=bay,face=face,kind=kind,box=box,length=max(w,v),rip=rip))
     for b in [0,h-.75]:add('rail',0,b,width,.75)
     for a in [0,width-.75]:add('stile',a,.75,.75,h-1.5)
-    for level in (24,48,72):
+    levels=[y]
+    for level in support_levels:
+        # At the 36 in. access head and 38.75 in. niche sills,
+        # omit the first row only if 72 in. is within 36 of the rail.
+        if level==48 and 0<level-y<=12 and 72-y<=36:continue
         if y+.75<=level-.375 and level+.375<=y+h-.75:
             add('toggle',.75,level-y-.375,width-1.5,.75)
+            levels.append(level)
+    levels.append(y+h)
+    assert all(0<b-a<=36 for a,b in zip(levels,levels[1:])),(bay,face,levels)
 for i,(bay,x,w,y,h) in enumerate([('F',78.5,96.25,0,93),('N1',50,13,38.75,47.75),('N2',190.25,13,38.75,47.75)]):
     for j,face in enumerate(['L','R']):
         panel(bay,face,x-1.5 if j==0 else x+w,y,3.625,12.125,h)

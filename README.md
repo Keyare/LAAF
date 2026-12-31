@@ -1,8 +1,10 @@
-# Liars at a Funeral · Study 05
+# Liars at a Funeral · Study 06
 
 Theatre NorthWest · Scenic design by Hans Saefkow · Directed by Joshua Beaudry
 
-Download [the walkthrough](outputs/Liars-Set-Walkthrough.html) and open it in Edge or Chrome. It runs offline. The [carpentry study](outputs/Liars-Carpentry-Study.pdf) contains 35 pages formatted for 17 × 11 in. paper.
+[Open the walkthrough](https://keyare.github.io/LAAF/) · [Open the 35-page PDF](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf)
+
+For offline use, download [the HTML](outputs/Liars-Set-Walkthrough.html) and [the PDF](outputs/Liars-Carpentry-Study.pdf) into the same folder. Open the HTML directly in Edge or Chrome. The PDF uses 17 × 11 in. paper.
 
 | To inspect | In the walkthrough | In the PDF |
 | --- | --- | --- |
@@ -15,11 +17,13 @@ Download [the walkthrough](outputs/Liars-Set-Walkthrough.html) and open it in Ed
 | Wall, mask and pillar skin cuts | **Skins** | S01–04 |
 | W8 central recess, two niches and rear opening | **Frames** or **Skins** → **W8 alcoves** | W05–06, after B03 |
 
-Use **Wrap detail** to step through **Frame**, **Deck**, **Edge legs** and **Wrap skin**. The perimeter 2×4s reach from the floor to the underside of the curved plywood. Their wide faces back the long strips of bent skin. Use sheet 31 for the long-grain fascia and reserve the short-grain section of sheet 35 for the four entrance liners and two niche liners.
+Use **Platform** → **Centre joint** for the seam section and **Wrap detail** for the four assembly views. Option B has two 4 × 8 ft risers and two 36 in. wings. Ten 2×4 ribs stand on edge at 24 in. centres inside straight sections only. The 20 standard ¾ × 5¼ in. plywood parts include one diagonal across each shoulder. No rim or ribs follow the curved nose. CL-01 stands 8¼ in. tall under the nose seam from the straight rail to E07. Its ¾ in. width leaves ⅜ in. nominal bearing under each panel when centred. Check both edges and fixings with the structural reviewer.
 
-For the five-sheet top option, allow **seven sheets of ¾ in. plywood** including the arch formers, and **twelve 8 ft 2×4s** for ribs and perimeter legs. This assumes the P02 and P08 offcuts are usable. Interior support stock remains open.
+The ⅛ in. skin follows the curved plywood edge and the narrow 1½ in. post faces. The wrap is air-stapled. No structural capacity is assigned to the skin. F1 through F6 use rough lengths of 65, 38, 73, 73, 38 and 65 in. on sheet 31. Place F2 and F5 across the grain on the shoulders. Keep the straight returns and nose runs along the grain. Joints land at E01, E03, E07, E11 and E13. Dry-test both bends.
 
-The estimate includes **35 sheets of ⅛ in. skin and 134 twelve-foot 1×4s**, including the W8 recesses. Hold the proposed 36 × 36 in. rear opening for an access mock-up.
+Allow **seven ¾ in. plywood sheets** for the five-sheet deck, frame and arch formers, **seven 8 ft 2×4s** for the ribs and trial supports, **35 sheets of ⅛ in. skin** and **129 twelve-foot 1×4s**. Check the P02 and P08 offcuts, kerf and grain before ordering. Allow extra for bracing, blocking, hardware, finish and waste.
+
+Keep 24 in. centres across the field. Only omit a support close to a panel edge if the gap to that edge remains at most 36 in. Keep all seam, sill and opening backing. On 132 in. flats omit the 120 row. On 153 in. flats keep 120 and omit 144. On 96 in. masks retain 24, 48 and 72. The W8 rear panel above the 36 in. access opening and the niche backs and returns above 38¾ in. sills go directly to 72.
 
 **For review.** The original deck trace controls stock and 3D geometry until a full-size template is approved. The framing concept has no load rating. Confirm bearing, connections, wall stability, actor access and sightlines before fabrication.
 

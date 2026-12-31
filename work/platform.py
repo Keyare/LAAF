@@ -158,19 +158,25 @@ def number(value, denominator=8):
 parts, legs = data['members'], data['legs']
 edges = [j for j in legs if j['role']=='edge']
 inside = [j for j in legs if j['role']=='interior']
+posts = [j for j in legs if j['role']=='post']
+web, = [m for m in parts if m['kind']=='joint']
+full_height = edges + posts
+red, violet = '#b62e53', '#764b97'
+post_fill, post_ink = '#ffcc83', '#995413'
 edge_fill, support_fill = '#f29855', '#ccb9ed'
 support_ink = '#5d418a'
-plywood = [p for p in parts if p['material'] == 'plywood']
+plywood = [p for p in parts if p['material'] == 'plywood' and p != web]
 ribs = [p for p in parts if p['material'] == '2x4']
-assert len(parts) == len(ribs)+len(plywood)
+assert len(parts) == len(ribs)+len(plywood)+1
 assert all((p['material'] == '2x4') == (p['kind'] == 'rib') for p in parts)
 rise, frame, top, thickness = (data[k] for k in ('rise', 'frame', 'top', 'thickness'))
 gap = rise - frame - top
 assert all((m['width'],m['height']) == (thickness,frame) for m in plywood)
 assert all((m['width'],m['height']) == (1.5,3.5) for m in ribs)
 assert all(abs(m['bottom'] + m['height'] - (rise-top)) < .001 for m in parts)
-assert len(edges)+len(inside)==len(legs)
-assert all(j['height']==rise-top for j in edges)
+assert len(full_height)+len(inside)==len(legs)
+assert (web['width'],web['height'],web['bottom'])==(thickness,rise-top,0)
+assert all(j['height']==rise-top for j in full_height)
 assert all(j['height']==gap for j in inside)
 outline = data['outline']
 units = {
@@ -178,8 +184,8 @@ units = {
     'L1': (-84, -48, 0, 96), 'R1': (48, 84, 0, 96),
     'N1': (-84, 0, 96, 120), 'N2': (0, 84, 96, 120),
 }
-colors = {'rim': teal, 'rib': blue, 'chord': orange, 'rail': teal}
-assert set(units) == {p['unit'] for p in parts}
+colors = {'rim': teal, 'rib': blue, 'diagonal': violet, 'joint': red, 'rail': teal}
+assert set(units)|{'CL'} == {p['unit'] for p in parts}
 assert len(legs) == len({p['id'] for p in legs})
 assert len(parts) == len({p['id'] for p in parts})
 
@@ -220,14 +226,15 @@ def draw_frame(project, show_panels=True, show_members=True, leg_markers=False):
     if show_members:
         for p in parts:
             fill = colors[p['kind']]
-            if leg_markers:
+            if leg_markers and p != web:
                 fill = '#b1cdea' if p['material'] == '2x4' else '#617d80'
             poly([project(*v) for v in p['poly']], fill, white, .25)
     poly([project(*v) for v in outline], None, ink, 1)
-    for j in legs if leg_markers else edges:
+    for j in legs if leg_markers else full_height:
         pts = [project(*v) for v in foot(j)]
-        edge = j['role']=='edge'
-        poly(pts, edge_fill if edge else support_fill, brick if edge else support_ink, .8)
+        fill, stroke = {'edge':(edge_fill,brick), 'post':(post_fill,post_ink),
+                        'interior':(support_fill,support_ink)}[j['role']]
+        poly(pts, fill, stroke, .8)
 
 
 def bullet(x, y, text, col):
@@ -236,24 +243,24 @@ def bullet(x, y, text, col):
 
 
 # P04. Individual drawing tags are the last two digits of each member ID.
-header(4, 'Platform framing plan',
-       'Five-sheet top option from P01–02. The inset frame leaves room for full-height perimeter legs. See P06 for leg IDs and B01 for the continuous wrap.')
+header(4, 'Platform framing plan   /   Option B',
+       'Five-sheet top from P01–02. The curved deck sets the sweep. See P06 for post locations, P07–08 for stock and B01 for the bent skin.')
 cx, rear, k = 426, 591, 4.12
 plan = projection(cx, rear, k)
 draw_frame(plan)
 X = lambda x: plan(x, 0)[0]
 D = lambda d: plan(0, d)[1]
-for x in (-84, -48, -32, -16, 0, 16, 32, 48, 84):
+for x in (-84, -48, -24, 0, 24, 48, 84):
     line(X(x), rear+1, X(x), rear+(45 if abs(x) in (48,84) else 26), rule, .7)
     label(X(x), rear+6, number(x), 9.5, teal, 'b', 'c')
 for a, b in [(-84, -48), (-48, 48), (48, 84)]:
     dimension(X(a), X(b), rear+43, str(b-a))
-for x in range(-48, 48, 16):
-    dimension(X(x), X(x+16), rear+23, '16', size=9.6)
+for x in range(-48, 48, 24):
+    dimension(X(x), X(x+24), rear+23, '24', size=9.6)
 label(X(-66), rear+24, 'STAGE RIGHT', 10, teal, 'b', 'c')
 label(X(66), rear+24, 'STAGE LEFT', 10, teal, 'b', 'c')
 label(cx, 655, '168 OVERALL    /    W8 FACE    /    D = 0', 11.5, ink, 'b', 'c')
-for d in range(0, 97, 16):
+for d in range(0, 97, 24):
     start = X(-84) if d <= 63 else X(min(v[0] for v in outline if v[1] <= d+2 and v[1] >= d-2))
     line(X(-84)-14, D(d), start-1, D(d), rule, .8, [2, 2])
     label(X(-84)-18, D(d)-3.5, str(d), 10.8, steel, 'b', 'r')
@@ -263,12 +270,12 @@ for d in (0, 48, 96):
 for d in (0, 48):
     dimension(D(d), D(d+48), X(84)+20, '48', True)
 
-for key, x, d in [('M1', -8, 24), ('M2', -8, 72), ('L1', -68, 39), ('R1', 68, 39),
-                  ('N1', -40, 102), ('N2', 40, 102)]:
+for key, x, d in [('M1', -12, 24), ('M2', -12, 72), ('L1', -68, 39), ('R1', 68, 39),
+                  ('N1', -39, 101.2), ('N2', 39, 101.2)]:
     w = 23 if key[0] == 'N' else 41
     h = 14 if key[0] == 'N' else 22
     rect(X(x)-w/2, D(d)-h/2, w, h, tints[key[0]])
-    label(X(x), D(d)-h*.24, key, 11 if h == 15 else 14, ink, 'b', 'c')
+    label(X(x), D(d)-h*.24, key, 11 if h == 14 else 14, ink, 'b', 'c')
 for part in parts:
     key = part['unit']
     suffix = part['id'].split('-')[-1]
@@ -283,21 +290,19 @@ for part in parts:
         else:
             tx = x+(-3 if x == 47.625 else 3)
             td -= 8
-    elif part['kind'] == 'chord':
-        vx, vd = abs(u-a), abs(v-b)
-        scale = 6/math.hypot(vx, vd)
-        tx, td = x+sign*vd*scale, d+vx*scale
-        line(X(x), D(d), X(tx), D(td), gold, .6)
+    elif part['kind'] == 'diagonal':
+        tx, td = x-6*sign, d-4
+        line(X(x), D(d), X(tx), D(td), violet, .8)
+    elif part == web:
+        tx, td = 10, 104
+        line(X(x), D(d), X(tx), D(td), red, .8)
+        label(X(tx), D(td)-3.5, part['id'], 10, red, 'b')
+        continue
     elif key.startswith('N'):
-        if part['kind'] == 'rail':
-            tx, td = 24*sign, d+2.6
-        else:
-            tx = x + sign*2.65
-            if abs(x) >= 47:
-                tx = x-sign*2.65
+        tx, td = 21*sign, d+2.6
     elif abs(b-v) > abs(a-u):
         tx = x + sign*(3 if abs(x) < 65 else -3)
-        td = 22
+        td = 15
     else:
         td += 2.6 if d < 1 else -2.6
     rect(X(tx)-8, D(td)-6.2, 16, 12.4, white)
@@ -308,16 +313,16 @@ label(796, 72, 'Curve stations on P01', 11, steel, 'b', 'r')
 
 line(817, 66, 817, 653, rule, .85)
 label(839, 630, 'Find a member', 17, ink, 'b')
-paragraph(839, 608, 342, 'Combine the unit and two-digit tag. For example, 05 on M1 identifies M1-05. The same numbers repeat on its companion unit.', 11.5, steel)
-for index, (caption, color) in enumerate([('¾ × 5¼ plywood rims and rails', teal), ('2×4 ribs on edge   /   actual 1½ × 3½', blue), ('¾ × 5¼ inset chords behind the legs', orange), ('2×4 edge legs up to the deck', edge_fill)]):
-    bullet(839, 554-index*19, caption, color)
-line(839, 486, 1184, 486, rule, .75)
-label(839, 461, 'Centre units   /   M1 and M2', 14, ink, 'b')
-paragraph(839, 440, 340, 'Each full 96 × 48 top has two continuous rails, two ends and five ribs between the rails. Rib centres are at X = −32, −16, 0, 16 and 32 from centreline.')
-label(839, 367, 'Wings   /   L1 and R1', 14, ink, 'b')
-paragraph(839, 346, 340, 'Ribs run across each wing at D = 16, 32, 48, 64 and 80 from W8. Fit the inset rim to the inner faces of the perimeter legs. Check contact against the template.')
+paragraph(839, 608, 342, 'Match each unit to its two-digit tag. For example, 05 on M1 is M1-05. Both centre units use the same pattern.', 11.5, steel)
+for index, (caption, color) in enumerate([('¾ × 5¼ straight plywood frame', teal), ('2×4 ribs on edge   /   actual 1½ × 3½', blue), ('¾ × 5¼ plywood diagonals', violet), ('¾ × 8¼ upright support at the centre joint', red), ('2×4 posts from floor to deck underside', edge_fill)]):
+    bullet(839, 555-index*18, caption, color)
+line(839, 471, 1184, 471, rule, .75)
+label(839, 447, 'Centre units   /   M1 and M2', 14, ink, 'b')
+paragraph(839, 427, 340, 'Each 96 × 48 top has two long rails, two ends and three ribs on 24 in. centres. Locate the ribs at X = −24, 0 and +24 from centreline.')
+label(839, 360, 'Wings   /   L1 and R1', 14, ink, 'b')
+paragraph(839, 340, 340, 'Each wing has two ribs at D = 24 and 48 from W8. Fit a straight diagonal from the side rail to the front rail. Check the angles on P07 against the template.')
 label(839, 273, 'Nose   /   N1 and N2', 14, ink, 'b')
-paragraph(839, 252, 340, 'The two halves meet at centreline. The deck projects past the inset chords to cover the legs. The bent skin follows the plywood edge and outer leg faces.')
+paragraph(839, 253, 340, 'The nose has no curved rim or ribs. CL-01 stands under the deck joint from the straight rail to the centre post. The ⅛ in. skin wraps the edge and narrow post faces.')
 callout(839, 66, 345, 122, 'PIVOTS   /   LAYOUT ESTIMATE ONLY',
         'C01 and C03 are at X ±47, D 62.924, radius 37. C02 is at X 0, D −6.467, radius 120.810. See G01–02 for the three arcs. The original trace controls the top edge. Confirm the template and joint support.', True)
 c.showPage()
@@ -397,12 +402,14 @@ for x, d in ((-84,0), (84,0), (84,62.9), (0,114.34)):
     u, v = axon(x, d, 0)
     line(u, lower+v, u, upper+v, '#b0c3c7', .65, [4, 4])
 for j in legs:
-    if j['role']=='edge':
+    if j['role']=='post':
+        prism(foot(j), lower, j['height'], post_fill, '#df993f', post_ink, .6)
+    elif j['role']=='edge':
         prism(foot(j), lower, j['height'], edge_fill, '#d58143', brick, .6)
     else:
         prism(foot(j), lower, j['height'], support_fill, '#9b86c5', support_ink, .6)
 flush_layer()
-shades = {teal:'#408e88', blue:'#6395c0', orange:'#bc8a64'}
+shades = {teal:'#408e88', blue:'#6395c0', violet:'#9778b5', red:'#e57c97'}
 for p in parts:
     color = colors[p['kind']]
     up = axon(0, 0, p['bottom'] - gap)[1]
@@ -417,8 +424,8 @@ for key, x, d in [('M1',0,24), ('M2',0,72), ('L1',-66,40), ('R1',66,40),
     label(u, upper+v-4, key, 13 if key[0] != 'N' else 11, ink, 'b', 'c', -10)
 for y, n, title, caption in [
     (641, '01', 'Top panels', 'Six pieces   /   P01–02'),
-    (442, '02', 'Frame', f'{len(plywood)} edges   /   {len(ribs)} ribs   /   P04'),
-    (247, '03', 'Legs   /   P06', f'{len(edges)} edge   +   {len(inside)} interior'),
+    (442, '02', 'Frame', f'{len(plywood)+1} ply   /   {len(ribs)} ribs   /   P04'),
+    (247, '03', 'Legs   /   P06', f'{len(full_height)} posts   +   {len(inside)} short supports'),
 ]:
     rect(40, y-5, 26, 22, pale)
     label(53, y+1, n, 11.5, teal, 'b', 'c')
@@ -428,65 +435,63 @@ label(40, 72, 'Exploded view   /   Stage floor shown in grey', 11, steel, 'b')
 label(734, 72, 'Fascia omitted for clarity', 11, steel, 'b', 'r')
 line(752, 65, 752, 655, rule, .8)
 
-def section_guide(base, scale, edge):
-    # View across the rim. The plywood rail is on the inside of the E leg.
-    x = 852
+# Sections share a datum at the stage and a common top at the 9 in. trial rise.
+def section_guide(base, scale, along):
+    x = 838
     def h(q): return base+scale*q
-    width = 10*scale
+    width = (thickness + web['length'] + 3.5 if along else 13)*scale
     rect(x, h(rise-top), width, top*scale, tints['M'], ink)
-    rect(x-15, base-6, width+28, 6, ink)
+    rect(x-15, base-5, width+30, 5, ink)
     for y in (base,h(rise)):
-        line(x-38, y, x-1, y, steel, .75)
-    dimension(base,h(rise),x-33, number(rise)+' in. trial', True)
-    if edge:
-        a = x+width-1.5*scale
-        rect(a, base, 1.5*scale, (rise-top)*scale, edge_fill, brick, 1)
-        rect(a-thickness*scale,h(gap),thickness*scale,frame*scale,'#68a9a2',teal)
-        rect(x+width,base,.125*scale,rise*scale,brick)
-        for q, title, start in [(rise-top/2,'¾ in. deck',x+width+.125*scale),
-                                (6.5,'⅛ in. bent skin',x+width+.125*scale),
-                                (3.7,'2×4 edge leg',a+.75*scale)]:
-            line(start,h(q),1041,h(q),ink,.75)
-            label(1049,h(q)-4,title,11.3,ink,'b')
-        label(1049,base+13,'Stage floor',11.2,steel)
-        line(x+49,h(gap+frame/2),a-thickness*scale,h(gap+frame/2),steel,.75)
-        label(x+6,h(gap+frame/2)+8,'5¼ in. inset rim',11,teal,'b')
-        label(x+6,h(gap+frame/2)-14,'¾ in. plywood',11,steel)
+        line(x-33, y, x-1, y, steel, .75)
+    dimension(base,h(rise),x-28, number(rise)+' in. trial', True)
+    if along:
+        a = x+width-3.5*scale
+        rect(a, base, 3.5*scale, (rise-top)*scale, edge_fill, brick, 1)
+        rect(x,h(gap),thickness*scale,frame*scale,'#68a9a2',teal)
+        rect(x+thickness*scale,base,web['length']*scale,(rise-top)*scale,'#f6d8df',red)
+        label(x+26,h(4.8),'CL-01    /    ¾ in. plywood',12,red,'b')
+        label(x+26,h(3.2),f'{web["length"]:.2f} in. between faces',11,ink)
+        label(a+1.75*scale,h(3.8),'E07',12,ink,'b','c')
+        line(x+.375*scale,h(5.5),x+.375*scale,h(rise)+15,teal,.9)
+        label(x-3,h(rise)+20,'Straight rail',11,teal,'b')
+        rect(x+width,base,.125*scale,rise*scale,teal)
+        line(x+width,h(6),x+width+10,h(6),teal,1)
+        label(x+width+15,h(6)-4,'⅛ in. skin',11,teal,'b')
+        label(x+width,h(rise)+20,'¾ in. top',11,ink,'b','r')
     else:
         a = x+width/2
-        for i in (-1,0):
-            rect(a+i*thickness*scale,h(gap),thickness*scale,frame*scale,'#68a9a2',teal)
-        rect(a-.75*scale, base, 1.5*scale, gap*scale, support_fill, support_ink,1)
-        line(a,base,a,h(rise)+6,steel,.6,[4,2])
-        for q, title, start in [(rise-top/2,'D = 48 seam',x+width),
-                                (gap+frame/2,'Paired rails',a+thickness*scale),
-                                (gap/2,'Trial support',a+.75*scale)]:
-            line(start,h(q),1041,h(q),ink,.75)
-            label(1049,h(q)-4,title,11.3,ink,'b')
-        label(x+25,h(rise-top)-21,'M1',12,teal,'b')
-        label(x+width-40,h(rise-top)-21,'M2',12,teal,'b')
+        rect(a-thickness*scale/2,base,thickness*scale,(rise-top)*scale,'#f6d8df',red)
+        line(a,h(rise-top),a,h(rise)+4,ink,1.6)
+        for q, title, start in [(rise-top/2,'Deck seam',a),
+                                (4.5,'CL-01   /   ¾ in.',a+thickness*scale/2),
+                                (0,'Stage floor',x+width+15)]:
+            line(start,h(q),1092,h(q),ink,.75)
+            label(1099,h(q)-4,title,11.3,ink,'b')
+        label(x+35,h(rise-top)-21,'N1',12,teal,'b')
+        label(x+width-50,h(rise-top)-21,'N2',12,teal,'b')
 
-label(776,637,'E   /   Floor to underside of deck',16.5,ink,'b')
-paragraph(776,615,404,'The 3½ in. face follows the skin. Attach the back of each leg to the inset frame wherever possible.',11.5,steel)
-section_guide(418,17.5,True)
-label(776,386,'9 − ¾ = 8¼ in.    /    Full-height perimeter leg',12.5,brick,'b')
+label(776,637,'Across the centre joint   /   N1 and N2',16.5,ink,'b')
+paragraph(776,615,404,'The two deck edges share an 8¼ in. high upright plywood strip. Centring gives just ⅜ in. bearing on each side. Review before cutting.',11.5,steel)
+section_guide(418,17.5,False)
+label(776,386,'9 − ¾ = 8¼ in.    /    Floor to deck underside',12.5,red,'b')
 line(776,369,1184,369,rule,.75)
-label(776,344,'J   /   Interior support under the rails',16.5,ink,'b')
-section_guide(166,17.5,False)
-label(776,135,'9 − ¾ − 5¼ = 3 in.    /    Space below the frame',12.5,support_ink,'b')
+label(776,344,'Along the centre joint   /   Rail to E07',16.5,ink,'b')
+section_guide(164,15,True)
+label(776,134,'9 − ¾ − 5¼ = 3 in.    /    Space below the straight rail',12.5,teal,'b')
 callout(776,65,408,56,'HOLD CUTS   /   TRIAL HEIGHTS ONLY',
         'Confirm rise, bearing, attachments and bracing before use.',True)
 c.showPage()
 
 
-# P06. Edge columns run beside the frame. The interior markers sit below it.
-header(6, '2×4 perimeter legs and interior supports',
-       'Plan view. E legs extend to the underside of the deck. J markers sit under the interior rails. The positions and connections are subject to review.')
+# P06. Show full-height posts and interior support positions separately.
+header(6, 'Post and support locations   /   Option B',
+       'E and D posts reach the deck underside. J markers sit below the straight frame. All locations and connections need structural review.')
 cx, rear, k = 382, 594, 3.49
 plan = projection(cx, rear, k)
 draw_frame(plan, leg_markers=True)
 label(cx, 649, 'W8    /    MEASURE D DOWNSTAGE FROM THIS FACE', 11.5, teal, 'b', 'c')
-for x in (-48, -16, 0, 16, 48):
+for x in (-48, -24, 0, 24, 48):
     line(X(x), rear+3, X(x), rear+16, rule, .75)
     label(X(x), rear+21, 'X '+number(x), 10.8, steel, 'b', 'c')
 for d in (0, 48, 96):
@@ -503,9 +508,11 @@ for j in legs:
             tx, ty = u-math.copysign(34,x), v-17
         else:
             tx, ty = u+31*math.cos(a), v-28*math.sin(a)
+    elif j['role']=='post':
+        tx, ty = (u-math.copysign(28,x), v+18) if d < 90 else (u+math.copysign(30,x),v)
     else:
         tx, ty = u, v+(-21 if d<=48 else 21)
-    color = brick if edge else support_ink
+    color = {'edge':brick,'post':post_ink,'interior':support_ink}[j['role']]
     line(u, v, tx, ty, color, .7)
     seam = j['id'] in data['bends']['jointLegs']
     rect(tx-13.5, ty-7.4, 27, 14.8, hot if seam else white, gold if seam else None, .8)
@@ -513,31 +520,27 @@ for j in legs:
 label(40, 164, 'STAGE RIGHT   /   −X', 10.4, teal, 'b')
 label(721, 164, '+X   /   STAGE LEFT', 10.4, teal, 'b', 'r')
 callout(40, 65, 697, 78, 'CHECK THE FRAME AND THE OCCUPIED LOAD',
-        'The bent ⅛ in. skin wraps the E legs and plywood deck edge. Centre its three joints over the boxed IDs E07, E13 and E19. Check all bearings and attachments for the occupied casket, clustered actors and movement.', True)
+        'The bent ⅛ in. skin wraps the narrow post faces and deck edge. Centre the five skin joints on boxed post IDs. Verify bearing, stiffness and attachments under the casket, clustered actors and movement. Give the skin no structural credit.', True)
 line(758, 66, 758, 653, rule, .8)
-label(780, 635, f'{len(edges)} perimeter legs   /   E', 17, brick, 'b')
-paragraph(780, 614,404,'Footprint centres in inches. First ID is left in plan (−X), second is right (+X). The 3½ in. face turns with the edge.',11.4,steel)
+label(780, 635, f'{len(edges)} edge posts and {len(posts)} inner posts   /   8¼ in. high', 16.5, brick, 'b')
+paragraph(780, 614,404,'Centres in inches. Angles run clockwise from +X in plan. E uses the 1½ in. face against the skin. D uses its 3½ in. side as the angle datum.',11.4,steel)
 rows = []
-for a,b in zip(edges,edges[::-1]):
-    if a['x']>.001:
-        break
-    assert abs(a['x']+b['x'])<.001 and abs(a['d']-b['d'])<.001
-    v = abs(a['angle'])%180
-    if v>90:v=180-v
-    joint = a['contact'] if a==b else a['contact']+' / '+b['contact']
-    rows.append([a['id'],b['id'] if b!=a else 'CL',f"{abs(a['x']):.3f}",f"{a['d']:.3f}",f"{v:.1f}°",joint])
-bottom = table(780, 577, 404, [8, 54, 101, 170, 233, 292],
-               ['−X','+X','FROM CL','D','ANGLE','RIM   /   P04'],rows,min(20,282/(len(rows)+1)),11)
-paragraph(780,bottom-18,404,'Angle from the W8 line toward the nose. Mirror across CL. At E13, check the attachment across the N1 and N2 joint.',11.3,steel)
-label(780,231,f'{len(inside)} interior positions   /   J',16.5,support_ink,'b')
+for j in full_height:
+    zone = 'Skin joint' if j['id'] in data['bends']['jointLegs'] else 'Edge'
+    if j in posts:
+        zone = 'Diagonal' if j['d']<96 else 'Nose'
+    rows.append([j['id'],f"{j['x']:.3f}",f"{j['d']:.3f}",f"{j['angle']:.1f}°",zone])
+bottom = table(780, 575, 404, [8, 60, 144, 228, 308],
+               ['POST','X','D','ANGLE','LOCATION'],rows,17.8,10.8)
+label(780,230,f'{len(inside)} short supports   /   3 in. high',16.5,support_ink,'b')
+xs = sorted({j['x'] for j in inside})
 rows = []
-for d in sorted(set(j['d'] for j in inside)):
-    row = sorted((j for j in inside if j['d']==d),key=lambda j:j['x'])
-    assert [j['x'] for j in row]==[-48,-16,0,16,48]
-    rows.append([number(d)]+[j['id'] for j in row])
-bottom = table(780,217,404,[10,78,145,212,279,346],
-              ['D','X −48','X −16','X 0','X +16','X +48'],rows,21,11.3)
-paragraph(780,bottom-20,404,'J footprints are 3½ in. along X and 1½ in. along D. The 3 in. space under the rails is provisional. Keep this stock separate from the edge legs on B03.',11.3,steel)
+for d in sorted({j['d'] for j in inside}):
+    row = {j['x']:j['id'] for j in inside if j['d']==d}
+    rows.append([number(d)]+[row.get(x,'–') for x in xs])
+bottom = table(780,214,404,[6,42,97,154,206,246,293,349],
+              ['D'] + [f'{x:g}' for x in xs],rows,21,11)
+paragraph(780,bottom-20,404,'Read X across the top and D down the left. Each J footprint measures 3½ in. along X and 1½ in. along D. See P08 for trial stock. Verify the actual bearing at each support.',11.3,steel)
 c.showPage()
 
 
@@ -548,8 +551,10 @@ kerf = .125
 full = 96
 strip = 30.875
 sources = [('Wing', 2, full, 11.875), ('Nose', 1, full, 10.75),
-           ('Ends', 2, strip, 18.5)]
+           ('Ends', 1, strip, 18.5)]
 yield_count = lambda width: math.floor(width / (frame+kerf))
+# Reserve the first 30⅞ × 18½ nose end for CL-01 alone.
+assert web['height']+kerf<=18.5 and web['blank']+kerf<=strip
 supply = Counter()
 for source, qty, length, width in sources:
     supply[length] += qty * yield_count(width)
@@ -577,8 +582,9 @@ per_sheet = yield_count(48)
 additional = math.ceil(new/per_sheet)
 total_blanks = sum(m['blank'] for m in plywood)
 
+assert (longs,shorts,new,additional)==(14,2,8,1)
 header(7, 'Frame blanks and plywood yield',
-       f'{len(plywood)} plywood rims, rails and chords use ¾ × 5¼ in. strips. The blue entries cover {len(ribs)} nominal 2×4 ribs. See P08 for their separate stock layout.')
+       f'{len(plywood)} plywood frame pieces use ¾ × 5¼ in. strips. CL-01 has its own 8¼ in. rip. See P08 for the {len(ribs)} nominal 2×4 ribs.')
 label(40, 631, 'Member lengths by unit', 17, ink, 'b')
 label(40, 608, 'Read each column once for each unit in its heading. All lengths are inches.', 11.5, steel)
 groups = [('M1','M2'), ('L1','R1'), ('N1','N2')]
@@ -604,11 +610,18 @@ for idx in range(max(len(val) for val in by_unit.values())):
             assert seq[idx]['id'] == f'{a}-{idx+1:02}'
         row.append(blank_name(seq[idx]) if idx < len(seq) else '—')
     rows.append(row)
-rows.append(['EACH'] + [f'{len(by_unit[a])} pieces' for a,b in groups])
+rows.append(['EACH'] + [('1 piece' if len(by_unit[a]) == 1 else f'{len(by_unit[a])} pieces') for a,b in groups])
 yp = table(40, 588, 528, [10, 82, 242, 395], headers, rows, 22.5)
-paragraph(40, yp-22, 526, '* Fitting blank. The length includes the angled ends plus 1 in. total, rounded up to the next ¼ in. Match each chord and bevel to the full-size template. Resolve the blocks and edge support at the tapered ends.', 11.6, steel)
+paragraph(40, yp-22, 526, '* Fitting blank. Allow 1 in. beyond the full projected length and round up to the next ¼ in. Fit angled cuts on the template before assembly.', 11.6, steel)
+diag = next(p for p in parts if p['kind']=='diagonal')
+a,b = diag['a'],diag['b']
+ang = math.degrees(math.atan2(abs(b[1]-a[1]),abs(b[0]-a[0])))
+label(40, 292, '07   /   Mirrored wing diagonals', 13.8, violet, 'b')
+paragraph(40, 272, 526, f'Mark each centreline from X ±{abs(a[0]):g}, D {a[1]:g} to X ±{abs(b[0]):g}, D {b[1]:g}. The strip meets the side at {90-ang:.2f}° and the front rail at {ang:.2f}°. Both are plan angles between members.', 11.4)
+label(40, 216, f'CL-01   /   One ¾ × 8¼ × {number(web["blank"])} in. blank *', 13.8, red, 'b')
+paragraph(40, 196, 526, 'Reserve one 30⅞ × 18½ nose end for this piece. Fit it between the straight rail and the back of E07 at the nose joint. See the two sections on P05.', 11.4)
 callout(40, 66, 528, 100, 'REVIEW THE RECOVERED STOCK',
-        'Allow a ⅛ in. kerf for each rip. The wing offcuts on P02 can supply four 96 in. strips, the nose rip two more and the two nose ends six short strips. The nose rip has no trim margin. Check grade, grain, edge condition and actual sizes.', True)
+        'Allow ⅛ in. per rip. The wing drops on P02 yield four full strips and the nose rip two more with no margin for trimming. The second nose end supplies the two short rails. Check grade, grain, edges and actual sizes.', True)
 
 line(588, 66, 588, 654, rule, .8)
 label(610, 631, 'Plywood only   /   5¼ in. rips', 17, ink, 'b')
@@ -617,7 +630,7 @@ rows = [[number(stock), qty, '   +   '.join(map(number, row)), number(tail)]
         for (stock, row, tail), qty in patterns.items()]
 yp = table(610, 588, 574, [10, 95, 154, 500],
            ['STOCK', 'QTY', 'BLANKS FROM EACH STRIP', 'LEFT'], rows, min(26, 278/(len(rows)+1)))
-label(610, yp-21, f'{longs} full strips   +   {shorts} short strips    /    {number(total_blanks)} in. of plywood blanks', 12.5, teal, 'b')
+label(610, yp-21, f'{longs} full strips   +   {shorts} short strips    /    {number(total_blanks)} linear in. of blanks', 12.5, teal, 'b')
 label(610, 270, f'{new} new 96 in. strips after P02 recovery', 15, ink, 'b')
 scale = 237/48
 take = min(new,per_sheet)
@@ -628,7 +641,7 @@ rect(610+left*scale, 214, (48-left)*scale, 39, mist, steel, .5)
 label(610, 191, f'48 in. wide   /   {take} rips + {number(48-left)} in. left', 11.4, steel)
 paragraph(865, 246, 319, f'Allow one more 48 × 96 sheet for the frame. A sheet can yield {per_sheet} rips. Keep the long grain along the 96 in. edge. Save the uncut remainder for later use.', 11.6)
 callout(610, 66, 574, 100, 'PLATFORM MATERIALS   /   CHECK THE SHEET COUNT',
-        f'The five top sheets plus the frame need {5+additional} sheets of ¾ in. plywood if the P02 drops are usable. See P08 for the ribs and B03 for the edge legs. Allow for interior supports, blocking and bracing.')
+        f'The five top sheets plus the frame need {5+additional} sheets of ¾ in. plywood if the P02 drops are usable. P08 and B03 cover the rib and support estimates. Allow separately for blocking and bracing.')
 c.showPage()
 c.save()
 print(f'P04-07: {len(parts)} frame profiles, {len(legs)} sample positions, {new} new 96 in. rips.')

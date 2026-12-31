@@ -187,7 +187,7 @@ note(756,583,428,'3    CHECK THE NOSE JOINT AT D 96',[
  f'Trace X runs from {atD(96,-1):.3f} to +{atD(96,1):.3f} in.',
  f'The trial arcs cross this line at X ±{math.sqrt(cv.R**2-(96-cv.c)**2):.3f} in.',
  'Keep the original trace until the template is approved.',
- 'Transfer the approved profile to the fascia backing and',
+ 'Transfer the approved profile to the plywood deck and',
  'recheck the seam, bearing and edge clearances. See B01.'])
 done()
 page('Arch heads    /    centres and radii','Front elevations. Measure local X from the left edge of each finished face and Y up from stage level. Check the opening with a full-size template.')

@@ -219,7 +219,7 @@ for x,col,t in [(436,teal,'Stile'),(508,colors['rail'],'Rail'),(571,colors['togg
 line(36,522,761,522,rule,.75)
 
 # Rear frame projection. The arch defines the rough cut in the separate face.
-for y in (0,24,48,72,93):
+for y in (0,*r.support_levels,93):
     line(X(41),Y(y),X(213),Y(y),rule,.66,[2,3])
     label(X(40)-2,Y(y)-3,str(y),10,steel,'b','r')
 for bay in bays:
@@ -267,7 +267,7 @@ line(X(40),floor,X(213),floor,ink,1)
 label(36,128,'Stage floor',10.4,steel,'b')
 dimension(Y(0),Y(93),X(181),'93 above stage',True)
 label(36,88,'W8 spans 252 × 153 overall. The two 13 in. rough openings are 46¼ high. Leave both niche tops open for lighting.',11.55,ink)
-label(36,67,'The front recess is centred at X 126⅝, or ⅝ in. toward stage left from the wall centreline. Verify the N2 offset and shelf details.',11.25,steel)
+label(36,67,'Keep the rail over the rear opening at 36 in. The next row on that panel is 72 in. Check the N2 offset and shelf details.',11.25,steel)
 
 
 # Side projections with the return skins omitted. Depth is positive upstage.
@@ -289,10 +289,10 @@ for bay, x0, title in [('F',837,'F   /   Both returns'),('N1',1037,'N1 and N2')]
     for p in pieces(bay,'L'):
         xx,yy,dd,w,h,s = p['box']
         rect(proj(dd),hgt(yy),s*z,h*z,colors[p['kind']],white,.2)
-    for elevation in (24,48,72):
-        if y<elevation<v:
-            line(proj(t)+1,hgt(elevation),proj(t)+16,hgt(elevation),rule,.75)
-            label(proj(t)+20,hgt(elevation)-3,str(elevation),10.6,steel,'b')
+    levels = [p['box'][1]+.375 for p in pieces(bay,'L') if p['kind']=='toggle']
+    for elevation in levels:
+        line(proj(t)+1,hgt(elevation),proj(t)+16,hgt(elevation),rule,.75)
+        label(proj(t)+20,hgt(elevation)-3,number(elevation),10.6,steel,'b')
     dimension(hgt(y),hgt(v),x0-11,number(v-y),True)
     line(x0-11,hgt(y),proj(0),hgt(y),steel,.7)
     line(x0-11,hgt(v),proj(0),hgt(v),steel,.7)
@@ -301,7 +301,8 @@ for bay, x0, title in [('F',837,'F   /   Both returns'),('N1',1037,'N1 and N2')]
         rect(proj(12.125),hgt(38),3.5*z,.75*z,teal)
         label(x0+32,hgt(y)-17,'Sill 38¾',10.6,steel,'b','c')
         label(x0+31,520,'Open above',10.7,teal,'b','c')
-        paragraph(977,279,210,'Each sill has three 8½ in. bearers and a 13 in. sub-sill rail. Use 1½ in. rips for the returns and 1×4 for backs. Blue supports follow the 24 in. grid from stage.',11.45,steel,15.4)
+        bottom = paragraph(977,279,210,'Each sill has three 8½ in. bearers and a 13 in. sub-sill rail. Use 1½ in. rips for returns and 1×4 for backs. In N1 and N2 omit the 48 in. row near the sill. The 72 in. row is 33¼ in. above the sill.',11.45,steel,15.4)
+        assert bottom>170
     else:
         label(x0+30,170,'Stage floor',10.5,steel,'b','c')
 callout(792,63,396,97,'HOLD THE REAR OPENING   /   SEE A02',

@@ -111,7 +111,7 @@ def header(number, title, subtitle):
 
 kerf = .125
 length, width = 96, 48
-fascia = (93, 82, 82, 93)
+fascia = (65, 38, 73, 73, 38, 65)
 import platformlayout as p
 import recess
 assert [f['blank'] for f in p.strips]==list(fascia)
@@ -149,11 +149,11 @@ def grain(x, y, w):
     label(x+w/2,y-3.5,'FACE GRAIN   /   96 IN.',10.5,teal,'b','c')
 
 header(3, 'Bent skin stock and edge legs',
-       'Check that the face grain follows the 96 in. edge. The four long fascia strips run with the grain. Cut the six tight liners across it. Allow ⅛ in. per saw pass.')
+       'Check that the face grain follows the 96 in. edge. Cut the two shoulder wraps and six tight liners across the grain. Allow ⅛ in. per saw pass.')
 k = 3.75
 Y = 572
 for x,title,sub in [
-    (40,'31    /    Platform fascia','⅛ in. skin    /    Long grain    /    B01'),
+    (40,'31    /    Platform fascia','⅛ in. skin    /    Four long-grain and two short-grain runs'),
     (432,'35    /    Arch and niche liners','⅛ in. skin    /    Short grain    /    Shared with W06'),
     (824,'¾ in. plywood    /    Arch formers','B02    /    One extra sheet if suitable drops are unavailable')
 ]:
@@ -162,14 +162,15 @@ for x,title,sub in [
     grain(x,593,96*k)
 
 skin = Sheet(40,Y,k)
-for i,size in enumerate(fascia):
-    y=i*(9+kerf)
-    skin.blank(0,y,size,9,ply,f'F{i+1}    /    {size} × 9',12)
-    if size==82:
-        label(40+k*89,Y-k*(y+4.5)-3.6,'13⅞ left',10.6,steel,'r','c')
+for row,i in enumerate([0,2,3,5]):
+    skin.blank(0,row*(9+kerf),fascia[i],9,ply,f'F{i+1}    /    {fascia[i]} × 9',12)
+for row,i in enumerate([1,4]):
+    x=73+kerf+row*(9+kerf)
+    skin.blank(x,0,9,fascia[i],oak)
+    label(40+(x+4.5)*k+3.6,Y-19*k,f'F{i+1}   /   38 × 9',11.5,ink,'b','c',90)
 skin.border()
-assert len(skin.parts)==4
-label(220,409,'Keep    /    96 × 11½',11.6,steel,'b','c')
+assert len(skin.parts)==6
+label(40+36.5*k,409,'Keep    /    73 × 11½',11.6,steel,'b','c')
 
 # W06 sheet 35 is shown here with the long axis horizontal.
 liners=Sheet(432,Y,k)
@@ -207,7 +208,7 @@ formers.border()
 assert len(formers.parts)==12
 label(1004,399,'Keep    /    96 × 5½',10.7,steel,'b','c')
 for x,title,note in [
-    (40,'Long sweeps    /    Four lengths','Test the long-grain bend on the actual shoulder template. The proposed side radius is 37 in. Verify the rise before ripping the 9 in. trial widths.'),
+    (40,'Two sides, two shoulders and two nose halves','Separate the 73 in. block first. Save the full-width end for F2 and F5 across the grain. Check rise and test bends before ripping the 9 in. widths.'),
     (432,'Tight bends    /    Six lengths','Start 48½ in. along sheet 35 after the four W8 returns. The fifth 3½ in. band makes both 23 in. niche liners. Test both profiles and trim in place.'),
     (824,'Four entrance pairs and two niche pairs','Blue marks the front and rear formers for the four doorways. The four amber blanks form the two W8 niche heads. Check the curves on B02.')
 ]:
@@ -216,17 +217,17 @@ for x,title,note in [
 line(40,282,1184,282,rule,.85)
 
 # Only a comparison of available stock lengths at the trial height.
-edge=[f for f in p.legs if f['role']=='edge']
+edge=[f for f in p.legs if f['role'] in ('edge','post')]
 leg_height=p.rise-p.top
 leg_pitch=leg_height+kerf
 per_board=int(length//leg_pitch)
-assert leg_height==8.25 and per_board==11 and len(edge)==25
+assert leg_height==8.25 and per_board==11 and len(edge)==17
 assert all(abs(f['height']-leg_height)<.001 for f in edge)
-# Check the recovered quantities against the five reusable tails on P08.
-tails=(13.125,9.25,13.125,9.25,36.75)
+# Check the recovered quantities against the two reusable tails on P08.
+tails=(26.75,26.75)
 tail_legs=sum(int(q//leg_pitch) for q in tails)
-assert tail_legs==8 and (len(edge)-tail_legs)==17
-label(40,256,'B01    /    25 full-height edge legs',16.3,ink,'b')
+assert tail_legs==6 and (len(edge)-tail_legs)==11
+label(40,256,'B01    /    13 edge legs and four interior posts',16.3,ink,'b')
 label(40,234,'Trial 9 in. rise less ¾ in. deck gives 8¼ in. per leg. One 8 ft 2×4 yields 11 at this height.',11.6,steel)
 # One full board pattern. The allowance can be reused on two boards.
 rect(40,193,672,27,mist,steel,.7)
@@ -235,10 +236,10 @@ for j in range(per_board):
     label(40+7*(j*leg_pitch+leg_height/2),202,'8¼',11.3,ink,'b','c')
 assert length-leg_pitch*per_board==3.875
 label(698,202,'3⅞',10.5,steel,'b','c')
-assert paragraph(40,169,672,'Recover eight legs from P08 ends on boards 06–10. Two new lengths supply the other 17 legs (11 + 6). Without usable drops allow three new lengths. J01–J15 are separate.',11.65,ink,16.3)>=132
+assert paragraph(40,169,672,'Recover three 8¼ in. posts from each P08 tail on boards 04 and 05. Add one 8 ft length for the other 11. Allow another board for 19 short J supports. If both tails are unusable, add one more.',11.65,ink,16.3)>=132
 line(730,132,730,270,rule,.8)
 label(752,256,'B02    /    18 ties for six heads',16.3,ink,'b')
-paragraph(752,232,426,'Each head uses three ¾ × 1½ × 2 in. ties. From the 1×4 pillar rips, reserve three sound 1½ in. offcuts. Each 12¾ in. length yields six ties including kerfs.',11.6,steel,16)
+paragraph(752,232,426,'Each head uses three ¾ × 1½ × 2 in. ties. Reserve two 1½ in. pillar offcuts at least 19⅛ in. long. Each yields nine ties with kerfs. See stock B on the F sheets.',11.6,steel,16)
 paragraph(752,172,426,'Check the face grain and test the tightest part of each bend with a sample from the actual stock before cutting the liners.',11.6,ink,16)
 callout(40,61,673,60,'P06    /    HOLD LEG CUTS AND ATTACHMENTS',
         'Confirm rise, floor, leg positions and structural details before ordering. These quantities are for review.',True,11.1)
@@ -246,4 +247,4 @@ callout(748,61,436,60,'W06    /    SHARED STOCK',
         'Count sheet 35 once. Its liners use the return offcut.',True,11.1)
 c.showPage()
 c.save()
-print('B03 checked 4 long-grain runs, 6 cross-grain liners, 12 formers and',len(edge),'trial edge legs.')
+print('B03 checked 4 long runs, 2 cross-grain shoulders, 6 cross-grain liners, 12 formers and',len(edge),'trial full-height posts.')

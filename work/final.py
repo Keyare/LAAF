@@ -1,5 +1,5 @@
 from pathlib import Path
-import os,json,collections
+import os,json,collections,recess
 os.chdir(Path(__file__).parent)
 exec(Path('dispo.py').read_text(encoding='utf8').split('def head(')[0].replace("'deck.pdf'","'intro.pdf'"))
 from pypdf import PdfReader,PdfWriter
@@ -172,17 +172,18 @@ def tab(x,y,w,cols,head,rows,hh=27,sz=12):
    lab(x+off,yy+.31*hh,str(l),sz,ink if j else teal,'r' if j else 'b',maxw=(cols+[w])[j+1]-off-4)
 box(0,724,1224,68,ink)
 lab(40,748,'THEATRE NORTHWEST     /     SCENIC CARPENTRY',13,'#9ed8cb','b')
-lab(1184,748,f'SCENIC STUDY 05      /      {total_pages} PAGES      /      FOR REVIEW ONLY',12,'#ffc894','b','r')
+lab(1184,748,f'SCENIC STUDY 06      /      {total_pages} PAGES      /      FOR REVIEW ONLY',12,'#ffc894','b','r')
 photo('house',0,392,1224,332)
 lab(40,337,'Liars at a Funeral',40,ink,'title')
 lab(40,309,'Scenic design by Hans Saefkow     /     Directed by Joshua Beaudry     /     Based on the 12 sheets dated 16 December 2026',13,steel)
 ln(40,284,1184,284,rule)
 
+recess_boards=len(recess.whole)+(len(recess.rips)+1)//2
 for x,n,title,body in [
  (40,'07','¾ in. plywood sheets','Five for tops and one for framing if the P02 offcuts are usable. Allow one more for the B02 arch formers.'),
- (332,'12','8 ft lengths of 2×4','Ten for ribs and two for edge legs if P08 offcuts yield eight legs. See B03. Allow separately for interior supports.'),
+ (332,'07','8 ft lengths of 2×4','Five for ribs, one for posts with six recovered from P08 tails, and one for trial supports under the frame. See B03.'),
  (624,str(skin_count+5),'⅛ in. skin sheets',f'{skin_count} for flat faces, masks and pillars. Sheet 31 covers the fascia. W8 uses 32–35 with short-grain liners on 35.'),
- (916,str(board_count+13),'12 ft lengths of 1×4',f'{board_count} for flat and pillar frames, plus 13 for W8 recesses. Cut 18 arch ties from drops.')]:
+ (916,str(board_count+recess_boards),'12 ft lengths of 1×4',f'{board_count} for flat and pillar frames, plus {recess_boards} for W8 recesses. Cut 18 arch ties from drops.')]:
  lab(x,231,n,31,teal,'b');lab(x+fm.stringWidth(n,'b',31)+12,234,title,14,ink,'b')
  assert para(x,205,264,body,11.7,steel,15.5)>=141
 note(40,67,736,78,'ACTOR PLATFORM   /   STRUCTURAL DESIGN OPEN','The five actors and casket could total 1,900 lb before movement or deck weight. The surface plan gives no load rating. Hold the support design and hidden entrance for venue and engineering review.',True)
@@ -190,36 +191,32 @@ lab(40,42,'W8 stock is included. Coordinate the sheet 35 return and liner cuts o
 lab(805,137,'FIND A DRAWING',11,teal,'b')
 for i,t in enumerate(['A01–02    Platform section and actor route','P01–08    Deck, framing and 2×4 cross-ribs',section_names['layout'],section_names['walls'],section_names['skins'],'B01–03    Bent fascia, arch liners and stock',section_names['alcoves'],frame_title]):
     lab(805,121-12*i,t,10.5,ink)
-lab(40,20,'PRELIMINARY MATERIAL ALLOWANCES    /    17 × 11 IN.    /    DO NOT SCALE    /    INTERIOR SUPPORTS, BLOCKING, BRACING, HARDWARE, FINISHES AND WASTE ARE EXTRA',10,steel,'b')
+lab(40,20,'PRELIMINARY MATERIAL ALLOWANCES    /    17 × 11 IN.    /    DO NOT SCALE    /    ADDITIONAL BLOCKING, BRACING, HARDWARE, FINISHES AND WASTE ARE EXTRA',10,steel,'b')
 c.showPage()
-hdr('A01','How your 4 × 8 platforms fit','Place the long sides across the stage. Both centre tops stay whole. Align the rear edge of the first module with the face of W8.')
+hdr('A01','Option B   /   Two 4 × 8 centre platforms','Place the long sides across the stage. Both centre tops stay whole. Align the rear edge of the first module with the face of W8.')
 photo('platform',40,343,658,307)
 lab(40,321,'Exploded view   /   Six tops over trial framing. See P04–08 for details.',11.8,steel,'b')
 lab(728,627,'Section through a perimeter leg',18,ink,'b')
 lab(728,605,'9 in. trial rise    /    Confirm finished height and connections',11.5,gold,'b')
-# This section looks along the 3½ in. face. The 1½ in. depth sits outside the rim.
-sy=389;k=20;edge=947;back=edge-1.5*k;rim=back-.75*k
+# Section through a floor-to-deck post.
+sy=389;k=20;edge=947;back=edge-3.5*k
 box(734,sy-10,440,10,ink)
 box(742,sy+8.25*k,edge-742,.75*k,'#a5dbcc',ink)
-box(rim,sy+3*k,.75*k,5.25*k,'#e6bf7d',ink)
-box(back,sy,1.5*k,8.25*k,'#f69e5b',ink)
+box(back,sy,3.5*k,8.25*k,'#f69e5b',ink)
 box(edge,sy,.125*k,9*k,'#903e23',ink,.5)
 lab(753,sy+8.625*k-4,'¾ in. curved plywood top',11,ink,'b')
-lab(742,sy+6.3*k,'¾ × 5¼ in. plywood rim',11.6,ink,'b')
-ln(883,sy+6.5*k,rim,sy+6.5*k,steel,.8)
-lab(742,sy+5.45*k,'Set back 1½ in. at leg',11.3,steel)
-ln(876,sy+3*k,rim,sy+3*k,steel,.8)
-ln(882,sy,882,sy+3*k,steel,.8)
-for yy in (sy,sy+3*k):ln(878,yy-2,886,yy+2,steel,.8)
-lab(742,sy+1.47*k,'3 in. clear under rim',11.6,steel,'b')
+lab(742,sy+5.65*k,'Rimless nose',12.6,ink,'b')
+lab(742,sy+4.6*k,'Post depth   /   3½ in.',11.3,steel)
+ln(back+2,sy+3.75*k,edge-2,sy+3.75*k,steel,.8)
+for xx in (back+2,edge-2):ln(xx-2,sy+3.75*k-4,xx+2,sy+3.75*k+4,steel,.8)
 lab(742,sy-27,'Stage floor',11,ink,'b')
 for yy,t,sub in [(sy+7.55*k,'⅛ in. bent fascia','Wrap over deck edge and legs.'),
-                 (sy+4.5*k,'2×4 leg to deck underside','3½ in. face against the skin.'),
+                 (sy+4.5*k,'2×4 leg to deck underside','1½ in. face against the skin.'),
                  (sy+1.6*k,'8¼ in. trial height','9 in. rise less ¾ in. top.')]:
  ln(edge+2.5 if yy>sy+7*k else edge-15,yy,974,yy,steel,.85)
  lab(982,yy-4,t,12,ink,'b',maxw=198)
  lab(982,yy-20,sub,11.2,steel,maxw=198)
-para(728,337,450,'Build the frame and fit the curved top. Run each perimeter leg from the floor to the underside of the top. Attach to the frame wherever possible. Bend the long-grain fascia around the leg faces and top edge. See B01.',11.6,ink,15.8)
+para(728,337,450,'The curved top sets the profile. Posts reach the underside and attach to the frame where possible. The skin wraps the narrow faces and deck edge. Use short grain on the shoulders and long grain on the nose. See B01.',11.6,ink,15.8)
 ln(40,277,1184,277,rule)
 lab(40,247,'Can the offcuts supply the two centre rims?',18,ink,'b')
 para(40,223,535,'If two 96 in. side rails run full length, each 48 in. end fits between two ¾ in. rails at 46½ in. The two rectangular rims would take four 96 in. strips and four 46½ in. strips, all 5¼ in. wide.',12,steel,17)
@@ -288,7 +285,7 @@ def opening(x,y,w,h,rise,k):
 def elevation(key,x,y,k,scale_marks=True):
     w,h=extents(key)
     if scale_marks:
-        for n in [0]+list(range(24,int(h)-3,24))+[h]:
+        for n in [0]+[v for v in range(24,int(h),24) if h-v>12 or v==96]+[h]:
             yy=y+n*k
             ln(x-5,yy,x+w*k+3,yy,grid_col,.6,[1.3,2])
             lab(x-8,yy-3,fmt(n),9.5,steel,'r','r')
@@ -306,7 +303,7 @@ def elevation(key,x,y,k,scale_marks=True):
         ln(x+78.5*k,y+93*k,x+174.75*k,y+93*k,open_col,1.1)
     return w,h
 
-hdr('F01','Skin supports on the side flats','Read each flat from its audience face. Check the left and right jambs separately. The vertical scale marks the 24 in. support grid.')
+hdr('F01','Skin supports on the side flats','Keep the 24 in. grid and the 96 in. seam. Omit a near-edge support only if the remaining edge gap is 36 in. or less.')
 frame_key(645)
 sides=[('W1','Front wall'),('W3','Entrance 1'),('W5','Table wall'),('W7','Entrance 2'),
        ('W15','Front wall'),('W13','Entrance 4'),('W11','Chair wall'),('W9','Entrance 3')]
@@ -359,10 +356,10 @@ for i,key in enumerate(masks):
     lab(ax+151,ay+29,f'{count_for(key)} toggles',11.3,toggle_col,'b')
 ln(40,222,1184,222,rule)
 note(40,76,550,126,'W8 OPENINGS   /   B02','Both 13 in. niches have a 38¾ in. sill, 78½ in. spring and 85 in. crown. Set the cap underside at 87 in. and its centre at 87⅜ in. Use three ties per head and leave the top behind each head open for lighting. Check the rear access separately from the 96¼ × 93 in. front recess.',True)
-note(610,76,574,126,'MASKING AND SUPPORT LEVELS','The M numbers here identify entrance masks. The platform uses a separate set of module numbers on P01. Match the skin seams on the S sheets. Check the returns, sightlines and clear paths behind each entrance with the full assembly in place.')
+note(610,76,574,126,'MASKING AND SUPPORT LEVELS','The 96 in. masks retain all three rows at 24, 48 and 72 in. The platform uses a separate set of module numbers on P01. Match the skin seams on the S sheets. Check the returns, sightlines and clear paths behind each entrance with the full assembly in place.')
 c.showPage()
 
-hdr('F03','Pillar frames and returns','F identifies the front frame. S identifies the return or setback frame. The front and side elevations are shown unfolded, with a gap for clarity.')
+hdr('F03','Pillar frames and returns','F marks each front and S the return or setback. From the 96 in. seam, the 132 in. frames run to the top. The 153 in. frames keep a row at 120 in.')
 frame_key(645,False)
 for i,key in enumerate(pillars):
     ax=40+i*192
@@ -374,7 +371,7 @@ for i,key in enumerate(pillars):
     assert sh==h
     box(ax,592,182,29,mist)
     lab(ax+91,601,key+'   /   '+fmt(h)+' high',12.5,ink,'b','c')
-    for n in [0]+list(range(24,int(h)-3,24))+[h]:
+    for n in [0]+[v for v in range(24,int(h),24) if h-v>12 or v==96]+[h]:
         ln(ax+37,yy+n*k,ax+160,yy+n*k,grid_col,.6,[1.3,2])
         lab(ax+31,yy+n*k-3,fmt(n),9.5,steel,'r','r')
     for cx,side,width in [(ax+70,fk,fw),(ax+132,sk,sw)]:
@@ -488,7 +485,7 @@ add('intro',range(3),'Overview, platform section and actor route')
 for name,_,_ in sections:
     add(name,range(len(PdfReader(name+'.pdf').pages)),section_names[name])
 add('intro',range(3,3+frame_pages),frame_title)
-w.add_metadata({'/Title':'Liars at a Funeral • Scenic carpentry study','/Author':'Scenic study based on the design by Hans Saefkow for Theatre NorthWest'})
+w.add_metadata({'/Title':'Liars at a Funeral • Study 06 • Option B • Structural review required','/Author':'Scenic study based on the design by Hans Saefkow for Theatre NorthWest'})
 out='../outputs/Liars-Carpentry-Study.pdf'
 w.write(out)
 doc=PdfReader(out)

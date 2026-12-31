@@ -27,6 +27,7 @@ ink, teal, gold = '#172d41', '#006d6a', '#9d5413'
 pale, mist, steel = '#eef5f4', '#f2f5f7', '#466173'
 rule, hot, white = '#b5c7cf', '#fff2dc', '#ffffff'
 brick, blue, orange = '#983c2b', '#225e9b', '#cb6f24'
+support_fill, support_ink = '#ccb9ed', '#5d418a'
 tints = {'M': '#abddd6', 'L': '#c6dae9', 'R': '#c6dae9', 'N': '#ffda96'}
 
 
@@ -144,11 +145,8 @@ stock, kerf = 96, .125
 ribs = {m['id']: m for m in data['members'] if m['material'] == '2x4'}
 assert all(m['kind'] == 'rib' and (m['width'],m['height']) == (1.5,3.5) for m in ribs.values())
 assert all(m['bottom'] + m['height'] == data['rise'] - data['top'] for m in ribs.values())
-runs = [[f'M1-{i:02}', f'M2-{i:02}'] for i in range(5,10)]
-for wing, nose in [('L1','N1'), ('R1','N2')]:
-    runs += [[wing+'-11', wing+'-08', nose+'-08'],
-             [wing+'-09', wing+'-10', nose+'-09', nose+'-10']]
-runs.append(['L1-12','R1-12'])
+runs = [[f'M1-{i:02}', f'M2-{i:02}'] for i in range(5,8)]
+runs += [[f'{wing}-04',f'{wing}-05'] for wing in ('L1','R1')]
 
 
 def used(board):
@@ -177,21 +175,25 @@ assert total_tail + gross + kerf*len(ribs) == len(runs)*stock
 edge_height = data['rise']-data['top']
 edge_pitch = edge_height + kerf
 from_tails = [math.floor((stock-used(row))/edge_pitch) for row in runs]
-n_edge = sum(j['role']=='edge' for j in data['legs'])
+n_edge = sum(j['role'] in {'edge','post'} for j in data['legs'])
 reused = sum(from_tails)
 need = n_edge-reused
 assert all(used(row)+n*edge_pitch<=stock for row,n in zip(runs,from_tails))
 assert 0<reused<=n_edge, 'Check the edge-leg layout on B03.'
-assert n_edge==25 and from_tails==[0,0,0,0,0,1,1,1,1,4], 'Update the recovery plan on B03.'
+assert n_edge==17 and from_tails==[0,0,0,3,3], 'Update the recovery plan on B03.'
+shorts=[j for j in data['legs'] if j['role']=='interior']
+used_short=sum(j['height']+kerf for j in shorts)
+assert len(shorts)==19 and all(j['height']==3 for j in shorts) and used_short==59.375
+assert need==11 and need*edge_pitch<=stock
 
 header(8, '2×4 rib layout and frame depths',
-       'Cut the blue ribs from these boards. Save the orange lengths for full-height E legs if approved. B03 covers the rest. Check the actual stock and kerf.')
+       'Five boards for ribs, one more for full-height posts after recovery and one for short supports. Confirm the trial heights, grade and actual kerf.')
 label(40, 633, f'{len(runs)} boards   /   8 ft each   /   {len(ribs)} ribs', 17, ink, 'b')
-label(40, 611, 'Blue tags match P04. Orange E blocks are leg allowances. Grey shows the remaining offcut.', 11.5, steel)
+label(40, 611, 'Blue tags match P04. Orange blocks are trial post lengths. Grey shows the remaining offcut.', 11.5, steel)
 rect(40, 572, 690, 25, ink)
-for x, caption in [(50,'BOARD'), (122,'MEMBER AND LENGTH   /   ⅛ IN. PER CROSSCUT'), (661,'BEFORE E')]:
+for x, caption in [(50,'BOARD'), (122,'MEMBER AND LENGTH   /   ⅛ IN. PER CROSSCUT'), (661,'TAIL¹')]:
     label(x, 580, caption, 10.5, white, 'b')
-row_height = 392/len(runs)
+row_height = 285/len(runs)
 scale = 536/stock
 for i,row in enumerate(runs):
     y = 572-(i+1)*row_height
@@ -213,17 +215,25 @@ for i,row in enumerate(runs):
         x += kerf*scale
     for j in range(from_tails[i]):
         rect(x,y+3,edge_height*scale,row_height-6,'#f29855')
-        label(x+edge_height*scale/2, y+.5*row_height+2,'E',10,ink,'b','c')
+        label(x+edge_height*scale/2, y+.5*row_height+2,'Post',10,ink,'b','c')
         label(x+edge_height*scale/2, y+.5*row_height-10,number(edge_height),10.7,ink,'r','c')
         x += edge_height*scale
         rect(x,y+3,kerf*scale,row_height-6,white)
         x += kerf*scale
     label(665, y+.5*row_height-4, number(stock-used(row)), 11.6, gold, 'b')
 line(40, y, 730, y, rule, .75)
-label(40, 158, f'{number(gross)} in. ribs   +   {number(kerf*len(ribs))} in. rib kerfs   +   {number(total_tail)} in. tails   =   {len(runs)*stock} in. of stock', 12.1, teal, 'b')
-callout(40, 65, 690, 75, 'TAIL LENGTHS BEFORE LEG CUTS   /   SEE B03',
-        f'The tails on boards 06–10 can supply {reused} E legs at the trial height, including ⅛ in. per cut. B03 allows for the other {need}. The starred ribs include fitting stock for angled ends. See P07.')
+label(40, 267, f'{number(gross)} in. ribs   +   {number(kerf*len(ribs))} in. rib kerfs   +   {number(total_tail)} in. tails   =   {len(runs)*stock} in. of stock', 12.1, teal, 'b')
+label(40, 247, '¹ Tails before post recovery. Boards 04 and 05 each yield three trial posts with 1⅝ in. remaining.', 11.4, steel)
+callout(40, 157, 690, 68, '06   /   FULL-HEIGHT POSTS   E01–13 AND D01–04',
+        f'Recover {reused} posts from the rib tails. One 8 ft 2×4 supplies the remaining {need} posts. See B03 for the cut pattern. Allow a second post board if the tails cannot be used. All post and support quantities are provisional.',size=11.2)
 
+label(40, 127, '07   /   Trial short supports   J01–19', 14.2, support_ink, 'b')
+rect(40,83,stock*scale,29,mist,steel,.5)
+for j in range(len(shorts)):
+    rect(40+j*3.125*scale,83,3*scale,29,support_fill,support_ink,.5)
+    label(40+(j*3.125+1.5)*scale,93,str(j+1),9.5,ink,'b','c')
+label(40+(stock+used_short)*scale/2,92,'36⅝ left',11.5,steel,'b','c')
+label(40, 64, 'One additional 8 ft 2×4 yields nineteen 3 in. pieces plus ⅛ in. per crosscut, using 59⅜ in.',11.4,steel)
 line(750, 65, 750, 651, rule, .8)
 label(774, 633, 'Where a rib meets a rail', 17, ink, 'b')
 paragraph(774, 611, 406, 'Section along a centre rib. Both pieces meet the underside of the ¾ in. deck. The plywood rail hangs lower.', 11.5, steel)
@@ -253,9 +263,9 @@ line(joint, base, right, base, rule, .8, [4,3])
 dimension(base, rib, joint+42, '1¾', True, 11.4)
 label(joint+58, base+26, 'Difference below rib', 11.5, steel, 'b')
 label(774, 313, 'Check the connection at both ends', 14.5, ink, 'b')
-paragraph(774, 289, 403, 'The 1¾ in. step is inside the frame. The perimeter E legs sit outside the inset rim and extend to the deck. Interior J supports sit below the rails. See P05 for both sections.', 11.7, steel, 16.8)
+paragraph(774, 289, 403, 'The plywood hangs 1¾ in. below the rib. Each J support sits under the straight frame. The E and D posts reach from the floor to the underside of the deck. See P05–06.', 11.7, steel, 16.8)
 callout(774, 65, 410, 130, 'HOLD THE LEG ORDER',
-        'The E cuts assume the 9 in. trial rise. J stock is separate. Confirm height, grade, blocking, attachments and bracing with the structural reviewer before cutting. Check the occupied casket, actors and movement.', True)
+        'All post lengths assume the 9 in. trial rise. Confirm height, grade, blocking, attachments and bracing with the structural reviewer before cutting. Check the occupied casket, actors and movement.', True)
 c.showPage()
 c.save()
-print(f'P08: {len(ribs)} ribs from {len(runs)} boards, {gross} in. gross. Tails allow {reused} trial E legs.')
+print(f'P08: {len(ribs)} ribs from {len(runs)} boards, {gross} in. gross. Tails allow {reused} trial E or D posts.')

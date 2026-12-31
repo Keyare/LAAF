@@ -219,10 +219,10 @@ item(40,249,'02','C02    /    Finish each wing with the centre swing','Extend th
 item(40,166,'03','N1 and N2    /    Use the same centre','At D 96, the three-centre swing meets each blank 63.996 in. from CL. The saved trace meets it about 64.30 in. out. Reconcile the difference before trimming. See G01–02.',547)
 ln(610,70,610,373,rule,.8)
 lab(636,368,'Save these offcuts',17,ink,'b')
-lab(636,345,'Potential 5 1/4 in strips, subject to grade and actual sheet sizes.',11.4,steel)
+lab(636,345,'Option B uses 5¼ in. rails and an 8¼ in. centre support. Check grade and size.',11.4,steel)
 box(636,305,548,24,ink)
 for xx,t in [(646,'SOURCE'),(765,'OFFCUT STOCK'),(962,'POSSIBLE YIELD')]:lab(xx,313,t,10.6,white,'b')
-for ii,r in enumerate([('L1 and R1','2 at 96 x 11 7/8','4 at 96 x 5 1/4'),('Nose rip','1 at 96 x 10 3/4','2 at 96 x 5 1/4  *'),('Nose ends','2 at 30 7/8 x 18 1/2','6 at 30 7/8 x 5 1/4')]):
+for ii,r in enumerate([('L1 and R1','2 at 96 x 11 7/8','4 at 96 x 5 1/4'),('Nose rip','1 at 96 x 10 3/4','2 at 96 x 5 1/4  *'),('Nose ends','2 at 30 7/8 x 18 1/2','Reserve one end for CL-01')]):
  yy=285-ii*25
  if ii%2==0:box(636,yy-7,548,25,mist)
  for xx,t in zip([646,765,962],r):lab(xx,yy,t,11.2,ink)

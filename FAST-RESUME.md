@@ -1,14 +1,27 @@
-# Liars at a Funeral · Study 05
+# Liars at a Funeral · Study 06
 
-Resume [Keyare/LAAF](https://github.com/Keyare/LAAF) from current main. Check local changes and recent shop decisions. Read the [shop record](docs/PROJECT.md) and [change guide](docs/CHANGE-GUIDE.md). Reuse the saved geometry. Reopen the original drawings for disputed details or revised sheets.
+[Open the walkthrough](https://keyare.github.io/LAAF/) · [Open the 35-page PDF](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf)
 
-1. Open the [offline walkthrough](outputs/Liars-Set-Walkthrough.html). **Frames** shows the platform with the flats. Use **Platform** → **Framing** and **Legs** to isolate the support study. In **Frames** or **Platform**, choose **Wrap detail** for the frame, deck, edge legs and final wrap. Use **Layout** for G01–04.
-2. Review the [35-page PDF](outputs/Liars-Carpentry-Study.pdf). The five-sheet top has 38 plywood members and 26 blue nominal 2×4 ribs on edge. Their tops meet the deck underside. Rib bottoms sit 1¾ in. above plywood bottoms. P07–08 allow six plywood sheets including tops if P02 strips are usable, plus ten 8 ft 2×4s for the ribs. B03 adds two 8 ft 2×4s for the perimeter legs if P08 tails yield eight more legs. Allow separately for interior supports and one extra plywood sheet for the arch formers. The four-sheet top has no framing plan.
-3. Keep the 63-point sheet 3 trace in `work/deck.json` for the model and stock. The three tangent arcs on P01–03 and G01–02 differ by up to 0.684 in. Use them for template review only until approved.
-4. Keep 24 in. maximum horizontal support spacing on every flat, including the masks and six pillars. Keep the 25 full-height perimeter legs E01–25 separate from the 15 trial interior supports J01–15. The shop fits the frame and curved deck first. Attach the edge legs to the inset frame wherever possible and wrap the skin over the deck edge and wide leg faces.
-5. Check B01–03 for long-grain fascia from sheet 31 with joints at E07, E13 and E19. Use short grain for all six tight liners across sheet 35. Cut the four straight W8 return blanks across that sheet as well. Preserve rough door and niche peaks at 84¼ and 85 in. Their header undersides move to 86¼ and 87 in. Check clearance after the ⅛ in. liner.
-6. After B03, compare W05–06 with **W8 alcoves** under **Frames** and **Skins**. Check the 8½ in. gap on sheet 6, fit the recess skins in the shop and hold the rear 36 × 36 in. opening for review. The 78 extra frame pieces and 13 skin blanks bring the totals to 134 twelve-foot 1×4s and 35 sheets of ⅛ in. skin.
-7. Edit the sources and run the [rebuild](README.md#rebuild-on-windows) followed by `python Verify.py`. **Quick** refreshes HTML. **Study** refreshes HTML and PDF. **Full** aliases Study. Never generate a video.
+Resume [Keyare/LAAF](https://github.com/Keyare/LAAF) from the live main branch. Check local edits and read [the shop decisions](docs/PROJECT.md) and [change guide](docs/CHANGE-GUIDE.md). Preserve the twelve source sheets. Use the saved geometry for edits.
 
-**Outstanding review.** The 9 in. rise is inferred. At that trial rise the edge legs reach the deck underside at 8¼ in. above stage. The 3 in. below the plywood rim is the frame clearance. Confirm actual heights, fit and connections before cutting. Check five actors up to 320 lb each, the 300 lb casket, movement, concentrated loads, stage bearing, wall stability and concealed entry and exit with the venue and structural reviewer. No load rating is established.
+## Approved layout for review
 
+Option B has two 4 × 8 ft risers and two 36 in. wings. Ten 2×4 ribs stand on edge at 24 in. centres inside straight sections only. The 20 standard ¾ × 5¼ in. plywood parts include one diagonal across each shoulder. No rim or ribs follow the curved nose. CL-01 stands 8¼ in. tall under the nose seam from the straight rail to E07. Its ¾ in. width leaves ⅜ in. nominal bearing under each panel when centred. Check both edges and fixings with the structural reviewer.
+
+E01–13 at the edge and D01–04 inside the curved sections reach the underside of the deck. Attach to the frame wherever possible. J01–19 mark trial positions below the straight frame. A 9 in. trial rise puts the deck underside at 8¼ in., the rib bottoms at 4¾ in. and the standard plywood bottoms at 3 in. All locations and connections are pending structural review.
+
+The ⅛ in. skin follows the curved plywood edge and the narrow 1½ in. post faces. The wrap is air-stapled. No structural capacity is assigned to the skin. F1 through F6 use rough lengths of 65, 38, 73, 73, 38 and 65 in. on sheet 31. Place F2 and F5 across the grain on the shoulders. Keep the straight returns and nose runs along the grain. Joints land at E01, E03, E07, E11 and E13. Dry-test both bends.
+
+Keep 24 in. centres across the field. Only omit a support close to a panel edge if the gap to that edge remains at most 36 in. Keep all seam, sill and opening backing. On 132 in. flats omit the 120 row. On 153 in. flats keep 120 and omit 144. On 96 in. masks retain 24, 48 and 72. The W8 rear panel above the 36 in. access opening and the niche backs and returns above 38¾ in. sills go directly to 72.
+
+Allow **seven ¾ in. plywood sheets** for the five-sheet deck, frame and arch formers, **seven 8 ft 2×4s** for the ribs and trial supports, **35 sheets of ⅛ in. skin** and **129 twelve-foot 1×4s**. Check the P02 and P08 offcuts, kerf and grain before ordering. Allow extra for bracing, blocking, hardware, finish and waste.
+
+## Limits
+
+Hold construction and occupied use for venue and structural review. No load rating is established. Check five actors up to 320 lb each, the 300 lb casket, concealed access, movement, point loads, bracing, connections, bearing and stage conditions. The 9 in. trial rise is scaled. Use the 63-point trace for geometry and stock until the three-centre template is approved. The maximum difference rounds up to 0.684 in. Review G01–04, P01–08 and B01–03.
+
+## Rebuild and publish
+
+Run [Rebuild.ps1](Rebuild.ps1) with `-Target Study`, then `python Verify.py`. Check the combined PDF and the desktop and mobile viewer. Keep the 35-page study, editable sources, saved geometry, cutting lists, test code and stills on main. Never make another video.
+
+Publish the verified HTML from `outputs` as `index.html` at the root of `gh-pages`. Include only that file, `Liars-Carpentry-Study.pdf` and `.nojekyll`. Check both live files against the local outputs. A push to main alone does not update this branch.

@@ -1,4 +1,4 @@
-# Editing Study 05
+# Editing Study 06
 
 Consult [the shop record](PROJECT.md) for source dimensions and decisions. Keep the original sheets intact and edit the files under `work/`. Recheck related diagrams and viewer text after each change.
 
@@ -39,11 +39,11 @@ Sheet 6 gives an 8½ in. gap between the front frame and rear skin. Two 3½ in. 
 
 `curve3.py` uses two 37 in. side radii and solves the centre radius by tangency. Compare the full trace segments, including their interiors, to the arcs. The current maximum normal discrepancy rounds up to 0.684 in. Keep the traced model outline and stock basis until the template is approved.
 
-Use `platformlayout.py` to regenerate the 64 profiles and 40 proposed leg positions in `platform.json`. The 26 cross-ribs are nominal 2×4s measuring 1½ × 3½ in. on edge. The 38 plywood rims, rails and chords are ¾ × 5¼ in. A 9 in. trial rise puts the deck underside at 8¼ in., the rib bottoms at 4¾ in. and the plywood bottoms at 3 in.
+Option B has two 4 × 8 ft risers and two 36 in. wings. Ten 2×4 ribs stand on edge at 24 in. centres inside straight sections only. The 20 standard ¾ × 5¼ in. plywood parts include one diagonal across each shoulder. No rim or ribs follow the curved nose. CL-01 stands 8¼ in. tall under the nose seam from the straight rail to E07. Its ¾ in. width leaves ⅜ in. nominal bearing under each panel when centred. Check both edges and fixings with the structural reviewer.
 
-Use the rotated footprints and heights of E01–25. Each spans the full height from floor to deck underside. Set the plywood frame back to meet the 1½ in. depth of the leg where possible. Keep the 3½ in. face against the wrap. J01–15 show interior support positions under the frame. Maintain this distinction in A01, P04–08 and B01. No leg cut length is approved.
+E01–13 at the edge and D01–04 inside the curved sections reach the underside of the deck. Attach to the frame wherever possible. J01–19 mark trial positions below the straight frame. A 9 in. trial rise puts the deck underside at 8¼ in., the rib bottoms at 4¾ in. and the standard plywood bottoms at 3 in. All locations and connections are pending structural review.
 
-Measure `s` along the saved nose trace from the left end of the curve. The left straight return has negative values and the right return begins at `s = L`. The long fascia runs meet at E07, E13 and E19, respectively 28 in. along the curve, at the nose centre and 28 in. from the far end. Move the corresponding leg faces with any seam changes. Verify each footprint against the curved top, inset frame and adjacent legs before updating the stock layout.
+Measure the station along the trace from the left end of the curve. The joints occur at 0, 36, L/2, L−36 and L in. The ⅛ in. skin follows the curved plywood edge and the narrow 1½ in. post faces. The wrap is air-stapled. No structural capacity is assigned to the skin. F1 through F6 use rough lengths of 65, 38, 73, 73, 38 and 65 in. on sheet 31. Place F2 and F5 across the grain on the shoulders. Keep the straight returns and nose runs along the grain. Joints land at E01, E03, E07, E11 and E13. Dry-test both bends.
 
 For a fitted blank, add one inch to its projected extent and round up to the next quarter inch. Preserve the separate centreline length. Reconcile the plywood schedule on P07 and 2×4 rib schedule on P08 after any change to thickness, profile, material or kerf.
 
@@ -51,7 +51,7 @@ Coordinate the full-height perimeter legs and bent wrap (B01), doorway and niche
 
 ### Grain and sheet layout
 
-Keep the four long fascia lengths along the 96 in. direction of sheet 31. Dry-test the bend at the shoulders. The six tight liners run across the 48 in. direction on sheet 35. Check actual face grain before cutting. Preserve the 47¾ in. transverse orientation of the four W8 return blanks on that sheet to leave a 48 × 47½ in. field for the short-grain liners. Cross-check B03 and W06 whenever the kerf or either group of parts changes.
+Keep four long-grain runs and two cross-grain shoulder runs on sheet 31. The six tight liners run across the 48 in. direction on sheet 35 in the drop from the W8 returns. Compare B03 and W06 before changing either layout.
 
 ## Rebuild and verify
 
@@ -60,5 +60,5 @@ Use the [PowerShell targets](../README.md#rebuild-on-windows) from the repositor
 1. Regenerate `skins.json`, `platform.json` and `layout.json` before building the viewer. The earlier `skinopt.py` experiment uses different W8 pieces and stays out of this build.
 2. `build.cjs` embeds Three.js, the template, data and poster. `test.cjs` opens the HTML in Edge, captures stills and writes `sticks.json`. A second build refreshes the poster.
 3. The drawing scripts produce the sections. `final.py` uses the helpers before `def head(` in `dispo.py` and assembles the 35-page PDF.
-4. Run `python Verify.py` with assertions enabled. Expect 15 walls, four masks and 120.504 sq ft in either deck layout. Reconcile 85 flat blanks on sheets 1–30, four fascia strips on sheet 31 and 13 W8 blanks on sheets 32–35. Count the six short-grain liners on sheet 35 separately. The 522 main frame pieces and 78 recess pieces use 121 and 13 boards respectively, or 134 twelve-foot 1×4s in total.
+4. Run `python Verify.py` with assertions enabled. Check 474 main frame pieces and 71 W8 pieces on 116 plus 13 boards. Verify 85 flat blanks on sheets 1–30 and 13 W8 blanks on sheets 32–35. Keep 24 in. centres across the field. Only omit a support close to a panel edge if the gap to that edge remains at most 36 in. Keep all seam, sill and opening backing. On 132 in. flats omit the 120 row. On 153 in. flats keep 120 and omit 144. On 96 in. masks retain 24, 48 and 72. The W8 rear panel above the 36 in. access opening and the niche backs and returns above 38¾ in. sills go directly to 72.
 5. Inspect the PDF at print size and compare it with **Frames** → **Wrap detail**, **Platform** → **Framing** and **Legs**, and **Layout**. Check entrances, the seat view and the actor route. Geometry checks cannot establish capacity, bearing or safe passage.

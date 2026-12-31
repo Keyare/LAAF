@@ -1,16 +1,25 @@
 const fs=require('fs'),path=require('path'),pw=require('playwright');process.chdir(__dirname);
-(async()=>{let b=await pw.chromium.launch({channel:'msedge',args:['--enable-unsafe-swiftshader','--no-first-run','--disable-dev-shm-usage']});try{
-let p=await b.newPage({viewport:{width:1536,height:868}});p.on('pageerror',e=>console.log('ERROR',e));p.on('console',msg=>{if(msg.type()==='error')console.log(msg.text().slice(0,200))});
+(async()=>{let b=await pw.chromium.launch({channel:'msedge',args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--no-first-run','--disable-dev-shm-usage']});try{
+let p=await b.newPage({viewport:{width:1536,height:868}});p.on('pageerror',e=>console.log('ERROR',e));p.on('console',msg=>{if(msg.type()==='error'||msg.text().includes('CONTEXT'))console.log(msg.text().slice(0,200))});
 await p.goto(require('url').pathToFileURL(path.resolve('../outputs/Liars-Set-Walkthrough.html')).href);await p.waitForTimeout(500);
 if(!await p.evaluate(()=>document.querySelector('#studyPdf')?.getAttribute('href')==='Liars-Carpentry-Study.pdf'&&document.querySelector('#studyPdf')?.target==='_blank'&&document.querySelector('#review')?.innerText.includes('Structural review pending')))throw Error('Missing PDF link or review warning');
+await p.waitForTimeout(1200);
+await p.waitForFunction(()=>!renderer.getContext().isContextLost());
+await p.evaluate(()=>{size();paint()});
 await p.screenshot({path:'ui.jpg',quality:90});let data=await p.evaluate(()=>({sticks,walls:walls.length,objs:renderer.info.render.calls,views:Object.keys(views)}));console.log(data.walls,data.sticks.length,data.objs);fs.writeFileSync('sticks.json',JSON.stringify(data.sticks));
 for(let [k,s] of [['house',"go('aud')"],['high',"go('bird')"],['framing',"showMode('frame');$('number').checked=false;go('structure')"],['platform',"showMode('deck');exploded=true;update()"],['secret',"showMode('access')"],['entrance',"showMode('skin');isolate('W7')"],['seat',"$('eyeY').value='320';$('eyeZ').value='188';seatCheck(true)"],['side',"showMode('show');go('right')"]]){
 // Let the compositor present the new view, including on software-rendered runners.
 await p.evaluate(s=>{document.body.classList.add('clean');size();eval(s);paint()},s);
-await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true)))));
-const still=await p.screenshot({path:k+'.jpg',quality:94,type:'jpeg'});
-if(still.length<24000)throw Error('Blank drawing preview '+k);
-console.log(k,still.length)}
+for(let attempt=1;attempt<=10;attempt++){
+ await p.waitForTimeout(attempt===1?200:900);
+ const info=await p.evaluate(()=>{paint();const gl=renderer.getContext();gl.finish();return [gl.isContextLost(),W,H,renderer.info.render.calls]});
+ await p.waitForTimeout(110);
+ const still=await p.screenshot({path:k+'.jpg',quality:94,type:'jpeg'});
+ console.log(k,still.length,info);
+ if(still.length>=24000&&!info[0])break;
+ if(attempt===10){console.log('EMPTY_PREVIEW_'+still.toString('base64').slice(0,60000));throw Error('Blank drawing preview '+k)}
+}
+}
 await p.evaluate(()=>{document.body.classList.remove('clean');size();showMode('show')});
 for(let sel of ['frame','skin','deck','access','show']){await p.locator('[data-mode="'+sel+'"]').click();await p.waitForTimeout(100);console.log(sel,await p.locator('#title').innerText())}
 async function compareModes(){

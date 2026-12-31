@@ -174,12 +174,22 @@ total_tail = sum(stock-used(row) for row in runs)
 assert total_tail + gross + kerf*len(ribs) == len(runs)*stock
 
 
+edge_height = data['rise']-data['top']
+edge_pitch = edge_height + kerf
+from_tails = [math.floor((stock-used(row))/edge_pitch) for row in runs]
+n_edge = sum(j['role']=='edge' for j in data['legs'])
+reused = sum(from_tails)
+need = n_edge-reused
+assert all(used(row)+n*edge_pitch<=stock for row,n in zip(runs,from_tails))
+assert 0<reused<=n_edge, 'Check the edge-leg layout on B03.'
+assert n_edge==25 and from_tails==[0,0,0,0,0,1,1,1,1,4], 'Update the recovery plan on B03.'
+
 header(8, '2×4 rib layout and frame depths',
-       'These boards cover only the blue interior ribs on P04. The leg markers on P06 are separate. Verify the grade, actual lengths and blade kerf before ordering.')
+       'Cut the blue ribs from these boards. Save the orange lengths for full-height E legs if approved. B03 covers the rest. Check the actual stock and kerf.')
 label(40, 633, f'{len(runs)} boards   /   8 ft each   /   {len(ribs)} ribs', 17, ink, 'b')
-label(40, 611, 'Each segment gives a P04 member ID and a blank length. The grey tail is unused stock.', 11.5, steel)
+label(40, 611, 'Blue tags match P04. Orange E blocks are leg allowances. Grey shows the remaining offcut.', 11.5, steel)
 rect(40, 572, 690, 25, ink)
-for x, caption in [(50,'BOARD'), (122,'MEMBER AND LENGTH   /   ⅛ IN. PER CROSSCUT'), (665,'LEFT')]:
+for x, caption in [(50,'BOARD'), (122,'MEMBER AND LENGTH   /   ⅛ IN. PER CROSSCUT'), (661,'BEFORE E')]:
     label(x, 580, caption, 10.5, white, 'b')
 row_height = 392/len(runs)
 scale = 536/stock
@@ -201,11 +211,18 @@ for i,row in enumerate(runs):
         x += span
         rect(x,y+3,kerf*scale,row_height-6,white)
         x += kerf*scale
+    for j in range(from_tails[i]):
+        rect(x,y+3,edge_height*scale,row_height-6,'#f29855')
+        label(x+edge_height*scale/2, y+.5*row_height+2,'E',10,ink,'b','c')
+        label(x+edge_height*scale/2, y+.5*row_height-10,number(edge_height),10.7,ink,'r','c')
+        x += edge_height*scale
+        rect(x,y+3,kerf*scale,row_height-6,white)
+        x += kerf*scale
     label(665, y+.5*row_height-4, number(stock-used(row)), 11.6, gold, 'b')
 line(40, y, 730, y, rule, .75)
-label(40, 158, f'{number(gross)} in. in blanks   +   {number(kerf*len(ribs))} in. in kerfs   +   {number(total_tail)} in. left   =   {len(runs)*stock} in. of stock', 12.1, teal, 'b')
-callout(40, 65, 690, 75, 'FITTING ALLOWANCES   /   SEE P07',
-        '* The wing and nose blanks marked above include extra stock for the angled ends. Confirm the traced outline before transferring the bevels. The grey tails are unassigned. Check actual end condition.')
+label(40, 158, f'{number(gross)} in. ribs   +   {number(kerf*len(ribs))} in. rib kerfs   +   {number(total_tail)} in. tails   =   {len(runs)*stock} in. of stock', 12.1, teal, 'b')
+callout(40, 65, 690, 75, 'TAIL LENGTHS BEFORE LEG CUTS   /   SEE B03',
+        f'The tails on boards 06–10 can supply {reused} E legs at the trial height, including ⅛ in. per cut. B03 allows for the other {need}. The starred ribs include fitting stock for angled ends. See P07.')
 
 line(750, 65, 750, 651, rule, .8)
 label(774, 633, 'Where a rib meets a rail', 17, ink, 'b')
@@ -236,9 +253,9 @@ line(joint, base, right, base, rule, .8, [4,3])
 dimension(base, rib, joint+42, '1¾', True, 11.4)
 label(joint+58, base+26, 'Difference below rib', 11.5, steel, 'b')
 label(774, 313, 'Check the connection at both ends', 14.5, ink, 'b')
-paragraph(774, 289, 403, 'The 1¾ in. step continues to the curved edges. A leg marker under a plywood rail does not reach the bottom of a rib. Check the load path, joint details and any needed blocking with the structural reviewer.', 11.7, steel, 16.8)
+paragraph(774, 289, 403, 'The 1¾ in. step is inside the frame. The perimeter E legs sit outside the inset rim and extend to the deck. Interior J supports sit below the rails. See P05 for both sections.', 11.7, steel, 16.8)
 callout(774, 65, 410, 130, 'HOLD THE LEG ORDER',
-        'The proposed supports on P06 are shown for review only. Confirm floor conditions, attachments, finished rise and bracing before sizing or ordering legs. Allow for the occupied casket, clustered actors and movement.', True)
+        'The E cuts assume the 9 in. trial rise. J stock is separate. Confirm height, grade, blocking, attachments and bracing with the structural reviewer before cutting. Check the occupied casket, actors and movement.', True)
 c.showPage()
 c.save()
-print(f'P08: {len(ribs)} ribs from {len(runs)} boards, {gross} in. gross. Excludes legs.')
+print(f'P08: {len(ribs)} ribs from {len(runs)} boards, {gross} in. gross. Tails allow {reused} trial E legs.')

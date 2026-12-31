@@ -17,8 +17,8 @@ async function verifyStructure(){
     return Math.abs(box.min.y-4.75)<.001 && Math.abs(box.max.y-8.25)<.001;
   }), !shell.visible&&!mod.visible&&!alt.visible&&!fascia.visible && built.visible]
  });
- if(JSON.stringify(r)!==JSON.stringify([90,26,true,true]))throw Error('Frame view failed '+r);
- console.log('Frames: 38 plywood, 26 flush 2x4, 26 feet');
+ if(JSON.stringify(r)!==JSON.stringify([104,26,true,true]))throw Error('Frame view failed '+r);
+ console.log('Frames: 38 plywood, 26 flush 2x4, 25 edge legs + 15 J');
 }
 await verifyStructure();
 const visibleBackings=()=>p.evaluate(()=>{let groups={};scene.traverseVisible(q=>{const k=q.userData.back;if(k)groups[k]=(groups[k]||0)+1});return groups});
@@ -32,12 +32,26 @@ await p.locator('#switches').getByText('Box skins',{exact:true}).click();
 if(await boxCount()!==13)throw Error('W8 box skin count');
 await verifyStructure();
 const backsSeen=await visibleBackings();
-for(const [k,n] of Object.entries({shoe:8,riser:24,former:12,tie:18}))if(backsSeen[k]!==n)throw Error('Backings '+JSON.stringify(backsSeen));
-await p.locator('#switches').getByText('Nose backing',{exact:true}).click();
-if(!await p.evaluate(()=>layer==='bend'&&plan&&backs.visible&&!rims.visible))throw Error('Nose');
-await p.screenshot({path:'check-Bends.jpg',quality:90});
-await p.locator('#switches').getByText('Bent skin',{exact:true}).click();
-if(!await p.evaluate(()=>fascia.visible&&fascia.children.length===4))throw Error('Fascia');
+for(const [k,n] of Object.entries({former:12,tie:18}))if(backsSeen[k]!==n)throw Error('Backings '+JSON.stringify(backsSeen));
+const toggle=name=>p.locator('#switches').getByText(name,{exact:true}).click({timeout:3000});
+await toggle('Wrap detail');
+for(let [i,name] of ['1 Frame','2 Deck','3 Edge legs','4 Wrap skin'].entries()){
+ await toggle(name);
+ const r=await p.evaluate(()=>{
+   const shown=[]; scene.traverseVisible(q=>{if(q.userData.role)shown.push(q)});
+   return [rims.visible,mod.visible,shown.length,fascia.visible,shown.every(q=>{
+     const bounds=new T.Box3().setFromObject(q);
+     return q.userData.role==='edge'&&Math.abs(bounds.min.y)<.001&&Math.abs(bounds.max.y-8.25)<.001;
+   })]
+ });
+ if(JSON.stringify(r)!==JSON.stringify([true,i>0,i>1?25:0,i===3,true]))throw Error('Wrap step '+name+' '+r);
+ await p.screenshot({path:'check-Stage'+i+'.jpg',quality:90});
+}
+await toggle('Joint close-up');await toggle('See through');
+if(!await p.evaluate(()=>wrapClose&&showThrough&&fascia.visible&&fascia.children.length===4&&fascia.children.every(m=>m.material.transparent)))throw Error('Fascia');
+await p.screenshot({path:'check-Joint.jpg',quality:92});
+await toggle('3 Edge legs');await p.screenshot({path:'check-Upright.jpg',quality:92});
+console.log('Wrap detail, upright heights and joint close-up verified');
 await p.locator('[data-mode="skin"]').click();
 if((await visibleBackings()).liner!==6)throw Error('Opening liners');
 await verifyStructure();
@@ -54,7 +68,7 @@ await p.locator('[data-mode="deck"]').click();
 for(const k of ['Framing','Plan','Legs','3D','4 sheets','5 sheets']){
  await p.locator('#switches').getByText(k,{exact:true}).click({timeout:3000});
  let [n,l,f,top,alt,plan]=await p.evaluate(()=>[rims.children.length,feet.children.length,layer,mod.visible,altTop,window.document.querySelector('#switches').textContent]);
- if(n!==64||l!==26||(k==='Legs'&&f!=='feet')||(k==='Framing'&&f!=='frame')||(k==='5 sheets'&&!top)||(k==='4 sheets'&&!alt))throw Error('Platform view failed '+k);
+ if(n!==64||l!==40||(k==='Legs'&&f!=='feet')||(k==='Framing'&&f!=='frame')||(k==='5 sheets'&&!top)||(k==='4 sheets'&&!alt))throw Error('Platform view failed '+k);
  if(k==='Legs'||k==='Plan')await p.screenshot({path:'check-'+k+'.jpg',quality:90});
 }
 await p.locator('[data-mode="show"]').click();

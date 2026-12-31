@@ -1,26 +1,22 @@
-"""B01. Scenic fascia and shaped shoe layout, referenced to the saved deck trace."""
+"""B01. Bent fascia and perimeter legs, referenced to the saved deck trace."""
 from pathlib import Path
 import os
 os.chdir(Path(__file__).resolve().parent)
 import platformlayout as p
 # Use the same fonts and drawing helpers as the other platform and backing plates.
 exec(Path('dispo.py').read_text(encoding='utf8').split('def head(')[0].replace("'deck.pdf'", "'bends.pdf'"))
-c.setTitle('Liars at a Funeral | B01 | Platform fascia and curved backing')
-ply,skin,block,leg='#98d6cc','#9a4620','#ffc66a','#d7e6f2'
-assert len(p.risers)==24 and len(p.shoes)==8 and len(p.strips)==4
+c.setTitle('Liars at a Funeral | B01 | Full-height edge legs and bent fascia')
+ply,skin,leg='#98d6cc','#993826','#ffc66a'
+assert all(f['height']==p.rise-p.top for f in p.edge)
+joins=p.seams[1:-1]
+butts=[min(p.edge,key=lambda f:abs(f['s']-s)) for s in joins]
+assert all(abs(f['s']-s)<.002 for f,s in zip(butts,joins))
+assert [f['id'] for f in butts]==p.bends['jointLegs']
 assert [f['blank'] for f in p.strips]==[93,82,82,93] and all(f['blank']>f['length'] for f in p.strips)
 assert (p.rise,p.top,p.frame)==(9,.75,5.25)
 assert p.seams==[0,28,p.L/2,p.L-28,p.L]
 
 def num(x):return ('%.3f'%x).rstrip('0').rstrip('.')
-def table(x,y,w,cols,headers,rows,rh):
-    for j,row in enumerate([headers]+rows):
-        box(x,y-(j+1)*rh,w,rh,ink if not j else mist if j%2 else white)
-        for i,t in enumerate(row):
-            f='b' if not j or not i else 'r'
-            sz=10.4 if not j else 11.7
-            assert fm.stringWidth(t,f,sz)<(cols+[w])[i+1]-cols[i]-2, t
-            lab(x+cols[i],y-(j+.67)*rh,t,sz,white if not j else teal if not i else ink,f)
 def note(x,y,w,h,heading,txt,warn=False):
     col=gold if warn else teal
     box(x,y,w,h,hot if warn else pale)
@@ -35,119 +31,142 @@ def dot(x,y,r,col):
 lab(40,753,'LIARS AT A FUNERAL    /    THEATRE NORTHWEST',11,teal,'b')
 lab(1184,753,'SCENIC CARPENTRY     /     BENT TRIM     /     B01',11,teal,'b','r')
 ln(40,742,1184,742,teal,1.6)
-lab(40,704,'Platform fascia and curved backing',28,ink,'b')
-lab(40,679,'Measure s along the original sheet 3 trace from the left bend to the right. The straight returns are outside this run. See G01–02 for the proposed arcs.',12.6,steel,maxw=1144)
+lab(40,704,'Full-height edge legs and bent fascia',28,ink,'b')
+lab(40,679,'The curved ¾ in. deck sets the profile. Run ⅛ in. skin around the plywood edge and the outside faces of the 2×4 legs. See P06 for all leg positions.',12.6,steel,maxw=1144)
 box(926,692,258,29,hot);lab(1055,701,'FOR REVIEW   /   HOLD CUTS',11,gold,'b','c')
 ln(40,49,1184,49,rule,.75)
 lab(40,27,'Scenic design by Hans Saefkow   /   Theatre NorthWest   /   16 Dec 2026   /   Sheet 3',10,steel)
 lab(1184,27,'Dimensions in inches    /    Trial rise    /    Do not scale',10,steel,'b','r')
 
-# Plan detail. Clip returns that continue upstage to W8.
 lab(40,639,'Nose plan    /    top removed',16.5,ink,'b')
-for x,fill,edge,t in [(293,ply,teal,'Shoe'),(364,block,gold,'Packer'),(445,leg,steel,'Leg position'),(554,skin,skin,'⅛ skin'),(637,mist,axis,'Ply chord')]:
-    box(x,639,14,8,fill,edge,.8);lab(x+20,639,t,10.7,steel,'b')
+for x,fill,stroke,t in [(299,ply,teal,'Inset frame'),(411,leg,gold,'2×4 edge leg'),(528,skin,skin,'⅛ skin')]:
+    box(x,639,14,8,fill,stroke,.8);lab(x+20,639,t,10.7,steel,'b')
+dot(633,643,4.6,skin)
+lab(646,639,'Skin joint',10.7,steel,'b')
 ln(775,62,775,653,rule,.8)
 scale=3.87
-def pos(x,d):return 406+scale*x,585-scale*(d-p.curve[0][1])
+def pos(x,d):return 406+scale*x,581-scale*(d-p.curve[0][1])
 def station(s,offset=0):return pos(*p.point(s,offset))
 def plan(poly,fill,stroke,w=.7):polygon([pos(*q) for q in poly],fill,stroke,w)
 c.saveState()
-clip=c.beginPath();clip.rect(40,313,718,299);c.clipPath(clip,stroke=0)
+clip=c.beginPath();clip.rect(40,322,718,293);c.clipPath(clip,stroke=0)
 for m in p.members:
-    if m['kind']=='chord' or m['kind']=='rim' and abs(m['a'][0])>80:
-        plan(m['poly'],mist,axis,.9)
-for shoe in p.shoes:plan(shoe['poly'],ply,teal,.85)
-for packer in p.risers:plan(packer['poly'],block,gold,.65)
-for foot in p.legs:
-    if foot['d']<70 or abs(foot['x'])<=48 and foot['d']<=96:continue
-    x,y=pos(foot['x'],foot['d'])
-    w,h=scale*foot['w'],scale*foot['l']
-    box(x-w/2,y-h/2,w,h,leg,steel,.95)
-    xx=x+math.copysign(0 if foot['x']==0 else min(19,abs(foot['x'])/3),-foot['x'])
-    yy=y+26 if abs(foot['x'])<40 else y+20
-    ln(x,y+h/2,xx,yy-3,steel,.6);lab(xx,yy,foot['id'],10.6,steel,'b','c')
-for strip in p.strips:plan(strip['poly'],skin,skin,.92)
+    if m['kind']=='chord' or m['kind']=='rim' and abs(m['a'][0])>78:
+        plan(m['poly'],ply,teal,.75)
+    if m['kind']=='rail' and m['unit'].startswith('N'):
+        a,b=m['poly'][1:3]
+        dx=math.copysign(.85,a[0])
+        plan([a,b,(b[0]-dx,b[1]),(a[0]-dx,a[1])],ply,teal,.6)
+for foot in p.edge:plan(foot['poly'],leg,gold,.85)
+for strip in p.strips:plan(strip['poly'],skin,skin,1.35)
 c.restoreState()
-for shoe in p.shoes:
-    s=(shoe['a']+shoe['b'])/2
-    x,y=station(s,6.5)
-    lab(x,y-4,shoe['id'],12.5,teal,'b','c')
-for i,s in enumerate(p.seams):
+for foot in p.edge:
+    s=foot['s']
+    if not 0<s<p.L:continue
+    x,y=station(s,2.5)
+    u,v=station(s,7.3)
+    a,b=station(s,10)
+    if abs(foot['x'])>60:a+=(4 if foot['x']<0 else -4)
+    col=skin if foot in butts else steel
+    ln(x,y,u,v,col,.55)
+    lab(a,b-3.4,foot['id'],10.4,col,'b','c')
+for s in (0,p.L):
     x,y=station(s)
-    dot(x,y,4.1,teal if i in (0,4) else skin)
-    if i in (0,4):
-        sign=1 if not i else -1
-        ln(x+sign*5,y,x+sign*15,y,teal,.9)
-        lab(x+sign*19,y-4,'s '+num(s),11.5,teal,'b','l' if sign>0 else 'r')
-        ln(x-6,609,x+6,614,steel,1.15)
-        lab(x+sign*18,604,'To W8',10.5,steel,'b','l' if sign>0 else 'r')
-    elif i==2:
-        ln(x,y-4,x,y-17,skin,.9)
-        lab(x,y-30,'CL joint   /   s '+num(s),11.3,skin,'b','c')
-    else:
-        u,v=station(s,-9)
-        ln(x,y,u,v,skin,.9)
-        lab(u,v-13,'Joint   /   s '+num(s),11.3,skin,'b','c')
-lab(406,594,'Four continuous lengths of ⅛ in. skin',15,ink,'b','c')
-lab(406,572,'Straight return     +     '+num(p.L)+' curved     +     straight return',11.5,steel,'r','c')
-# Developed strip diagram, drawn to relative length. The dotted marks are bends, not seams.
-u=213
-k=386/sum(f['length'] for f in p.strips)
+    sign=1 if s==0 else -1
+    ln(x+sign*9,y,x+sign*23,y,teal,.9)
+    lab(x+sign*28,y-3,'s '+num(s),10.9,teal,'b','l' if sign>0 else 'r')
+    ln(x-6,612,x+6,617,steel,1.15)
+    lab(x+sign*18,604,'To W8',10.5,steel,'b','l' if sign>0 else 'r')
+for i,s in enumerate(joins):
+    x,y=station(s)
+    dot(x,y,4.15,skin)
+    u,v=station(s,-7)
+    ln(x,y,u,v,skin,.8)
+    lab(u+12*(i-1),v-15,['F1 / F2','F2 / F3','F3 / F4'][i]+'    s '+num(s),10.6,skin,'b','c')
+lab(406,600,'Four long strips    /    three joints over legs',14.8,ink,'b','c')
+lab(406,580,'Measure s along the traced curve from the left bend.',11.4,steel,'r','c')
+u=219
+k=374/sum(f['length'] for f in p.strips)
 for i,f in enumerate(p.strips):
     w=k*f['length']
-    box(u,532,w,25,ply if i%2==0 else pale,teal,.8)
-    lab(u+w/2,540,f['id']+'   /   '+str(f['blank'])+' rough',10.6,ink,'b','c',maxw=w-7)
-    lab(u+w/2,515,num(f['length'])+' run',10.8,steel,'r','c')
+    box(u,541,w,23,ply if i%2==0 else pale,teal,.8)
+    lab(u+w/2,548,f['id']+'   /   '+str(f['blank'])+' rough',10.6,ink,'b','c',maxw=w-7)
+    lab(u+w/2,524,num(f['length'])+' run',10.65,steel,'r','c')
     u+=w
-for x in [213+k*p.curve[0][1],599-k*p.curve[-1][1]]:
-    ln(x,558,x,567,teal,1.4)
-lab(406,493,'F1 and F4 each include the full '+num(p.curve[0][1])+' in. straight side.',11.5,teal,'b','c')
-lab(406,474,'Place the outer joints 28 in. into the curve from each end.',11.5,steel,'r','c')
+lab(406,502,'F1 and F4 each include the '+num(p.curve[0][1])+' in. straight side.',11.45,teal,'b','c')
+lab(406,484,'Long grain follows the sweep. Dry-fit both shoulders.',11.35,steel,'r','c')
+ln(40,320,752,320,rule,.8)
 
-# Stations give the full set of packer centres and the relief at each shoe end.
-lab(40,311,'Curved shoes    /    three upright packers per shoe',16.2,ink,'b')
-lab(40,291,'Trace a 1½ in. band on each 4 in. wide plywood blank. Leave the gaps between shoes clear for the proposed feet.',11.6,steel,maxw=714)
-rows=[]
-for i,shoe in enumerate(p.shoes):
-    ss=[r['s'] for r in p.risers if r['shoe']==i+1]
-    assert len(ss)==3 and all(shoe['a']+.75<s<shoe['b']-.75 for s in ss)
-    rows.append([shoe['id'],num(shoe['a']),num(shoe['b']),str(shoe['blank'])+' × 4',*map(num,ss)])
-table(40,277,714,[12,84,177,263,385,490,602],
-      ['SHOE','START s','END s','ROUGH BLANK','PACKER 1 s','PACKER 2 s','PACKER 3 s'],rows,23.2)
+# Front detail. True heights and front-edge trace shown to one axonometric scale.
+lab(40,293,'Centre joint    /    one side shown open',16.5,ink,'b')
+lab(40,271,'F3 wraps the right half here. F2 meets it on E13. The same joint falls on E07 and E19 at the shoulders.',11.45,steel,maxw=704)
+def ax(x,d,z):
+    return 396+9.5*x,106+9.5*(.52*(p.curve[len(p.curve)//2][1]-d)+.8542*z)
+def front(pts,z0,z1,fill,edge=ink):
+    polygon([ax(x,d,z0) for x,d in pts]+[ax(x,d,z1) for x,d in pts[::-1]],fill,edge,.7)
+def rim(x):return (x,p.on(p.curve,x))
+span=36
+curve=[rim(-span)]+[q for q in p.curve if abs(q[0])<span]+[rim(span)]
+c.saveState()
+clip=c.beginPath();clip.rect(396-9.5*span,87,19*span,172);c.clipPath(clip,stroke=0)
+for m in p.members:
+    if m['kind']=='chord' and m['unit'].startswith('N'):
+        front(m['poly'][:2],3,8.25,ply,teal)
+for f in p.edge:
+    if abs(f['x'])>33:continue
+    a,b,r,l=f['poly']
+    front([a,l],0,8.25,'#dda15d',gold)
+    front([b,r],0,8.25,'#dda15d',gold)
+    front([a,b],0,8.25,leg,gold)
+front(curve,8.25,9,'#c3d7e3')
+polygon([ax(x,d,9) for x,d in curve+[(span,102),(-span,102)]],'#eaf3f8',ink,.75)
+ln(*ax(0,102,9),*ax(*rim(0),9),steel,.65,[3,3])
+face=[p.point(p.L/2+p.L/4*i/80,-.125) for i in range(81)]
+front(face,0,9,'#bb6244',skin)
+c.restoreState()
+lab(214,214,'¾ in. plywood deck',11.6,steel,'b','c')
+lab(578,214,'¾ in. plywood deck',11.6,steel,'b','c')
+lab(564,141,'F3    /    ⅛ in. bent skin',12.1,white,'b','c')
+for f in p.edge:
+    if -34<f['x']<=0:
+        u,v=ax(*f['poly'][0],0)
+        x,y=ax(f['x'],f['d'],0)
+        ln(x,min(y,v)-5,x,91,steel,.7)
+        lab(x,75,f['id'] if f['x'] else 'E13   /   CL joint',11.4,gold,'b','c')
+lab(737,75,'Continues to E19',11,skin,'b','r')
 
-# Radial section at a packer away from a leg. Skin sits outside the saved face.
-lab(795,639,'Section at a packer',16.5,ink,'b')
+# Section through a full-height perimeter leg looking along the run.
+lab(795,639,'Section through an edge leg',16.5,ink,'b')
 lab(795,618,'Trial rise of 9 in. above stage level',11.6,steel)
-u,y,k=862,393,22.5
+u,y,k=870,393,22.5
 def section(z,h,w,fill,edge=ink,x=0):
     box(u+k*x,y+k*z,w*k,h*k,fill,edge,.9)
-section(8.25,.75,3.4,mist)
-section(3,5.25,.75,'#cee1eb')
-section(.75,2.25,.75,block,gold)
-section(0,.75,1.5,ply,teal)
+section(8.25,.75,3.8,'#eaf3f8')
+section(3,5.25,.75,ply,teal,1.5)
+section(0,8.25,1.5,leg,gold)
 section(0,9,.125,skin,skin,-.125)
-ln(u-17,y,u+90,y,ink,1.1)
-for z in [0,.75,3,8.25,9]:
+ln(u-17,y,u+87,y,ink,1.1)
+for z,txt in [(0,'0'),(3,'3'),(8.25,'8¼'),(9,'9')]:
     v=y+k*z
-    ln(837,v,u-6,v,axis,.7)
-    lab(831,v-3.5,['0','¾','3','8¼','9'][[0,.75,3,8.25,9].index(z)],10.8,steel,'b','r')
-ln(842,y,842,y+9*k,axis,.7)
-lab(852,y+4.5*k,'⅛ in. fascia',10.7,skin,'b','c',90)
-for z,depth,v,t,col in [(8.625,3.4,585,'¾ in. top',ink),(5.75,.75,519,'¾ × 5¼ in. plywood chord',ink),
-                         (1.875,.75,440,'Upright packer',gold),(.375,1.5,402,'Curved shoe',teal)]:
+    ln(827,v,u-6,v,axis,.7)
+    lab(821,v-3.5,txt,10.8,steel,'b','r')
+ln(833,y,833,y+9*k,axis,.7)
+lab(857,y+4.5*k,'⅛ in. skin',11.3,skin,'b','c',90)
+for z,depth,v,t,col in [(8.625,3.8,587,'¾ in. curved deck',ink),(5.75,2.25,522,'Inset plywood frame',teal),
+                         (1.9,1.5,437,'2×4 edge leg',gold)]:
     a,b=u+k*depth,y+k*z
-    ln(a,b,946,v,steel,.75);ln(946,v,958,v,steel,.75)
-    lab(965,v-4,t,12.2,col,'b')
-lab(965,498,'Scribe the backing flush to',11.5,steel)
-lab(965,482,'the traced edge. Pack out',11.5,steel)
-lab(965,466,'any chord setback.',11.5,steel)
-lab(965,419,'1½ along × ¾ deep × 2¼ high',11.25,ink)
-lab(965,381,'1½ deep × ¾ thick',11.25,ink)
-note(795,261,389,99,'FIT THE LEGS AND CENTRE JOINT',
-     'Align the 24 packers under the chords. Scribe around projecting feet at J18–J20 and J23–J26. Fit solid backing at each joint, especially at J26 on centre. Keep leg bearing intact.')
-note(795,162,389,89,'BEND THE SKIN    /    STOCK ON B03',
-     'Check the rise before ripping four 9 in. strips. Test the bend and dry-fit each run. Trim the ends on the assembled frame. Recheck all stations if the trace changes.')
-note(795,68,389,84,'SCENIC BACKING ONLY',
-     'The shoes and packers support the finish only. Review the leg positions, bearing and platform structure separately before actor use.',True)
+    ln(a,b,968,v,steel,.75);ln(968,v,977,v,steel,.75)
+    lab(984,v-4,t,12.2,col,'b')
+lab(984,560,'Leg meets underside at 8¼ in.',11.45,steel)
+lab(984,497,'¾ in. thick × 5¼ in. high',11.45,steel)
+lab(984,480,'Leg back against frame face',11.45,steel)
+lab(984,412,'3½ in. face × 1½ in. deep',11.45,steel)
+lab(984,393,'From stage to underside of top',11.45,steel)
+note(795,269,389,94,'01    /    FRAME AND DECK',
+     'Build the inset frame and fit the curved top. Check the full-size template before cutting. See P01 and G01–02 for the original trace and the proposed three arcs.')
+note(795,153,389,106,'02    /    EDGE LEGS AND SKIN',
+     'Fit the legs tight under the deck and attach to the frame wherever possible. Check the wide faces against the curve. Test the bend, then wrap the long strips over the leg faces and the plywood edge. Fit the joints on the legs.')
+note(795,65,389,78,'HOLD FOR STRUCTURAL REVIEW',
+     'Confirm rise, leg placement, bearing, attachments and bracing before construction. No load rating is established.',True)
 c.showPage();c.save()
-print('B01 checked', len(p.shoes),'shoes,',len(p.risers),'packers,',len(p.strips),'strips.')
+print('B01 checked',len(p.edge),'full-height edge legs and joints at',p.bends['jointLegs'])

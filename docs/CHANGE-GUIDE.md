@@ -1,4 +1,4 @@
-# Editing Study 04
+# Editing Study 05
 
 Consult [the shop record](PROJECT.md) for source dimensions and decisions. Keep the original sheets intact and edit the files under `work/`. Recheck related diagrams and viewer text after each change.
 
@@ -12,7 +12,7 @@ Consult [the shop record](PROJECT.md) for source dimensions and decisions. Keep 
 | Three tangent arcs | `curve3.py` | `dispo.py` for P01–03 and `layout.py` for G01–02. Keep the original trace until template approval. |
 | Arch, niche and flat angles | `layout.py` and `flatangles.json` | G03–04, `model.tpl`, `skinpdf.py` and `walls.py` |
 | Platform rise, members and legs | `platformlayout.py` | `platform.py`, `recovery.py`, `model.tpl`, `dispo.py`, `final.py`, fascia, camera height and access |
-| Curved skins and backing | `bends.py`, `archbacks.py` and `bendstock.py` | B01–03, `platformlayout.py`, G01–03, F02 and W05–06 |
+| Perimeter wrap, arch liners and grain | `bends.py`, `archbacks.py` and `bendstock.py` | B01–03, `platformlayout.py`, G01–03, F02, W05–06 and sheet 35 in `recess.py` |
 | Casket, occupancy and sightlines | `model.tpl` definitions `coffin`, `aZone`, `seatCheck` and `map` | Both dressed and cutaway views, A01–02, W03, `test.cjs` and venue review |
 | Skin blanks and kerf | `skinlayout.py` | `skinpdf.py` and `skinpages.py` for IDs, offcuts, orientation and S01–04 |
 | Flat framing | `model.tpl` function `sketch` | `final.py`, F01–07, stock packing and `Verify.py` |
@@ -39,11 +39,19 @@ Sheet 6 gives an 8½ in. gap between the front frame and rear skin. Two 3½ in. 
 
 `curve3.py` uses two 37 in. side radii and solves the centre radius by tangency. Compare the full trace segments, including their interiors, to the arcs. The current maximum normal discrepancy rounds up to 0.684 in. Keep the traced model outline and stock basis until the template is approved.
 
-`platformlayout.py` generates the 64 profiles and 26 proposed leg positions in `platform.json`. Use each member’s material, width, height, bottom elevation and footprint. The 26 interior 2×4 ribs are 1½ × 3½ on edge. The 38 plywood rims, rails and chords are ¾ × 5¼. Both meet the underside at 8¼ in. for the assumed 9 in. rise. Only the plywood reaches the 3 in. bearing level. Check J18/J23 and J20/J25 individually. No leg cut length is approved.
+Use `platformlayout.py` to regenerate the 64 profiles and 40 proposed leg positions in `platform.json`. The 26 cross-ribs are nominal 2×4s measuring 1½ × 3½ in. on edge. The 38 plywood rims, rails and chords are ¾ × 5¼ in. A 9 in. trial rise puts the deck underside at 8¼ in., the rib bottoms at 4¾ in. and the plywood bottoms at 3 in.
+
+Use the rotated footprints and heights of E01–25. Each spans the full height from floor to deck underside. Set the plywood frame back to meet the 1½ in. depth of the leg where possible. Keep the 3½ in. face against the wrap. J01–15 show interior support positions under the frame. Maintain this distinction in A01, P04–08 and B01. No leg cut length is approved.
+
+Measure `s` along the saved nose trace from the left end of the curve. The left straight return has negative values and the right return begins at `s = L`. The long fascia runs meet at E07, E13 and E19, respectively 28 in. along the curve, at the nose centre and 28 in. from the far end. Move the corresponding leg faces with any seam changes. Verify each footprint against the curved top, inset frame and adjacent legs before updating the stock layout.
 
 For a fitted blank, add one inch to its projected extent and round up to the next quarter inch. Preserve the separate centreline length. Reconcile the plywood schedule on P07 and 2×4 rib schedule on P08 after any change to thickness, profile, material or kerf.
 
-Coordinate the curved nose support (B01), doorway and niche spandrel formers (B02) and bend stock (B03). Leave the rough crowns at 84¼ and 85 in. respectively. The header undersides are 86¼ and 87 in. to allow a 2 in. band above each crown. A ⅛ in. liner reduces finished clearance. Check the finished template, the model framing and the stock counts together.
+Coordinate the full-height perimeter legs and bent wrap (B01), doorway and niche spandrel formers (B02) and bend stock (B03). Leave the rough crowns at 84¼ and 85 in. respectively. The header undersides are 86¼ and 87 in. to allow a 2 in. band above each crown. A ⅛ in. liner reduces finished clearance. Check the finished template, the model framing and the stock counts together.
+
+### Grain and sheet layout
+
+Keep the four long fascia lengths along the 96 in. direction of sheet 31. Dry-test the bend at the shoulders. The six tight liners run across the 48 in. direction on sheet 35. Check actual face grain before cutting. Preserve the 47¾ in. transverse orientation of the four W8 return blanks on that sheet to leave a 48 × 47½ in. field for the short-grain liners. Cross-check B03 and W06 whenever the kerf or either group of parts changes.
 
 ## Rebuild and verify
 
@@ -52,5 +60,5 @@ Use the [PowerShell targets](../README.md#rebuild-on-windows) from the repositor
 1. Regenerate `skins.json`, `platform.json` and `layout.json` before building the viewer. The earlier `skinopt.py` experiment uses different W8 pieces and stays out of this build.
 2. `build.cjs` embeds Three.js, the template, data and poster. `test.cjs` opens the HTML in Edge, captures stills and writes `sticks.json`. A second build refreshes the poster.
 3. The drawing scripts produce the sections. `final.py` uses the helpers before `def head(` in `dispo.py` and assembles the 35-page PDF.
-4. Run `python Verify.py` with assertions enabled. Expect 15 walls, four masks and 120.504 sq ft in either deck layout. Reconcile 85 flat blanks on sheets 1–30, the B03 bend stock on sheet 31 and 13 W8 blanks on sheets 32–35. The 522 main frame pieces and 78 recess pieces use 121 and 13 boards respectively, or 134 twelve-foot 1×4s in total.
-5. Inspect the PDF at print size and compare it with **Frames**, **Platform** → **Framing** and **Legs**, and **Layout**. Check entrances, the seat view and the actor route. Geometry checks cannot establish capacity, bearing or safe passage.
+4. Run `python Verify.py` with assertions enabled. Expect 15 walls, four masks and 120.504 sq ft in either deck layout. Reconcile 85 flat blanks on sheets 1–30, four fascia strips on sheet 31 and 13 W8 blanks on sheets 32–35. Count the six short-grain liners on sheet 35 separately. The 522 main frame pieces and 78 recess pieces use 121 and 13 boards respectively, or 134 twelve-foot 1×4s in total.
+5. Inspect the PDF at print size and compare it with **Frames** → **Wrap detail**, **Platform** → **Framing** and **Legs**, and **Layout**. Check entrances, the seat view and the actor route. Geometry checks cannot establish capacity, bearing or safe passage.

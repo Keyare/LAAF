@@ -79,7 +79,7 @@ lab(40,753,'LIARS AT A FUNERAL    /    THEATRE NORTHWEST',11,teal,'b')
 lab(1184,753,'SCENIC CARPENTRY     /     ARCH BACKING     /     B02',11,teal,'b','r')
 ln(40,742,1184,742,teal,1.6)
 lab(40,704,'Arch backing and bent liners',28,ink,'b')
-lab(40,679,'Pair two ¾ in. plywood formers at each head. Bend one ⅛ in. strip inside the opening from spring to spring. Heights are above the stage floor.',12.5,steel,maxw=1144)
+lab(40,679,'Pair two ¾ in. plywood formers at each head. Bend one short-grain ⅛ in. strip inside the opening from spring to spring. Heights are above the stage floor.',12.5,steel,maxw=1144)
 box(926,692,258,29,hot);lab(1055,701,'FOR REVIEW   /   HOLD CUTS',11,gold,'b','c')
 ln(40,49,1184,49,rule,.75)
 lab(40,27,'Scenic design by Hans Saefkow   /   Theatre NorthWest   /   16 Dec 2026   /   Sheets 5–8',10,steel)
@@ -145,7 +145,7 @@ for i,row in enumerate([
         lab(u,v-17,t,11.25,ink,'b' if j==2 else 'r')
 lab(601,166,'Arc runs follow the rough curve. Leave both liner ends long and trim after fitting.',11.25,steel,maxw=580)
 hold(40,522,'CHECK THE LINER ON A FULL-SIZE TEMPLATE',
-     'Trace both formers from one template. Test the skin and grain direction before cutting. The tightest entrance bend is at the spring, about 4.52 in. radius. The niche radius is 6½ in.')
+     'Cut short grain across the 48 in. width of sheet 35. Test both profiles on a full-size former. The tightest entrance bend is at the spring, about 4.52 in. radius. The niche radius is 6½ in.')
 hold(601,583,'CHECK CLEARANCES AND LIGHTING',
      'Raise the header underside 2 in. above the rough crown. Allow ⅛ in. at the peak and each spring edge. Lined spans are 31¾ and 12¾ in. Check lighting and attachments. No straight jamb liners are included.')
 c.showPage()

@@ -126,7 +126,7 @@ sections=[
     ('layout','G01–04','Centres and flat angles'),
     ('walls','W01–04','Wall positions and dimensions'),
     ('skins','S01–04','Skin cuts and offcuts'),
-    ('bends','B01','Bent fascia backing'),
+    ('bends','B01','Full-height edge legs and bent fascia'),
     ('archbacks','B02','Arch backing and bent liners'),
     ('bendstock','B03','Stock for bent surfaces'),
     ('alcoves','W05–06','W8 recess frames and skins')]
@@ -172,50 +172,59 @@ def tab(x,y,w,cols,head,rows,hh=27,sz=12):
    lab(x+off,yy+.31*hh,str(l),sz,ink if j else teal,'r' if j else 'b',maxw=(cols+[w])[j+1]-off-4)
 box(0,724,1224,68,ink)
 lab(40,748,'THEATRE NORTHWEST     /     SCENIC CARPENTRY',13,'#9ed8cb','b')
-lab(1184,748,f'SCENIC STUDY 04      /      {total_pages} PAGES      /      FOR REVIEW ONLY',12,'#ffc894','b','r')
+lab(1184,748,f'SCENIC STUDY 05      /      {total_pages} PAGES      /      FOR REVIEW ONLY',12,'#ffc894','b','r')
 photo('house',0,392,1224,332)
 lab(40,337,'Liars at a Funeral',40,ink,'title')
 lab(40,309,'Scenic design by Hans Saefkow     /     Directed by Joshua Beaudry     /     Based on the 12 sheets dated 16 December 2026',13,steel)
 ln(40,284,1184,284,rule)
 
 for x,n,title,body in [
- (40,'07','¾ in. plywood sheets','Five for tops and one for framing if the P02 offcuts are usable. Allow one more sheet for bent surfaces on B01–03.'),
- (332,'10','8 ft lengths of 2×4','The 26 cross-ribs on P08 use ten boards. Allow separately for legs, blocking and bracing.'),
- (624,str(skin_count+5),'⅛ in. skin sheets',f'{skin_count} for flat faces, masks and pillars. Add one for bends on B03 and four for W8 on W06.'),
+ (40,'07','¾ in. plywood sheets','Five for tops and one for framing if the P02 offcuts are usable. Allow one more for the B02 arch formers.'),
+ (332,'12','8 ft lengths of 2×4','Ten for ribs and two for edge legs if P08 offcuts yield eight legs. See B03. Allow separately for interior supports.'),
+ (624,str(skin_count+5),'⅛ in. skin sheets',f'{skin_count} for flat faces, masks and pillars. Sheet 31 covers the fascia. W8 uses 32–35 with short-grain liners on 35.'),
  (916,str(board_count+13),'12 ft lengths of 1×4',f'{board_count} for flat and pillar frames, plus 13 for W8 recesses. Cut 18 arch ties from drops.')]:
  lab(x,231,n,31,teal,'b');lab(x+fm.stringWidth(n,'b',31)+12,234,title,14,ink,'b')
  assert para(x,205,264,body,11.7,steel,15.5)>=141
 note(40,67,736,78,'ACTOR PLATFORM   /   STRUCTURAL DESIGN OPEN','The five actors and casket could total 1,900 lb before movement or deck weight. The surface plan gives no load rating. Hold the support design and hidden entrance for venue and engineering review.',True)
-lab(40,42,'W8 recess stock is included above. See W06 for the separate cut schedule.',12.4,gold,'b')
+lab(40,42,'W8 stock is included. Coordinate the sheet 35 return and liner cuts on W06 and B03.',12.4,gold,'b')
 lab(805,137,'FIND A DRAWING',11,teal,'b')
 for i,t in enumerate(['A01–02    Platform section and actor route','P01–08    Deck, framing and 2×4 cross-ribs',section_names['layout'],section_names['walls'],section_names['skins'],'B01–03    Bent fascia, arch liners and stock',section_names['alcoves'],frame_title]):
     lab(805,121-12*i,t,10.5,ink)
-lab(40,20,'PRELIMINARY MATERIAL ALLOWANCES    /    17 × 11 IN.    /    DO NOT SCALE    /    LEGS, BLOCKING, BRACING, HARDWARE, FINISHES AND WASTE RESERVE ARE EXTRA',10,steel,'b')
+lab(40,20,'PRELIMINARY MATERIAL ALLOWANCES    /    17 × 11 IN.    /    DO NOT SCALE    /    INTERIOR SUPPORTS, BLOCKING, BRACING, HARDWARE, FINISHES AND WASTE ARE EXTRA',10,steel,'b')
 c.showPage()
 hdr('A01','How your 4 × 8 platforms fit','Place the long sides across the stage. Both centre tops stay whole. Align the rear edge of the first module with the face of W8.')
 photo('platform',40,343,658,307)
 lab(40,321,'Exploded view   /   Six tops over trial framing. See P04–08 for details.',11.8,steel,'b')
-lab(728,627,'Section through the outer edge',18,ink,'b')
-lab(728,605,'9 in. visual assumption   /   Finish thickness excluded',11.5,gold,'b')
-sx=754;sy=387;k=20
-box(sx-17,sy-11,421,11,ink)
-box(sx,sy+3*k,232,5.25*k,'#f3d29c',ink)
-box(sx,sy+8.25*k,232,.75*k,'#a5dbcc',ink)
-box(sx+232,sy,3,9*k,'#ba7259',ink)
-ln(sx-6,sy+3*k,sx+232,sy+3*k,ink,1)
-for y,tag in [(sy+8.625*k,'¾ in. plywood top'),(sy+5.625*k,'5¼ in. frame depth'),(sy+1.5*k,'3 in. difference*')]:
- ln(sx+238,y,sx+257,y,steel)
- lab(sx+265,y-4,tag,12,ink,'b')
-lab(sx+12,sy+5.4*k,'¾ in. plywood rim',13,ink,'b')
-lab(sx+12,sy+1.32*k,'Support detail pending',12,steel)
-lab(sx+9,sy-30,'Stage floor',11,ink,'b')
-lab(sx+136,sy-30,'⅛ in. scenic fascia shown at right',11,steel)
-para(728,335,447,'* 9 − 5¼ − ¾ = 3 in. to the rim underside. A leg fixed alongside a rim can extend above it. Confirm the bearing and connection before cutting legs.',11.8,gold,16,'b')
+lab(728,627,'Section through a perimeter leg',18,ink,'b')
+lab(728,605,'9 in. trial rise    /    Confirm finished height and connections',11.5,gold,'b')
+# This section looks along the 3½ in. face. The 1½ in. depth sits outside the rim.
+sy=389;k=20;edge=947;back=edge-1.5*k;rim=back-.75*k
+box(734,sy-10,440,10,ink)
+box(742,sy+8.25*k,edge-742,.75*k,'#a5dbcc',ink)
+box(rim,sy+3*k,.75*k,5.25*k,'#e6bf7d',ink)
+box(back,sy,1.5*k,8.25*k,'#f69e5b',ink)
+box(edge,sy,.125*k,9*k,'#903e23',ink,.5)
+lab(753,sy+8.625*k-4,'¾ in. curved plywood top',11,ink,'b')
+lab(742,sy+6.3*k,'¾ × 5¼ in. plywood rim',11.6,ink,'b')
+ln(883,sy+6.5*k,rim,sy+6.5*k,steel,.8)
+lab(742,sy+5.45*k,'Set back 1½ in. at leg',11.3,steel)
+ln(876,sy+3*k,rim,sy+3*k,steel,.8)
+ln(882,sy,882,sy+3*k,steel,.8)
+for yy in (sy,sy+3*k):ln(878,yy-2,886,yy+2,steel,.8)
+lab(742,sy+1.47*k,'3 in. clear under rim',11.6,steel,'b')
+lab(742,sy-27,'Stage floor',11,ink,'b')
+for yy,t,sub in [(sy+7.55*k,'⅛ in. bent fascia','Wrap over deck edge and legs.'),
+                 (sy+4.5*k,'2×4 leg to deck underside','3½ in. face against the skin.'),
+                 (sy+1.6*k,'8¼ in. trial height','9 in. rise less ¾ in. top.')]:
+ ln(edge+2.5 if yy>sy+7*k else edge-15,yy,974,yy,steel,.85)
+ lab(982,yy-4,t,12,ink,'b',maxw=198)
+ lab(982,yy-20,sub,11.2,steel,maxw=198)
+para(728,337,450,'Build the frame and fit the curved top. Run each perimeter leg from the floor to the underside of the top. Attach to the frame wherever possible. Bend the long-grain fascia around the leg faces and top edge. See B01.',11.6,ink,15.8)
 ln(40,277,1184,277,rule)
 lab(40,247,'Can the offcuts supply the two centre rims?',18,ink,'b')
 para(40,223,535,'If two 96 in. side rails run full length, each 48 in. end fits between two ¾ in. rails at 46½ in. The two rectangular rims would take four 96 in. strips and four 46½ in. strips, all 5¼ in. wide.',12,steel,17)
 para(40,150,535,'The wing offcuts can yield four 96 in. strips. The nose remainder can yield two more, each long enough for two ends. Check the actual widths and veneer direction. The nose rip leaves no trim margin. See P02.',12,steel,17)
-note(613,78,571,172,'HOLD THE 2×4 LEG COUNT AND FRAME ORDER','P04–08 show a trial rib grid, faceted edge and proposed bearings for the five-sheet top option. Confirm grade, spans, concentrated loads, connections, braces, edge support and floor bearing before cutting. Check the casket footprint and concealed route. The four-sheet alternative needs its own layout.',True)
+note(613,78,571,172,'HOLD THE 2×4 LEG COUNT AND FRAME ORDER','P04–08 distinguish the full-height perimeter legs from the interior supports under the frame. The curved top sets the finished sweep. Confirm grade, spans, concentrated loads, connections, braces, edge support and floor bearing before cutting. Check the casket footprint and concealed route. The four-sheet alternative needs its own layout.',True)
 c.showPage()
 hdr('A02','The hidden casket entrance','W8 shows an opening in the wall behind the recess. The casket door is a separate opening. Check the entire route between the two.')
 photo('secret',40,362,537,287);photo('seat',597,362,587,287)

@@ -1,4 +1,4 @@
-"""Check LAAF study 04 without a browser, external packages, or PDF analysis."""
+"""Check LAAF study 05 without a browser, external packages, or PDF analysis."""
 from pathlib import Path
 import json
 import os
@@ -101,8 +101,8 @@ platform_data=read("platform.json")
 check(platform_data == plan.data, "stale platform.json")
 check(platform_data["outline"]==[[-84,0]]+curve+[[84,0]],"wrong deck trace")
 check((plan.frame,plan.T,plan.top)==(5.25,.75,.75),"shop build-up")
-check(len(plan.members)==64 and len(plan.legs)==26,"platform layout counts")
-check(len({r["id"] for r in plan.members+plan.legs})==90,"duplicate location key")
+check(len(plan.members)==64 and len(plan.legs)==40,"platform layout counts")
+check(len({r["id"] for r in plan.members+plan.legs})==104,"duplicate location key")
 def signed_area(points):
     return sum(x*v-d*u for (x,d),(u,v) in zip(points,points[1:]+points[:1]))/2
 def intersect(subject,clip):
@@ -129,12 +129,29 @@ for p in plan.members:
         check(abs(x)<=84.001 and 0<=d<=plan.on(curve,x)+.001,p["id"]+" outside trace")
 for a,b in combinations(plan.members,2):
     check(intersect(a["poly"],b["poly"])<.001,"platform overlap "+a["id"]+" / "+b["id"])
+import math
+def at_face(point,member):
+    a,b=member['poly'][:2]
+    return abs(math.dist(a,point)+math.dist(point,b)-math.dist(a,b))<.00001 and abs(
+        (point[0]-a[0])*(b[1]-a[1])-(point[1]-a[1])*(b[0]-a[0]))<.001
+keyed={p['id']:p for p in plan.members}
 for j in plan.legs:
-    x,d,w,l=j["x"],j["d"],j["w"]/2,j["l"]/2
-    rect=[(x-w,d-l),(x+w,d-l),(x+w,d+l),(x-w,d+l)]
-    check(all(intersect(p["poly"],rect)<.001 for p in plan.shoes+plan.risers),j["id"]+" clashes with nose backing")
-    check(any(intersect(p["poly"],rect)>.01 for p in plan.members if p["material"]=="plywood"),j["id"]+" misses framing")
-print("Checked 64 profile outlines and 26 trial positions. Overlap in plan does not verify bearing capacity.")
+    rect=j["poly"]
+    check(abs(abs(signed_area(rect))-5.25)<.001,j['id']+" footprint")
+    if j['role']=='interior':
+        check(j['height']==plan.rise-plan.frame-plan.top and any(intersect(p["poly"],rect)>.01 for p in plan.members if p["material"]=="plywood"),j["id"]+" interior study location")
+        continue
+    check(j['height']==plan.rise-plan.top,j['id']+" full height")
+    check(all(abs(x)<=84.0001 and -.0001<=d<=plan.on(curve,x)+.0001 for x,d in rect),j['id']+" projects past curve")
+    check(all(intersect(m["poly"],rect)<.0002 for m in plan.members),j["id"]+" frame overlap")
+    contact=[keyed[k] for k in j["contact"].split(' / ')]
+    for i in range(17):
+        t=i/16
+        pos=[a+(b-a)*t for a,b in zip(rect[2],rect[3])]
+        check(any(at_face(pos,m) for m in contact),j['id']+" not against indicated edge")
+for a,b in combinations(plan.legs,2):
+    check(intersect(a["poly"],b["poly"])<.0001,a['id']+" overlaps "+b['id'])
+print("Checked 64 frames, 15 interior markers and 25 floor-to-deck perimeter legs against inset rim faces.")
 geo=read("layout.json")
 check(len(geo["pages"])==4 and len(geo["arcs"])==3 and len(geo["angles"])==19,"layout keys")
 check(geo["angles"]==read("flatangles.json"),"stale angles")
@@ -143,10 +160,15 @@ check(json.loads(json.dumps(cv.arcs))==geo["arcs"] and cv.err<=.684,"three-centr
 for a,b in zip(cv.arcs,cv.arcs[1:]):
     check(a['end']==b['start'] and abs(math.dist(a['centre'],b['centre'])-abs(a['radius']-b['radius']))<1e-6,"arc tangency")
     check(abs(math.dist(a['centre'],a['end'])-a['radius'])<1e-6 and abs(math.dist(b['centre'],b['start'])-b['radius'])<1e-6,"arc meeting")
-check((len(plan.shoes),len(plan.risers),len(plan.strips))==(8,24,4),"fascia backing")
-check(all(p["length"]<p["blank"]<=96 for p in plan.strips),"skin blanks")
-for p in plan.risers:
-    check(sum(intersect(p["poly"],m["poly"]) for m in plan.members if m['material']=='plywood')>.01,'riser misses rim')
+check(len(plan.edge)==25 and len(plan.strips)==4,"edge legs and bent lengths")
+for seam,leg,a,b in zip(plan.bends['seams'],plan.bends['jointLegs'],plan.strips,plan.strips[1:]):
+    j=next(p for p in plan.edge if p['id']==leg)
+    check(abs(j['s']-seam)<.001 and math.dist(plan.point(seam),[sum(t)/2 for t in zip(*j['poly'][:2])])<.12,'butt joint '+leg)
+    mid=len(a['poly'])//2
+    check(a['poly'][mid-1]==b['poly'][0] and a['poly'][mid]==b['poly'][-1],'strip continuity')
+check(all(p["length"]<p["blank"]<=96 and p['grain']=='long' and p['sheet']==31 for p in plan.strips),"fascia grain")
+check(sum(p['length'] for p in plan.strips)-plan.L-2*curve[0][1]<.001,"fascia coverage")
+check(len(recess.liners)==6 and all(p['grain']=='short' and p['sheet']==35 and p['blank'][1]==3.5 and p['sy']>=48.5 for p in recess.liners),'short-grain liners')
 check((len(recess.frames),len(recess.skins),len(recess.whole),len(recess.rips))==(78,13,9,8),"W8 takeoff")
 for p in recess.frames:
     if p['kind']=='stile':
@@ -156,7 +178,7 @@ for p in recess.frames:
             check(any(q['kind']=='toggle' and q['box'][1]+.375==level and q['bay']==p['bay'] and q['face']==p['face'] and
                 (q['box'][0] in (x+w,) or q['box'][0]+q['box'][3]==x if p['face']=='back' else
                  q['box'][2]==d+t or q['box'][2]+q['box'][5]==d) for q in recess.frames),p['id']+' toggle')
-print("Three tangent arcs, 8 shoes, 24 risers, 4 fascia blanks, 78 W8 frame parts and 13 W8 skin blanks checked.")
+print("Three tangent arcs, 4 long-grain fascia strips, 6 short-grain liners, 78 W8 frame parts and 13 W8 skin blanks checked.")
 html = (out/"Liars-Set-Walkthrough.html").read_text(encoding="utf8")
 for source in ("skins.json","deck.json","platform.json","layout.json"):
     check((work/source).read_text(encoding="utf8") in html, "outdated viewer data for "+source)

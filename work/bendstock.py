@@ -1,4 +1,4 @@
-"""B03. Sheet layouts for the B01 fascia backing and B02 arch heads.
+"""B03. Sheet layouts for the B01 fascia and B02 arch heads.
 
 Coordinates use the top left corner of the usable blank. All rips and
 crosscuts charge 1/8 in. beyond the piece, including the final cut.
@@ -15,7 +15,7 @@ for name, file in [('r', 'segoeui'), ('b', 'segoeuib'), ('m', 'consola')]:
     pdfmetrics.registerFont(TTFont(name, 'C:/Windows/Fonts/' + file + '.ttf'))
 
 c = canvas.Canvas(str(here / 'bendstock.pdf'), pagesize=(1224, 792))
-c.setTitle('Liars at a Funeral | B03 | Bent trim and backing stock')
+c.setTitle('Liars at a Funeral | B03 | Bent skin stock and edge legs')
 c.setAuthor('Theatre NorthWest | Scenic design by Hans Saefkow')
 
 ink, teal, gold = '#172d41', '#006d6a', '#9d5413'
@@ -112,17 +112,11 @@ def header(number, title, subtitle):
 kerf = .125
 length, width = 96, 48
 fascia = (93, 82, 82, 93)
-shoes = (18, 18, 27, 28)
-riser_count, tie_count = 24, 18
-riser_len, tie_len = 2.25, 2
-skin_remainder = width - 4*(9+kerf) - 3*(3.5+kerf)
-sheet_remainder = width - 7*(5.25+kerf)
-shoe_row_tail = length - sum(shoes) - len(shoes)*kerf
-riser_row_tail = length - riser_count*(riser_len+kerf)
-tie_need = tie_count*(tie_len+kerf)
-assert skin_remainder == .625
-assert sheet_remainder == 10.375 and 2*(4+kerf)+1.5+kerf <= sheet_remainder
-assert shoe_row_tail == 4.5 and riser_row_tail == 39 and tie_need <= riser_row_tail
+import platformlayout as p
+import recess
+assert [f['blank'] for f in p.strips]==list(fascia)
+assert width-4*(p.rise+kerf)==11.5
+assert 6*(2+kerf)==12.75
 
 
 class Sheet:
@@ -147,66 +141,109 @@ class Sheet:
         rect(self.x,self.y-self.height*self.k,length*self.k,self.height*self.k,None,ink,.95)
 
 
-header(3, 'Stock for bent skins and backing',
-       'Use a ⅛ in. saw kerf for each pass. The 96 in. direction runs across the page. Check the actual grain and test each bend before laying out the sheets.')
-label(40, 636, '⅛ in. skin    /    one new 48 × 96 sheet', 16.8, ink, 'b')
-label(40, 615, 'B01 fascia and B02 liners     /     All seven strips run the length of the sheet.', 11.4, steel)
-label(632, 636, '¾ in. plywood    /    12 arch formers', 16.8, ink, 'b')
-label(632, 615, 'B02    /    Allow one extra 48 × 96 sheet if suitable offcuts are unavailable.', 11.4, steel)
-line(611, 299, 611, 649, rule, .8)
+def grain(x, y, w):
+    line(x,y,x+w,y,teal,1.35)
+    for a,sgn in [(x,1),(x+w,-1)]:
+        poly([(a,y),(a+sgn*9,y+3.2),(a+sgn*9,y-3.2)],teal,None)
+    rect(x+w/2-73,y-7,146,14,white)
+    label(x+w/2,y-3.5,'FACE GRAIN   /   96 IN.',10.5,teal,'b','c')
 
-k = 5.75
-skin = Sheet(40, 599, k)
-for i, size in enumerate(fascia):
-    y = i*(9+kerf)
-    skin.blank(0, y, size, 9, ply, f'Fascia {i+1}    /    {size} × 9', 12)
-    if size == 82:
-        label(40+k*89,599-k*(y+4.5)-3.6,'13⅞ left',10.7,steel,'r','c')
-for i, tags in enumerate([('W3', 'W7'), ('W9', 'W13'), ('W8', 'W8')]):
-    y = 4*(9+kerf) + i*(3.5+kerf)
-    size = 42 if i < 2 else 23
-    for j, tag in enumerate(tags):
-        skin.blank(j*(size+kerf),y,size,3.5,sky if i<2 else oak,f'{tag}   /   {size} × 3½',10.7)
+header(3, 'Bent skin stock and edge legs',
+       'Check that the face grain follows the 96 in. edge. The four long fascia strips run with the grain. Cut the six tight liners across it. Allow ⅛ in. per saw pass.')
+k = 3.75
+Y = 572
+for x,title,sub in [
+    (40,'31    /    Platform fascia','⅛ in. skin    /    Long grain    /    B01'),
+    (432,'35    /    Arch and niche liners','⅛ in. skin    /    Short grain    /    Shared with W06'),
+    (824,'¾ in. plywood    /    Arch formers','B02    /    One extra sheet if suitable drops are unavailable')
+]:
+    label(x,635,title,16.1,ink,'b',width=360)
+    label(x,615,sub,11.3,steel,width=360)
+    grain(x,593,96*k)
+
+skin = Sheet(40,Y,k)
+for i,size in enumerate(fascia):
+    y=i*(9+kerf)
+    skin.blank(0,y,size,9,ply,f'F{i+1}    /    {size} × 9',12)
+    if size==82:
+        label(40+k*89,Y-k*(y+4.5)-3.6,'13⅞ left',10.6,steel,'r','c')
 skin.border()
-assert len(skin.parts) == 10
-label(40, 305, 'Four 9 in. rips and three 3½ in. rips leave ⅝ in. across the sheet.',11.6,teal,'b')
+assert len(skin.parts)==4
+label(220,409,'Keep    /    96 × 11½',11.6,steel,'b','c')
 
-formers = Sheet(632,599,k)
-for row, door in enumerate(('W3','W7','W9','W13')):
-    y = row*(10.5+kerf)
-    for j, face in enumerate(('Front','Rear')):
-        formers.blank(j*(32+kerf),y,32,10.5,sky,f'{door}  {face}    /    32 × 10½',11.3)
-    a = 2*(32+kerf)
-    formers.blank(a,y,13,8.5,oak,'13 × 8½',11.2)
-    label(632+86.69*k,599-(y+5.25)*k-3.4,'18⅝ left',11.1,steel,'r','c')
+# W06 sheet 35 is shown here with the long axis horizontal.
+liners=Sheet(432,Y,k)
+niche_returns=[q for q in recess.skins if q['sheet']==35]
+assert len(niche_returns)==4
+for q in niche_returns:
+    x,y=q['sy'],q['sx']
+    w,h=q['blank'][1],q['blank'][0]
+    assert (w,h)==(12,47.75)
+    liners.blank(x,y,w,h,'#dfe9ea')
+    label(432+(x+w/2)*k+3.8,Y-(y+h/2)*k,q['id']+'    /    W06',11.3,steel,'b','c',90)
+at=max(q['sy']+q['blank'][1]+kerf for q in niche_returns)
+assert at==48.5
+for i,tag in enumerate(['W3','W7','W9','W13','W8']):
+    x=at+i*(3.5+kerf)
+    h=42 if i<4 else 23
+    for j in range(1 if i<4 else 2):
+        y=j*(h+kerf)
+        liners.blank(x,y,3.5,h,sky if i<4 else oak)
+        label(432+(x+1.75)*k+3.3,Y-(y+h/2)*k,f'{tag}   /   {h} × 3½',10.1,ink,'b','c',90)
+liners.border()
+assert len(liners.parts)==10 and length-at-5*(3.5+kerf)==29.375
+label(432+81.3125*k,489,'Keep',11.6,steel,'b','c')
+label(432+81.3125*k,470,'48 × 29⅜',11.6,steel,'b','c')
+
+formers=Sheet(824,Y,k)
+for row,door in enumerate(('W3','W7','W9','W13')):
+    y=row*(10.5+kerf)
+    for j,face in enumerate(('front','rear')):
+        formers.blank(j*(32+kerf),y,32,10.5,sky,f'{door} {face}  /  32 × 10½',10.2)
+    a=2*(32+kerf)
+    formers.blank(a,y,13,8.5,oak,'13 × 8½',10.4)
+    label(824+86.69*k,Y-(y+5.25)*k-3.4,'18⅝ left',10.9,steel,'r','c')
 formers.border()
-assert len(formers.parts) == 12
-label(908,339,'Keep    /    96 × 5½',11.6,steel,'b','c')
-label(632, 305, 'Blue marks the four entrance pairs. Amber marks two pairs for the W8 niches.',11.6,teal,'b')
+assert len(formers.parts)==12
+label(1004,399,'Keep    /    96 × 5½',10.7,steel,'b','c')
+for x,title,note in [
+    (40,'Long sweeps    /    Four lengths','Test the long-grain bend on the actual shoulder template. The proposed side radius is 37 in. Verify the rise before ripping the 9 in. trial widths.'),
+    (432,'Tight bends    /    Six lengths','Start 48½ in. along sheet 35 after the four W8 returns. The fifth 3½ in. band makes both 23 in. niche liners. Test both profiles and trim in place.'),
+    (824,'Four entrance pairs and two niche pairs','Blue marks the front and rear formers for the four doorways. The four amber blanks form the two W8 niche heads. Check the curves on B02.')
+]:
+    label(x,366,title,13.4,teal,'b',width=360)
+    assert paragraph(x,346,358,note,11.55,steel,16)>=294
+line(40,282,1184,282,rule,.85)
 
-line(40, 286, 1184, 286, rule, .85)
-label(40, 260, 'B01    /    ¾ in. plywood from the P07 frame sheet', 16.3, ink, 'b')
-label(40, 240, 'The 96 × 10⅜ remainder supplies two rows of shoe blanks and one row of riser blocks.', 11.4, steel)
-spare = Sheet(40, 226, 7, sheet_remainder)
-for row in range(2):
-    a = 0
-    for size in shoes:
-        spare.blank(a,row*(4+kerf),size,4,ply, f'{size} × 4')
-        a += size+kerf
-for j in range(riser_count):
-    spare.blank(j*(riser_len+kerf),2*(4+kerf),riser_len,1.5,oak)
-spare.border()
-assert len(spare.parts) == 8 + riser_count
-label(40, 136, '8 shoes    /    24 risers at ¾ × 1½ × 2¼    /    39 in. left on the 1½ in. strip',11.5,teal,'b')
-
+# Only a comparison of available stock lengths at the trial height.
+edge=[f for f in p.legs if f['role']=='edge']
+leg_height=p.rise-p.top
+leg_pitch=leg_height+kerf
+per_board=int(length//leg_pitch)
+assert leg_height==8.25 and per_board==11 and len(edge)==25
+assert all(abs(f['height']-leg_height)<.001 for f in edge)
+# Check the recovered quantities against the five reusable tails on P08.
+tails=(13.125,9.25,13.125,9.25,36.75)
+tail_legs=sum(int(q//leg_pitch) for q in tails)
+assert tail_legs==8 and (len(edge)-tail_legs)==17
+label(40,256,'B01    /    25 full-height edge legs',16.3,ink,'b')
+label(40,234,'Trial 9 in. rise less ¾ in. deck gives 8¼ in. per leg. One 8 ft 2×4 yields 11 at this height.',11.6,steel)
+# One full board pattern. The allowance can be reused on two boards.
+rect(40,193,672,27,mist,steel,.7)
+for j in range(per_board):
+    rect(40+7*j*leg_pitch,193,7*leg_height,27,oak,gold,.6)
+    label(40+7*(j*leg_pitch+leg_height/2),202,'8¼',11.3,ink,'b','c')
+assert length-leg_pitch*per_board==3.875
+label(698,202,'3⅞',10.5,steel,'b','c')
+assert paragraph(40,169,672,'Recover eight legs from P08 ends on boards 06–10. Two new lengths supply the other 17 legs (11 + 6). Without usable drops allow three new lengths. J01–J15 are separate.',11.65,ink,16.3)>=132
 line(730,132,730,270,rule,.8)
-label(752,260,'B02    /    18 ties for six heads',16.3,ink,'b')
-paragraph(752,238,426,'Each head uses three ¾ × 1½ × 2 in. ties. From the 1×4 pillar rips, reserve three sound 1½ in. offcuts. Each 12¾ in. length yields six ties including kerfs.',11.6,steel,16)
-paragraph(752,177,426,'If the pillar offcuts are unavailable, check the 39 in. strip beside the risers as an alternative. The ties use 38¼ in. including kerfs.',11.6,ink,16)
-callout(40, 61, 673, 60, 'B01    /    CONFIRM HEIGHT AND DRY-FIT THE FASCIA',
-        'Hold the 9 in. rip width until the rise is confirmed. Dry-fit all four lengths and trim the joints in place.',True,11.1)
-callout(748, 61, 436, 60, 'B02    /    TEST THE LINERS',
-        'Test the skin on both templates. Leave each end long for fitting.',True,11.1)
+label(752,256,'B02    /    18 ties for six heads',16.3,ink,'b')
+paragraph(752,232,426,'Each head uses three ¾ × 1½ × 2 in. ties. From the 1×4 pillar rips, reserve three sound 1½ in. offcuts. Each 12¾ in. length yields six ties including kerfs.',11.6,steel,16)
+paragraph(752,172,426,'Check the face grain and test the tightest part of each bend with a sample from the actual stock before cutting the liners.',11.6,ink,16)
+callout(40,61,673,60,'P06    /    HOLD LEG CUTS AND ATTACHMENTS',
+        'Confirm rise, floor, leg positions and structural details before ordering. These quantities are for review.',True,11.1)
+callout(748,61,436,60,'W06    /    SHARED STOCK',
+        'Count sheet 35 once. Its liners use the return offcut.',True,11.1)
 c.showPage()
 c.save()
-print('B03: checked 10 skin blanks, 12 formers, 8 shoes and 24 risers.')
+print('B03 checked 4 long-grain runs, 6 cross-grain liners, 12 formers and',len(edge),'trial edge legs.')

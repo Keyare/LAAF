@@ -1,4 +1,4 @@
-# Liars at a Funeral · Study 04
+# Liars at a Funeral · Study 05
 
 Theatre NorthWest · Scenic design by Hans Saefkow · Directed by Joshua Beaudry
 
@@ -10,9 +10,14 @@ Download [the walkthrough](outputs/Liars-Set-Walkthrough.html) and open it in Ed
 | Wall and platform framing together | **Frames** | W01–04 and F01–07 |
 | Deck panels, blue 2×4 ribs and trial supports | **Platform** → **Framing**, **Legs**, **Plan** or **Explode** | P01–08 |
 | Three tangent arcs, arch centres and flat angles | **Layout** | P01–03 and G01–04 |
-| Curved nose backing, spandrel formers and bend stock | Compare the nose, doorways and niches with the sheets | B01–03 |
+| Bent fascia and full-height perimeter legs | **Frames** or **Platform** → **Wrap detail** | A01, P04–08 and B01 |
+| Arch formers, grain direction and skin cuts | **Frames** and **Skins** | B02–03 and W06 |
 | Wall, mask and pillar skin cuts | **Skins** | S01–04 |
 | W8 central recess, two niches and rear opening | **Frames** or **Skins** → **W8 alcoves** | W05–06, after B03 |
+
+Use **Wrap detail** to step through **Frame**, **Deck**, **Edge legs** and **Wrap skin**. The perimeter 2×4s reach from the floor to the underside of the curved plywood. Their wide faces back the long strips of bent skin. Use sheet 31 for the long-grain fascia and reserve the short-grain section of sheet 35 for the four entrance liners and two niche liners.
+
+For the five-sheet top option, allow **seven sheets of ¾ in. plywood** including the arch formers, and **twelve 8 ft 2×4s** for ribs and perimeter legs. This assumes the P02 and P08 offcuts are usable. Interior support stock remains open.
 
 The estimate includes **35 sheets of ⅛ in. skin and 134 twelve-foot 1×4s**, including the W8 recesses. Hold the proposed 36 × 36 in. rear opening for an access mock-up.
 

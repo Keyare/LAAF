@@ -1,4 +1,4 @@
-"""Study 04. Editable platform layout, in inches. No structural capacity is inferred."""
+"""Study 05. Editable platform layout, in inches. No structural capacity is inferred."""
 import json,math,recess
 from pathlib import Path
 here=Path(__file__).resolve().parent
@@ -58,49 +58,6 @@ for unit,start in [('M1',0),('M2',48)]:
         add(unit,'rim' if abs(x)>40 else 'rib',[x,start+.75],[x,start+47.25])
 for d,unit in [(.75,'M1'),(48,'M2'),(96,'M2')]:
     for x in [-48,-16,0,16,48]:foot(unit,x,d)
-for sign,wing,nose in [(-1,'L1','N1'),(1,'R1','N2')]:
-    trace=sorted([(sign*x,d) for x,d in curve if sign*x>=0])
-    extent=on(trace,96,1)
-    paths=band([(84,0),(84,trace[-1][1])]+[(on(trace,d,1),d) for d in (72,80,88,96)])
-    # Clip the fitted edge at the actual seam so paired modules do not overlap.
-    for path in paths:
-        x,d=path[-1];u,v=path[-2]
-        path[-1]=(x+(u-x)*(96-d)/(v-d),96)
-    outer,mid,inner=paths
-    add(wing,'rim',[48.375,0],[48.375,96],sign=sign)
-    for i in range(len(outer)-1):
-        add(wing,'chord' if i else 'rim',mid[i],mid[i+1],
-            [outer[i],outer[i+1],inner[i+1],inner[i]],sign,True)
-    for d in [.375,16,32,48,64,80,95.625]:
-        half=.75 if 1<d<95 else .375
-        da,db=d-half,d+half
-        poly=[[48.75,da],[on(inner,da,1),da]]+[p for p in inner if da<p[1]<db]+[[on(inner,db,1),db],[48.75,db]]
-        add(wing,'rib' if 1<d<95 else 'rail',[48.75,d],[on(inner,d,1),d],poly,sign,d>=64)
-    foot(wing,sign*83.25,1.75,1.5,3.5)
-    foot(wing,sign*83.25,48,1.5,3.5)
-    foot(wing,sign*76.75,80)
-    foot(wing,sign*61.25,96)
-    paths=band([(extent,96)]+[(x,on(trace,x)) for x in (56,48,32,16,0)])
-    outer,mid,inner=paths
-    chamfer=on(outer,96.75,1)
-    add(nose,'rail',[0,96.375],[on(outer,96.375,1),96.375],[[0,96],[extent,96],[chamfer,96.75],[0,96.75]],sign,True)
-    for path in paths:
-        x,d=path[0];u,v=path[1]
-        path[0]=(x+(u-x)*(96.75-d)/(v-d),96.75)
-        x,d=path[-1];u,v=path[-2]
-        path[-1]=(0,d-x*(v-d)/(u-x))
-    for i in range(len(outer)-1):
-        add(nose,'chord',mid[i],mid[i+1],[outer[i],outer[i+1],inner[i+1],inner[i]],sign,True)
-    for x in [.375,16,32,48]:
-        half=.375 if x==.375 else .75
-        a,b=x-half,x+half
-        poly=[[a,96.75],[b,96.75],[b,on(inner,b)]]+[p for p in inner if a<p[0]<b]+[[a,on(inner,a)]]
-        add(nose,'rim' if x==.375 else 'rib',[x,96.75],[x,on(inner,x)],poly,sign,True)
-    foot(nose,sign*32,109,3.5,1.5)
-foot('N1',0,113.4)
-for leg in legs:
-    for x in (leg['x']-leg['w']/2,leg['x']+leg['w']/2):
-        assert abs(x)<=84 and leg['d']-leg['l']/2>=0 and leg['d']+leg['l']/2<=on(curve,x)+.001,leg
 # B01. Distances follow the retained face trace, starting at the left spring.
 stations=[0.]
 for a,b in zip(curve,curve[1:]):stations.append(stations[-1]+math.dist(a,b))
@@ -128,24 +85,97 @@ def sweep(a,b,inner,outer=0,side=0):
         if side==1:pts.append([84-z,0])
         return pts
     return run(outer)+run(inner)[::-1]
-half=[(0,16.5,18),(22,39,18),(46,72,27),(78.5,105,28)]
-shoes=[];risers=[]
-for i,(a,b,blank) in enumerate(half+[(L-b,L-a,k) for a,b,k in reversed(half)]):
-    mid=(a+b)/2 if i not in (1,6) else 28 if i==1 else L-28
-    poly=sweep(a,b,1.5)
-    x,d=point(a);u,v=point(b);theta=math.atan2(v-d,u-x)
-    def span(ang):
-        proj=[x*math.cos(ang)+d*math.sin(ang) for x,d in poly]
-        return max(proj)-min(proj)
-    assert span(theta)<blank and span(theta+math.pi/2)<4,(i,span(theta),span(theta+math.pi/2))
-    shoes.append(dict(id=f'S{i+1}',a=round(a,4),b=round(b,4),blank=blank,poly=poly))
-    for s in (a+2,mid,b-2):
-        risers.append(dict(shoe=i+1,s=round(s,4),poly=sweep(s-.75,s+.75,.75)))
+# The working trace is slightly asymmetric. Use the common inside extent
+# for each mirrored leg pair, so that no front corner pushes the wrap out.
+def facepoint(s):
+    if s<=0:return (84,curve[0][1]+s)
+    u,d=point(s);v,y=point(L-s)
+    return (min(-u,v),min(d,y))
+def legface(s):
+    # 3.5 in. wide outer chord, 1.5 in. deep. Shoulder tightness is a
+    # template check. Do not set the middle of a square face on a tangent.
+    if s==L/2:
+        y=min(on(curve,x) for x in [-1.75,1.75])
+        return [(1.75,y),(-1.75,y),(-1.75,y-1.5),(1.75,y-1.5)]
+    lo,hi=0,2
+    for _ in range(30):
+        t=(lo+hi)/2
+        a=facepoint(s-t);b=facepoint(s+t)
+        if math.dist(a,b)<3.5:lo=t
+        else:hi=t
+    nx,nd=(a[1]-b[1])/3.5,(b[0]-a[0])/3.5
+    return [a,b,(b[0]+1.5*nx,b[1]+1.5*nd),(a[0]+1.5*nx,a[1]+1.5*nd)]
+def joint(p,q):
+    (x,d),(u,v)=p[3],p[2];(X,D),(U,V)=q[3],q[2]
+    a,b,c,e=u-x,v-d,U-X,V-D
+    t=((X-x)*e-(D-d)*c)/(a*e-b*c)
+    return x+t*a,d+t*b
+spring=curve[0][1]
+edge_s=[d-spring for d in [1.75,21.5,42,61]]+[8,18,28,36,50,65,80,94,L/2]
+faces=[legface(s) for s in edge_s]
+corners=[joint(a,b) for a,b in zip(faces[3:],faces[4:])]
+# Use each leg back as a supporting line of the inset 3/4 in. rim.
+# The first four edge stations share one straight rim per side.
+perimeter=[(82.5,0)]+corners+[(0,faces[-1][-1][1])]
+assert 96<corners[4][1]<96.75
+wingline=perimeter[:5]+[(on(perimeter,96,1),96)]
+noseline=[(on(perimeter,96.75,1),96.75)]+perimeter[6:]
+for sign,wing,nose in [(-1,'L1','N1'),(1,'R1','N2')]:
+    paths=band(wingline)
+    for path in paths:
+        x,d=path[-1];u,v=path[-2]
+        path[-1]=(x+(u-x)*(96-d)/(v-d),96)
+    outer,mid,inner=paths
+    add(wing,'rim',[48.375,0],[48.375,96],sign=sign)
+    for i in range(len(outer)-1):
+        add(wing,'chord' if i else 'rim',mid[i],mid[i+1],
+            [outer[i],outer[i+1],inner[i+1],inner[i]],sign,True)
+    for d in [.375,16,32,48,64,80,95.625]:
+        half=.75 if 1<d<95 else .375
+        da,db=d-half,d+half
+        poly=[[48.75,da],[on(inner,da,1),da]]+[p for p in inner if da<p[1]<db]+[[on(inner,db,1),db],[48.75,db]]
+        add(wing,'rib' if 1<d<95 else 'rail',[48.75,d],[on(inner,d,1),d],poly,sign,d>=64)
+    paths=band(noseline)
+    outer,mid,inner=paths
+    end=wingline[-1][0];chamfer=noseline[0][0]
+    # Keep this short rail end straight, just inside the meeting of the rims.
+    add(nose,'rail',[0,96.375],[(end+chamfer)/2,96.375],[[0,96],[end,96],[chamfer,96.75],[0,96.75]],sign,True)
+    for path in paths:
+        x,d=path[0];u,v=path[1]
+        path[0]=(x+(u-x)*(96.75-d)/(v-d),96.75)
+        x,d=path[-1];u,v=path[-2]
+        path[-1]=(0,d-x*(v-d)/(u-x))
+    for i in range(len(outer)-1):
+        add(nose,'chord',mid[i],mid[i+1],[outer[i],outer[i+1],inner[i+1],inner[i]],sign,True)
+    for x in [.375,16,32,48]:
+        half=.375 if x==.375 else .75
+        a,b=x-half,x+half
+        pp=[[a,96.75],[b,96.75],[b,on(inner,b)]]+[p for p in inner if a<p[0]<b][::-1]+[[a,on(inner,a)]]
+        add(nose,'rim' if x==.375 else 'rib',[x,96.75],[x,on(inner,x)],pp,sign,True)
+for j in legs:
+    x,d,w,l=j['x'],j['d'],j['w']/2,j['l']/2
+    j.update(role='interior',height=rise-top-frame,angle=0,poly=[[x-w,d-l],[x+w,d-l],[x+w,d+l],[x-w,d+l]])
+edge=[]
+for order in range(25):
+    sig=-1 if order<=12 else 1
+    i=min(order,24-order)
+    s=edge_s[i] if sig<0 else L-edge_s[i]
+    pts=[rnd((sig*x,d)) for x,d in faces[i]]
+    if sig>0:pts=[pts[k] for k in (1,0,3,2)]
+    x,d=[round(sum(p[k] for p in pts)/4,5) for k in (0,1)]
+    angle=math.degrees(math.atan2(pts[1][1]-pts[0][1],pts[1][0]-pts[0][0]))
+    if i==12:unit='N1/N2';contact='N1-06 / N2-06'
+    else:
+        unit=('L1' if sig<0 else 'R1') if i<8 else ('N1' if sig<0 else 'N2')
+        contact=f'{unit}-{(max(2,i-1) if i<8 else i-6):02}'
+    edge.append(dict(id=f'E{order+1:02}',unit=unit,role='edge',height=rise-top,
+        x=x,d=d,poly=pts,w=3.5,l=1.5,s=round(s,5),angle=round(angle,4),contact=contact))
+legs.extend(edge)
 seams=[0,28,L/2,L-28,L]
-strips=[dict(id=f'F{i+1}',length=round(b-a+(curve[0][1] if i in (0,3) else 0),4),
+strips=[dict(id=f'F{i+1}',sheet=31,grain='long',length=round(b-a+(curve[0][1] if i in (0,3) else 0),4),
              blank=[93,82,82,93][i],poly=sweep(a,b,0,-.125,[-1,0,0,1][i]))
         for i,(a,b) in enumerate(zip(seams,seams[1:]))]
-bends=dict(shoes=shoes,risers=risers,strips=strips,run=round(L,5),seams=seams[1:-1])
+bends=dict(jointLegs=['E07','E13','E19'],strips=strips,run=round(L,5),seams=seams[1:-1])
 data=dict(recess=recess.data,bends=bends,rise=rise,top=top,frame=frame,thickness=T,legs=legs,members=members,outline=out)
 if __name__=='__main__':
     (here/'platform.json').write_bytes(json.dumps(data,indent=2).encode('utf8'))

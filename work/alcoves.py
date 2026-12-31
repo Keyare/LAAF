@@ -386,7 +386,7 @@ paragraph(36,93,546,'Each 3½ in. board yields two 1½ in. rips. Check actual wi
 
 # Skin diagrams follow sheet coordinates, including the turned niche backs.
 label(619,651,'Skin layout   /   Four 48 × 96 sheets',14.5,ink,'b')
-label(619,630,'Numbers continue the S sheets. Blanks run as drawn. Leave the grey areas uncut.',11.25,steel)
+label(619,630,'Grain follows 96 in. Reserve the purple rows on sheet 35 for all six liners on B03.',11.25,steel)
 k = 2.58
 for index, sheet in enumerate(sheets):
     sx = 620 + index*147
@@ -405,8 +405,11 @@ for index, sheet in enumerate(sheets):
               s['id'],10.6 if min(w,h)<14 else 12,ink,'b','c',90 if turn else 0)
     rect(sx,sy-96*k,k*48,k*96,None,ink,.9)
     if sheet == 35:
-        right_edge = max(s['sx']+s['blank'][0] for s in r.skins if s['sheet']==sheet)
-        label(sx+(48+right_edge)*k/2+4,sy-48*k, f'Keep   /   96 × {number(48-right_edge-kerf)}',11,steel,'b','c',90)
+        for j in r.liners:
+            w,h=j['blank']
+            rect(sx+j['sx']*k,sy-(j['sy']+h)*k,w*k,h*k,'#cbb2e9',ink,.55)
+        for ii,caption in enumerate(['B03 liners','Short grain','across 48 in.']):
+            label(sx+24*k,sy-74*k-ii*12,caption,10,steel,'b','c')
 table(619,325,311,[8,162,268],['SKIN ID','BLANK','QTY'],skin_rows,22.5,10.8)
 label(950,310,'Under each niche sill',12.6,ink,'b')
 sx,sy,z = 956,271,15
@@ -418,7 +421,7 @@ rect(sx,sy,13*z,8,frame_tint,teal,.75)
 label(sx+6.5*z,sy+14,'13 in. sub-sill rail',10.5,steel,'b','c')
 label(sx+6.5*z,sy-86,'Face flat    /    8½ in. gap behind',10.6,steel,'b','c')
 callout(619,63,568,90,'CHECK LINERS, SILL SUPPORT AND TOP LIGHT',
-        'Turn N1B and N2B upright. Notch the front 3½ in. of each niche return skin above the 78½ in. spring to meet the B02 liner. Leave the tops open. Check the sill supports, finish height and prop weight before use.',True,11.2)
+        'Turn the niche backs and returns upright. Notch the front 3½ in. of each niche return skin above the 78½ in. spring to meet the B02 liner. Leave the tops open. Check the sill supports, finish height and prop weight before use.',True,11.2)
 c.showPage()
 c.save()
 print(f'W05-06: {len(r.frames)} pieces, {boards} boards, {len(r.skins)} skins, {len(sheets)} sheets.')

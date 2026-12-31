@@ -1,4 +1,4 @@
-"""Study 08. Option B. Editable platform layout, in inches. No structural capacity is inferred."""
+"""Study 09. Option B. Editable platform layout, in inches. No structural capacity is inferred."""
 import json,math,recess
 from pathlib import Path
 here=Path(__file__).resolve().parent
@@ -83,8 +83,8 @@ for sign,wing,nose in [(-1,'L1','N1'),(1,'R1','N2')]:
     add(wing,'diagonal',[a1,b1],[a2,b2],diagonal,sign,True)
     add(nose,'rail',[0,96.375],[63.,96.375],sign=sign,fit=True)
 
-# J identifies 3 in. framing clearance markers. All leg positions, materials
-# and connections need structural review before cutting or loading.
+# All legs extend from the stage to the underside of the deck. Positions,
+# materials and connections need structural review before cutting or loading.
 def support(items,key,role,unit,poly,h,w,l,**extra):
     pts=[rnd(p) for p in poly]
     x,d=[round(sum(p[k] for p in pts)/4,5) for k in (0,1)]
@@ -93,12 +93,24 @@ def support(items,key,role,unit,poly,h,w,l,**extra):
                       x=x,d=d,poly=pts,w=w,l=l,angle=round(angle,4),**extra))
 def rect(x,d):
     return [(x-1.75,d-.75),(x+1.75,d-.75),(x+1.75,d+.75),(x-1.75,d+.75)]
-for d,unit in [(.75,'M1'),(48,'M1/M2'),(96,'M2')]:
-    for x in [-47.25,-24,0,24,47.25]:
-        support(legs,'J','interior',unit,rect(x,d),rise-top-frame,3.5,1.5)
+def corner(unit,vertical,horizontal,sx,sd):
+    # Choose the adjoining faces in plan. The 3½″ leg face follows the
+    # transverse member and the 1½″ face sits against the longitudinal one.
+    v,h=[next(p for p in members if p['id']==f'{unit}-{n:02}') for n in (vertical,horizontal)]
+    assert v['a'][0]==v['b'][0] and h['a'][1]==h['b'][1]
+    x=v['a'][0]+sx*(v['width']+3.5)/2
+    d=h['a'][1]+sd*(h['width']+1.5)/2
+    support(legs,'J','interior',unit,rect(x,d),rise-top,3.5,1.5,corner=[v['id'],h['id']])
+# Keep five stations at the M1/M2 joint. The outside pair sit inside M1
+# and the three rib corners inside M2, clear of both adjoining rails.
+for row in range(3):
+    for vertical,sx in [(3,1),(5,-1),(6,1),(7,1),(4,-1)]:
+        if row==0:corner('M1',vertical,1,sx,1)
+        elif row==2:corner('M2',vertical,2,sx,-1)
+        elif vertical in (3,4):corner('M1',vertical,2,sx,-1)
+        else:corner('M2',vertical,1,sx,1)
 for sign,unit in [(-1,'L1'),(1,'R1')]:
-    for d in [.75,48]:
-        support(legs,'J','interior',unit,rect(sign*82.25,d),rise-top-frame,3.5,1.5)
+    for horizontal in (3,5):corner(unit,2,horizontal,-sign,1)
 # Isolated floor-to-deck posts alongside both shoulder diagonals and
 # beneath the broad nose. These posts do not carry the fascia.
 t=.54

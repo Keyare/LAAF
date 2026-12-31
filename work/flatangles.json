@@ -115,8 +115,10 @@
       ]
     ],
     "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
-    "modelFaceWidth": 69.25,
-    "fitCheck": "Traced edge 69.172 in. Model width 69.25 in. Verify jamb, return or overlap allowances."
+    "modelFaceWidth": 64.125,
+    "fitCheck": "Traced edge 69.172 in. W09 square ends at 64 1/8 in. are a trial. Template against both pillars before cutting.",
+    "elevationWidth": 69.25,
+    "grossSkinWidth": 69.25
   },
   {
     "id": "W6",
@@ -258,8 +260,10 @@
       ]
     ],
     "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
-    "modelFaceWidth": 69,
-    "fitCheck": "Traced edge 68.963 in. Model width 69 in. Verify jamb, return or overlap allowances."
+    "modelFaceWidth": 64.125,
+    "fitCheck": "Traced edge 68.963 in. W09 square ends at 64 1/8 in. are a trial. Template against both pillars before cutting.",
+    "elevationWidth": 69,
+    "grossSkinWidth": 69.25
   },
   {
     "id": "W12",

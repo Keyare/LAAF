@@ -15,7 +15,7 @@ for name, file in [('r', 'segoeui'), ('b', 'segoeuib'), ('m', 'consola')]:
     pdfmetrics.registerFont(TTFont(name, 'C:/Windows/Fonts/' + file + '.ttf'))
 
 c = canvas.Canvas(str(here / 'bendstock.pdf'), pagesize=(1224, 792))
-c.setTitle('Liars at a Funeral | B03 | Bent skin stock and edge legs')
+c.setTitle('Liars at a Funeral | B03 | Bent skin stock and 2×4 offcuts')
 c.setAuthor('Theatre NorthWest | Scenic design by Hans Saefkow')
 
 ink, teal, gold = '#172d41', '#006d6a', '#9d5413'
@@ -148,7 +148,7 @@ def grain(x, y, w):
     rect(x+w/2-73,y-7,146,14,white)
     label(x+w/2,y-3.5,'FACE GRAIN   /   96 IN.',10.5,teal,'b','c')
 
-header(3, 'Bent skin stock and edge legs',
+header(3, 'Bent skin stock and 2×4 offcuts',
        'Check that the face grain follows the 96 in. edge. Cut the two shoulder wraps and six tight liners across the grain. Allow ⅛ in. per saw pass.')
 k = 3.75
 Y = 572
@@ -203,48 +203,65 @@ for row,door in enumerate(('W3','W7','W9','W13')):
         formers.blank(j*(32+kerf),y,32,10.5,sky,f'{door} {face}  /  32 × 10½',10.2)
     a=2*(32+kerf)
     formers.blank(a,y,13,8.5,oak,'13 × 8½',10.4)
-    label(824+86.69*k,Y-(y+5.25)*k-3.4,'18⅝ left',10.9,steel,'r','c')
+    for j in range(2):
+        formers.blank(77.375,y+j*3.625,12,3.5,'#d7c5f1',recess.plates[2*row+j]['id'],8.5)
+for i in range(6):
+    formers.blank(i*12.125,42.5,12,3.5,'#d7c5f1',recess.plates[i+8]['id'],8.5)
 formers.border()
-assert len(formers.parts)==12
-label(1004,399,'Keep    /    96 × 5½',10.7,steel,'b','c')
+assert len(formers.parts)==12+len(recess.plates)==26
+label(1140,400,'23¼ left',9.5,steel,'b','c')
 for x,title,note in [
     (40,'Two sides, two shoulders and two nose halves','Separate the 73 in. block first. Save the full-width end for F2 and F5 across the grain. Check rise and test bends before ripping the 9 in. widths.'),
     (432,'Tight bends    /    Six lengths','Start 48½ in. along sheet 35 after the four W8 returns. The fifth 3½ in. band makes both 23 in. niche liners. Test both profiles and trim in place.'),
-    (824,'Four entrance pairs and two niche pairs','Blue marks the front and rear formers for the four doorways. The four amber blanks form the two W8 niche heads. Check the curves on B02.')
+    (824,'Twelve formers and fourteen splice plates','Blue and amber blanks form the arch pairs on B02. Cut fourteen purple 12 × 3½ in. splice plates from the drops. See W08.')
 ]:
     label(x,366,title,13.4,teal,'b',width=360)
     assert paragraph(x,346,358,note,11.55,steel,16)>=294
 line(40,282,1184,282,rule,.85)
 
 # Only a comparison of available stock lengths at the trial height.
-edge=[f for f in p.legs if f['role'] in ('edge','post')]
+legs=p.legs
 leg_height=p.rise-p.top
 leg_pitch=leg_height+kerf
 per_board=int(length//leg_pitch)
-assert leg_height==8.25 and per_board==11 and len(edge)==17
-assert all(abs(f['height']-leg_height)<.001 for f in edge)
+assert leg_height==8.25 and per_board==11 and len(legs)==36
+assert all(abs(f['height']-leg_height)<.001 for f in legs)
 # Check the recovered quantities against the two reusable tails on P08.
 tails=(26.75,26.75)
 tail_legs=sum(int(q//leg_pitch) for q in tails)
-assert tail_legs==6 and (len(edge)-tail_legs)==11
-label(40,256,'B01    /    13 edge legs and four interior posts',16.3,ink,'b')
-label(40,234,'Trial 9 in. rise less ¾ in. deck gives 8¼ in. per leg. One 8 ft 2×4 yields 11 at this height.',11.6,steel)
-# One full board pattern. The allowance can be reused on two boards.
+assert tail_legs==6 and (len(legs)-tail_legs)==2*per_board+8
+# P08 accounts for boards 01–08. Board 09 supplies H01 and all four
+# sets of corner blocks. Allow one ⅛″ kerf for every rough crosscut.
+head,=recess.headers
+head_length=head['length']
+blocks=2*2*4
+blank=2
+block_run=blocks*(blank+kerf)
+left09=length-head_length-kerf-block_run
+left08=length-8*leg_pitch
+assert head['id']=='H01' and head_length==36 and block_run==34
+assert (left08,left09)==(29,25.875)
+assert int(left08//leg_pitch)==int(left09//leg_pitch)==tail_legs//2==3
+label(40,256,'Board 09    /    W8 door head and 16 triangular corner blocks',16.3,ink,'b')
+label(40,234,'One 8 ft 2×4. Allow ⅛″ per crosscut. The sixteen 2″ × 3½″ blanks use 34″ including kerfs.',11.6,steel)
 rect(40,193,672,27,mist,steel,.7)
-for j in range(per_board):
-    rect(40+7*j*leg_pitch,193,7*leg_height,27,oak,gold,.6)
-    label(40+7*(j*leg_pitch+leg_height/2),202,'8¼',11.3,ink,'b','c')
-assert length-leg_pitch*per_board==3.875
-label(698,202,'3⅞',10.5,steel,'b','c')
-assert paragraph(40,169,672,'Recover three 8¼ in. posts from each P08 tail on boards 04 and 05. Add one 8 ft length for the other 11. Allow another board for 19 short J supports. If both tails are unusable, add one more.',11.65,ink,16.3)>=132
+rect(40,193,7*head_length,27,oak,gold,.6)
+label(40+7*head_length/2,202,'H01   /   36″ × 3½″ × 1½″',11.3,ink,'b','c')
+for j in range(blocks):
+    x=40+7*(head_length+kerf+j*(blank+kerf))
+    rect(x,193,7*blank,27,ply if j//4%2==0 else sky,teal,.5)
+    label(x+7*blank/2,203,str(j+1),9,ink,'b','c')
+label(712-7*left09/2,202,'25⅞″ left',11.3,steel,'b','c')
+assert paragraph(40,171,672,'W09 shows four blocks at each end of W5 and W11. Each 1½″ thick triangle has a 1 13/16″ short leg and a 3⅝″ hypotenuse. The other leg runs about 3⅛″ across the board.',11.5,ink,15.5)>=151
+label(40,134,'If the rib offcuts are lost, the 29″ on board 08 and 25⅞″ on board 09 each yield three 8¼″ legs.',11.2,teal,'b',width=672)
 line(730,132,730,270,rule,.8)
 label(752,256,'B02    /    18 ties for six heads',16.3,ink,'b')
 paragraph(752,232,426,'Each head uses three ¾ × 1½ × 2 in. ties. Reserve two 1½ in. pillar offcuts at least 19⅛ in. long. Each yields nine ties with kerfs. See stock B on the F sheets.',11.6,steel,16)
 paragraph(752,172,426,'Check the face grain and test the tightest part of each bend with a sample from the actual stock before cutting the liners.',11.6,ink,16)
-callout(40,61,673,60,'P06    /    HOLD LEG CUTS AND ATTACHMENTS',
-        'Confirm rise, floor, leg positions and structural details before ordering. These quantities are for review.',True,11.1)
+callout(40,61,673,60,'P06 AND P08    /    HOLD LEG CUTS AND ATTACHMENTS',
+        'Confirm rise and bearing for 36 legs at 8¼″. Boards 04 and 05 give three each, then 06–08 give 11, 11 and 8.',True,11.1)
 callout(748,61,436,60,'W06    /    SHARED STOCK',
         'Count sheet 35 once. Its liners use the return offcut.',True,11.1)
 c.showPage()
 c.save()
-print('B03 checked 4 long runs, 2 cross-grain shoulders, 6 cross-grain liners, 12 formers and',len(edge),'trial full-height posts.')
+print('B03 checked 4 long runs, 2 cross-grain shoulders, 6 cross-grain liners, 12 formers, 14 plates, H01,',blocks,'corner blocks and',len(legs),'trial full-height legs.')

@@ -39,7 +39,7 @@ $runtime = Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runti
 $node = (Get-Command node.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
 Invoke-LAAFCommand $node @('-e',"if (Number(process.versions.node.split('.')[0]) < 20) throw Error('Node 20 or newer required')")
 $common = @('build.cjs','model.tpl','deck.json','layout.json','platform.json','skins.json','house.jpg')
-$study = @('package.json','package-lock.json','test.cjs','curve3.py','dispo.py','skinlayout.py','recess.py','bends.py','archbacks.py','bendstock.py','alcoves.py',
+$study = @('package.json','package-lock.json','test.cjs','curve3.py','dispo.py','skinlayout.py','recess.py','bends.py','archbacks.py','bendstock.py','joinpage.py','pillarpage.py','alcoves.py',
            'platformlayout.py','platform.py','layout.py','flatangles.json','recovery.py','skinpdf.py','skinpages.py','walls.py','stock08.py','final.py')
 $inputs = $common
 if ($Target -ne 'Quick') {

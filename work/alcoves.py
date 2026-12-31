@@ -1,4 +1,4 @@
-"""W05–07. W8 recess frames, stock and finished faces, independent of the face flat.
+"""W05–08. W8 recess frames, stock and finished faces, independent of the face flat.
 
 Coordinates are inches from the stage-right end of W8, above the stage
 and upstage from the face of W8. Use the rectangular envelopes in recess.py.
@@ -112,6 +112,7 @@ def header(n, title, subtitle, source):
 
 
 def dimension(a, b, at, text, vertical=False, size=10.8):
+    if text.replace(' ','').replace('/','').strip('0123456789⅛¼⅜½⅝¾⅞')=='':text+='″'
     if vertical:
         line(at, a, at, b, steel, .7)
         for y in (a, b):
@@ -152,7 +153,7 @@ def number(value, denominator=16):
 
 bays = ('N1','F','N2')
 openings = {'N1':(50,63), 'F':(78.5,174.75), 'N2':(190.25,203.25)}
-colors = {'stile':teal, 'rail':'#ae671d', 'toggle':'#225ea2','sill':'#995518'}
+colors = {'header':'#ab461d','corner':'#8057B3','stile':teal, 'rail':'#ae671d', 'toggle':'#225ea2','sill':'#995518'}
 frame_tint, skin_tint, glass = '#abdad1', '#8f4332', '#e0ebf4'
 assert set(p['bay'] for p in r.frames) == set(bays)
 
@@ -203,11 +204,15 @@ for bay in bays:
     for x,hand in ((left,'L'),(right,'R')):
         label(X(x+(-1 if hand=='L' else 1)),554,hand,10,gold,'b','c')
 for x in (108.625,144.625):
-    line(X(x),D(12.125),X(x),D(15.75),gold,.9,[2,1])
-rect(X(108.625),D(12.25),36*k,3.5*k,hot,orange,.75)
-label(X(126.625),D(13.1),'Rear opening below',9.8,gold,'b','c')
-dimension(D(0),D(15.75),47,'15¾',True)
-for d_mark in (0,15.75):
+    line(X(x),D(12.125),X(x),D(13.75),gold,.9,[2,1])
+rect(X(108.625),D(12.25),36*k,1.5*k,hot,orange,.75)
+for plate in r.plates:
+    if plate['role']=='rear':
+        a,b,d,w,h,t=plate['box']
+        rect(X(a),D(d),w*k,t*k,'#8057B3',ink,.4)
+label(X(126.625),D(15.1),'Rear opening below',9.8,gold,'b','c')
+dimension(D(0),D(13.75),47,'13¾',True)
+for d_mark in (0,13.75):
     line(47,D(d_mark),X(47),D(d_mark),rule,.6,[2,2])
 dimension(D(3.625),D(12.125),X(87),'8½',True,10.2)
 for d_mark in (3.625,12.125):
@@ -231,6 +236,10 @@ for bay in bays:
     for part in pieces(bay,'back'):
         x,y,d,w,h,t = part['box']
         rect(X(x),Y(y),k*w,k*h,colors[part['kind']],white,.2)
+    for hand in ('L','R'):
+        post,=[p['box'] for p in pieces(bay,hand) if p['kind']=='corner']
+        xx,yy,_,ww,hh,_=post
+        rect(X(xx),Y(yy),ww*k,hh*k,colors['corner'],white,.2)
     if bay != 'F':
         mid = X((a+b)/2)
         path = c.beginPath()
@@ -251,6 +260,7 @@ for bay in bays:
         dimension(X(a),X(b),Y(88.7),'13',size=10.1)
         label(mid,Y(19),'X '+number(a),10.2,steel,'b','c')
     else:
+        label(X(126.625),Y(42),'H01    /    36″  2×4',10.5,orange,'b','c')
         label(X(126.625),Y(26),'REAR ACCESS',11.2,orange,'b','c')
         label(X(126.625),Y(20),'≈ 36 × 36',15,ink,'b','c')
         label(X(126.625),Y(14),'Hold for review',10.5,steel,'b','c')
@@ -267,13 +277,13 @@ line(X(40),floor,X(213),floor,ink,1)
 label(36,128,'Stage floor',10.4,steel,'b')
 dimension(Y(0),Y(93),X(181),'93 above stage',True)
 label(36,88,'W8 spans 252 × 153 overall. The two 13 in. rough openings are 46¼ high. Leave both niche tops open for lighting.',11.55,ink)
-label(36,67,'Keep the rail over the rear opening at 36 in. The next row on that panel is 72 in. Check the N2 offset and shelf details.',11.25,steel)
+label(36,67,'H01 spans between the jambs. Bottom 36″ above stage, top 39½″. The next row is at 72″. Purple marks one shared post per rear corner.',11.25,steel)
 
 
 # Side projections with the return skins omitted. Depth is positive upstage.
 label(796,654,'Return frames   /   Skins removed',14,ink,'b')
 label(796,632,'Front at left. L and R are as seen from the audience.',11.6,steel)
-paragraph(796,611,386,'The source plan gives an 8½ in. gap behind the face flat. With two 3½ in. frames and two ⅛ in. skins, the proposed assembly is 15¾ in. deep. Check the finished reveal.',11.4,steel,15.6)
+paragraph(796,611,386,'One 1½″ rip at each rear corner takes the side and back supports. See W07 for the joint. The back frame ends at 13¾″. The two rear plates reach 14½″. See W08.',11.4,steel,15.6)
 line(796,560,1188,560,rule,.75)
 for bay, x0, title in [('F',837,'F   /   Both returns'),('N1',1037,'N1 and N2')]:
     z = 3.40
@@ -297,16 +307,17 @@ for bay, x0, title in [('F',837,'F   /   Both returns'),('N1',1037,'N1 and N2')]
     line(x0-11,hgt(y),proj(0),hgt(y),steel,.7)
     line(x0-11,hgt(v),proj(0),hgt(v),steel,.7)
     if bay=='N1':
-        rect(proj(3.625),hgt(38),8.5*z,.75*z,gold)
-        rect(proj(12.125),hgt(38),3.5*z,.75*z,teal)
+        for plank in pieces(bay,'sill'):
+            _,_,dp,_,_,tp=plank['box']
+            rect(proj(dp),hgt(38),tp*z,.75*z,gold,white,.35)
         label(x0+32,hgt(y)-17,'Sill 38¾',10.6,steel,'b','c')
         label(x0+31,520,'Open above',10.7,teal,'b','c')
-        bottom = paragraph(977,279,210,'Each sill has three 8½ in. bearers and a 13 in. sub-sill rail. Use 1½ in. rips for returns and 1×4 for backs. In N1 and N2 omit the 48 in. row near the sill. The 72 in. row is 33¼ in. above the sill.',11.45,steel,15.4)
+        bottom = paragraph(977,279,210,'Lay three 16 in. boards flat across each pot shelf. Rip the rear one to 3⅛ in. The existing front rail backs the first 3½ in. See W06–07. The 72 in. row is 33¼ in. above the sill.',11.45,steel,15.4)
         assert bottom>170
     else:
         label(x0+30,170,'Stage floor',10.5,steel,'b','c')
 callout(792,63,396,97,'HOLD THE REAR OPENING   /   SEE A02',
-        'The scaled 36 in. head leaves about 27 in. above a 9 in. deck. Check the separate casket door, threshold and balcony view. No deck extension or door is assumed.',True,11.2)
+        'H01 is a proposed 2×4 on edge for a top hinge. Check the leaf, swing, fasteners and jamb connections. A 9″ deck leaves only 27″ to the head if extended to this opening. Check the casket door separately.',True,11.2)
 c.showPage()
 
 
@@ -316,10 +327,10 @@ full, narrow = len(r.whole), len(r.rips)
 boards = full + math.ceil(narrow/2)
 sheets = sorted({s['sheet'] for s in r.skins})
 assert len(sheets)==4
-assert Counter(p['id'] for p in r.frames) == Counter(p['id'] for row in r.whole+r.rips for p in row)
+assert Counter(p['id'] for p in r.frames) == Counter(p['id'] for row in r.whole+r.rips+[r.headers] for p in row)
 assert 2*(1.5+kerf)<=3.5
 header(6,'W8   /   Stock for the three recesses',
-       f'Add {boards} lengths of 12 ft 1×4 and {len(sheets)} sheets of ⅛ in. skin for the recesses. The W8 face and the B02 arch parts are counted separately.',
+       f'Allow {boards} lengths of 12 ft 1×4, one 8 ft 2×4 for H01 and {len(sheets)} sheets of ⅛″ skin. The W8 face and B02 arch parts are separate.',
        'Backing units on W05    /    Hold for review')
 line(598,62,598,660,rule,.85)
 label(36,651,'Frame schedule   /   Quantities per unit',14.5,ink,'b')
@@ -330,7 +341,7 @@ groups = [
     ('Niche backs', ['N1B','N2B']),
     ('F returns', ['FL','FR']),
     ('Niche returns', ['N1L','N1R','N2L','N2R']),
-    ('Sill bearers', ['N1S','N2S'])
+    ('Sill planks', ['N1S','N2S'])
 ]
 skin_by_id = {s['id']:s for s in r.skins}
 assert sorted(skin_by_id) == sorted(key for name, keys in groups for key in keys)
@@ -355,25 +366,23 @@ for name, keys in groups:
     group = frame_for(keys[0])
     kinds = Counter((m['kind'],m['length']) for m in group)
     assert all(Counter((m['kind'],m['length']) for m in frame_for(i)) == kinds for i in keys)
-    stock = '1½ rip' if group[0]['rip'] else '1×4'
+    stock = '1½ rip' if name!='Sill planks' else '1×4'
     row = [name, len(keys), stock]
     for kind in ('rail','stile','toggle'):
-        row.append(lengths(m['length'] for m in group if m['kind']==kind or
-                           (kind=='toggle' and m['kind']=='bearer')))
+        row.append(lengths(m['length'] for m in group if m['kind']==kind or (kind=='stile' and m['kind']=='corner') or
+                           (kind=='toggle' and m['kind']=='plank')))
     frame_rows.append(row)
     s = skin_by_id[keys[0]]
     w,h = s['blank']
     assert all(skin_by_id[i]['blank']==s['blank'] for i in keys)
     skin_rows.append(['   '.join(keys), f'{number(w)} × {number(h)}', len(keys)])
-sill_rails = [m for m in r.frames if m['kind']=='sill']
-assert len(sill_rails) == 2 and all(m['length']==13 for m in sill_rails)
-frame_rows.append(['Sub-sill rail',len(sill_rails),'1×4','13','—','—'])
+assert len([p for p in r.frames if p['kind']=='plank'])==6
 assert Counter(p['id'] for key in skin_by_id for p in frame_for(key)) == Counter(p['id'] for p in r.frames)
 table(36,614,546,[8,112,157,222,321,422],
       ['ASSEMBLY','QTY','STOCK','RAILS','STILES','SUPPORTS'],frame_rows,21.5,11.35)
-label(36,425,f'{len(r.frames)} pieces    /    {full} full boards + {narrow} strips from {boards-full} boards',12,teal,'b')
-label(36,393,'12 ft stock patterns',14.5,ink,'b')
-label(36,373,'Repeat each pattern by quantity. Allow ⅛ in. per cut. End trim is extra.',11.35,steel)
+label(36,425,f'{len(r.frames)-1} pieces of 1×4    /    {full} full board + {narrow} strips from {boards-full} boards',12,teal,'b')
+label(36,402,'Add H01 at the F cap    /    One 36″ 2×4 on edge between the jambs. See B03.',11.8,gold,'b')
+label(36,373,'12 ft 1×4 patterns below. Allow ⅛″ per cut. End trim is extra.',11.35,steel)
 runs = []
 for stock,bins in [('1×4',r.whole), ('1½ rip',r.rips)]:
     patterns = Counter(tuple(p['length'] for p in row) for row in bins)
@@ -383,7 +392,7 @@ for stock,bins in [('1×4',r.whole), ('1½ rip',r.rips)]:
         runs.append([stock,qty,lengths(pattern),number(left)])
 table(36,358,546,[8,79,128,472],['STOCK','QTY','CUT LENGTHS IN ORDER','LEFT'],runs,
       min(22.6,246/(len(runs)+1)),11.3)
-paragraph(36,93,546,'Reserve the 93 in. full-width remainder for the six short 2 in. rips on F07. Each narrow-stock board yields two 1½ in. strips. Check kerf and width.',11.3,steel,15.4)
+paragraph(36,93,546,'Reserve the 47¼ in. remainder of the shelf board for C02 on F07. Count each shared rear post once, with the return. Set aside six boards for the twelve 1½″ rips.',11.3,steel,15.4)
 
 # Skin diagrams follow sheet coordinates, including the turned niche backs.
 label(619,651,'Skin layout   /   Four 48 × 96 sheets',14.5,ink,'b')
@@ -413,14 +422,14 @@ for index, sheet in enumerate(sheets):
             label(sx+24*k,sy-74*k-ii*12,caption,10,steel,'b','c')
 table(619,325,311,[8,162,268],['SKIN ID','BLANK','QTY'],skin_rows,22.5,10.8)
 label(950,310,'Under each niche sill',12.6,ink,'b')
-sx,sy,z = 956,271,15
-rect(sx,sy-8.5*8,13*z,8.5*8,glass,ink,.8)
+sx,sy,z = 948,175,8.65
 for p in pieces('N1','sill'):
-    x,y,d,w,h,t = p['box']
-    rect(sx+(x-50)*z,sy-t*8,w*z,t*8,'#efbf7a',gold,.75)
-rect(sx,sy,13*z,8,frame_tint,teal,.75)
-label(sx+6.5*z,sy+14,'13 in. sub-sill rail',10.5,steel,'b','c')
-label(sx+6.5*z,sy-86,'Face flat    /    8½ in. gap behind',10.6,steel,'b','c')
+    x,y,d,w,h,t=p['box']
+    rect(sx,sy+(d-3.625)*z,w*z,t*z,'#f9d49e',gold,.7)
+    label(sx+8*z,sy+(d-3.625+t/2)*z-3.5,'16 × '+number(t),10.5,ink,'b','c')
+label(sx+8*z,sy+10.125*z+6,'BACK',9.5,steel,'b','c')
+label(sx+8*z,sy-13,'FRONT',9.5,steel,'b','c')
+paragraph(1096,269,91,'Three flat 1×4s per pot shelf. Rip only the rear board. See W07.',10.6,steel,14.3)
 callout(619,63,568,90,'CHECK LINERS, SILL SUPPORT AND TOP LIGHT',
         'Turn the niche backs and returns upright. Notch the front 3½ in. of each niche return skin above the 78½ in. spring to meet the B02 liner. Leave the tops open. Check the sill supports, finish height and prop weight before use.',True,11.2)
 c.showPage()
@@ -440,7 +449,7 @@ for x,col,caption in [(36,green,'Back skin'),(161,amber,'Return skin'),(302,sky,
 for bay in bays:
     back=pieces(bay,'back',r.skins)
     assert all(p['box'][2]==12.125 and p['box'][5]==.125 for p in back)
-    assert all(p['box'][2]==12.25 and p['box'][5]==3.5 for p in pieces(bay,'back') if p['kind']!='sill')
+    assert all(p['box'][2]==12.25 and p['box'][5]==1.5 for p in pieces(bay,'back'))
     for face in ('L','R'):
         side,=pieces(bay,face,r.skins)
         sx,sy,sd,sw,sh,st=side['box']
@@ -507,27 +516,31 @@ label(36,190,'STAGE RIGHT',10.6,steel,'b')
 label(358,190,'STAGE FLOOR',10.6,steel,'b','c')
 label(680,190,'STAGE LEFT',10.6,steel,'b','r')
 callout(36,63,644,101,'REAR ACCESS   /   CHECK THE VIEW FROM THE SEATS',
-        'Keep the opening clear through the backing and skin. Check the visible jambs, header and masking from the side seats and balcony with the casket in place. The cut list allows no separate liners for these edges. Confirm the concealed route before fitting trim.',True,11.6)
+        'The 36″ 2×4 head sits on edge between the jambs. Confirm leaf weight, fixings, swing, release and clear passage before fitting the hinge. Check the casket door and masking from the side seats and balcony. Door, hardware and edge liners are excluded.',True,11.6)
 
 label(720,653,'Plan detail   /   Left corner of each recess',15,ink,'b')
-label(720,631,'Mirror at the right edge. D increases from the W8 face toward backstage.',11.6,steel)
+label(720,631,'Section through a support row. Mirror this joint at the right corner.',11.6,steel)
 k=13.2
 X=lambda x:811+x*k
 D=lambda d:390+d*k
 def planbox(x,d,w,t,fill,stroke=woodedge):
     rect(X(x),D(d),w*k,t*k,fill,stroke,.75)
 planbox(-4.5,.125,4.5,3.5,wood)
-planbox(-1.5,3.625,1.5,12.125,wood)
-planbox(0,12.25,12.5,3.5,wood)
+planbox(-1.5,3.625,1.5,.75,wood)
+planbox(-1.5,4.375,1.5,7.125,wood)
+planbox(-.75,11.5,.75,1.5,'#bda3dc','#613b8a')
+planbox(0,12.25,12.5,1.5,wood)
 planbox(-4.5,0,4.5,.125,'#93a4ac',steel)
 planbox(0,.125,.125,12,amber,gold)
 planbox(0,12.125,12.5,.125,green,teal)
-label(X(6.25),D(14.0)-4,'3½ in. rear frame',11.5,ink,'b','c')
-label(X(6.25),D(15.75)+9,'BACKSTAGE',10.6,steel,'b','c')
+label(X(6.25),D(13)-3.5,'1½ in. rear frame',10.5,ink,'b','c')
+line(X(-.375),D(12.4),X(-.375),D(15.8),'#613b8a',1)
+line(X(-.375),D(15.8),X(1),D(15.8),'#613b8a',1)
+label(X(1.3),D(15.8)-3.5,'One shared upright',11.5,'#613b8a','b')
 label(X(6.25),D(0)-6,'AUDIENCE',10.6,teal,'b','c')
 line(X(6.25),D(.15),X(6.25),D(1.65),teal,1.4)
 poly([(X(6.25),D(1.85)),(X(6.25)-3.5,D(1.14)),(X(6.25)+3.5,D(1.14))],teal,None)
-dimension(D(3.625),D(12.125),766,'8½ clear',True)
+dimension(D(3.625),D(12.125),766,'8½″ clear',True)
 for d in (3.625,12.125):
     line(766,D(d),X(-1.5),D(d),steel,.6,[3,2])
 def leader(x,y,u,v,t,sub,color):
@@ -535,9 +548,9 @@ def leader(x,y,u,v,t,sub,color):
     line(u-20,y,u-9,v+3,color,.85)
     label(u,v,t,11.8,color,'b',width=1188-u)
     label(u,v-17,sub,11,steel,width=1188-u)
-leader(X(12.5),D(14),1007,573,'Back frame','D 12¼ to 15¾',woodedge)
-leader(X(12.5),D(12.1875),1007,532,'⅛ in. rear skin','D 12⅛ to 12¼',teal)
-leader(X(.125),D(7.2),1007,481,'⅛ in. return skin','Line the inside face.',gold)
+leader(X(12.5),D(13),1007,573,'Back frame','12¼″ to 13¾″ from face',woodedge)
+leader(X(12.5),D(12.1875),1007,532,'⅛ in. rear skin','12⅛″ to 12¼″ from face',teal)
+leader(X(.125),D(7.2),1007,481,'⅛ in. return skin','Lap the post by ⅝″.',gold)
 leader(X(0),D(2.3),1007,418,'W8 front frame','3½ in. behind the face skin',steel)
 line(720,359,1188,359,rule,.85)
 label(720,333,'Vertical section   /   Both niche sills',15,ink,'b')
@@ -549,17 +562,21 @@ def sidebox(d,y,w,h,fill,stroke=woodedge):
     rect(D(d),Y(y),w*k,h*k,fill,stroke,.75)
 sidebox(.125,35,3.5,3.75,wood)
 sidebox(0,35,.125,3.75,'#93a4ac',steel)
-sidebox(3.625,38,8.5,.75,wood)
-sidebox(12.125,38,3.5,.75,wood)
-sidebox(12.25,38.75,3.5,5,wood)
+for item in pieces('N1','sill'):
+    _,_,d,_,_,width=item['box']
+    sidebox(d,38,width,.75,'#f5cd96')
+    label(D(d+width/2),Y(38)-16,number(width),9.8,gold,'b','c')
+sidebox(12.25,38.75,1.5,5,wood)
 sidebox(.125,38.75,12,.125,sky,blue)
 sidebox(12.125,38.75,.125,5,green,teal)
 dimension(D(.125),D(12.125),Y(41.4),'12 in. sill skin')
-label((D(3.625)+D(12.125))/2,Y(38)-18,'8½ in. bearer',10.9,steel,'b','c')
+label(D(1.875),Y(36.65),'Front',9.6,steel,'b','c')
 leader(D(12.125),Y(42.95),1007,271,'Rear skin','In front of the frame',teal)
-leader(D(12.125),Y(38.8125),1007,217,'Sill skin','Over the three bearers',blue)
+leader(D(12.125),Y(38.8125),1007,217,'Sill skin','Over the flat boards',blue)
 callout(720,63,468,89,'FIT THE INSIDE FACES',
-        'Check that the rear skin meets both return skins. Fit the sill skin between the returns. For the arched tops, match the return notches to the bent liners on B02.',False,11.45)
+        'Fit the sill skin between the returns. Match the notches to B02. Check the heaviest dressed pot, shelf fixings and bracing with the shop. The study assigns no bracing capacity to the ⅛ in. skin.',False,11.45)
 c.showPage()
+exec((here/'joinpage.py').read_text(encoding='utf8'))
+exec((here/'pillarpage.py').read_text(encoding='utf8'))
 c.save()
-print(f'W05-07: {len(r.frames)} pieces, {boards} boards, {len(r.skins)} skins, {len(sheets)} sheets.')
+print(f'W05-09: {len(r.frames)} pieces, {boards} boards, {len(r.skins)} skins, {len(sheets)} sheets.')

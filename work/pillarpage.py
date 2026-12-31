@@ -1,0 +1,177 @@
+"""W09. Execute after joinpage.py inside alcoves.py, using its drawing helpers."""
+
+
+def pillar_page():
+    frame, frame_edge = '#98d9ca', '#146b66'
+    ret, ret_edge = '#F7D7A1', '#975814'
+    flat, edge = '#c5deef', '#285a81'
+    skin, wedge, border = '#844325', '#c4a5ee', '#693b9f'
+
+    header(9, 'Pillar joints   /   Square ends on the angled flats',
+           'Trial fit in plan. The audience is below. Both W11 ends stay square to its face. Lay each triangular block flat at the joint. No slots or notches.',
+           'W11 shown    /    Mirror for W5    /    Stock on B03')
+    label(36, 652, 'Inner end   /   W10 and W11', 15.5, ink, 'b')
+    label(619, 652, 'Outer end   /   W11 and W12', 15.5, ink, 'b')
+    for x, fill, txt in [(383, frame, 'Pillar front'), (489, ret, 'Return'),
+                         (950, skin, '1/8″ skin'), (1040, wedge, '2×4 block')]:
+        swatch(x, 653, fill, txt)
+    line(603, 338, 603, 667, rule, .85)
+    line(36, 328, 1188, 328, rule, .9)
+
+    # Coordinates in the model's plan. X increases to house right, Z downstage.
+    co, si = math.cos(math.pi / 6), math.sin(math.pi / 6)
+    fit, depth, sheet = 64.125, 3.625, .125
+    x0, z0 = 131.799, -156.4375
+    def wall(t, d=0):
+        return x0 + t*co + d*si, z0 + t*si - d*co
+
+    A, B = wall(0), wall(0, depth)
+    D, E = wall(fit), wall(fit, depth)
+    C, F = (A[0], B[1]), (E[0], D[1])
+    assert abs(A[0] - (123.799+8)) < 1e-7 and D[1] == -124.375
+    assert abs(math.dist(A, B)-depth) < 1e-7
+    assert 185.25 < D[0] < E[0] < 189.25
+    assert -157.855 < A[1] < -156.355 and B[1] < -157.855
+    def inch(v):
+        return number(v) + '″'
+    def dotted(x, y, u, v, col=steel):
+        line(x,y,u,v,col,.95,[1.5,2.3])
+    def dim(x, end, y, ref, caption):
+        for xx in (x,end):
+            dotted(xx,ref,xx,y+math.copysign(4,y-ref))
+        dimension(x,end,y,caption,size=11.3)
+    def vdim(a, b, x, ref, caption):
+        for y in (a,b):
+            dotted(ref,y,x+math.copysign(4,x-ref),y)
+        dimension(a,b,x,caption,True,11.2)
+    def lead(p, x, y, title, detail, col):
+        u, v = p
+        line(u,v,x-12,y-3,col,.9)
+        line(x-12,y-3,x-4,y-3,col,.9)
+        rect(u-1.9,v-1.9,3.8,3.8,col)
+        label(x,y,title,11.6,col,'b')
+        label(x,y-16,detail,10.8,steel)
+
+    # The pale area is a projection of the whole frame. Darker strips show
+    # the actual end stiles, which are perpendicular to the flat's face.
+    k = 21
+    def draw_wall(P, start, end, inner):
+        def strip(a, b, near, far, color, outline):
+            poly([P(*wall(t,d)) for t,d in ((a,near),(b,near),(b,far),(a,far))],
+                 color,outline,.9)
+        strip(start,end,sheet,depth,flat,edge)
+        strip(start,end,0,sheet,skin,skin)
+        t = start if inner else end-.75
+        strip(t,t+.75,sheet,depth,'#87badb',edge)
+        x,y = P(*wall((start+end)/2,1.85))
+        label(x,y-3,'W11   /   30°',12,ink,'b','c',-30)
+        # A short break mark at the cropped end.
+        t = end if inner else start
+        for u in (-.12,.12):
+            line(*P(*wall(t+u-.23,-.12)),*P(*wall(t+u+.23,depth+.12)),white,2.3)
+    def draw_piece(P, x1,z1,x2,z2,color,outline):
+        left, low = P(x1,z1)
+        right, high = P(x2,z2)
+        assert high>low and right>left
+        rect(left,low,right-left,high-low,color,outline,.9)
+
+    def inner(x,z):
+        return 304+k*(x-A[0]), 451-k*(z-A[1])
+    def outer(x,z):
+        return 850+k*(x-D[0]), 433-k*(z-D[1])
+    # W10's return turns back on the LEFT. W9 ends short of the front.
+    def part(*args):
+        draw_piece(inner,*args)
+    part(123.924,-156.355,131.799,-157.855,frame,frame_edge)
+    part(123.799,-156.23,131.799,-156.355,skin,skin)
+    part(123.799,-156.355,123.924,-164.23,skin,skin)
+    part(123.924,-157.855,125.424,-164.23,ret,ret_edge)
+    part(126,-158.937,126.125,-164.23,skin,skin)
+    part(126.125,-158.937,129.625,-164.23,mist,steel)
+    draw_wall(inner,0,9.2,True)
+    poly([inner(*p) for p in (A,B,C)],wedge,border,1.3)
+    label(219,459,'W10   /   Front',12.3,ink,'b','c')
+    label(159,548,'Return',11.5,ink,'b','c',90)
+    label(221,560,'W9',12,steel,'b','c')
+    label(221,543,'Context',10.4,steel,'r','c')
+    label(221,527,'only',10.4,steel,'r','c')
+    for u in (-.12,.12):
+        line(*inner(125.86,-163.52+u-.2),*inner(129.76,-163.52+u+.2),white,2.5)
+    dim(136,304,413,444,'8″ face')
+    vdim(inner(0,-156.23)[1],inner(0,-164.23)[1],108,134,'8″ overall')
+    lead(inner(132.38,-158.91),373,573,'Inner block','Long leg meets the W10 frame.',border)
+    lead(inner(*wall(.375,1.7)),400,505,'Square end stile','3 1/2″ frame + 1/8″ skin',edge)
+    label(45,371,'W9 stays clear of the block.',11.2,ink,'b')
+    label(45,351,'Check about 1 7/16″ of contact at the W10 frame edge.',11,steel)
+
+    # W12 has a 2″ front rip and 1 1/2″ setback rip. The outer block
+    # fits against the back of the front frame, just clear of the setback.
+    def step(*args):
+        draw_piece(outer,*args)
+    step(185.25,-122.375,193.125,-124.375,frame,frame_edge)
+    step(185.25,-122.25,193.25,-122.375,skin,skin)
+    step(193.125,-122.375,193.25,-124.25,skin,skin)
+    step(193.25,-124.25,198.75,-124.375,skin,skin)
+    step(189.25,-124.375,198.75,-125.875,ret,ret_edge)
+    draw_wall(outer,fit-9.8,fit,False)
+    poly([outer(*p) for p in (D,E,F)],wedge,border,1.3)
+    label(888,407,'W12   /   Front',12.2,ink,'b','c')
+    label(989,445,'Setback',11.4,ink,'b','c')
+    dim(outer(185.25,0)[0],outer(193.25,0)[0],357,385,'8″ face')
+    dim(outer(193.25,0)[0],outer(198.75,0)[0],357,385,'5 1/2″ exposed')
+    vdim(outer(0,-122.375)[1],outer(0,-124.375)[1],779,804,'2″')
+    lead(outer(E[0]-.38,D[1]-.82),931,563,'Outer block','Seats behind the W12 front.',border)
+    lead(outer(189.25,-124.375),949,507,'Check setback clearance','About 1/8″ on this trial layout.',ret_edge)
+    label(619,376,'Keep W12 square.',11.3,ink,'b')
+    label(619,357,'Check 9 1/2″ against',11,steel)
+    label(619,342,'the 9 1/4″ drawing.',11,steel)
+
+    label(36,300,'Block pattern   /   Top view',15,ink,'b')
+    long_leg, short_leg = depth*co, depth*si
+    x,y,s = 90,128,63
+    u,v = x+long_leg*s,y+short_leg*s
+    poly([(x,y),(u,y),(u,v)],wedge,border,1.35)
+    line(u-10,y,u-10,y+10,border,1)
+    line(u-10,y+10,u,y+10,border,1)
+    dim(x,u,y-20,y-3,'about '+inch(long_leg))
+    vdim(y,v,u+28,u+2,inch(short_leg))
+    label(x+72,y+9,'30°',11,border,'b','c')
+    label((x+u)/2-6,(y+v)/2+10,inch(depth)+' against flat',11.5,border,'b','c',30)
+    label(36,267,'Cut from a 2×4 laid flat. Each block is 1 1/2″ high.',11.3,steel)
+    label(36,85,'Use the 30° angle and 3 5/8″ edge for the pattern.',11.2,ink,'b')
+    label(36,67,'The long leg is rounded to the nearest 1/16″.',11.1,steel)
+    line(374,60,374,310,rule,.8)
+
+    label(395,300,'Proposed face widths',15,ink,'b')
+    table(395,282,380,[9,83,194,298],
+          ['FLAT','AS DRAWN','TRIAL FIT','VS PLAN*'],
+          [['W5','69 1/4″',inch(fit),inch(69.25-fit)],
+           ['W11','69″',inch(fit),inch(69-fit)]],24,11.3)
+    label(395,187,'* Keep the full blanks until the template is approved.',11,brick,'b')
+    bx,by,bw = 405,120,360
+    seam=bx+bw*(fit-48)/fit
+    rect(bx,by,seam-bx,32,flat,edge,.8)
+    rect(seam,by,bx+bw-seam,32,pale,edge,.8)
+    label((bx+seam)/2,by+12,'16 1/8″',11.3,ink,'b','c')
+    label((seam+bx+bw)/2,by+12,'48″   /   Keep outer bay',11.5,ink,'b','c')
+    label(bx,160,'W10',10.3,steel,'b')
+    label(bx+bw,160,'W12',10.3,steel,'b','r')
+    dim(bx,bx+bw,91,by-3,inch(fit)+' trial width along W11')
+    label(395,66,'Mirror for W5. Put the narrow bay at W6 and the 48″ bay at W4.',11,ink)
+    line(795,60,795,310,rule,.8)
+
+    label(814,300,'Four blocks at each end',15,ink,'b')
+    label(814,276,'Centre heights above the stage floor',11.6,steel,'b')
+    for j,h in enumerate((12,48,84,114)):
+        xpos=814+94*j
+        rect(xpos,237,86,26,'#eee8f8')
+        label(xpos+43,245,inch(h),12,border,'b','c')
+    label(814,216,'Two ends per flat × two flats = 16 blocks.',11.8,ink,'b')
+    label(814,197,'Use the remainder of board 09 after H01 on B03.',11.2,steel)
+    callout(814,60,374,119,'HOLD BEFORE SHORTENING W5 OR W11',
+            'Lay out both joints full size with skins in place. Confirm the face widths, return clearances and block contact against the template. Have the shop verify fixings, bracing and stability before cutting.',True,11.25)
+    c.showPage()
+
+
+pillar_page()
+

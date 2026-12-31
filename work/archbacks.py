@@ -20,20 +20,22 @@ def arcLength(W,B):
     N=4096
     return math.pi/N*sum(math.hypot(W/2*math.sin((i+.5)*math.pi/N),B*math.cos((i+.5)*math.pi/N)) for i in range(N))
 def fmt(x):
-    f=Fraction(round(8*x),8)
-    if f.denominator==1:return str(int(x))
-    return (str(int(f)) if int(f) else '')+{Fraction(1,8):'⅛',Fraction(1,4):'¼',Fraction(3,8):'⅜',Fraction(1,2):'½',Fraction(5,8):'⅝',Fraction(3,4):'¾',Fraction(7,8):'⅞'}[f%1]
+    # Round only the printed shop dimension, keeping the exact geometry.
+    q=Fraction(math.floor(x*16+.5),16)
+    n=int(q)
+    f=' '+str(q-n) if q!=n else ''
+    return ((str(n) if n or not f else '')+f).strip()+'″'
 def dH(x,u,y,ref,t,sz=10.7):
     for a in (x,u):
-        ln(a,ref,a,y+math.copysign(4,y-ref),axis,.55)
+        ln(a,ref,a,y+math.copysign(4,y-ref),axis,.9,[1.3,2.3])
         ln(a-2.6,y-2.6,a+2.6,y+2.6,steel,1)
-    ln(x-3,y,u+3,y,steel,.72)
+    ln(x-3,y,u+3,y,steel,.9,[1.3,2.3])
     lab((x+u)/2,y+5,t,sz,steel,'b','c')
 def dV(a,y,v,ref,t,sz=10.7):
     for k in (y,v):
-        ln(ref,k,a+math.copysign(4,a-ref),k,axis,.55)
+        ln(ref,k,a+math.copysign(4,a-ref),k,axis,.9,[1.3,2.3])
         ln(a-2.6,k-2.6,a+2.6,k+2.6,steel,1)
-    ln(a,y-3,a,v+3,steel,.72)
+    ln(a,y-3,a,v+3,steel,.9,[1.3,2.3])
     lab(a-5,(y+v)/2,t,sz,steel,'b','c',90)
 def hold(x,w,head,body):
     box(x,65,w,80,hot);box(x,65,3,80,gold)
@@ -67,10 +69,30 @@ def elev(x,y,k,part,shape):
     dV(x+span+19,y,top,x+span+2,fmt(rise+web)+' blank')
     dH(x,x+span,y-31,y-2,fmt(width)+' rough span',11.1)
     mid=x+span/2
-    lab(mid,y+61,shape,12,ink,'b','c')
-    lab(mid,y+41,'Spring '+fmt(spring)+'   /   Crown '+fmt(spring+rise),11.2,steel,'r','c')
-    lab(mid,y+20,'Header underside '+fmt(spring+rise+web),11.4,teal,'b','c')
-    ln(x-4,y,x+span+4,y,axis,.7,[4,3])
+    ln(x-4,y,x+span+4,y,axis,.9,[1.3,2.3])
+    ln(mid-6,y,mid+6,y,red,1.45);ln(mid,y-6,mid,y+6,red,1.45)
+    if rise==a:
+        # Mark the true centre and point to the rough opening, outside the liner.
+        angle=math.radians(46)
+        X=mid+a*k*math.cos(angle);Y=y+a*k*math.sin(angle)
+        ln(mid,y,X,Y,steel,1.15,[1.4,2.1])
+        for sign in (-1,1):
+            t=angle+sign*.39
+            ln(X,Y,X-8*math.cos(t),Y-8*math.sin(t),steel,1.2)
+        lab(mid-8,y+77,fmt(a)+' radius',11.75,ink,'b','c')
+        lab(mid-22,y+55,'Spring '+fmt(spring),11,steel,'r','c')
+        lab(mid-31,y+36,'Crown '+fmt(spring+rise),11,steel,'r','c')
+        lab(mid-38,y+16,'Header at '+fmt(spring+rise+web),11,teal,'b','c')
+    else:
+        focus=math.sqrt(a*a-rise*rise)
+        for sign in (-1,1):
+            pin=mid+sign*focus*k
+            ln(pin-4,y,pin+4,y,red,1.3);ln(pin,y-4,pin,y+4,red,1.3)
+            lab(pin,y+22,'Pin',10,red,'b','c')
+        lab(mid,y+80,shape+'   /   See G03',12,ink,'b','c')
+        lab(mid,y+60,'Spring '+fmt(spring)+'   /   Crown '+fmt(spring+rise),11.2,steel,'r','c')
+        lab(mid,y+40,'Header underside '+fmt(spring+rise+web),11.4,teal,'b','c')
+        dH(mid,mid+focus*k,y+11,y+3,fmt(focus)+' to each pin',10.8)
     for xx in (x,x+span):
         ln(xx,y-13,xx,y+2,ink,1)
         ln(xx+math.copysign(skin*k,mid-xx),y-13,xx+math.copysign(skin*k,mid-xx),y,axis,.6,[2,2])
@@ -79,7 +101,7 @@ lab(40,753,'LIARS AT A FUNERAL    /    THEATRE NORTHWEST',11,teal,'b')
 lab(1184,753,'SCENIC CARPENTRY     /     ARCH BACKING     /     B02',11,teal,'b','r')
 ln(40,742,1184,742,teal,1.6)
 lab(40,704,'Arch backing and bent liners',28,ink,'b')
-lab(40,679,'Pair two ¾ in. plywood formers at each head. Bend one short-grain ⅛ in. strip inside the opening from spring to spring. Heights are above the stage floor.',12.5,steel,maxw=1144)
+lab(40,679,'Pair two 3/4″ plywood formers at each head. Bend one short-grain 1/8″ strip inside the opening from spring to spring. Heights are above the stage floor.',12.5,steel,maxw=1144)
 box(926,692,258,29,hot);lab(1055,701,'FOR REVIEW   /   HOLD CUTS',11,gold,'b','c')
 ln(40,49,1184,49,rule,.75)
 lab(40,27,'Scenic design by Hans Saefkow   /   Theatre NorthWest   /   16 Dec 2026   /   Sheets 5–8',10,steel)
@@ -88,25 +110,25 @@ lab(1184,27,'Dimensions in inches   •   Rough openings   •   Do not scale th
 lab(40,639,'Four entrance heads',16,ink,'b')
 lab(40,618,'W3, W7, W9 and W13    /    One pair per entrance',11.6,steel)
 lab(601,639,'Two niche heads',16,ink,'b')
-lab(601,618,'W8    /    One pair per niche',11.6,steel)
+lab(601,618,'W8    /    Semicircle per niche',11.6,steel)
 lab(925,639,'Section at the crown',16,ink,'b')
 lab(925,618,'Both types    /    Front at left',11.6,steel)
 ln(579,398,579,649,rule,.7);ln(900,398,900,649,rule,.7)
 elev(78,435,14,door,'Half ellipse')
-elev(633,435,17.6,niche,'Semicircle   /   R6½')
+elev(633,435,17.6,niche,'Semicircle')
 x=954;y=441;k=55
 box(x,y+web*k,depth*k,.75*k,mist,steel,.85)
 lab(x+depth*k/2,y+web*k+16,'Header',11.8,steel,'b','c')
 for i,s in enumerate([0,clear+thick]):
     box(x+s*k,y,thick*k,web*k,[ply,back][i],teal,1)
-    lab(x+(s+thick/2)*k+4,y+web*k/2,['Front  ¾','Rear  ¾'][i],11,ink,'b','c',90)
+    lab(x+(s+thick/2)*k+4,y+web*k/2,['Front  3/4″','Rear  3/4″'][i],11,ink,'b','c',90)
 box(x+thick*k,y+(web-tieH)*k,clear*k,tieH*k,tie,gold,.9)
-lab(x+depth*k/2,y+web*k-30,'2 in. tie',12.2,ink,'b','c')
+lab(x+depth*k/2,y+web*k-30,'2″ tie',12.2,ink,'b','c')
 lab(x+depth*k/2,y+web*k-50,'flush at top',10.8,ink,'r','c')
 box(x,y-skin*k,depth*k,skin*k,liner)
-dV(x+depth*k+20,y,y+web*k,x+depth*k+2,'2 above crown')
-dH(x,x+depth*k,y-37,y-skin*k-1,'3½ overall',11.1)
-lab(x+depth*k/2,y+9,'⅛ bent liner',10.6,liner,'b','c')
+dV(x+depth*k+20,y,y+web*k,x+depth*k+2,'2″ above crown')
+dH(x,x+depth*k,y-37,y-skin*k-1,'3 1/2″ overall',11.1)
+lab(x+depth*k/2,y+9,'1/8″ bent liner',10.6,liner,'b','c')
 ln(40,384,1184,384,rule,.85)
 # Looking down at the assembly with the header omitted
 lab(40,355,'Tie positions in plan',16,ink,'b')
@@ -121,10 +143,10 @@ for f,t in zip(stations,['¼','½','¾']):
     lab(u,y+depth*k+21,t+' span',10.9,ink,'b','c')
 lab(x,y+depth*k+8,'REAR',9.8,teal,'b')
 lab(x,y-16,'FRONT',9.8,teal,'b')
-dV(x+w+19,y+thick*k,y+(thick+clear)*k,x+w+1,'2')
-lab(40,190,'Entrances',11.4,teal,'b');lab(119,190,'8, 16 and 24',11.5,ink)
-lab(253,190,'Niches',11.4,teal,'b');lab(312,190,'3¼, 6½ and 9¾',11.5,ink)
-lab(40,166,'The ties span the 2 in. gap. Leave the top of each niche behind the head open for lighting.',11.3,steel,maxw=529)
+dV(x+w+19,y+thick*k,y+(thick+clear)*k,x+w+1,'2″')
+lab(40,190,'Entrances',11.4,teal,'b');lab(119,190,'8″, 16″ and 24″',11.5,ink)
+lab(253,190,'Niches',11.4,teal,'b');lab(312,190,'3 1/4″, 6 1/2″ and 9 3/4″',11.5,ink)
+lab(40,166,'The ties span the 2″ gap. Leave the top of each niche behind the head open for lighting.',11.3,steel,maxw=529)
 ln(579,162,579,357,rule,.7)
 # Blank schedule
 lab(601,355,'Blanks for all six heads',16,ink,'b')
@@ -134,19 +156,19 @@ box(601,311,583,27,ink)
 for u,t in zip(cols,['PART','BLANK SIZE','QTY','ARC RUN']):
     lab(u,320,t,10.3,white,'b')
 for i,row in enumerate([
-    ('¾ ply   /   entrance formers','32 × 10½','8',''),
-    ('¾ ply   /   niche formers','13 × 8½','4',''),
-    ('¾ × 1½ rips   /   cross ties','2 long','18',''),
-    ('⅛ skin   /   entrance liners','42 × 3½','4',f'≈ {arcLength(*door[:2]):.2f}'),
-    ('⅛ skin   /   niche liners','23 × 3½','2',f'≈ {arcLength(*niche[:2]):.2f}')]):
+    ('3/4″ ply   /   entrance formers','32″ × 10 1/2″','8',''),
+    ('3/4″ ply   /   niche formers','13″ × 8 1/2″','4',''),
+    ('3/4″ × 1 1/2″ rips   /   cross ties','2″ long','18',''),
+    ('1/8″ skin   /   entrance liners','42″ × 3 1/2″','4','≈ '+fmt(arcLength(*door[:2]))),
+    ('1/8″ skin   /   niche liners','23″ × 3 1/2″','2','≈ '+fmt(arcLength(*niche[:2])))]):
     v=311-25*i
     if i%2==0:box(601,v-25,583,25,mist)
     for j,(u,t) in enumerate(zip(cols,row)):
         lab(u,v-17,t,11.25,ink,'b' if j==2 else 'r')
 lab(601,166,'Arc runs follow the rough curve. Leave both liner ends long and trim after fitting.',11.25,steel,maxw=580)
 hold(40,522,'CHECK THE LINER ON A FULL-SIZE TEMPLATE',
-     'Cut short grain across the 48 in. width of sheet 35. Test both profiles on a full-size former. The tightest entrance bend is at the spring, about 4.52 in. radius. The niche radius is 6½ in.')
+     'Cut short grain across the 48″ width of sheet 35. Test both profiles on a full-size former. The tightest entrance bend is at the spring, about 4 1/2″ radius. The niche radius is 6 1/2″.')
 hold(601,583,'CHECK CLEARANCES AND LIGHTING',
-     'Raise the header underside 2 in. above the rough crown. Allow ⅛ in. at the peak and each spring edge. Lined spans are 31¾ and 12¾ in. Check lighting and attachments. No straight jamb liners are included.')
+     'Raise the header underside 2″ above the rough crown. Allow 1/8″ at the peak and each spring edge. Lined spans are 31 3/4″ and 12 3/4″. Check lighting and attachments. No straight jamb liners are included.')
 c.showPage()
 c.save()

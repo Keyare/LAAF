@@ -53,9 +53,11 @@ async function verifyStructure(){
   const ribs=list.filter(o=>deckData.members.some(m=>m.id===o.userData.part&&m.material==='2x4'));
   const kind=name=>list.filter(q=>q.userData.kind===name),role=name=>list.filter(q=>q.userData.role===name);
   if(deckData.option!=='B'||kind('diagonal').length!==2||kind('joint').length!==1||kind('chord').length||role('edge').length!==13||role('post').length!==4||role('interior').length!==19)throw Error('Option B geometry');
+  const count=k=>{let n=0;scene.traverseVisible(q=>{if(q.userData[k])n++});return n};
+  if(count('splice')!==14||count('wedge')!==16)throw Error('Rail plates or triangular blocks missing');
   let web=new T.Box3().setFromObject(kind('joint')[0]);
   if(Math.abs(web.min.x+.375)>.001||Math.abs(web.max.x-.375)>.001||Math.abs(web.min.y)>.001||Math.abs(web.max.y-8.25)>.001||Math.abs(web.min.z-US-96.75)>.001)throw Error('Centre joint position');
-  if(![...role('post'),...role('edge')].every(q=>{const box=new T.Box3().setFromObject(q);return Math.abs(box.min.y)<.001&&Math.abs(box.max.y-8.25)<.001}))throw Error('Post height');
+  if(![...role('post'),...role('edge'),...role('interior')].every(q=>{const box=new T.Box3().setFromObject(q);return Math.abs(box.min.y)<.001&&Math.abs(box.max.y-8.25)<.001}))throw Error('Post height');
   return [list.length, ribs.length, ribs.every(o=>{
     let box=new T.Box3().setFromObject(o);
     return Math.abs(box.min.y-4.75)<.001 && Math.abs(box.max.y-8.25)<.001;
@@ -65,6 +67,44 @@ async function verifyStructure(){
  console.log('Frames: 20 plywood plus upright joint, 10 flush 2x4, 13 edge + 4 posts + 19 J');
 }
 await verifyStructure();
+// Test the actual world-space footprints, including both mirrored skin layers.
+// The triangles touch the square ends. No frame may enter another face.
+await p.evaluate(()=>{
+ scene.updateMatrixWorld(true);
+ const hull=(m,x,z,w,d)=>[[x,z],[x+w,z],[x+w,z-d],[x,z-d]].map(([u,v])=>{
+   const a=m.g.localToWorld(V(u,0,v));return [a.x,a.z]
+ });
+ const separated=(a,b)=>[a,b].some(p=>p.some(([x,z],i)=>{
+  const [u,v]=p[(i+1)%p.length],onto=poly=>poly.map(([r,s])=>(v-z)*r-(u-x)*s);
+  const l=onto(a),r=onto(b);
+  return Math.max(...l)<=Math.min(...r)+1e-5||Math.max(...r)<=Math.min(...l)+1e-5
+ }));
+ for(const key of ['W2','W4','W6','W10','W12','W14']){
+  const m=wallBy(key),parts=[];
+  for(const root of [m.skins,m.frames])root.traverse(o=>{
+   if(!o.isMesh)return;
+   if(o.userData.wedge){
+    const pts=[],a=o.geometry.attributes.position;
+    for(let i=0;i<a.count;i++){
+     let q=new T.Vector3().fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld);
+     if(!pts.some(([x,z])=>Math.hypot(q.x-x,q.z-z)<1e-5))pts.push([q.x,q.z]);
+    }
+    if(pts.length!==3)throw Error('Block shape');
+    parts.push({poly:pts,wood:true});return
+   }
+   const b=new T.Box3().setFromObject(o),x=b.min.x,z=b.min.z,u=b.max.x,v=b.max.z;
+   parts.push({poly:[[x,z],[u,z],[u,v],[x,v]],wood:root===m.frames});
+  });
+  const adjacent={W2:[1,3],W4:[3,5],W6:[5,7],W10:[9,11],W12:[11,13],W14:[13,15]};
+  for(const id of adjacent[key]){
+   const f=wallBy('W'+id),footprint=hull(f,0,0,f.w,3.625);
+   if(parts.some(q=>!separated(q.poly,footprint)))throw Error(key+' crosses W'+id);
+  }
+  for(const s of parts.filter(q=>!q.wood))for(const t of parts.filter(q=>q.wood))
+   if(!separated(s.poly,t.poly))throw Error('Frame through skin '+key);
+ }
+});
+console.log('All six pillars clear their skins and neighbouring flats');
 const visibleBackings=()=>p.evaluate(()=>{let groups={};scene.traverseVisible(q=>{const k=q.userData.back;if(k)groups[k]=(groups[k]||0)+1});return groups});
 await p.locator('#switches').getByText('W8 alcoves',{exact:true}).click();
 const boxCount=()=>p.evaluate(()=>{let keys=new Set();scene.traverseVisible(q=>{if(q.userData.recess)keys.add(q.userData.recess)});return keys.size});
@@ -87,16 +127,33 @@ async function checkSightlines(access=false){
  },access);
  if(misses.length)throw Error('W8 audience sightlines '+JSON.stringify(misses));
 }
-if(await boxCount()!==84)throw Error('W8 assembled count');
+if(await boxCount()!==76)throw Error('W8 assembled count');
 await checkSightlines();await p.screenshot({path:'check-W8-Front.jpg',quality:92});
 await pickDetail('Backstage');await p.screenshot({path:'check-W8-Rear.jpg',quality:92});
 await pickDetail('Bare frames');
-if(await boxCount()!==71)throw Error('W8 box frame count');
+if(await boxCount()!==63)throw Error('W8 box frame count');
 await p.screenshot({path:'check-W8.jpg',quality:92});
 await pickDetail('Look down');
 await p.screenshot({path:'check-W8-Top.jpg',quality:92});
 await pickDetail('Skins only');
 if(await boxCount()!==13)throw Error('W8 box skin count');
+const seen=prop=>p.evaluate(k=>{let a=[];scene.traverseVisible(q=>{if(q.userData[k])a.push(q.userData[k])});return a},prop);
+await pickDetail('Rear corner');
+if((await seen('frameKind')).filter(x=>x==='corner').length!==6)throw Error('Shared corners');
+await p.screenshot({path:'check-Corner9.jpg',quality:92});
+await pickDetail('Door head');
+if(!(await seen('recess')).includes('H01'))throw Error('Door head');
+await p.screenshot({path:'check-Door9.jpg',quality:92});
+await pickDetail('W8 joints');
+if((await seen('splice')).length!==6||(await seen('topRail')).length!==3)throw Error('W8 splice count');
+await p.screenshot({path:'check-Rails9.jpg',quality:92});
+await pickDetail('Left joint');await p.screenshot({path:'check-Joint9.jpg',quality:92});
+await pickDetail('Remove plates');
+if((await seen('splice')).length)throw Error('Splices left');
+await pickDetail('Fit plates');await pickDetail('Whole rear');
+await pickDetail('Pot shelf');
+if(await boxCount()!==3||(await seen('sillFront')).length!==1)throw Error('Shelf');
+await p.screenshot({path:'check-Shelf9.jpg',quality:92});
 await p.locator('[data-mode="access"]').click();
 await checkSightlines(true);
 await p.locator('#switches').getByText('From stage',{exact:true}).click();
@@ -110,6 +167,14 @@ for (const key of ['W2','W4','W6','W10','W12','W14']){
   return choice.key===key&&visible.includes(key+'F')&&visible.includes(key+'S')&&visible.length===sticks.filter(s=>s[0]===key+'F'||s[0]===key+'S').length&&packs.length===0&&depths[key+'F']===(choice.step?2:1.5)&&depths[key+'S']===1.5;
  },key);
  if(!ok)throw Error('Pillar framing '+key);
+}
+for(const key of ['W10','W12','W6','W4']){
+ await pickDetail(key);
+ for(const view of ['Wall joint','Lift blocks','Joint 3D']){
+  await pickDetail(view);
+  if((await seen('wedge')).length!==(view==='Lift blocks'?0:4))throw Error('Blocks '+key);
+  if(key==='W10'||key==='W12')await p.screenshot({path:'check-'+key+view.split(' ')[0]+'.jpg',quality:92});
+ }
 }
 for(const key of ['W2','W4']){
  await pickDetail(key);

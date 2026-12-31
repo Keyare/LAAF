@@ -131,7 +131,7 @@ sections=[
     ('bends','B01','Full-height edge legs and bent fascia'),
     ('archbacks','B02','Arch backing and bent liners'),
     ('bendstock','B03','Stock for bent surfaces'),
-    ('alcoves','W05–07','W8 frames, skins and audience view')]
+    ('alcoves','W05–09','W8 recesses, joints and pillar blocks')]
 section_names={name:code+'    '+title for name,code,title in sections}
 frame_title=section_range('F',frame_pages)+'    Skin supports and 1×4 stock patterns'
 total_pages=3+frame_pages+sum(len(PdfReader(name+'.pdf').pages) for name,_,_ in sections)
@@ -174,7 +174,7 @@ def tab(x,y,w,cols,head,rows,hh=27,sz=12):
    lab(x+off,yy+.31*hh,str(l),sz,ink if j else teal,'r' if j else 'b',maxw=(cols+[w])[j+1]-off-4)
 box(0,724,1224,68,ink)
 lab(40,748,'THEATRE NORTHWEST     /     SCENIC CARPENTRY',13,'#9ed8cb','b')
-lab(1184,748,f'SCENIC STUDY 08      /      {total_pages} PAGES      /      FOR REVIEW ONLY',12,'#ffc894','b','r')
+lab(1184,748,f'SCENIC STUDY 09      /      {total_pages} PAGES      /      FOR REVIEW ONLY',12,'#ffc894','b','r')
 photo('house',0,392,1224,332)
 lab(40,337,'Liars at a Funeral',40,ink,'title')
 lab(40,309,'Scenic design by Hans Saefkow     /     Directed by Joshua Beaudry     /     Based on the 12 sheets dated 16 December 2026',13,steel)
@@ -183,7 +183,7 @@ ln(40,284,1184,284,rule)
 recess_boards=len(recess.whole)+(len(recess.rips)+1)//2
 for x,n,title,body in [
  (40,'07','¾ in. plywood sheets','Five for tops and one for framing if the P02 offcuts are usable. Allow one more for the B02 arch formers.'),
- (332,'07','8 ft lengths of 2×4','Five for ribs, one for posts with six recovered from P08 tails, and one for trial supports under the frame. See B03.'),
+ (332,'09','8 ft lengths of 2×4','Eight for the platform, including six posts cut from rib tails. One for the W8 head and 16 triangular blocks. See B03.'),
  (624,str(skin_count+5),'⅛ in. skin sheets',f'{skin_count} for flat faces, masks and pillars. Sheet 31 covers the fascia. W8 uses 32–35 with short-grain liners on 35.'),
  (916,str(board_count+recess_boards),'12 ft lengths of 1×4',f'{board_count} for flat and pillar frames, plus {recess_boards} for W8 recesses. Cut 18 arch ties from drops.')]:
  lab(x,231,n,31,teal,'b');lab(x+fm.stringWidth(n,'b',31)+12,234,title,14,ink,'b')
@@ -223,13 +223,13 @@ ln(40,277,1184,277,rule)
 lab(40,247,'Can the offcuts supply the two centre rims?',18,ink,'b')
 para(40,223,535,'If two 96 in. side rails run full length, each 48 in. end fits between two ¾ in. rails at 46½ in. The two rectangular rims would take four 96 in. strips and four 46½ in. strips, all 5¼ in. wide.',12,steel,17)
 para(40,150,535,'The wing offcuts can yield four 96 in. strips. The nose remainder can yield two more, each long enough for two ends. Check the actual widths and veneer direction. The nose rip leaves no trim margin. See P02.',12,steel,17)
-note(613,78,571,172,'HOLD THE 2×4 LEG COUNT AND FRAME ORDER','P04–08 distinguish the full-height perimeter legs from the interior supports under the frame. The curved top sets the finished sweep. Confirm grade, spans, concentrated loads, connections, braces, edge support and floor bearing before cutting. Check the casket footprint and concealed route. The four-sheet alternative needs its own layout.',True)
+note(613,78,571,172,'HOLD THE 2×4 LEG COUNT AND FRAME ORDER','All 36 legs run 8¼″ from floor to deck underside. The 19 teal legs fit inside frame corners. The curved top sets the finished sweep. Confirm grade, spans, concentrated loads, connections, braces, edge support and floor bearing before cutting. Check the casket footprint and concealed route. The four-sheet alternative needs its own layout.',True)
 c.showPage()
 hdr('A02','The hidden casket entrance','W8 shows an opening in the wall behind the recess. The casket door is a separate opening. Check the entire route between the two.')
 photo('secret',40,362,537,287);photo('seat',597,362,587,287)
 lab(40,337,'Backstage framing   /   Lined faces toward the audience. See W07.',12,teal,'b')
 lab(597,337,'Seat check   /   Orange marks the exposed part of W8.',12,teal,'b')
-para(40,313,535,'The W8 backing opening scales to about 36 × 36 in. If the top stays 36 in. above the stage, a 9 in. deck leaves only 27 in. vertically at the step. Confirm the actual floor on each side, threshold, casket door and sightline before framing.',12,steel,17)
+para(40,313,535,'The W8 opening scales to 36″ square. H01 on W05 shows a proposed 2×4 above it for a top hinge. Check leaf weight, fixings, jambs, swing and threshold. A 9″ deck at this opening would leave only 27″ below the head. Confirm both floor levels and the separate casket door.',12,steel,17)
 para(597,313,574,'Sample only, 320 in. above stage and 188 in. from the lip at centre. Use Seat check in the model for measured positions. Test the casket shut and open. Mock up both openings. Check light leaks, movement and crew access. Keep supports and masking clear of the route.',12,steel,17)
 tab(40,220,532,[12,205,383],['STATIC CASE','ARITHMETIC','SUBTOTAL'],[['Five actors at 120 lb','5 × 120 + 300','900 lb'],['Five actors at 320 lb','5 × 320 + 300','1,900 lb'],['Extra person inside*','6 × 320 + 300','2,220 lb']],27,11.5)
 para(40,92,532,'* Only if a sixth person is present. The 300 lb casket is treated as separate from occupants. Include the stand, furniture and deck weight if additional.',11,steel,15)
@@ -293,6 +293,13 @@ def elevation(key,x,y,k,scale_marks=True):
             lab(x-8,yy-3,fmt(n),9.5,steel,'r','r')
     for _,kind,L,a,b,d,e in by_face[key]:
         box(x+a*k,y+b*k,(d-a)*k,(e-b)*k,member_color(kind))
+    # Dashed outlines indicate rear plates hidden by the face framing.
+    for plate in recess.plates:
+        if plate['wall']!=key or plate['role']=='rear':continue
+        a,b,_,width,height,_=plate['box']
+        for dx,dy,dx2,dy2 in [(0,0,width,0),(0,height,width,height),(0,0,0,height),(width,0,width,height)]:
+            ln(x+(a+dx)*k,y+(b+dy)*k,x+(a+dx2)*k,y+(b+dy2)*k,'#8057B3',.85,[2,1])
+        ln(x+plate['x']*k,y+b*k-1.5,x+plate['x']*k,y+(b+height)*k+1.5,ink,1.2)
     if key in entrance_offsets:
         off=entrance_offsets[key]
         opening(x+off*k,y,32,84.25,8.5,k)
@@ -305,7 +312,7 @@ def elevation(key,x,y,k,scale_marks=True):
         ln(x+78.5*k,y+93*k,x+174.75*k,y+93*k,open_col,1.1)
     return w,h
 
-hdr('F01','Skin supports on the side flats','Keep the 24 in. grid and the 96 in. seam. Omit a near-edge support only if the remaining edge gap is 36 in. or less.')
+hdr('F01','Skin supports on the side flats','Keep the 24 in. grid and the 96 in. seam. Allow up to 36 in. only at an edge. Purple outlines mark rear splice plates on W08.')
 frame_key(645)
 sides=[('W1','Front wall'),('W3','Entrance 1'),('W5','Table wall'),('W7','Entrance 2'),
        ('W15','Front wall'),('W13','Entrance 4'),('W11','Chair wall'),('W9','Entrance 3')]
@@ -332,12 +339,17 @@ for i,(key,name) in enumerate(sides):
         lab(tx,y+53,'FRAME JOINT',10,steel,'b')
         lab(tx,y+35,'96 above floor',11.5,ink)
 note(40,64,552,61,'ARCH HEADS   /   B02','Three ties bridge each pair of formers. Fit ⅛ in. skin inside each arch.',False)
-note(610,64,574,61,'VERIFY THE MIRRORED PAIRS','Resolve W5 vs W11 and W7 vs W9 before trimming the ¼ in. allowances.',True)
+note(610,64,574,61,'VERIFY THE MIRRORED PAIRS','Template W5 and W11 at 64⅛″ per W09. Check W7 vs W9 before cutting.',True)
 c.showPage()
 
-hdr('F02','W8 alcove and entrance masking','See W05–07 for the recess boxes and B02 for the two curved heads. Keep the casket route clear. The masks stand behind the entrances.')
+hdr('F02','W8 alcove and entrance masking','See W05–07 for the recesses, W08 for the splice plates and B02 for curved heads. Keep the casket route clear. The masks stand behind the entrances.')
 frame_key(645)
-lab(40,604,'W8   /   Upstage wall',15,ink,'b')
+lab(40,617,'W8   /   Upstage wall',15,ink,'b')
+for left,right,dim in [(0,78.5,'78½'),(78.5,174.75,'96¼'),(174.75,252,'77¼')]:
+    xa,xb=82+left*1.93,82+right*1.93
+    ln(xa,585,xb,585,steel,.7)
+    for end in (xa,xb):ln(end,581,end,589,steel,.85)
+    lab((xa+xb)/2,591,dim,11.5,teal,'b','c')
 k=1.93
 x=82
 y=277
@@ -405,7 +417,7 @@ ln(40,194,1184,194,rule)
 for ax,title,body in [
     (40,'W2 / W14   •   Front corners','Use an 8 in. front skin and 7⅞ in. return. Check the overlap at the corner. The frame widths above are smaller than the skin blanks. Stock B uses 1½ in. rips.'),
     (426,'W4 / W12   •   Setbacks','Rip both front frames 2 in. deep. They meet the 1½ in. setback frames directly. The exposed setback is 5½ in. Hold W12 for 9¼ vs 9½ in. See W04 and stock C on F07.'),
-    (812,'W6 / W10   •   Inner pillars','Treat the 8 in. front and 7⅞ in. return as gross blanks. Template the mitre and relief at W5 / W11. Check the 21 in. upper step and edge fit before trimming.')]:
+    (812,'W6 / W10   •   Inner pillars','Keep both faces square. Check the 21″ upper step and use W09 for the 30° walls. The trial 64⅛″ frames need four triangular blocks at each end. Confirm before cutting.')]:
     note(ax,65,372,113,title,body,ax!=40)
 c.showPage()
 
@@ -422,7 +434,7 @@ def note_pair(is_strip):
         note(610,66,574,72,'STOCK C    /    SEE F07','Keep W4F and W12F separate. Rip four boards 2 in. deep and reserve the W06 drop for their six short pieces.',True)
     else:
         note(40,66,552,72,'WALLS AND MASKS',f'These pieces use {len(boards)} full-width boards. Add stock B and C for pillars. All three groups need {board_count} boards before allowance for defects and waste.')
-        note(610,66,574,72,'HOLD FOR REVIEW','Confirm wall stability, bracing and connections. Set aside the 93 in. full-width W8 drop on W06 for stock C on F07.',True)
+        note(610,66,574,72,'HOLD FOR REVIEW','Confirm wall stability, bracing and connections. Set aside the 47¼ in. shelf board drop on W06 for stock C on F07.',True)
 
 for code,keys,bins,cut_pages,pattern_columns in runs:
     strip=code=='B'
@@ -489,7 +501,7 @@ for code,keys,bins,cut_pages,pattern_columns in runs:
             note(624,328,555,141,'C01    /    FOUR 12 FT BOARDS',
                  'Repeat four times. From each 2 in. rip cut one 94½, one 34½, one 7⅞ and one 6⅜ in. piece. Allow four ⅛ in. saw cuts. Each 144 in. length leaves ¼ in. Check actual lengths and end condition first.')
             note(624,161,555,147,'C02    /    ONE RECOVERED LENGTH FROM W06',
-                 'Reserve the 93 in. full-width drop from the W8 row with three 13 in. pieces and one 11½ in. piece. Rip to 2 in. Cut four 7⅞ in. rails and two 6⅜ in. toggles. Six kerfs included, these need 45 in. Hold W12 until the setback width is resolved.',True)
+                 'After six 16 in. shelf cuts, rip the 47¼ in. drop to 2 in. Cut four 7⅞ in. rails and two 6⅜ in. toggles. With six kerfs these take 45 in., leaving 2¼ in. Hold W12 until the setback width is resolved.',True)
         lab(40,118,f'Stock {code}    /    {unit_count} {unit}    /    {part_count} pieces    /    {util:.1%} of length in parts',13,teal,'b')
         lab(1184,118,f'Pattern sheet   {1+j//2} of {(len(pattern_columns)+1)//2}',11,steel,'b','r')
         text=(f'Allow {rip_boards} boards for {unit_count} B strips plus four boards for stock C. Each 3½ in. board yields two 1½ in. strips after two ⅛ in. rip cuts. '
@@ -511,7 +523,7 @@ add('intro',range(3),'Overview, platform section and actor route')
 for name,_,_ in sections:
     add(name,range(len(PdfReader(name+'.pdf').pages)),section_names[name])
 add('intro',range(3,3+frame_pages),frame_title)
-w.add_metadata({'/Title':'Liars at a Funeral • Study 08 • Option B • Structural review required','/Author':'Scenic study based on the design by Hans Saefkow for Theatre NorthWest'})
+w.add_metadata({'/Title':'Liars at a Funeral • Study 09 • Option B • Structural review required','/Author':'Scenic study based on the design by Hans Saefkow for Theatre NorthWest'})
 out='../outputs/Liars-Carpentry-Study.pdf'
 w.write(out)
 doc=PdfReader(out)

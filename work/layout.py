@@ -74,7 +74,34 @@ def tag(x,y,s,color=ink,size=11.5):
     text(x,y,s,size,color,'b','c')
 def pivot(x,y):
     pt(x,y,5.5,red);pt(x,y,4.25,white);cross(x,y,8,red)
-def number(t):return f'{t:.5f}'.rstrip('0').rstrip('.')
+def inch(value, signed=False):
+    """Keep unrounded coordinates in the model and round each label only once."""
+    ticks=math.floor(abs(value)*16+.5)
+    whole,numer=divmod(ticks,16)
+    frac=' '+str(Fraction(numer,16)) if numer else ''
+    sign='−' if value<0 and ticks else '+' if signed and ticks else ''
+    return sign+((str(whole) if whole or not numer else '')+frac).strip()+'″'
+def dot(a,b,color=steel,width=1.05):
+    dashed(a,b,color,width,(1.55,2.7))
+def arrowhead(tip,tail,color=steel):
+    x,y=tip
+    angle=math.atan2(tail[1]-y,tail[0]-x)
+    for s in (-1,1):
+        line(x,y,x+8*math.cos(angle+s*.36),y+8*math.sin(angle+s*.36),color,1.35)
+def dimension(a,b,label,offset=(0,0),size=13):
+    dot(a,b)
+    arrowhead(a,b);arrowhead(b,a)
+    tag((a[0]+b[0])/2+offset[0],(a[1]+b[1])/2+offset[1]+4,label,ink,size)
+def across(x1,x2,y,base,value,size=13):
+    sign=1 if base<y else -1
+    for x in (x1,x2):
+        dot((x,base+sign*4),(x,y+sign*6),axis)
+    dimension((x1,y),(x2,y),inch(value),size=size)
+def radius(centre,end,value,pos=.55,color=red,size=12.8):
+    dot(centre,end,color,1.4)
+    arrowhead(end,centre,color)
+    x,y=(a+(b-a)*pos for a,b in zip(centre,end))
+    tag(x,y+4,inch(value)+' radius',color,size)
 def atX(x):
     for (a,b),(u,v) in zip(p,p[1:]):
         if a<=x<=u:return b+(v-b)*(x-a)/(u-a)
@@ -83,151 +110,179 @@ def atD(d,k):
     for (a,b),(u,v) in zip(p,p[1:]):
         if k*(a+u)>0 and min(b,v)<=d<=max(b,v):return a+(u-a)*(d-b)/(v-b)
     raise ValueError((d,k))
-page('Platform edge    /    three tangent arcs','Plan from above. Set the origin at the centre of W8. Measure X right or left from centreline and D downstage from W8. All dimensions are in inches.')
-def mapPoint(q):return 403+3.78*q[0],220+3.78*q[1]
-line(46,149,72,149,teal,3)
-text(81,153,'Sheet 3 trace',11.5,ink,'b')
-dashed((200,149),(232,149),red,1.8)
-text(242,153,'Trial arcs',11.5,ink,'b')
-pivot(367,149);text(383,153,'Pivot',11.5,ink,'b')
-pt(483,149,3.6,gold);text(496,153,'Tangent point',11.5,ink,'b')
-text(754,153,'P01–03   /   G02',11,steel,'b','r')
-for x in range(-80,81,16):line(*mapPoint([x,0]),*mapPoint([x,114]),'#e4eaed',.65)
-for y in range(0,113,16):line(*mapPoint([-84,y]),*mapPoint([84,y]),'#e4eaed',.65)
-path([mapPoint(q) for q in [p[0],[-84,0],[84,0],p[-1]]],ink,2.1)
-text(86,210,'X −84',11.5,ink,'b')
-text(720,210,'X +84',11.5,ink,'b','r')
-text(168,210,'W8 FACE    /    D 0',11,teal,'b')
-text(418,238,'0, 0',11,steel,'b')
-text(102,260,'STAGE RIGHT',10,steel,'b')
-text(703,260,'STAGE LEFT',10,steel,'b','r')
-# Common pivot rays mark tangency. Both side pivots and their joins align with C02.
-for i in (0,2):
-    dashed(mapPoint(cv.centres[1]),mapPoint(cv.ends[1 if i==0 else 2]),'#a15e47',1.15)
-    dashed(mapPoint(cv.centres[i]),mapPoint(cv.ends[0 if i==0 else 3]),red,1.15)
-dashed(mapPoint(cv.centres[1]),mapPoint([0,cv.h]),red,1.1)
-dashed(mapPoint([atD(96,-1),96]),mapPoint([atD(96,1),96]),axis,1.05,(7,4))
+
+page('Platform edge    /    three curve centres','Plan view with the audience below. Measure from the straight back edge at W8 and the platform centreline. Dimensions round to the nearest 1/16″.')
+def mapPoint(q):return 420+3.72*q[0],246+3.72*q[1]
+left,centre,right=map(mapPoint,cv.centres)
+cx,cy=centre
+lx,rx=left[0],right[0]
+sy=right[1]
+bx,by=mapPoint((-cv.w,0))
+ex=mapPoint((cv.w,0))[0]
+nose=mapPoint((0,cv.h))
+
+# The saved trace remains the deck edge. All witness points come from unrounded geometry.
+path([mapPoint(q) for q in [p[0],[-cv.w,0],[cv.w,0],p[-1]]],ink,2.1)
 path([mapPoint(q) for q in p],teal,3.5)
-for i,a in enumerate(arcs):
+for i in range(3):
     pts=cv.sweep(i,120)
     for j in range(0,120,4):
-        path([mapPoint(q) for q in pts[j:j+2+(i!=1)]],red,1.85)
-    pivot(*mapPoint(a['centre']))
-    if i!=1:
-        sx,sy=mapPoint(a['centre'])
-        tag(sx,sy-33,a['id']+'    R '+number(a['radius']),red,13)
-        tag(sx,sy-16,f'X {a["centre"][0]:+.0f}    D {cv.s:.3f}',red,10.8)
-for i,key in enumerate(('S','T1','T2','E')):
-    x,d=mapPoint(cv.ends[i]);pt(x,d,5.2,white);pt(x,d,3.9,gold)
+        path([mapPoint(q) for q in pts[j:j+2+(i!=1)]],red,1.8)
+for join in cv.ends[1:3]:dashed(centre,mapPoint(join),axis,.95,(7,4))
+dashed(mapPoint((atD(96,-1),96)),mapPoint((atD(96,1),96)),axis,1,(7,4))
+across(bx,ex,164,by,2*cv.w)
+text(cx,147,'Overall width',11.5,steel,'b','c')
+text(ex-12,by-8,'W8    /    STRAIGHT BACK EDGE',11,ink,'b','r')
+text(cx+15,cy+4,'Nose centre',12.4,red,'b')
+dot((cx-7,cy),(300,cy),axis)
+dimension((306,cy),(306,by),inch(-cv.c),(-43,0))
+for n,s in enumerate((-1,1)):
+    x=lx if s<0 else rx
+    edge=bx if s<0 else ex
+    side=edge+s*44
+    dot((edge+s*4,by),(side+s*6,by),axis)
+    dot((x+s*6,sy),(side+s*6,sy),axis)
+    dimension((side,by),(side,sy),inch(cv.s),size=12.6)
+    across(x,cx,347,sy,cv.a)
+    tag(x,sy-16,('Left' if s<0 else 'Right')+' centre',red,12.5)
+    radius((x,sy),mapPoint(cv.sweep(n*2,100)[30 if n==0 else 70]),cv.r,.55)
+radius(centre,nose,cv.R,.58)
+tag(cx,294,'CENTRELINE',steel,10.8)
+tag(cx,by+96*3.72+4,'Nose joint    /    96″ from back',steel,11.2)
+for q in (left,centre,right):pivot(*q)
+for i,key in enumerate(('Start','Join 1','Join 2','End')):
+    x,y=mapPoint(cv.ends[i])
+    pt(x,y,5.2,white);pt(x,y,3.9,gold)
     side=-1 if i<2 else 1
-    dx=side*(24 if i in (0,3) else 41)
-    dy=30 if i in (0,3) else 21
-    line(x+side*4,d+3,x+dx*.78,d+dy*.78,gold,1)
-    tag(x+dx,d+dy+5,key,gold,12)
-tag(512,199,'C02    X 0    D '+f'{cv.c:.3f}',red,12)
-tag(403,364,'C02    R '+f'{cv.R:.3f}',red,12.8)
-tag(403,220+96*3.78+4,'D 96    /    NOSE JOINT',steel,10.3)
-tag(152,529,'C01',teal,12);tag(654,529,'C03',teal,12)
-tag(403,628,'C02',teal,12)
-pt(*mapPoint((0,cv.h)),3.5,ink)
-text(403,674,f'Nose    /    X 0    D {cv.h:.5f}',12.5,ink,'b','c')
-text(403,721,'DOWNSTAGE    /    AUDIENCE',11,teal,'b','c')
-line(768,139,768,723,rule,.8)
-text(788,156,'Pivot coordinates',17,ink,'b')
-table(788,169,396,[12,90,177,289],['ARC','X','D','RADIUS'],[[a['id'],*[number(t) for t in (*a['centre'],a['radius'])]] for a in arcs],29,12.4)
-text(788,317,'Swing limits',17,ink,'b')
-table(788,330,396,[12,83,182,282],['POINT','X','D','MEETING'],[[key,number(x),number(d),meet] for key,(x,d),meet in zip(['S','T1','T2','E'],cv.ends,['Side / C01','C01 / C02','C02 / C03','C03 / side'])],29,12)
-note(788,489,396,'ALIGN THE PIVOTS',[
- 'C02 sits 6.467 in. upstage of W8 on centreline.',
- 'Line up C02, C01 and T1. Repeat with C02, C03 and T2.',
- 'The arcs meet without a kink along each pivot line.',
- 'The two end arcs meet the straight sides at S and E.'])
-rect(788,614,396,110,hot)
-text(802,635,'THE ORIGINAL TRACE CONTROLS',11,gold,'b')
+    dx=side*(29 if i in (0,3) else 40)
+    dy=32 if i in (0,3) else 26
+    line(x+side*4,y+3,x+dx*.78,y+dy*.78,gold,1)
+    tag(x+dx,y+dy+5,key,gold,12.2)
+text(cx,nose[1]+24,'Nose    /    '+inch(cv.h)+' from back',12.5,ink,'b','c')
+text(cx,726,'DOWNSTAGE    /    AUDIENCE',11,teal,'b','c')
+
+line(826,139,826,723,rule,.8)
+text(848,154,'Mark the three centres',17,ink,'b')
+for i,(title,rows) in enumerate([
+    ('LEFT AND RIGHT',[
+        f'Mark {inch(cv.a)} each side of the centreline.',
+        f'Measure {inch(cv.s)} towards the audience from',
+        f'the straight back edge. Use a {inch(cv.r)} radius.']),
+    ('NOSE',[
+        'Extend the centreline behind the straight back',
+        f'edge by {inch(-cv.c)}. Set the pivot on that extension.',
+        f'Use a {inch(cv.R)} radius for the middle arc.']),
+    ('WHERE THE CURVES MEET',[
+        'Draw a line through the nose centre and each',
+        'side centre. Extend each line to the curve.',
+        'Change pivots at these two joins. See G02.'])]):
+    note(848,170+104*i,336,title,rows)
+line(848,506,878,506,teal,3);text(889,510,'Sheet 3 trace',11.8,ink,'b')
+dashed((1021,506),(1051,506),red,1.8);text(1061,510,'Trial arcs',11.8,ink,'b')
+pivot(862,540);text(889,544,'Centre',11.8,ink,'b')
+pt(1036,540,4,gold);text(1061,544,'Swing limits',11.8,ink,'b')
+rect(848,574,336,150,hot)
+text(862,599,'THE ORIGINAL TRACE CONTROLS',11,gold,'b')
 for i,s in enumerate([
- 'The three swings approximate the 63-point trace.',
- 'Maximum normal gap is about 11/16 in. (under 0.684 in.).',
- 'Keep the trace for stock and 3D geometry until the',
- 'full-size template is approved. Compare stations on G02.']):
-    text(802,655+17*i,s,11.8,ink)
+ 'These three arcs approximate the 63-point trace.',
+ f'The largest gap across the curve is about {inch(cv.err)}.',
+ 'Rounded dimensions may differ by 1/16″ when',
+ 'added. Check the full-size template before cutting.',
+ 'The model and stock list use the trace. See P01–03.']):
+    text(862,623+18*i,s,11.8,ink)
 done()
-page('Platform edge    /    swing limits and station checks','Follow S to E from left to right on G01. Tangent directions are measured clockwise from the positive X axis, with D increasing toward the audience.')
+page('Platform edge    /    where to change pivots','Use the straight back edge at W8 for all depths. Left and right refer to the plan on G01. The angle follows the edge clockwise from a line running to the right.')
 def tang(a,q):
     x,d=q;cx,cd=a['centre']
     v=math.degrees(math.atan2(cx-x,d-cd))
     return f'{v:+.2f}°'
+def offset(x):
+    return inch(abs(x))+(' left' if x<0 else ' right' if x>0 else ' on centre')
 rows=[]
 for i,a in enumerate(arcs):
     q=a['start'];u=a['end']
-    rows.append([a['id'],['S to T1','T1 to T2','T2 to E'][i],*[number(t) for t in (*q,*u,*a['centre'],a['radius'])],tang(a,q),tang(a,u)])
-table(40,136,1144,[12,82,187,294,403,515,621,717,823,940,1047],
-      ['ARC','SWING','START X','START D','END X','END D','PIVOT X','PIVOT D','RADIUS','TAN. START','TAN. END'], rows,32,12.4)
-text(40,301,'Depths at matching X stations',17,ink,'b')
-text(730,301,'Inches from the W8 face',11,steel,'b','r')
+    rows.append([['Left','Nose','Right'][i],['Start to Join 1','Join 1 to Join 2','Join 2 to End'][i],
+                 offset(q[0]),inch(q[1]),offset(u[0]),inch(u[1]),inch(a['radius']),tang(a,q),tang(a,u)])
+table(40,136,1144,[12,100,243,390,526,673,808,923,1030],
+      ['PIVOT','SWING','START FROM CENTRE','START DEPTH','END FROM CENTRE','END DEPTH','RADIUS','START ANGLE','END ANGLE'],rows,32,12.4)
+text(40,301,'Depths at matching distances from centreline',17,ink,'b')
+text(730,301,'Nearest 1/16″',11,steel,'b','r')
 rows=[]
-def delta(t):return '0.000' if abs(t)<.0005 else f'{t:+.3f}'
 for x in (0,8,16,24,32,40,48,56,64,cv.tx,72,76,80,82,84):
     a=atX(-x);b=atX(x);d=cv.depth3(x)
-    rows.append([f'{x:.3f}' if x==cv.tx else str(x),f'{a:.3f}',f'{b:.3f}',f'{d:.3f}',delta(d-a),delta(d-b)])
-table(40,318,690,[13,107,226,350,455,575],
-      ['|X|','TRACE D  −X','TRACE D  +X','ARC D  ±X','ΔD  AT  −X','ΔD  AT  +X'],rows,25.5,12.2)
+    rows.append([inch(x),inch(a),inch(b),inch(d),inch(d-a,True),inch(d-b,True)])
+table(40,318,690,[13,110,227,351,457,574],
+      ['OFFSET','LEFT TRACE','RIGHT TRACE','TRIAL ARC','LEFT CHANGE','RIGHT CHANGE'],rows,25.5,12.2)
 text(756,301,'Full-size layout',17,ink,'b')
 note(756,318,428,'1    MARK THE SWING LIMITS',[
- 'Mark the pivots, S, T1, T2 and E from W8. Use a temporary',
- 'extension upstage for C02. Swing C01 from S to T1, then C02',
- 'from T1 to T2 and C03 from T2 to E. Check that the tangent',
- 'direction agrees at each join. These angles describe the edge.'])
+ 'Locate the three centres as shown on G01. Mark the start, both',
+ 'joins and the end using the table above. At each join the two',
+ 'curves should meet smoothly at the same angle. The angles',
+ 'describe the direction of the edge as you move left to right.'])
 note(756,442,428,'2    COMPARE THE DEPTHS',[
- 'Read −X on the drawing left and +X on the right. Trace depths',
- 'use straight interpolation between the saved sheet 3 points.',
- 'ΔD is arc depth minus trace depth at the same X. Positive',
- 'values place the arc farther downstage. A depth difference',
- 'can exceed the normal gap where the curve is steep.'])
-note(756,583,428,'3    CHECK THE NOSE JOINT AT D 96',[
- f'Trace X runs from {atD(96,-1):.3f} to +{atD(96,1):.3f} in.',
- f'The trial arcs cross this line at X ±{math.sqrt(cv.R**2-(96-cv.c)**2):.3f} in.',
+ 'Measure the offset to each side of centreline and check the depth',
+ 'from the straight back. A positive change puts the trial arc closer',
+ 'to the audience. Near the sides, the change in depth can exceed',
+ 'the gap measured across the curve. Each value is rounded',
+ 'independently from the saved geometry.'])
+note(756,583,428,'3    CHECK THE NOSE JOINT AT 96″ FROM THE BACK',[
+ f'The trace crosses at {offset(atD(96,-1))} and {offset(atD(96,1))} of centre.',
+ f'The trial arcs cross at {inch(math.sqrt(cv.R**2-(96-cv.c)**2))} on each side of centre.',
  'Keep the original trace until the template is approved.',
  'Transfer the approved profile to the plywood deck and',
  'recheck the seam, bearing and edge clearances. See B01.'])
 done()
-page('Arch heads    /    centres and radii','Front elevations. Measure local X from the left edge of each finished face and Y up from stage level. Check the opening with a full-size template.')
+
+page('Arch heads    /    centres and radii','Front elevations. Measure horizontal positions from the left edge of each finished face and heights up from stage level. Dimensions round to the nearest 1/16″.')
 text(40,155,'W3, W7, W9, W13    /    Half-ellipse',18,teal,'b')
 text(660,155,'W8    /    Two circular niche heads',18,teal,'b')
 def bow(cx,cy,a,b,col):
     path([(cx+a*math.cos(i*math.pi/80),cy-b*math.sin(i*math.pi/80)) for i in range(81)],col,2.7)
-    for s in [-1,1]:line(cx+a*s,cy,cx+a*s,cy+40,col,2.7)
-    cross(cx,cy);pt(cx,cy,2,gold)
-line(83,335,566,335,axis);line(325,198,325,357,axis)
-bow(325,335,224,119,teal)
-text(325,202,'Peak 84¼',12,ink,'b','c');text(333,272,'8½',13,ink,'b')
-text(436,326,'16',13,ink,'b','c')
-f=math.sqrt(16**2-8.5**2)
+    for s in [-1,1]:line(cx+a*s,cy,cx+a*s,cy+26,col,2.7)
+cx=302;cy=326
+half=16;rise=8.5;scale=14;da=half*scale;db=rise*scale
+f=math.sqrt(half**2-rise**2)
+dot((cx-da-18,cy),(cx+da+22,cy),axis)
+dashed((cx,cy-db-12),(cx,cy+7),axis)
+dot((cx+4,cy-db),(576,cy-db),axis)
+dot((cx+da,cy),(576,cy),axis)
+dimension((570,cy-db),(570,cy),inch(rise))
+bow(cx,cy,da,db,teal)
+text(cx,184,'Peak at 84 1/4″',12,ink,'b','c')
+dimension((cx,cy),(cx+da,cy),inch(half))
 for side in (-1,1):
-    pt(325+side*14*f,335,4,gold)
-    text(325+side*14*f,354,'F1' if side<0 else 'F2',11,gold,'b','c')
-text(325,355,'Centre Y 75¾',11,gold,'b','c')
-text(325,386,'32 in. rough    /    Horizontal half-axis 16    /    Rise 8½',12,steel,'b','c')
-line(741,335,1094,335,axis);line(918,180,918,361,axis)
-bow(918,335,8.25*17,8.25*17,gold);bow(918,335,6.5*17,6.5*17,teal)
-line(918,335,996.13,256.87,teal,1.2)
-text(983,304,'R 6½',12,teal,'b');text(1033,223,'R 8¼ trim',12,gold,'b')
-text(918,355,'Centre Y 78½',11,gold,'b','c')
-text(918,386,'13 in. rough    /    Sill 38¾    /    Peak 85',12,steel,'b','c')
+    pt(cx+side*scale*f,cy,4,gold)
+    text(cx+side*scale*f,cy+18,'Left pin' if side<0 else 'Right pin',11,gold,'b','c')
+cross(cx,cy);pt(cx,cy,2,gold)
+text(cx,cy+18,'Centre at 75 3/4″',11,gold,'b','c')
+across(cx-da,cx+da,381,cy+26,32)
+cx=910;scale=17
+inner=6.5*scale;outer=8.25*scale
+dot((cx-outer-28,cy),(cx+outer+28,cy),axis)
+dashed((cx,cy-outer-13),(cx,cy+7),axis)
+bow(cx,cy,outer,outer,gold);bow(cx,cy,inner,inner,teal)
+radius((cx,cy),(cx-inner/math.sqrt(2),cy-inner/math.sqrt(2)),6.5,.53,teal,11.5)
+radius((cx,cy),(cx+outer/math.sqrt(2),cy-outer/math.sqrt(2)),8.25,.52,gold,11.5)
+cross(cx,cy);pt(cx,cy,2,gold)
+text(cx,cy+18,'Centre at 78 1/2″',11,gold,'b','c')
+across(cx-inner,cx+inner,381,cy+26,13)
+text(1075,233,'Peak at 85″',12,ink,'b')
+text(1075,254,'Sill at 38 3/4″',12,ink,'b')
 doors=[['W3',25],['W7',30.5],['W9',43],['W13',25.25]]
-table(40,414,557,[12,105,211,319,437],['FLAT','CENTRE X','CENTRE Y','LEFT FOCUS X','RIGHT FOCUS X'],[[k,f'{x:g}','75.75',f'{x-f:.3f}',f'{x+f:.3f}'] for k,x in doors],30)
-table(630,414,554,[13,135,251,356,444],['NICHE','CENTRE X','CENTRE Y','INNER R','OUTER R'],[['W8 left','56.50','78.50','6.50','8.25'],['W8 right*','196.75','78.50','6.50','8.25']],30)
+table(40,414,557,[12,90,205,327,439],['FLAT','CENTRE OFFSET','CENTRE HEIGHT','LEFT PIN','RIGHT PIN'],[[k,inch(x),inch(75.75),inch(x-f),inch(x+f)] for k,x in doors],30)
+table(630,414,554,[13,117,231,351,449],['NICHE','CENTRE OFFSET','CENTRE HEIGHT','INNER RADIUS','TRIM RADIUS'],[[k,inch(x),inch(78.5),inch(6.5),inch(8.25)] for k,x in [('W8 left',56.5),('W8 right*',196.75)]],30)
 text(642,529,'* Right offset mirrors the nominal jamb gap. Check both walls of each recess.',11.4,steel)
-text(642,550,'The outer radius assumes a concentric 1¾ in. casing as drawn on sheet 5.',11.4,steel)
+text(642,550,'The outer radius assumes a concentric 1 3/4″ casing as drawn on sheet 5.',11.4,steel)
 note(40,587,557,'ELLIPSE FROM TWO PINS',[
- 'Use the two foci at Y 75¾. Hold the sum of distances from the pencil to',
- 'the pins at 32 in. Trace the upper half. Each focus is 13.555 in. from centre.',
- 'The 8½ in. rise comes from the vector profile. The written peak fixes the',
- 'spring height. A single compass radius would change the head shape.'])
+ 'Measure both pin positions from the left edge of the face at a height of 75 3/4″.',
+ f'Each pin is {inch(f)} from the centre. Keep the sum of the distances from the',
+ 'pencil to both pins at 32″ and trace the upper half. The profile gives an 8 1/2″',
+ 'rise. A single compass radius would change the head shape.'])
 note(630,587,554,'DIMENSION CHECK    /    CONFIRM BEFORE CUTTING',[
- 'The printed 13 in. opening gives R 6½. The traced opening is 12⅞ wide,',
- 'giving R 6 7/16 and about R 8 3/16 outside. Traced centres are about',
- '(56.61, 78.51) and (196.69, 78.51). The model follows the nominal table.',
- 'See B02. Check clearances with the ⅛ in. liner and casing on the template.'])
+ 'The drawings specify a 13″ opening. The trace is 12 7/8″ wide, giving a 6 7/16″',
+ 'inner radius and about 8 3/16″ outside. The traced centres are 56 5/8″ and',
+ '196 11/16″ from the left, both 78 1/2″ high. The model uses the table above.',
+ 'Check the 1/8″ liner and casing on a full-size template. See B02.'])
 done()
 page('Flat angles    /    plan from above','Use the W8 face as 0°. Looking down, clockwise is positive. X runs right and D downstage. The audience is at the bottom of this page.')
 cx=415;cy=194;k=1.30
@@ -253,16 +308,15 @@ def deg(t):return ('+' if t>0 else '')+str(t)+'°'
 rows=[[a['id'],deg(a['angle']),('Setback 0°, reveal 90°' if a['id'] in ('W4','W12') else 'Return '+deg(a['second']) if a['second']!=None else 'Mask' if a['id'][0]=='M' else '60° to side axes' if abs(a['angle'])==30 else 'Perpendicular to W8' if a['angle'] else 'Parallel to W8')] for a in angles]
 table(814,141,370,[12,88,167],['FLAT','AXIS','SECOND FACE OR CHECK'],rows,29,11.7)
 note(40,474,744,'SET OUT THE TWO DIAGONALS',[
- 'W5 and W11 are each 30° to W8 and 60° to a perpendicular wall. From the downstage end, a 48 in. run',
- 'along either face moves 41.57 in. horizontally toward centre and 24 in. upstage. Check both diagonals',
+ 'W5 and W11 are each 30° to W8 and 60° to a perpendicular wall. From the downstage end, a 48″ run',
+ 'along either face moves 41 9/16″ horizontally toward centre and 24″ upstage. Check both diagonals',
  'against the full plan. Opposite signs on 90° entries indicate parallel runs traced in opposite directions.'])
 note(40,588,744,'PILLARS AND RETURNS',[
  'These are face directions. A saw setting depends on the joint, stock, overlap and finished thickness.',
- 'Verify the angled backs at W4 and W12 separately. The scaled rear line is about 30.2° with a disputed',
- 'length. Template the mitres. The blue masks come from the dressed plan on sheet 4.',
+ 'W09 shows square ends with triangular blocks. Check both 64 1/8″ trial widths against full-size',
+ 'templates. Resolve the W12 setback before cutting. The blue masks come from sheet 4.',
  'Use W01 to locate the flats and F03 to compare pillar frames.'])
 done()
 c.save()
 Path("layout.json").write_bytes(json.dumps(dict(pages=pages,angles=angles,arcs=arcs,doors=doors),ensure_ascii=False).encode("utf8"))
 print('G01–04',len(arcs),'arcs. Max normal discrepancy',err)
-

@@ -1,0 +1,27 @@
+name: Check the Study 08 shop drawings
+on:
+  push:
+    branches: ['build/study-08']
+permissions:
+  contents: read
+jobs:
+  study:
+    if: github.repository == 'Keyare/LAAF'
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the Windows build tools
+        shell: pwsh
+        run: |
+          python --version
+          node --version
+          Get-Item 'C:\Windows\Fonts\segoeui.ttf', 'C:\Windows\Fonts\georgia.ttf', 'C:\Windows\Fonts\consola.ttf'
+          python -m pip install --only-binary=:all: -r requirements.txt
+          npm ci --prefix work --ignore-scripts --no-audit --no-fund
+          python -B Verify.py

@@ -242,7 +242,7 @@ for i,row in enumerate(extra):
         cut+=1
     label(665,y+12,inches(stock-len(row)*leg_pitch),11.6,gold,'b')
 assert cut==len(legs)
-label(40, 67, 'D01–04 inner posts   /   E01–13 edge posts   /   J01–19 legs in the frame corners',11.5,steel,'b')
+label(40, 67, 'Keep 29″ from board 08 for F07.   /   D inner posts   /   E edge posts   /   J corner legs',11.5,steel,'b')
 line(750, 65, 750, 651, rule, .8)
 label(774, 633, 'Inside a frame corner   /   J03', 17, ink, 'b')
 paragraph(774, 611, 406, 'Side view along the centre rib. The purple leg sits beside the rib and against the inside face of the plywood rail.', 11.5, steel)

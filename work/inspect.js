@@ -23,20 +23,20 @@ const inspect=(()=>{
  const checkFit=k=>['W5','W11'].includes(k)?'Trial fit. Template both ends before cutting.':k==='W12'?'Confirm setback. Drawings differ at 9¼″ and 9½″.':'';
  function stick(o){
   const [key,kind,len,x,y,x1,y1]=sticks[o.userData.stickIndex],depth=o.scale.z,front=key.endsWith('F'),ret=key.endsWith('S');
-  const wall=(front||ret)?key.slice(0,-1):key,step=['W4','W12'].includes(wall),up=['stile','infill','backer'].includes(kind);
+  const wall=(front||ret)?key.slice(0,-1):key,step=['W4','W12'].includes(wall),up=['stile','infill','backer','corner'].includes(kind);
   const face=ret?(step?'Setback':'Return'):front?'Front':'Wall';
   const angle=ret&&!step?['Return','90° to front']:orientation(wall);
   if(kind==='closure')return desc(key+' · Sightline post',inch(len)+' high',[
    ['Stock','Full 1×4 blank'],['Bevel','30° along rear edge'],['Depths',deckData.sightlines.depths.slice(1).map(inch).join(' / ')]],
    'Support both return skins. Scribe against '+(key==='W4F'?'W5':'W11')+' before cutting.','W13');
   const seam=kind==='seam',splice=kind==='backer';
-  const atJoint=kind==='stile'&&[36,108].find(z=>z===y||z===y1);
+  const atJoint=['stile','corner'].includes(kind)&&[36,108].find(z=>z===y||z===y1);
   const note=seam?'Centre both sheet edges on the 1½″ face at 96″.':splice?'Back the proposed joint at '+inch((y+y1)/2)+'. Confirm splice details before building.':atJoint?'Staggered joint at '+inch(atJoint)+'. See the 16″ backing piece.':checkFit(wall)||(key==='W8'&&y1===153?'One continuous rail on this panel. Fits a 12′ board.':kind==='toggle'?'Horizontal backing for the face skin.':kind==='rail'&&(y===96||y1===96)?'Rail at the 96″ sheet seam.':'');
   return desc(key+' · '+sectionNames[kind],inch(len)+' long',[
-   ['Stock',seam?'2×4 · '+dims(1.5,3.5):depth===3.5?'1×4 · '+dims(.75,depth):'1×4 ripped to '+dims(.75,depth)],
+   ['Stock',seam?(depth<3.5?'2×4 ripped to ':'2×4 · ')+dims(1.5,depth):depth===3.5?'1×4 · '+dims(.75,depth):'1×4 ripped to '+dims(.75,depth)],
    o.userData.standard&&['Reusable flat',dims(48,o.userData.standard)],
    [up?'Upright centre':'Span',up?inch((x+x1)/2)+' from '+face.toLowerCase()+' start':inch(x)+' – '+inch(x1)],
-   [up?'Above floor':'Centre height',up?inch(y)+' – '+inch(y1):inch((y+y1)/2)],angle],note,seam||splice||atJoint?'F08':front||ret?'F03':wall==='W8'||wall.startsWith('M')?'F02':'F01')
+   [up?'Above floor':'Centre height',up?inch(y)+' – '+inch(y1):inch((y+y1)/2)],angle],(kind==='corner'?'One upright backs both faces. ':'')+note,front||ret?'F03 / W12':seam||splice||atJoint?'F08':wall==='W8'||wall.startsWith('M')?'F02':'F01')
  }
  function wallSkin(p){
   const blank=blanks.get(p.id),m=wallBy(p.wall),trim=blank.w!==p.w;
@@ -115,11 +115,7 @@ const inspect=(()=>{
  }
  function resolve({object:o,point:q}){
   const u=o.userData;
-  if(u.contact){
-   const p=[...deckData.contacts.parts,...deckData.contacts.rear].find(a=>a.id===u.contact),[x,y,d,w,h,t]=p.box;
-   return desc(p.wall+' · '+p.id+' · '+p.role,inch(h)+' high',[
-    ['Section in plan',dims(w,t)],['Above floor',inch(y)+' – '+inch(y+h)]],p.note,u.contact.startsWith('RC')?'F01 / F05':'W12')
-  }
+
   if(u.surround){
    const p=deckData.surround.parts.find(a=>a.id===u.surround),[x,y,d,w,h,t]=p.box;
    const unit={L:'Left column',R:'Right column',M1:'Lower mantel',M2:'Upper mantel'}[p.unit];

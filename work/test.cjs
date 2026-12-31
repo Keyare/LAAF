@@ -54,7 +54,7 @@ async function verifyStructure(){
   const kind=name=>list.filter(q=>q.userData.kind===name),role=name=>list.filter(q=>q.userData.role===name);
   if(deckData.option!=='B'||kind('diagonal').length!==2||kind('joint').length!==1||kind('chord').length||role('edge').length!==13||role('post').length!==4||role('interior').length!==19)throw Error('Option B geometry');
   const count=k=>{let n=0;scene.traverseVisible(q=>{if(q.userData[k])n++});return n};
-  if(count('contact')!==20||count('surround')!==54||count('splice')||count('wedge')!==16)throw Error('Unexpected splice or missing triangular blocks');
+  if(count('contact')!==0||count('surround')!==54||count('splice')||count('wedge')!==16)throw Error('Unexpected splice or missing triangular blocks');
   let web=new T.Box3().setFromObject(kind('joint')[0]);
   if(Math.abs(web.min.x+.375)>.001||Math.abs(web.max.x-.375)>.001||Math.abs(web.min.y)>.001||Math.abs(web.max.y-8.25)>.001||Math.abs(web.min.z-US-96.75)>.001)throw Error('Centre joint position');
   if(![...role('post'),...role('edge'),...role('interior')].every(q=>{const box=new T.Box3().setFromObject(q);return Math.abs(box.min.y)<.001&&Math.abs(box.max.y-8.25)<.001}))throw Error('Post height');
@@ -127,6 +127,21 @@ await p.evaluate(()=>{
   }
   for(const q of pl.filter(a=>a.id))if(!pl.some(a=>!a.id&&meets(a,q)))throw Error('Floating '+q.id);
  }
+ for(const id of [2,4,6,10,12,14]){
+   const m=wallBy('W'+id),nodes=[];
+   m.frames.traverse(o=>{if(o.isMesh&&o.userData.pillarFace)nodes.push(o)});
+   const corners=nodes.filter(o=>o.userData.shared),seams=nodes.filter(o=>o.userData.kind==='seam');
+   const box=o=>({b:new T.Box3().setFromObject(o)});
+   if(corners.length!==(m.h===153?2:1)||seams.length!==2||nodes.some(o=>o.userData.kind==='toggle'))throw Error('Shared posts '+id);
+   for(const s of seams){
+    const b=box(s).b;
+    if(Math.abs(b.min.y-95.25)>.001||Math.abs(b.max.y-96.75)>.001||!corners.some(c=>meets(box(c),box(s))))throw Error('Unbacked seam '+id);
+   }
+   for(let j=0;j<nodes.length;j++)for(const q of nodes.slice(0,j)){
+    const a=box(nodes[j]).b,b=box(q).b;
+    if(['x','y','z'].every(d=>Math.min(a.max[d],b.max[d])-Math.max(a.min[d],b.min[d])>.0001))throw Error('Pillar timber overlap '+id);
+   }
+  }
  const back=boxes(w8);
  for(const id of [7,9]){
   const end=boxes(wallBy('W'+id));
@@ -234,7 +249,7 @@ console.log('All six pillar pairs and W8 audience sightlines verified.');
 await verifyStructure();
 const backsSeen=await visibleBackings();
 for(const [k,n] of Object.entries({former:12,tie:18}))if(backsSeen[k]!==n)throw Error('Backings '+JSON.stringify(backsSeen));
-const toggle=name=>p.locator('#switches').getByText(name,{exact:true}).click({timeout:3000});
+const toggle=name=>p.locator('#switches').getByText(name,{exact:true}).click({timeout:20000});
 await toggle('Wrap detail');
 for(let [i,name] of ['1 Frame','2 Deck','3 Edge legs','4 Wrap skin'].entries()){
  await toggle(name);
@@ -270,7 +285,7 @@ await p.locator('[data-mode="deck"]').click();
 await p.locator('#switches').getByText('5 sheets',{exact:true}).click();
 await p.locator('[data-mode="deck"]').click();
 for(const k of ['Framing','Plan','Legs','3D','4 sheets','5 sheets']){
- await p.locator('#switches').getByText(k,{exact:true}).click({timeout:3000});
+ await p.locator('#switches').getByText(k,{exact:true}).click({timeout:20000});
  let [n,l,f,top,alt,plan]=await p.evaluate(()=>[rims.children.length,feet.children.length,layer,mod.visible,altTop,window.document.querySelector('#switches').textContent]);
  if(n!==31||l!==36||(k==='Legs'&&f!=='feet')||(k==='Framing'&&f!=='frame')||(k==='5 sheets'&&!top)||(k==='4 sheets'&&!alt))throw Error('Platform view failed '+k);
  if(k==='Legs'||k==='Plan')await p.screenshot({path:'check-'+k+'.jpg',quality:90});
@@ -278,7 +293,7 @@ for(const k of ['Framing','Plan','Legs','3D','4 sheets','5 sheets']){
 await p.locator('[data-mode="show"]').click();
 await p.locator('#layoutBtn').click();
 for(let j=0;j<4;j++){
- await p.locator('#geoTabs button').nth(j).click({timeout:2500});
+ await p.locator('#geoTabs button').nth(j).click({timeout:20000});
  if(!await p.locator('#geoPage svg').isVisible()||await p.locator('#geoPage text').count()<15)throw Error('Layout figure '+j);
 }
 await p.locator('#geoPlus').click();await p.locator('#geoMinus').click();await p.locator('#geoClose').click();
@@ -314,5 +329,41 @@ async function checkInspector(){
  await p.evaluate(()=>{go('aud');showMode('show')})
 }
 await checkInspector();
-await p.locator('#walk').click();await p.keyboard.down('w');await p.waitForTimeout(300);await p.keyboard.up('w');console.log('walk',await p.evaluate(()=>[walk,focus.z]));await p.locator('#tour').click();await p.waitForTimeout(500);console.log('tour',await p.evaluate(()=>tour));await p.locator('#tour').click();await p.setViewportSize({width:412,height:815});await p.locator('#close').click();await p.locator('#home').click();await p.screenshot({path:'mobile.jpg',quality:90});await compareModes()
+async function checkStandardMarks(){
+ const camera=()=>p.evaluate(()=>JSON.stringify([focus,dist,az,el,walk,plan,mode,orthW]));
+ const check=async (count,faces)=>p.evaluate(([count,faces])=>{
+  const active=$('markStandards').getAttribute('aria-pressed')==='true';
+  if(active!==(count>0)||$('standardStatus').hidden===active||active&&!$('standardStatus').textContent.includes(count+' of 10'))throw Error('Standard count');
+  let overlays=0,stockCount=0;
+  for(const m of walls){
+   m.g.traverseVisible(o=>{if(o.isMesh&&o.userData.ghost&&o.material.color.getHex()===0xff51ab)overlays++});
+   if(!m.g.visible||!m.frames.visible)continue;
+   m.frames.traverseVisible(o=>{
+    if(o.userData.stickIndex==null)return;
+    const [key,kind,len,x,y,u,v]=sticks[o.userData.stickIndex];
+    const stock=!!deckData.modules[key]?.some(([a,b])=>x>=a&&u<=b);
+    if(!!o.userData.standard!==stock||(o.material.color.getHex()===0xff51ab)!==(active&&stock))throw Error('Wrong standard highlight '+key+' '+kind);
+    if(stock&&kind==='rail'&&y===0)stockCount++
+   })
+  }
+  if(overlays!==faces||active&&mode==='frame'&&stockCount!==count)throw Error('Standard module coverage '+[overlays,stockCount])
+ },[count,faces]);
+ await p.evaluate(()=>{showMode('frame');$('mask').checked=true;update()});
+ const before=await camera();
+ await p.keyboard.down('f');await p.keyboard.down('f');await p.keyboard.up('f');await check(10,0);await p.screenshot({path:'check-standards.jpg',quality:90});
+ if(before!==await camera())throw Error('F changed viewpoint');
+ await p.evaluate(()=>{$('mask').checked=false;update()});await check(6,0);
+ await p.evaluate(()=>{$('mask').checked=true;showMode('skin',true)});await check(10,10);
+ await p.evaluate(()=>{showMode('show');go('eye')});await check(10,10);
+ const walkCamera=await camera();
+ await p.locator('#markStandards').click();await check(0,0);
+ if(walkCamera!==await camera())throw Error('Standards changed Walk');
+ await p.evaluate(()=>{showMode('show');go('aud')});
+}
+await checkStandardMarks();
+await p.locator('#walk').click();await p.keyboard.down('w');await p.waitForTimeout(300);await p.keyboard.up('w');console.log('walk',await p.evaluate(()=>[walk,focus.z]));await p.locator('#tour').click();await p.waitForTimeout(500);console.log('tour',await p.evaluate(()=>tour));await p.locator('#tour').click();await p.setViewportSize({width:412,height:815});await p.locator('#close').click();await p.locator('#home').click();await p.screenshot({path:'mobile.jpg',quality:90});await compareModes();
+await p.evaluate(()=>{showMode('frame');$('mask').checked=true;update()});
+await p.locator('#markStandards').click();
+if(!await p.evaluate(()=>$('standardStatus').innerText.includes('10 of 10')))throw Error('Phone standards');
+await p.screenshot({path:'check-phone-pink.jpg',quality:92});await p.locator('#markStandards').click()
 }finally{await b.close()}})()

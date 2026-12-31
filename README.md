@@ -1,14 +1,24 @@
-# Liars at a Funeral · Study 11
+# Liars at a Funeral · Study 12
 
 Theatre NorthWest · Scenic design by Hans Saefkow · Directed by Joshua Beaudry
 
-[Walkthrough](https://keyare.github.io/LAAF/?v=11) · [45-page shop study](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=11) · [Standard flats](https://keyare.github.io/LAAF/Standard-Flats.pdf?v=11)
+[Walkthrough](https://keyare.github.io/LAAF/?v=12) · [46-page shop study](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=12) · [Standard flats](https://keyare.github.io/LAAF/Standard-Flats.pdf?v=12)
 
 For offline use, download [the HTML](outputs/Liars-Set-Walkthrough.html) and [the PDF](outputs/Liars-Carpentry-Study.pdf) into the same folder. Open the HTML directly in Edge or Chrome. The PDF uses 17 × 11 in. paper.
 
+## Shared pillar corners and standard flats
+
+Press **F** or tap **Standards** beside Reset to turn pink highlighting on and off. The current view stays in place. Turn **Masking** on to include the four entrance masks. **Frames** shows the actual boards. **Skins** and **Dressed** show the exposed areas. The plan also marks the standard frames.
+
+[See F10, page 46](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=12#page=46) for the 10 standard and 15 custom wall and masking frames. Fourteen customs start at floor level and one spans the W8 opening. Count each entrance under its continuous rail as one frame. The six pillars and the alcove interiors and trim are separate. No remaining opening accepts an unchanged upright standard. Rotating a 4′ × 8′ flat into the head would require a 12″ extension, a ¼″ width adjustment and revised skin and mantel backing.
+
+[W12 on page 34](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=12#page=34) shows each corner at the skin seam. The cyan upright in the viewer serves both faces. The return uses its rear upright and the shared front post. Keep the original end stiles on the adjoining flats. Pillar rails meet the wall framing directly wherever the faces line up. The yellow infill stacks are gone. The angled flats still meet the triangular blocks and a solid backing post.
+
+Keep top and bottom rails. Fit one 2×4 piece centred at 96″ on each pillar front and one on the return or setback. Leave a 1½″ stapling face, ripping the depth only where needed. F03 shows the staggered 36″ and 108″ joints and 16″ backers proposed for the tall pillars. The narrow pillar faces omit intermediate toggles. Keep the 24″ grid on the flats.
+
 ## Mask joints from the dressed plan
 
-Use **Liars at a Funeral Pg 4 Plan View Dressed** for the four masking flats. The designer’s top view is on [W14, page 45](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=11#page=45). The joint dimensions and fittings are shop proposals. In the walkthrough, choose **Frames → Mask joints**. Select M1 through M4 and toggle **Fit skins** to see the covered edges.
+Use **Liars at a Funeral Pg 4 Plan View Dressed** for the four masking flats. The designer’s top view is on [W14, page 45](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=12#page=45). The joint dimensions and fittings are shop proposals. In the walkthrough, choose **Frames → Mask joints**. Select M1 through M4 and toggle **Fit skins** to see the covered edges.
 
 - M1 runs behind W3 and ends against the W4 setback. M4 mirrors it behind W13 to W12. Each 71″ frame leaves 3⅝″ of bare face for the entrance wall to meet. The upper setback continues behind the wall above the 96″ mask.
 - M2 and M3 are 55¾″ masks that butt against the backs of W7 and W9. Check the timber contacts at 24″, 48″ and 72″. Keep the openings at 32″.
@@ -39,7 +49,7 @@ There are ten stock frames. The door, niche, pillar and infill assemblies are cu
 | Six pillar corners, frame joints and skins | **Pillars** → select a wall → **Above**, **Separate** or **96″ joint** | F03, S04 and W04 |
 | Pillars meeting the adjacent wall frames | **Pillars** → choose a corner → **Both walls** → **Fit skins** | W12 |
 | Angled wall ends and triangular blocks | **Pillars** → **W10** → **Wall joint** → **Lift blocks** | W09, W02, S01–04 and B03 |
-| Wall and platform framing together | **Frames** | W01–04, W08 and F01–09 |
+| Wall and platform framing together | **Frames** | W01–04, W08 and F01–10 |
 | Deck panels, blue 2×4 ribs and 36 legs | **Platform** → **Framing**, **Legs**, **Plan** or **Explode** | P01–08 |
 | Three tangent arcs, arch centres and flat angles | **Layout** | P01–03 and G01–04 |
 | Bent fascia and full-height perimeter legs | **Frames** or **Platform** → **Wrap detail** | A01, P04–08 and B01 |
@@ -56,7 +66,7 @@ There are ten stock frames. The door, niche, pillar and infill assemblies are cu
 
 **W12 and W13 details, pages 34–35.** Fit the pillars against both bare wall frames before skinning. W2 and W14 keep 1½″ rips. W6 and W10 use full-depth 1×4 fronts in contact with W7 and W9, with 4⅜″ return frames. W4 and W12 have 2″ front rips and a full-height profiled 1×4 at the exposed edge. Each supports 3¼″ wide return blanks at 96″ and 36″ high. Use sheets 32, 33 and 35. Scribe to W5 and W11 and check from both extreme audience seats.
 
-**Provisional stock.** Allow seven 4′ × 8′ sheets of ¾″ plywood, 37 sheets of ⅛″ skin, 133 twelve-foot 1×4s and 15 eight-foot 2×4s. Eight 2×4s cover the platform, one covers H01 and the angled blocks and six cover 21 skin seams. The counts assume usable drops as drawn. Check kerf, grain, end trim and recovery. Allow separately for restraint, bracing, hardware, finish and waste.
+**Provisional stock.** Allow seven 4′ × 8′ sheets of ¾″ plywood, 37 sheets of ⅛″ skin, 128 twelve-foot 1×4s and 15 eight-foot 2×4s. Eight 2×4s cover the platform, one covers H01 and the angled blocks and six cover 21 wall seams. Include 12 pillar seams using drops on F07. The counts assume usable drops as drawn. Check kerf, grain, end trim and recovery. Allow separately for restraint, bracing, hardware, finish and waste.
 
 **For review.** The platform has no load rating. Keep the original deck trace until the full-size template is approved.
 

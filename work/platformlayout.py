@@ -1,4 +1,4 @@
-"""Study 11. Option B. Editable platform layout, in inches. No structural capacity is inferred."""
+"""Study 12. Option B. Editable platform layout, in inches. No structural capacity is inferred."""
 import json,math,recess,contacts,surround,sightlines
 from pathlib import Path
 here=Path(__file__).resolve().parent

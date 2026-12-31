@@ -1,13 +1,10 @@
-"""Stock cuts in inches from the individual Study 11 frame rectangles."""
+"""Stock cuts in inches from the individual Study 12 frame rectangles."""
 from collections import Counter
 from fractions import Fraction
 
 WIDE = ('W4F', 'W12F')
-# Front returns at W4 and W12. Rip the first two boards to 2 inches.
-# On the next pair take a 7-inch rail before profiling the full-width post.
-C_PATTERNS = [[94.5, 34.5, 7, 7], [94.5, 34.5, 7, 7], [7, 132], [7, 132]]
-C_SHORTS = [7]*2 + [6.25]*5   # 2-inch rip from the 47¼-inch W06 shelf drop
-C_K03 = [6.25]                # 2-inch rip from the 16⅝-inch end of contact board 03
+# Two 2″ rips, two shared corner stiles and two full blanks for the profiled edge.
+C_PATTERNS = [[94.5,34.5,6.25,6.25]]*2 + [[132]]*4
 KERF = Fraction(1, 8)
 
 
@@ -60,30 +57,37 @@ def _pack(lengths, stock):
 
 
 def seam_patterns(parts):
-    """Eight-foot 2×4s for skin seams, separate from the platform and B03."""
-    return _pack([length for key, kind, length, *_ in parts if kind == 'seam'], 96)
+    """Full depth rails first. Recover pillar seam pieces from boards 08 and 15."""
+    wall = _pack([v for k,t,v,*_ in parts if t=='seam' and not k.endswith(('F','S'))],96)
+    assert len(wall)==6 and 96-cut_length(wall[-1])==25.75
+    expected={'W2F':6.375,'W2S':5.625,'W4F':6.25,'W4S':4.875,'W6F':6.375,'W6S':3.625}
+    expected.update({'W'+str(16-int(k[1]))+k[-1]:v for k,v in list(expected.items())})
+    cuts=[(k,v) for k,t,v,*_ in parts if k.endswith(('F','S')) and t=='seam']
+    assert len(cuts)==12 and dict(cuts)==expected
+    assert 96-8*(8.25+KERF)==29 and 29-cut_length([6.375]*2+[6.25]*2)==3.25
+    assert 25.75-21-KERF==4.625 and cut_length([6.375,5.625,4.875,3.625])==21
+    assert 2*(1.5+KERF)<=3.5
+    return wall
 
-
-def _check_fronts(parts, cuts, recess):
-    import contacts
-    for wall in WIDE:
-        actual = Counter((kind, length) for key, kind, length, *_ in parts if key == wall)
-        assert actual == Counter({('closure', 132): 1, ('stile', 94.5): 1, ('stile', 34.5): 1,
-                                  ('rail', 7): 4, ('toggle', 6.25): 3}), (wall, actual)
-    assert Counter(cuts) == Counter([x for row in C_PATTERNS for x in row]+C_SHORTS+C_K03)
-    assert [144-cut_length(row) for row in C_PATTERNS] == [.5, .5, 4.75, 4.75]
-    tails = [144-cut_length([p['length'] for p in row]) for row in recess.whole]
-    assert tails == [47.25] and tails[0]-cut_length(C_SHORTS) == 1.125
-    assert contacts.offcuts[2] == 16.625 and contacts.offcuts[2]-cut_length(C_K03) == 10.25
-
+def narrow_patterns(b):
+    # Rip the 47¼″ W06 shelf drop to yield the two short rear stile pieces.
+    lengths=list(b)
+    for _ in range(2):
+        lengths.remove(35.25)
+    bins=_pack(lengths,144)
+    assert 47.25-cut_length([35.25])==11.875
+    assert len(bins)==10
+    return bins
 
 def stock_groups(parts, recess):
-    a, b, c = [], [], []
+    import contacts
+    contacts.check_frames(parts)
+    a,b,c=[],[],[]
     for key,kind,length,*coords in parts:
-        if kind == 'seam':
+        if kind=='seam':
             continue
         target = c if key in WIDE else b if key.endswith(('F','S')) and key not in ('W6F','W10F') else a
         target.append(length)
-    groups = _pack(a, 144)
-    _check_fronts(parts, c, recess)
-    return groups, b, c
+    assert Counter(c)==Counter(x for row in C_PATTERNS for x in row)
+    assert [144-cut_length(row) for row in C_PATTERNS]==[2,2,11.875,11.875,11.875,11.875]
+    return _pack(a,144),b,c

@@ -1,12 +1,22 @@
-# Liars at a Funeral · Study 11
+# Liars at a Funeral · Study 12
 
-[Walkthrough](https://keyare.github.io/LAAF/?v=11) · [45-page shop study](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=11) · [Standard flats](https://keyare.github.io/LAAF/Standard-Flats.pdf?v=11)
+[Walkthrough](https://keyare.github.io/LAAF/?v=12) · [46-page shop study](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=12) · [Standard flats](https://keyare.github.io/LAAF/Standard-Flats.pdf?v=12)
 
 Resume [Keyare/LAAF](https://github.com/Keyare/LAAF) from the live main branch. Check local edits and read [the shop decisions](docs/PROJECT.md) and [change guide](docs/CHANGE-GUIDE.md). Preserve the twelve source sheets. Use the saved geometry for edits.
 
+## Shared pillar corners and standard flats
+
+Press **F** or tap **Standards** beside Reset to turn pink highlighting on and off. The current view stays in place. Turn **Masking** on to include the four entrance masks. **Frames** shows the actual boards. **Skins** and **Dressed** show the exposed areas. The plan also marks the standard frames.
+
+[See F10, page 46](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=12#page=46) for the 10 standard and 15 custom wall and masking frames. Fourteen customs start at floor level and one spans the W8 opening. Count each entrance under its continuous rail as one frame. The six pillars and the alcove interiors and trim are separate. No remaining opening accepts an unchanged upright standard. Rotating a 4′ × 8′ flat into the head would require a 12″ extension, a ¼″ width adjustment and revised skin and mantel backing.
+
+[W12 on page 34](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=12#page=34) shows each corner at the skin seam. The cyan upright in the viewer serves both faces. The return uses its rear upright and the shared front post. Keep the original end stiles on the adjoining flats. Pillar rails meet the wall framing directly wherever the faces line up. The yellow infill stacks are gone. The angled flats still meet the triangular blocks and a solid backing post.
+
+Keep top and bottom rails. Fit one 2×4 piece centred at 96″ on each pillar front and one on the return or setback. Leave a 1½″ stapling face, ripping the depth only where needed. F03 shows the staggered 36″ and 108″ joints and 16″ backers proposed for the tall pillars. The narrow pillar faces omit intermediate toggles. Keep the 24″ grid on the flats.
+
 ## Mask joints from the dressed plan
 
-Use **Liars at a Funeral Pg 4 Plan View Dressed** for the four masking flats. The designer’s top view is on [W14, page 45](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=11#page=45). The joint dimensions and fittings are shop proposals. In the walkthrough, choose **Frames → Mask joints**. Select M1 through M4 and toggle **Fit skins** to see the covered edges.
+Use **Liars at a Funeral Pg 4 Plan View Dressed** for the four masking flats. The designer’s top view is on [W14, page 45](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=12#page=45). The joint dimensions and fittings are shop proposals. In the walkthrough, choose **Frames → Mask joints**. Select M1 through M4 and toggle **Fit skins** to see the covered edges.
 
 - M1 runs behind W3 and ends against the W4 setback. M4 mirrors it behind W13 to W12. Each 71″ frame leaves 3⅝″ of bare face for the entrance wall to meet. The upper setback continues behind the wall above the 96″ mask.
 - M2 and M3 are 55¾″ masks that butt against the backs of W7 and W9. Check the timber contacts at 24″, 48″ and 72″. Keep the openings at 32″.
@@ -55,9 +65,11 @@ Open **W8 alcoves** from **Frames** or **Skins**. Start on the audience side, th
 
 ## Stock and platform
 
-**Provisional stock.** Allow seven 4′ × 8′ sheets of ¾″ plywood, 37 sheets of ⅛″ skin, 133 twelve-foot 1×4s and 15 eight-foot 2×4s. Eight 2×4s cover the platform, one covers H01 and the angled blocks and six cover 21 skin seams. The counts assume usable drops as drawn. Check kerf, grain, end trim and recovery. Allow separately for restraint, bracing, hardware, finish and waste.
+**Provisional stock.** Allow seven 4′ × 8′ sheets of ¾″ plywood, 37 sheets of ⅛″ skin, 128 twelve-foot 1×4s and 15 eight-foot 2×4s. Eight 2×4s cover the platform, one covers H01 and the angled blocks and six cover 21 wall seams. Include 12 pillar seams using drops on F07. The counts assume usable drops as drawn. Check kerf, grain, end trim and recovery. Allow separately for restraint, bracing, hardware, finish and waste.
 
-The 453 frame parts include 182 toggles, 17 splice backers and 21 seam supports. Excluding the 2×4 seams gives 432 pieces of 1×4 on 115 boards. Stock A uses 102 full boards. B gives 18 strips from nine boards. C uses four boards plus the 47¼″ W06 shelf drop and the 16⅝″ K03 drop. Recover 15 arch ties from B12 and three from B11. The recesses use seven more boards, the surround eight and the 20 pillar infills three. That gives 568 scheduled 1×4 pieces, plus 18 short recovered ties.
+The 391 frame parts include 142 toggles, 23 backers and 33 seam pieces. The 358 scheduled 1×4 pieces for the walls, masks and pillars take 113 boards. A uses 102 boards. B uses five ripped to ten strips plus two 35¼″ lengths recovered from the W06 shelf drop. C uses six boards including two square and two profiled corner blanks. Take the 18 short arch ties from A31. Add seven boards for the recesses and eight for the surround for 128 boards and 474 scheduled pieces plus the ties.
+
+F07 allocates the 29″ remainder of 2×4 board 08 and 25¾″ of board 15 to the twelve pillar seams. Cut two full-depth W6/W10 fronts and two 2″ deep W4/W12 fronts from 08. The remaining eight shallower pieces use two 1½″ strips cut from a 21″ section of 15. Check kerf and usable length. Replace any missing drops separately.
 
 **Platform → Legs.** All 19 J legs now fit inside the frame corners and reach the deck underside at 8¼″. P06 and P08 cover the layout and cuts for all 36 legs.
 
@@ -77,6 +89,6 @@ Hold construction and occupied use for venue and structural review. No load rati
 
 ## Rebuild and publish
 
-Run [Rebuild.ps1](Rebuild.ps1) with `-Target Study`, then `python Verify.py`. Check the combined PDF and the desktop and mobile viewer. Keep the 45-page study, editable sources, saved geometry, cutting lists, test code and stills on main. Never make another video.
+Run [Rebuild.ps1](Rebuild.ps1) with `-Target Study`, then `python Verify.py`. Check the combined PDF and the desktop and mobile viewer. Keep the 46-page study, editable sources, saved geometry, cutting lists, test code and stills on main. Never make another video.
 
 Publish the HTML as `index.html`, plus `Liars-Carpentry-Study.pdf`, `Standard-Flats.pdf` and `.nojekyll` at the root of `gh-pages`. Verify all three live files against the matching main outputs. Pushing to main alone leaves Pages unchanged.

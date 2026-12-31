@@ -111,7 +111,7 @@ def pillar_page():
  lab(1017,251,'W12 from the audience   /   Mirror for W4',10,steel,'r','c')
  para(863,225,308,'The 8″ front and the 5½″ exposed setback run parallel. Fit the 2″ reveal between them. Below the 96″ seam, the mask meets the end of the setback frame.',10.8,ink,14.7)
  para(863,170,308,'Add R and RT opposite the 2″ reveal. From the audience, these go on the right of W4 and the left of W12.',10.3,gold,13.6,'b')
- textblock(40,62,452,65,'FRAME DEPTHS   /   CHECK BEFORE SKINNING','Use full 3½″ depth on W6F and W10F. Use 2″ rails and a profiled post on W4F and W12F. Other frame sections use 1½″ rips.',pale,teal,10.5)
+ textblock(40,62,452,65,'FRAME DEPTHS   /   CHECK BEFORE SKINNING','W6F and W10F use full 1×4s. W4F and W12F use a full shared corner, 2″ rails and a profiled post. Other faces use 1½″ rips.',pale,teal,10.5)
  textblock(504,62,334,65,'SQUARE RETURNS   /   SEE W09','Keep W6 and W10 square. Template each angled joint with its blocks before making cuts.',pale,teal,10.3)
  textblock(850,62,334,65,'FOUR EXTRA RETURNS   /   SEE W13','W4R and W12R use 32 and 33. Both RT tops use 35. Count these separately from the 28 blanks above.',pale,teal,10.3)
  c.showPage()

@@ -1,155 +1,126 @@
-"""W12. Execute after pillarpage.py using the alcoves.py canvas and helpers."""
+"""W12. Horizontal sections through the proposed 96″ skin joints."""
 
 def contact_page():
-    import contacts as ct
-    import json
-    ct.check_frames(json.loads((here/'sticks.json').read_text(encoding='utf-8-sig')))
-    added,outline='#59cbb0','#006252'
+    shared,outline='#59cbb0','#006252'
     post,post_edge='#f3cc89','#945512'
     end,end_edge='#8fbfe4','#295f87'
+    seam,seam_edge='#f3daed','#933c80'
     touch='#b02e43'
-    wedge,wedgeline='#d9c1ef','#713f95'
-    header(12,'Pillars   /   Timber contact before skinning',
-           'Plans at 114″ above the stage. Audience below. Pale outlines show the frame footprint. Solid pieces cross the cut. Trial fit the bare wood first.',
+    header(12,'Pillars   /   One upright at the corner',
+           'Horizontal sections 96⅜″ above the stage, looking down through the skin seam. Audience below. Fit the timber before attaching the skins.',
            'W14, W12 and W10 shown    /    Mirror for W2, W4 and W6')
-    for x,fill,txt in [(38,post,'Pillar stile'),(158,end,'Flat end stile'),(298,added,'Added timber'),
-                       (450,wedge,'Angled block')]:
+    for x,fill,txt in [(38,shared,'Shared corner'),(178,post,'Other pillar timber'),
+                       (342,end,'Adjoining flat'),(485,seam,'2×4 at skin seam')]:
         rect(x,650,18,10,fill)
         label(x+25,650,txt,11.3,ink,'b')
-    line(595,655,619,655,touch,3.1)
-    label(626,650,'Contact faces',11.3,ink,'b')
-    label(1188,650,'Check connections and bracing with the shop before cutting.',11.3,gold,'b','r')
+    line(655,655,679,655,touch,3.1)
+    label(686,650,'Contact with flat',11.3,ink,'b')
+    label(1188,650,'See W09 for the angled blocks and W13 for the bevel.',11.3,steel,'b','r')
     for x in (418,804):line(x,332,x,635,rule,.8)
 
     def plan(x0,d0,u,v,k):
         P=lambda x,d:(u+(x-x0)*k,v+(d-d0)*k)
         def piece(x,d,w,t,kind='post'):
             fill,edge={'post':(post,post_edge),'flat':(end,end_edge),
-                       'add':(added,outline),'pale':('#fcf6e9','#c3a778'),
+                       'shared':(shared,outline),'seam':(seam,seam_edge),
                        'ghost':('#eff6fc','#99b8ce')}[kind]
             rect(*P(x,d),w*k,t*k,fill,edge,.85)
-        def new(key):
-            x,y,d,w,h,t=ct.lookup[key]['box']
-            assert y<=114<=y+h
-            piece(x,d,w,t,'add')
         def joint(x,d,a,b):
-            line(*P(x,d),*P(a,b),touch,3.25)
+            line(*P(x,d),*P(a,b),touch,3.1)
         def caption(x,d,text,col=ink,size=11.2):
             a,b=P(x,d)
             label(a,b-3.8,text,size,col,'b','c')
-        def leader(x,d,tx,ty,text):
+        def leader(x,d,tx,ty,text,col=outline):
             a,b=P(x,d)
-            line(a,b,tx,ty+12 if b>ty else ty-6,outline,.9)
-            rect(a-1.6,b-1.6,3.2,3.2,outline)
-            label(tx,ty,text,11.5,outline,'b','c')
-        return P,piece,new,joint,caption,leader
+            line(a,b,tx,ty+12 if b>ty else ty-6,col,.9)
+            rect(a-1.6,b-1.6,3.2,3.2,col)
+            label(tx,ty,text,11.5,col,'b','c')
+        return P,piece,joint,caption,leader
 
-    # At the downstage corner the two flat ends meet different parts
-    # of the same pillar return. The shorter blocks fit between the rows.
+    # Left panel. The seams on the two flats meet the back of the front
+    # and the inside of the return. The two walls retain their own stiles.
     label(36,619,'Outer corner    /    W14 and W2',15,ink,'b')
-    P,piece,new,joint,cap,lead=plan(197.375,69.125,106,441,17)
-    piece(197.375,69.125,7.875,1.5,'pale')
-    piece(197.375,70.625,1.5,6.375,'pale')
+    P,piece,joint,cap,lead=plan(197.375,69.125,106,450,17)
+    piece(197.375,69.125,.75,1.5,'shared')
+    piece(198.125,69.125,6.375,1.5,'seam')
+    piece(204.5,69.125,.75,1.5)
+    piece(197.375,70.625,1.5,5.625,'seam')
+    piece(197.375,76.25,1.5,.75)
     piece(198.875,70.625,13.5,3.5,'ghost')
     piece(198.875,74.125,3.5,4.25,'ghost')
-    for x in (197.375,204.5):piece(x,69.125,.75,1.5)
-    for d in (70.625,76.25):piece(197.375,d,1.5,.75)
     piece(198.875,70.625,.75,3.5,'flat')
     piece(198.875,74.125,3.5,.75,'flat')
-    new('K10')
-    for d in (70.625,74.125):joint(198.875,d,198.875,d+.75)
-    cap(201.25,69.875,'W14 front',post_edge)
+    joint(198.875,70.625,198.875,74.875)
+    joint(198.875,70.625,205.25,70.625)
+    cap(201.25,69.875,'W14 front',seam_edge)
     cap(200.625,76.6,'W13',end_edge)
     cap(207.55,72.375,'W15',end_edge)
-    lead(198.125,74.5,69,561,'K10')
-    line(*P(197.375,70.625),67,P(197.375,70.625)[1],steel,.7,[2,2])
-    line(*P(197.375,74.125),67,P(197.375,74.125)[1],steel,.7,[2,2])
-    dimension(P(197.375,70.625)[1],P(197.375,74.125)[1],72,'3½″',True,11)
-    label(36,407,'W2   K01–05      /      W14   K06–10',12.3,outline,'b')
-    assert paragraph(36,387,365,'Butt W1 or W15 to the return. Fit five 1½″ infills flush with the next flat’s end stile. Trim 6⅜″ from the pillar end of W1 and W15 skins and 2⅞″ from this end of W3 and W13.',11.4,ink,15.5)>=350
+    lead(197.75,69.875,66,479,'Shared')
+    label(36,410,'Three uprights per corner',12.3,outline,'b')
+    paragraph(36,390,365,'Use the existing end stiles of W1 and W3, or W15 and W13. The two short seam pieces meet the same corner post. Keep the trailing return upright at the back edge.',11.4,ink,15.4)
 
-    # The return at W12 is ¼″ longer than at W4. The outer contact and
-    # the position of the new upright relative to the front stay the same.
+    # Middle. The short extension sits immediately above the 96″ mask.
+    # The post behind the triangular blocks stops at the seam and resumes above.
     label(435,619,'Stepped corner    /    W12 and W4',15,ink,'b')
-    P,piece,new,joint,cap,lead=plan(185.25,122.375,457,464,18.6)
-    piece(185.375,122.375,7.75,2,'pale')
-    piece(189.25,124.375,13.125,1.5,'pale')
-    piece(198.875,120.5,3.5,3.875,'ghost')
-    for x in (185.375,192.375):piece(x,122.375,.75,2)
-    poly([P(185.375,124.375),P(186.125,124.375),P(186.125,125.044),P(185.375,125.477)],post,post_edge,.75)
-    for x in (189.25,201.625):piece(x,124.375,.75,1.5)
+    P,piece,joint,cap,lead=plan(185.25,122.375,451,502,18.7)
+    import sightlines as sl
+    poly([P(185.375,122.375),P(186.125,122.375),P(186.125,122.375+sl.edge[2]),
+          P(185.375,122.375+sl.edge[1])],post,post_edge,.85)
+    piece(186.125,122.375,6.25,2,'seam')
+    piece(192.375,122.375,.75,3.5,'shared')
+    piece(193.125,124.375,4.875,1.5,'seam')
+    piece(198,124.375,.75,1.5)
+    piece(198.75,124.375,3.625,1.5)
+    piece(198.875,118.75,3.5,4.875,'ghost')
     piece(198.875,123.625,3.5,.75,'flat')
-    new('K20')
-
-    co=math.cos(math.pi/6)
-    tip=131.75+64.125*co
-    top=124.375+3.625*co
-    far=tip+3.625/2
-    poly([P(tip,124.375),P(far,124.375),P(far,top)],wedge,wedgeline,.9)
-    def angle(s,t):return P(tip-co*s+t*.5,124.375+.5*s+co*t)
-    poly([angle(s,t) for s,t in [(0,.125),(3,.125),(3,3.625),(0,3.625)]],
-         '#eff6fc','#99b8ce',.85)
-    poly([angle(s,t) for s,t in [(0,.125),(.75,.125),(.75,3.625),(0,3.625)]],
-         end,end_edge,.85)
-    joint(187.875,124.375,188.625,124.375)
-
-    joint(201.625,124.375,202.375,124.375)
-    cap(186.55,126.75,'W11',end_edge,10)
-    cap(190.5,123.375,'W12',post_edge)
-    cap(194.25,125.125,'Setback',post_edge)
-    cap(200.625,121.95,'W13',end_edge)
-    lead(188.25,123.15,544,434,'K20')
-    lead(202,125.1,727,566,'Over W13')
-    line(*P(185.25,122.375),457,440,steel,.7,[2,2])
-    line(*P(187.875,122.375),P(187.875,122.375)[0],440,steel,.7,[2,2])
-    dimension(457,P(187.875,122.375)[0],443,'2⅝″',False,10.6)
-    label(435,407,'W4   K11–15      /      W12   K16–20',12.3,outline,'b')
-    assert paragraph(435,387,351,'Fit the five 2″ infills behind the angled blocks. The upper setback runs across the end of W3 or W13. Below 96″ the mask does that job. See W13–14.',11.4,ink,15.5)>=350
+    joint(198.875,124.375,202.375,124.375)
+    cap(189.25,123.375,'W12 front',seam_edge)
+    cap(195.5,125.125,'Setback',seam_edge)
+    cap(200.625,121.5,'W13',end_edge)
+    lead(192.75,123.875,567,461,'Shared 1×4')
+    lead(200.75,125.125,713,589,'3⅝″ over mask',post_edge)
+    lead(185.75,124.375,504,588,'Profile on W13',post_edge)
+    label(435,410,'Front, reveal and setback share one post',12.3,outline,'b')
+    paragraph(435,390,351,'Run a 3⅝″ extension over the mask from 96″ to 96¾″. Carry the top rail over the same flat end. The 2″ deep post behind the angled blocks stops and restarts at the seam.',11.4,ink,15.4)
 
     label(822,619,'Inner corner    /    W10 and W6',15,ink,'b')
-    P,piece,new,joint,cap,lead=plan(123.875,156.375,903,444,18.6)
-    piece(123.875,156.375,7.875,3.5,'pale')
-    piece(123.875,159.875,1.5,4.375,'pale')
+    P,piece,joint,cap,lead=plan(123.875,156.375,913,448,18.6)
+    piece(123.875,156.375,.75,3.5,'shared')
+    piece(124.625,156.375,6.375,3.5,'seam')
+    piece(131,156.375,.75,3.5)
+    piece(123.875,159.875,1.5,3.625,'seam')
+    piece(123.875,163.5,1.5,.75)
     piece(126.125,159.875,3.5,4.375,'ghost')
-    for x in (123.875,131):piece(x,156.375,.75,3.5)
-    for d in (159.875,163.5):piece(123.875,d,1.5,.75)
     piece(126.125,159.875,3.5,.75,'flat')
-    cap(127.875,158,'W10 front',post_edge)
+    joint(126.125,159.875,129.625,159.875)
+    cap(127.875,158,'W10 front',seam_edge)
     cap(127.875,162.3,'W9',end_edge)
-    for d in (156.375,159.875):
-        line(*P(123.875,d),859,P(123.875,d)[1],steel,.7,[2,2])
-    dimension(P(123.875,156.375)[1],P(123.875,159.875)[1],865,'3½″',True,11)
-    def angle(s,t):return P(131.75+co*s+t*.5,156.4375-.5*s+co*t)
-    poly([angle(0,0),P(131.75,156.4375+3.625*co),angle(0,3.625)],wedge,wedgeline,.9)
-    poly([angle(s,t) for s,t in [(0,.125),(4,.125),(4,3.625),(0,3.625)]],
-         '#eff6fc','#99b8ce',.85)
-    poly([angle(s,t) for s,t in [(0,.125),(.75,.125),(.75,3.625),(0,3.625)]],
-         end,end_edge,.85)
-    cap(134.8,156.9,'W11',end_edge)
-    label(822,407,'Full-width 1×4 across the wall end',12.3,outline,'b')
-    assert paragraph(822,387,359,'Run the front across W7 or W9. The wall end lands on the rails and toggles. The return behind the front is 4⅜″ long. Keep the 7⅞″ side skin.',11.4,ink,15.5)>=350
+    lead(124.25,158,867,517,'Shared')
+    lead(131.375,158.5,1121,558,'Block post',post_edge)
+    label(822,410,'Full-depth seam across the wall end',12.3,outline,'b')
+    paragraph(822,390,359,'Fit the front against W7 or W9. Use the full 3½″ depth here. Rip the short return piece to 1½″ deep. Stagger the three tall post joints as shown on F03.',11.4,ink,15.4)
 
-    line(36,334,1188,334,rule,.9)
-    label(36,308,'Infill heights   /   Four sets of five',15.4,ink,'b')
-    label(36,287,'Read from the stage floor. Keep every rail and toggle.',11.4,steel)
-    marks=['  '.join(f'K{n:02}' for n in range(i,21,5)) for i in range(1,6)]
-    inch=lambda value:number(value)+'″'
-    rows=[[marks[i],inch(y),inch(y+h),inch(h)] for i,(y,h) in enumerate(ct.gaps)]
-    table(36,269,372,[8,141,214,292],['PARTS','FROM','TO','LENGTH'],rows,25,11)
-    label(36,96,'K01–10   /   ¾″ × 1½″ return infills',11.4,outline,'b')
-    label(36,76,'K11–20   /   ¾″ × 2″ front infills',11.4,outline,'b')
-    line(425,62,425,317,rule,.8)
-    label(443,308,'20 additional pieces   /   Three 12 ft 1×4s',15.4,ink,'b')
-    label(443,287,'Crosscut first. Allow ⅛″ per saw cut. Rip each paired blank into two 1½″ strips.',11.4,steel)
-    rows=[]
-    for i,groups in enumerate(ct.patterns):
-        cuts=' + '.join(inch(ct.lookup[g[0]]['box'][4]) for g in groups)
-        ids='   '.join('/'.join(g) for g in groups)
-        if i==0:ids='K01–05 paired with K06–10'
-        rows.append([str(i+1),cuts,ids,inch(ct.offcuts[i])])
-    table(443,269,745,[9,64,351,649],['BOARD','BLANK LENGTHS','PARTS IN CUT ORDER','END LEFT'],rows,28,11.1)
-    label(443,95,'Cut paired 1½″ rips from board 1. Rip boards 2 and 3 to 2″. Use 6¼″ of the last drop on F07.',11.4,ink)
-    label(443,74,'End drops exclude narrow rip waste. Confirm stock width, fit and fastening before cutting.',11.2,gold,'b')
+    line(36,333,1188,333,rule,.9)
+    label(36,306,'Skin joint   /   96″ above stage',15.4,ink,'b')
+    label(36,285,'Each pillar takes one front piece and one return or setback piece. Dimensions in inches.',11.4,steel)
+    rows=[['W2 / W14','6⅜″','1½″','5⅝″','1½″'],
+          ['W4 / W12','6¼″','2″','4⅞″','1½″'],
+          ['W6 / W10','6⅜″','3½″','3⅝″','1½″']]
+    table(36,265,575,[9,135,243,345,487],
+          ['PILLARS','FRONT CUT','DEPTH','SIDE CUT','DEPTH'],rows,28,12.2)
+    callout(36,64,575,75,'12 SHORT PIECES FROM 2×4 STOCK',
+            'Keep the 1½″ face against the skin. Centre the joint so each sheet has ¾″ of backing. Rip to the depth shown for each frame.',False,11.6)
+    line(630,61,630,312,rule,.8)
+    label(648,306,'Where the timber meets',15.4,ink,'b')
+    for i,(a,b) in enumerate([
+        ('Bottom and top','Use the end rails to meet the straight flats. At the stepped pair the mask fills the lower corner.'),
+        ('96″ joint','Fit the short pieces between uprights. Omit intermediate toggles on these narrow pillar faces only.'),
+        ('W2 and W14','Trim the W1 and W15 skins by 6⅜″ at the pillar. Trim the W3 and W13 skins by 2⅞″ at that same end.')]):
+        y=277-i*45
+        label(648,y,a,11.6,teal,'b')
+        paragraph(762,y,426,b,11.5,ink,15.4)
+    callout(648,64,540,75,'TRIAL FIT    /    CONNECTIONS FOR REVIEW',
+            'Check the dressed sightlines and the W12 setback against the full-size layout. Confirm fixings, stability and anchorage with the shop before building.',True,11.6)
     c.showPage()
 
 contact_page()

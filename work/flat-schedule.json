@@ -1,0 +1,348 @@
+{
+  "units": "inches",
+  "dimensions": "Outside frame width and height, before skins",
+  "coordinates": "Position runs left to right facing the finished side. W8 extends 3⅝ inches past the visible face on each end. Base is above stage.",
+  "rule": "One frame per top rail, counting both jambs of a doorway together.",
+  "status": "For review. Keep gross blanks until the corner fits are approved.",
+  "totals": {
+    "frames": 25,
+    "standard": 10,
+    "custom": 15,
+    "customAtFloor": 14,
+    "customOverhead": 1
+  },
+  "excluded": {
+    "pillarAssemblies": [
+      "W2",
+      "W4",
+      "W6",
+      "W10",
+      "W12",
+      "W14"
+    ],
+    "other": [
+      "recess interiors",
+      "surround",
+      "trim",
+      "platform"
+    ]
+  },
+  "frames": [
+    {
+      "wall": "W1",
+      "position": 1,
+      "kind": "standard",
+      "standard": true,
+      "width": 48,
+      "height": 132,
+      "left": 0,
+      "right": 48,
+      "base": 0,
+      "fitTrial": false
+    },
+    {
+      "wall": "W1",
+      "position": 2,
+      "kind": "wall infill",
+      "standard": false,
+      "width": 30.5,
+      "height": 132,
+      "left": 48,
+      "right": 78.5,
+      "base": 0,
+      "fitTrial": false
+    },
+    {
+      "wall": "W3",
+      "position": 1,
+      "kind": "entrance",
+      "standard": false,
+      "width": 50.25,
+      "height": 132,
+      "left": 0,
+      "right": 50.25,
+      "base": 0,
+      "fitTrial": false,
+      "jambWidths": [
+        9,
+        9.25
+      ]
+    },
+    {
+      "wall": "W5",
+      "position": 1,
+      "kind": "standard",
+      "standard": true,
+      "width": 48,
+      "height": 132,
+      "left": 0,
+      "right": 48,
+      "base": 0,
+      "fitTrial": false
+    },
+    {
+      "wall": "W5",
+      "position": 2,
+      "kind": "wall infill",
+      "standard": false,
+      "width": 16.125,
+      "height": 132,
+      "left": 48,
+      "right": 64.125,
+      "base": 0,
+      "fitTrial": true
+    },
+    {
+      "wall": "W7",
+      "position": 1,
+      "kind": "entrance",
+      "standard": false,
+      "width": 72.4375,
+      "height": 153,
+      "left": 0,
+      "right": 72.4375,
+      "base": 0,
+      "fitTrial": true,
+      "jambWidths": [
+        13.4375,
+        27
+      ]
+    },
+    {
+      "wall": "W8",
+      "position": 1,
+      "kind": "standard",
+      "standard": true,
+      "width": 48.0,
+      "height": 153,
+      "left": -3.625,
+      "right": 44.375,
+      "base": 0,
+      "fitTrial": false
+    },
+    {
+      "wall": "W8",
+      "position": 2,
+      "kind": "niche",
+      "standard": false,
+      "width": 34.125,
+      "height": 153,
+      "left": 44.375,
+      "right": 78.5,
+      "base": 0,
+      "fitTrial": false
+    },
+    {
+      "wall": "W8",
+      "position": 3,
+      "kind": "head",
+      "standard": false,
+      "width": 96.25,
+      "height": 60,
+      "left": 78.5,
+      "right": 174.75,
+      "base": 93,
+      "fitTrial": false
+    },
+    {
+      "wall": "W8",
+      "position": 4,
+      "kind": "niche",
+      "standard": false,
+      "width": 32.875,
+      "height": 153,
+      "left": 174.75,
+      "right": 207.625,
+      "base": 0,
+      "fitTrial": false
+    },
+    {
+      "wall": "W8",
+      "position": 5,
+      "kind": "standard",
+      "standard": true,
+      "width": 48.0,
+      "height": 153,
+      "left": 207.625,
+      "right": 255.625,
+      "base": 0,
+      "fitTrial": false
+    },
+    {
+      "wall": "W9",
+      "position": 1,
+      "kind": "entrance",
+      "standard": false,
+      "width": 72.4375,
+      "height": 153,
+      "left": 0,
+      "right": 72.4375,
+      "base": 0,
+      "fitTrial": true,
+      "jambWidths": [
+        27,
+        13.4375
+      ]
+    },
+    {
+      "wall": "W11",
+      "position": 1,
+      "kind": "wall infill",
+      "standard": false,
+      "width": 16.125,
+      "height": 132,
+      "left": 0,
+      "right": 16.125,
+      "base": 0,
+      "fitTrial": true
+    },
+    {
+      "wall": "W11",
+      "position": 2,
+      "kind": "standard",
+      "standard": true,
+      "width": 48.0,
+      "height": 132,
+      "left": 16.125,
+      "right": 64.125,
+      "base": 0,
+      "fitTrial": false
+    },
+    {
+      "wall": "W13",
+      "position": 1,
+      "kind": "entrance",
+      "standard": false,
+      "width": 50.25,
+      "height": 132,
+      "left": 0,
+      "right": 50.25,
+      "base": 0,
+      "fitTrial": false,
+      "jambWidths": [
+        9.25,
+        9
+      ]
+    },
+    {
+      "wall": "W15",
+      "position": 1,
+      "kind": "wall infill",
+      "standard": false,
+      "width": 30.5,
+      "height": 132,
+      "left": 0,
+      "right": 30.5,
+      "base": 0,
+      "fitTrial": false
+    },
+    {
+      "wall": "W15",
+      "position": 2,
+      "kind": "standard",
+      "standard": true,
+      "width": 48.0,
+      "height": 132,
+      "left": 30.5,
+      "right": 78.5,
+      "base": 0,
+      "fitTrial": false
+    },
+    {
+      "wall": "M1",
+      "position": 1,
+      "kind": "standard",
+      "standard": true,
+      "width": 48,
+      "height": 96,
+      "left": 0,
+      "right": 48,
+      "base": 0,
+      "fitTrial": false
+    },
+    {
+      "wall": "M1",
+      "position": 2,
+      "kind": "mask infill",
+      "standard": false,
+      "width": 23,
+      "height": 96,
+      "left": 48,
+      "right": 71,
+      "base": 0,
+      "fitTrial": false
+    },
+    {
+      "wall": "M2",
+      "position": 1,
+      "kind": "standard",
+      "standard": true,
+      "width": 48,
+      "height": 96,
+      "left": 0,
+      "right": 48,
+      "base": 0,
+      "fitTrial": false
+    },
+    {
+      "wall": "M2",
+      "position": 2,
+      "kind": "mask infill",
+      "standard": false,
+      "width": 7.75,
+      "height": 96,
+      "left": 48,
+      "right": 55.75,
+      "base": 0,
+      "fitTrial": false
+    },
+    {
+      "wall": "M3",
+      "position": 1,
+      "kind": "mask infill",
+      "standard": false,
+      "width": 7.75,
+      "height": 96,
+      "left": 0,
+      "right": 7.75,
+      "base": 0,
+      "fitTrial": false
+    },
+    {
+      "wall": "M3",
+      "position": 2,
+      "kind": "standard",
+      "standard": true,
+      "width": 48.0,
+      "height": 96,
+      "left": 7.75,
+      "right": 55.75,
+      "base": 0,
+      "fitTrial": false
+    },
+    {
+      "wall": "M4",
+      "position": 1,
+      "kind": "mask infill",
+      "standard": false,
+      "width": 23,
+      "height": 96,
+      "left": 0,
+      "right": 23,
+      "base": 0,
+      "fitTrial": false
+    },
+    {
+      "wall": "M4",
+      "position": 2,
+      "kind": "standard",
+      "standard": true,
+      "width": 48,
+      "height": 96,
+      "left": 23,
+      "right": 71,
+      "base": 0,
+      "fitTrial": false
+    }
+  ]
+}

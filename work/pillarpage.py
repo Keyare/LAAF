@@ -8,7 +8,7 @@ def pillar_page():
     skin, wedge, border = '#844325', '#c4a5ee', '#693b9f'
 
     header(9, 'Pillar joints   /   Square ends on the angled flats',
-           'Trial fit in plan. The audience is below. Both W11 ends stay square to its face. Lay each triangular block flat at the joint. No slots or notches.',
+           'Plan projection. The audience is below. Darker strips show the posts at the blocks. Keep both W11 ends square. Lay the triangular blocks flat.',
            'W11 shown    /    Mirror for W5    /    Stock on B03')
     label(36, 652, 'Inner end   /   W10 and W11', 15.5, ink, 'b')
     label(619, 652, 'Outer end   /   W11 and W12', 15.5, ink, 'b')
@@ -86,12 +86,18 @@ def pillar_page():
     part(123.75,-156.25,131.75,-156.375,skin,skin)
     part(123.75,-156.375,123.875,-164.25,skin,skin)
     part(123.875,-159.875,125.375,-164.25,ret,ret_edge)
+    # The shared upright backs the front and the side. The other
+    # front upright is the seat for the inner triangular blocks.
+    for x in (123.875,131):
+        part(x,-156.375,x+.75,-159.875,'#63bfa9',frame_edge)
+    part(123.875,-163.5,125.375,-164.25,'#e9b668',ret_edge)
     part(126,-159.875,126.125,-164.25,skin,skin)
     part(126.125,-159.875,129.625,-164.25,mist,steel)
+    part(126.125,-159.875,129.625,-160.625,'#87badb',edge)
     draw_wall(inner,0,9.2,True)
     poly([inner(*p) for p in (A,B,C)],wedge,border,1.3)
     label(219,459,'W10   /   Front',12.3,ink,'b','c')
-    label(159,548,'Return',11.5,ink,'b','c',90)
+    label(157,554,'Return',11.5,ink,'b','c',90)
     label(221,560,'W9',12,steel,'b','c')
 
 
@@ -101,26 +107,29 @@ def pillar_page():
     vdim(inner(0,-156.25)[1],inner(0,-164.25)[1],108,134,'8″ overall')
     lead(inner(132.38,-158.91),373,573,'Inner block','Long leg meets the W10 frame.',border)
     lead(inner(*wall(.375,1.7)),400,505,'Square end stile','3 1/2″ frame + 1/8″ skin',edge)
-    label(45,371,'The full 1×4 front continues across the end of W9. See W12.',11.2,ink,'b')
-    label(45,351,'Check the block against the 3½″ deep frame edge.',11,steel)
+    label(45,371,'W10 shares its left post. The right post takes the blocks.',11.2,ink,'b')
+    label(45,351,'At 96″ the short 2×4 meets W9’s end stile. See the plan section on W12.',11,steel)
 
     # W12 has a 2″ front rip and 1 1/2″ setback rip. The outer block
-    # fits against the back of the front frame, just clear of the setback.
+    # bears on the 2″ post. The corner post also supports the 2″ reveal.
     def step(*args):
         draw_piece(outer,*args)
-    step(186.125,-122.375,193.125,-124.375,frame,frame_edge)
+    step(186.125,-122.375,192.375,-124.375,frame,frame_edge)
     import sightlines as sl
     for a,b,t,u,fill,edge1 in [(0,.125,*sl.edge[:2],skin,skin),(.125,.875,*sl.edge[1:],frame,frame_edge)]:
         poly([outer(185.25+x,-122.375-d) for x,d in [(a,0),(b,0),(b,u),(a,t)]],fill,edge1,.85)
-    step(187.875,-122.375,188.625,-124.375,'#F3CF69',frame_edge)
+    step(187.875,-122.375,188.625,-124.375,'#63bfa9',frame_edge)
+    step(192.375,-122.375,193.125,-125.875,'#63bfa9',frame_edge)
     step(185.25,-122.25,193.25,-122.375,skin,skin)
     step(193.125,-122.375,193.25,-124.25,skin,skin)
     step(193.25,-124.25,198.75,-124.375,skin,skin)
-    step(189.25,-124.375,202.375,-125.875,ret,ret_edge)
+    step(193.125,-124.375,198.75,-125.875,ret,ret_edge)
+    step(198,-124.375,198.75,-125.875,'#e9b668',ret_edge)
+    step(198.75,-124.375,202.375,-125.875,'#fdf1dd',ret_edge)
     draw_wall(outer,fit-9.8,fit,False)
     poly([outer(*p) for p in (D,E,F)],wedge,border,1.3)
-    label(888,407,'W12   /   Front',12.2,ink,'b','c')
-    label(989,445,'Setback',11.4,ink,'b','c')
+    label(918,407,'W12',12.2,ink,'b','c')
+    label(1024,445,'Setback',11.4,ink,'b','c')
     dim(outer(185.25,0)[0],outer(193.25,0)[0],357,385,'8″ face')
     dim(outer(193.25,0)[0],outer(198.75,0)[0],357,385,'5 1/2″ exposed')
     u,v=outer(185.5,-123)
@@ -128,8 +137,8 @@ def pillar_page():
     label(643,439,'Profile on W13',10.8,steel)
     line(727,445,u,v,frame_edge,.9)
     rect(u-1.9,v-1.9,3.8,3.8,frame_edge)
-    lead(outer(E[0]-.38,D[1]-.82),931,563,'Outer block','Seats behind the W12 front.',border)
-    lead(outer(189.25,-124.375),949,507,'Check setback clearance','About 3/16″ on this trial layout.',ret_edge)
+    lead(outer(E[0]-.38,D[1]-.82),931,563,'Outer block','Bears on the 2″ deep upright.',border)
+    lead(outer(192.75,-124.95),1008,507,'Shared 1×4 upright','Front, reveal and setback.',frame_edge)
     label(619,376,'See W13.',11.3,ink,'b')
     label(619,357,'Check 9 1/2″ against',11,steel)
     label(619,342,'the 9 1/4″ drawing.',11,steel)
@@ -182,4 +191,3 @@ def pillar_page():
 
 
 pillar_page()
-

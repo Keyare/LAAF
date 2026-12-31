@@ -1,70 +1,54 @@
-"""Study 11. Wood at the pillar contacts, in world inches before skinning.
-
-Box order is minimum X, bottom, positive upstage depth, width, height,
-depth. Each box is independent of the mirrored local pillar transforms.
-"""
+"""Pillar cut rectangles in inches from each local face origin. See W12."""
 from collections import Counter
+members=[]
+def frame(id):
+    wall='W'+str(id)
+    step=id in (4,12)
+    deep=id in (6,10)
+    h=153 if deep else 132
+    depth=3.5 if deep else 2 if step else 1.5
+    side=5.625 if step else 4.375 if deep else 6.375
+    def add(face,k,x,y,u,v,d):
+        assert u>x and v>y
+        members.append(dict(cut=[wall+face,k,max(u-x,v-y),x,y,u,v],depth=d))
+    def post(face,x,d,kind,joint=None,direction=1):
+        if joint is None:
+            add(face,kind,x,.75,x+.75,h-.75,d)
+        else:
+            add(face,kind,x,.75,x+.75,joint,d)
+            add(face,kind,x,joint,x+.75,h-.75,d)
+            bx=x+.75*direction
+            add(face,'backer',bx,joint-8,bx+.75,joint+8,d)
+    if step:
+        # One profiled blank at the bevel, one full 1x4 behind the reveal.
+        add('F','closure',.125,0,.875,h,3.5)
+        add('F','corner',7.125,0,7.875,h,3.5)
+        for a,b in ((.75,95.25),(96.75,h-.75)):
+            add('F','stile',2.625,a,3.375,b,2)
+        # The 96 in. mask ends here. Both extensions bear against W3 or W13.
+        add('S','rail',side,96,side+3.625,96.75,1.5)
+    else:
+        post('F',0,depth,'stile',36 if deep else None)
+        post('F',7.125,depth,'corner',108 if deep else None,-1)
+    # The front corner is the first upright on the return.
+    post('S',side-.75,1.5,'stile',36 if deep else None,-1)
+    for y in [0,h-.75]:
+        add('F','rail',.875 if step else 0,y,7.125 if step else 7.875,y+.75,depth)
+        add('S','rail',0,y,side+(3.625 if step and y else 0),y+.75,1.5)
+    # 1½ in. stapling face. Rip the depth only on shallow frames.
+    add('F','seam',.875 if step else .75,95.25,7.125,96.75,depth)
+    add('S','seam',0,95.25,side-.75,96.75,1.5)
 
-parts=[]
-kerf=.125
-stock=144
-rows=[(0,.75),(23.625,24.375),(47.625,48.375),(71.625,72.375),
-      (95.25,96),(96,96.75),(131.25,132)]
-gaps=[(lo,hi-lo) for (_,lo),(hi,_) in zip(rows,rows[1:]) if hi>lo]
-assert [h for y,h in gaps]==[22.875,23.25,23.25,22.875,34.5]
-
-def add(wall,role,x,y,d,w,h,t,note):
-    size={1.5:'1½″',2:'2″',3.5:'3½″'}[max(w,t)]
-    assert min(w,t)==.75 and h>0
-    box=[-x-w if wall<8 else x,y,d,w,h,t]
-    parts.append(dict(id=f'K{len(parts)+1:02}',wall=f'W{wall}',box=box,
-                      stock='¾″ × '+size,role=role,note=note))
-
-for pillar,flat in [(2,3),(14,13)]:
-    for y,h in gaps:
-        add(pillar,'infill',197.375,y,74.125,1.5,h,.75,
-            f'Fit between the return rails and toggles, tight to the end stile of W{flat}.')
-for pillar,flat in [(4,5),(12,11)]:
-    for y,h in gaps:
-        add(pillar,'infill',187.875,y,122.375,.75,h,2,
-            f'Fit in the front frame behind the W{flat} blocks. Keep the back flush with the toggles.')
+for n in [2,4,6,10,12,14]:
+    frame(n)
 def check_frames(sticks):
-    """Match each infill to the actual work/sticks.json rail and toggle faces."""
-    for key,at in [('W2S',3.5),('W14S',3.5),('W4F',2.625),('W12F',2.625)]:
-        occupied=sorted((a,b) for face,kind,_,x,a,u,b in sticks
-                        if face==key and kind in ('rail','toggle') and x<=at and at+.75<=u)
-        assert occupied==rows,(key,'check infill heights',occupied)
-        assert not any(x<at+.75 and u>at for face,kind,_,x,a,u,b in sticks
-                       if face==key and kind in ('stile','infill')),(key,'infill through stile')
-
-def clear(a,b):
-    return any(a[i]+a[i+3]<=b[i] or b[i]+b[i+3]<=a[i] for i in range(3))
-
-for i,piece in enumerate(parts):
-    a=piece['box']
-    assert all(clear(a,q['box']) for q in parts[:i])
-    if piece['role']=='infill' and piece['wall'] in ('W4','W12'):
-        # At 48″ the horizontal toggle itself also backs the triangular block.
-        assert a[2]+a[5]==124.375
-
-# Two half-width pieces per blank on K board 01. Rip the other two to 2 inches.
-patterns=[[[f'K{i:02}',f'K{i+5:02}'] for i in range(1,6)],
-          [[f'K{i:02}'] for i in range(11,16)],
-          [[f'K{i:02}'] for i in range(16,21)]]
-lookup={p['id']:p for p in parts}
-assert len(lookup)==len(parts)==20
-assert Counter(key for row in patterns for group in row for key in group)==Counter(lookup.keys())
-offcuts=[]
-for row in patterns:
-    used=0
-    for group in row:
-        boxes=[lookup[key]['box'] for key in group]
-        assert all(b[4]==boxes[0][4] for b in boxes)
-        widths=[max(b[3],b[5]) for b in boxes]
-        assert sum(widths)+sum(kerf for w in widths if w<3.5)<=3.5
-        used+=boxes[0][4]+kerf
-    assert used<=stock
-    offcuts.append(stock-used)
-assert offcuts==[16.625]*3
-rear=[]
-data=dict(parts=parts,boards=len(patterns),patterns=patterns,offcuts=offcuts,rear=rear)
+    actual=[p for p in sticks if p[0].endswith(('F','S'))]
+    assert actual==[p['cut'] for p in members]
+    for i,(k,kind,l,x,y,u,v) in enumerate(actual):
+        assert kind!='toggle'
+        for key,_,_,a,b,c,d in actual[:i]:
+            if key==k:
+                assert u<=a or x>=c or v<=b or y>=d,(k,kind,x,y,a,b)
+    assert Counter(p[0] for p in actual if p[1]=='seam')==Counter(set(p[0] for p in actual))
+    assert len([p for p in actual if p[1]=='backer'])==6
+data=dict(members=members,boards=0)

@@ -1,4 +1,4 @@
-"""Check LAAF study 11 without a browser, external packages, or PDF analysis."""
+"""Check LAAF study 12 without a browser, external packages, or PDF analysis."""
 from pathlib import Path
 import json
 import os
@@ -46,9 +46,9 @@ from itertools import combinations
 
 frames=defaultdict(list)
 for wall,kind,length,x,y,u,v in pieces:
-    check(kind in ('rail','stile','backer','toggle','seam','closure'), f"{wall} unexpected member {kind}")
+    check(kind in ('rail','stile','backer','toggle','seam','closure','corner'), f"{wall} unexpected member {kind}")
     section=1.5 if kind=='seam' else .75
-    check((u-x,v-y)==((section,length) if kind in ('stile','backer','closure') else (length,section)),
+    check((u-x,v-y)==((section,length) if kind in ('stile','backer','closure','corner') else (length,section)),
           f"{wall} {kind} cut length or cross section")
     frames[wall].append((kind,x,y,u,v))
 pillars=["W2","W4","W6","W10","W12","W14"]
@@ -62,15 +62,22 @@ for w in pillars:
 for w in pillars:
     front,side=frames[w+"F"],frames[w+"S"]
     sw=max(u for _,_,_,u,_ in side)
-    widths={"W4":12.875,"W12":13.125,"W6":4.375,"W10":4.375}
-    check(max(u for _,_,_,u,_ in front)==7.875 and sw==widths.get(w,6.375), "pillar widths "+w)
-    if w in ("W4","W12"):
-        def horizontal(rows):
-            return sorted((kind,y,v) for kind,_,y,_,v in rows if kind in ("rail","toggle"))
-        rows=horizontal(front)
-        check(rows==horizontal(side) and len(rows)==7 and sum(k=="rail" for k,_,_ in rows)==4, "front and setback rows "+w)
-        run=7.875-(17.125-sw)
-        check(run=={"W4":3.625,"W12":3.875}[w], "setback overlap "+w)
+    step=w in ('W4','W12')
+    deep=w in ('W6','W10')
+    h=153 if deep else 132
+    check(max(u for _,_,_,u,_ in front)==7.875 and sw==(9.25 if step else 4.375 if deep else 6.375),'frame extents '+w)
+    for face,rows,length in [('F',front,6.25 if step else 6.375),('S',side,4.875 if step else 3.625 if deep else 5.625)]:
+        check([u-x for k,x,y,u,v in rows if k=='seam' and (y,v)==(95.25,96.75)]==[length], w+face+' seam')
+        check(not any(k=='toggle' for k,*_ in rows),w+face+' intermediate toggles')
+        check(sorted(y for k,x,y,u,v in rows if k=='rail')==([0,96,h-.75] if step and face=='S' else [0,h-.75]),w+face+' end rails')
+    check(sorted((x,y,u,v) for k,x,y,u,v in front if k=='corner')==
+          ([(7.125,.75,7.875,108),(7.125,108,7.875,152.25)] if deep else [(7.125,0,7.875,132)] if step else [(7.125,.75,7.875,131.25)]),w+' single shared corner')
+    check({x for k,x,y,u,v in side if k=='stile'}=={4.875 if step else 3.625 if deep else 5.625},w+' rear stile only')
+    if step:
+        check(('rail',5.625,96,9.25,96.75) in side and ('rail',0,131.25,9.25,132) in side,w+' contact above mask')
+        check([(y,v) for k,x,y,u,v in front if k=='stile' and x==2.625]==[(.75,95.25),(96.75,131.25)],w+' block support')
+    if deep:
+        check(sorted((y+v)/2 for k,x,y,u,v in front+side if k=='backer' and v-y==16)==[36,36,108],w+' staggered stiles')
 # W5 and W11 keep the original rough skin blanks. Only the narrow end
 # is trimmed. Check the finished frame and its two seam supports separately.
 for wall,seam,gross in [('W5',48,[48,21.25]),('W11',16.125,[21.25,48])]:
@@ -175,26 +182,7 @@ def verify_flat(wall,rows):
 for wall,rows in frames.items():
     for (_,x,y,u,v),(_,a,b,d,e) in combinations(rows,2):
         check(x>=d or a>=u or y>=e or b>=v, "overlapping members "+wall)
-    if wall.endswith(('F','S')):
-        # Narrow pillar returns retain the two frame units and their edge rule.
-        width=max(u for _,_,_,u,_ in rows)
-        height=design.walls[wall[:-1]][1]
-        closure=wall in ('W4F','W12F')
-        expected_rows=[('rail',.875 if closure else 0,y,width,y+.75) for y in (0,95.25,96,height-.75)]
-        if closure:
-            expected_rows.append(('closure',.125,0,.875,height))
-        edges=(width-.75,) if closure else (0,width-.75)
-        expected_rows.extend(('stile',x,lo,x+.75,hi) for x in edges
-                             for lo,hi in ((.75,95.25),(96.75,height-.75)))
-        expected_rows.extend(('toggle',.875 if closure else .75,y-.375,width-.75,y+.375) for y in range(24,height,24)
-                             if y!=96 and height-y>12)
-        if wall in ('W4S','W12S'):
-            # The mask runs behind the entrance wall to meet the lower setback.
-            # The upper frame continues 3⅝″ over the end of the mask.
-            expected_rows=[(k,x-(3.625 if x>1 else 0),y,u-(3.625 if u>1 else 0),v)
-                           if y<96 else (k,x,y,u,v) for k,x,y,u,v in expected_rows]
-        check(sorted(rows)==sorted(expected_rows),wall+' pillar rails, stiles or toggle spacing')
-    else:
+    if not wall.endswith(('F','S')):
         verify_flat(wall,rows)
 import recess,contacts,surround
 contacts.check_frames(pieces)
@@ -203,41 +191,33 @@ contacts.check_frames(pieces)
 members_1x4=[(length,wall,kind) for wall,kind,length,*coords in pieces if kind!='seam']
 members_1x4.extend((p['length'],'W8',p['id']) for p in recess.frames if p['kind']!='header')
 members_1x4.extend((p['length'],'W8',p['id']) for p in surround.data['parts'] if p['kind']=='frame')
-members_1x4.extend((p['box'][4],p['wall'],p['id']) for p in contacts.data['parts'])
-check(len(contacts.data['parts'])==20 and not contacts.data.get('rear'),'pillar contacts and rear corners')
-check(len(members_1x4)==568, '1x4 part count')
+check(len(members_1x4)==474, '1x4 part count')
 longest,wall,part=max(members_1x4)
 check(longest<=144,f'{wall} {part} is {longest:g} inches and exceeds one 12 ft 1×4')
 print(f'Longest individual 1×4 including W8 is {wall} {part} at {longest:g} inches.')
-from stock08 import stock_groups, seam_patterns, cut_length
+from stock08 import stock_groups, seam_patterns, cut_length, narrow_patterns
 boards,narrow,wide=stock_groups(pieces,recess)
 seam_boards=seam_patterns(pieces)
 seams=[length for wall,kind,length,*_ in pieces if kind=='seam']
-check(Counter(length for row in seam_boards for length in row)==Counter(seams),'2×4 seam lengths')
+check(Counter(length for row in seam_boards for length in row)==Counter(r[2] for r in pieces if r[1]=='seam' and r[0] in design.walls),'wall seam lengths')
 check(all(cut_length(row)<=96 for row in seam_boards),'2×4 seam stock including kerf')
 full_width=[length for wall,kind,length,*_ in pieces
             if (wall in ('W6F','W10F') or not wall.endswith(('F','S'))) and kind!='seam']
 check(Counter(length for row in boards for length in row)==Counter(full_width),'1×4 flat lengths')
 check(all(cut_length(row)<=144 for row in boards),'1×4 stock including kerf')
-bins=[]
-for length in sorted(narrow, reverse=True):
-    for row in bins:
-        if cut_length(row)+length+.125<=144:
-            row.append(length)
-            break
-    else:
-        bins.append([length])
-patterns=sorted({tuple(row) for row in bins},reverse=True)
-check(max(map(cut_length,bins))<=144 and 144-cut_length(patterns[10])==11.75>=3*2.125 and 144-cut_length(patterns[11])==32.75>=15*2.125,
-      "stock B and B11 and B12 tie offcuts")
-check((len(pieces),len(full_width),len(narrow),len(wide))==(453,322,90,20),"frame takeoff")
-check((len(boards),len(bins))==(102,18),"frame boards and ripped strips")
-check((len(seams),len(seam_boards))==(21,6),"horizontal 2×4 seam takeoff")
-check(sum(p[1]=="toggle" for p in pieces)==182,"toggle count")
-check(sum(p[1]=="backer" for p in pieces)==17,"stile backer count")
+bins=narrow_patterns(narrow)
+check(max(map(cut_length,bins))<=144 and Counter(sum(bins,[])+[35.25]*2)==Counter(narrow),'stock B and W06')
+check(max(144-cut_length(r) for r in boards)==74 and 9*2.125<=74,'A31 arch ties')
+check((len(pieces),len(full_width),len(narrow),len(wide))==(391,314,32,12),'frame takeoff')
+check((len(boards),len(bins))==(102,10),'boards and ripped strips')
+check((len(seams),len(seam_boards))==(33,6),'21 flat and 12 recovered pillar seam rails')
+check(sum(p[1]=='toggle' for p in pieces)==142,'toggle count')
+check(sum(p[1]=='backer' for p in pieces)==23,'stile backer count')
+sched=read('flat-schedule.json')
+check(sched['totals']==dict(frames=25,standard=10,custom=15,customAtFloor=14,customOverhead=1),'F10 totals')
 print(f"Platform area {area:.3f} square feet, {len(skin)} blanks on sheets 1–30 and 37, {len(pieces)} frame parts.")
-print(f"Flat, mask and pillar stock: {len(boards)} + {(len(bins)+1)//2} + 4 boards of 1×4 and {len(seam_boards)} seam boards of 2×4.")
-print("Checked 24-inch rows, 21 seam supports, 17 backed staggered stiles, 6 pillar pairs of frames and W8 openings.")
+print(f"Flat, mask and pillar stock: {len(boards)} + {(len(bins)+1)//2} + 6 boards of 1×4 and {len(seam_boards)} seam boards of 2×4.")
+print("Checked 24-inch rows, 33 seam supports, 23 backed staggered stiles, 6 pillar pairs of frames and W8 openings.")
 # Saved platform coordinates must agree with the rules, the viewer and the original trace.
 import platformlayout as plan
 platform_data=read("platform.json")
@@ -447,6 +427,7 @@ check(all(recess.clear(b,[x,0,0,w,y,16]) for b in w8front+w8rear+[p['box'] for p
 check(all(recess.clear(a,b) for a,b in combinations(w8front+w8rear,2)),'W8 frame overlap')
 print("Checked three arcs, fascia, liners, 63 W8 rear parts, 13 rear skins, six sill planks and the door head.")
 html = (out/"Liars-Set-Walkthrough.html").read_text(encoding="utf8")
+check("markStandards" in html and "standardStatus" in html and "Study 12" in html, "standard flat highlight")
 check("Liars-Carpentry-Study.pdf" in html and "Option B" in html, "viewer to print link")
 for source in ("skins.json","deck.json","platform.json","layout.json"):
     check((work/source).read_text(encoding="utf8") in html, "outdated viewer data for "+source)

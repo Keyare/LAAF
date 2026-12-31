@@ -1530,373 +1530,873 @@
     ]
   },
   "contacts": {
-    "parts": [
+    "members": [
       {
-        "id": "K01",
-        "wall": "W2",
-        "box": [
-          -198.875,
+        "cut": [
+          "W2F",
+          "stile",
+          130.5,
+          0,
           0.75,
-          74.125,
-          1.5,
-          22.875,
-          0.75
+          0.75,
+          131.25
         ],
-        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
-        "role": "infill",
-        "note": "Fit between the return rails and toggles, tight to the end stile of W3."
+        "depth": 1.5
       },
       {
-        "id": "K02",
-        "wall": "W2",
-        "box": [
-          -198.875,
-          24.375,
-          74.125,
-          1.5,
-          23.25,
-          0.75
+        "cut": [
+          "W2F",
+          "corner",
+          130.5,
+          7.125,
+          0.75,
+          7.875,
+          131.25
         ],
-        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
-        "role": "infill",
-        "note": "Fit between the return rails and toggles, tight to the end stile of W3."
+        "depth": 1.5
       },
       {
-        "id": "K03",
-        "wall": "W2",
-        "box": [
-          -198.875,
-          48.375,
-          74.125,
-          1.5,
-          23.25,
-          0.75
+        "cut": [
+          "W2S",
+          "stile",
+          130.5,
+          5.625,
+          0.75,
+          6.375,
+          131.25
         ],
-        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
-        "role": "infill",
-        "note": "Fit between the return rails and toggles, tight to the end stile of W3."
+        "depth": 1.5
       },
       {
-        "id": "K04",
-        "wall": "W2",
-        "box": [
-          -198.875,
-          72.375,
-          74.125,
-          1.5,
-          22.875,
+        "cut": [
+          "W2F",
+          "rail",
+          7.875,
+          0,
+          0,
+          7.875,
           0.75
         ],
-        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
-        "role": "infill",
-        "note": "Fit between the return rails and toggles, tight to the end stile of W3."
+        "depth": 1.5
       },
       {
-        "id": "K05",
-        "wall": "W2",
-        "box": [
-          -198.875,
-          96.75,
-          74.125,
-          1.5,
+        "cut": [
+          "W2S",
+          "rail",
+          6.375,
+          0,
+          0,
+          6.375,
+          0.75
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W2F",
+          "rail",
+          7.875,
+          0,
+          131.25,
+          7.875,
+          132.0
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W2S",
+          "rail",
+          6.375,
+          0,
+          131.25,
+          6.375,
+          132.0
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W2F",
+          "seam",
+          6.375,
+          0.75,
+          95.25,
+          7.125,
+          96.75
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W2S",
+          "seam",
+          5.625,
+          0,
+          95.25,
+          5.625,
+          96.75
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W4F",
+          "closure",
+          132,
+          0.125,
+          0,
+          0.875,
+          132
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W4F",
+          "corner",
+          132,
+          7.125,
+          0,
+          7.875,
+          132
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W4F",
+          "stile",
+          94.5,
+          2.625,
+          0.75,
+          3.375,
+          95.25
+        ],
+        "depth": 2
+      },
+      {
+        "cut": [
+          "W4F",
+          "stile",
           34.5,
-          0.75
-        ],
-        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
-        "role": "infill",
-        "note": "Fit between the return rails and toggles, tight to the end stile of W3."
-      },
-      {
-        "id": "K06",
-        "wall": "W14",
-        "box": [
-          197.375,
-          0.75,
-          74.125,
-          1.5,
-          22.875,
-          0.75
-        ],
-        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
-        "role": "infill",
-        "note": "Fit between the return rails and toggles, tight to the end stile of W13."
-      },
-      {
-        "id": "K07",
-        "wall": "W14",
-        "box": [
-          197.375,
-          24.375,
-          74.125,
-          1.5,
-          23.25,
-          0.75
-        ],
-        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
-        "role": "infill",
-        "note": "Fit between the return rails and toggles, tight to the end stile of W13."
-      },
-      {
-        "id": "K08",
-        "wall": "W14",
-        "box": [
-          197.375,
-          48.375,
-          74.125,
-          1.5,
-          23.25,
-          0.75
-        ],
-        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
-        "role": "infill",
-        "note": "Fit between the return rails and toggles, tight to the end stile of W13."
-      },
-      {
-        "id": "K09",
-        "wall": "W14",
-        "box": [
-          197.375,
-          72.375,
-          74.125,
-          1.5,
-          22.875,
-          0.75
-        ],
-        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
-        "role": "infill",
-        "note": "Fit between the return rails and toggles, tight to the end stile of W13."
-      },
-      {
-        "id": "K10",
-        "wall": "W14",
-        "box": [
-          197.375,
+          2.625,
           96.75,
-          74.125,
-          1.5,
-          34.5,
+          3.375,
+          131.25
+        ],
+        "depth": 2
+      },
+      {
+        "cut": [
+          "W4S",
+          "rail",
+          3.625,
+          5.625,
+          96,
+          9.25,
+          96.75
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W4S",
+          "stile",
+          130.5,
+          4.875,
+          0.75,
+          5.625,
+          131.25
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W4F",
+          "rail",
+          6.25,
+          0.875,
+          0,
+          7.125,
           0.75
         ],
-        "stock": "\u00be\u2033 \u00d7 1\u00bd\u2033",
-        "role": "infill",
-        "note": "Fit between the return rails and toggles, tight to the end stile of W13."
+        "depth": 2
       },
       {
-        "id": "K11",
-        "wall": "W4",
-        "box": [
-          -188.625,
-          0.75,
-          122.375,
-          0.75,
-          22.875,
-          2
+        "cut": [
+          "W4S",
+          "rail",
+          5.625,
+          0,
+          0,
+          5.625,
+          0.75
         ],
-        "stock": "\u00be\u2033 \u00d7 2\u2033",
-        "role": "infill",
-        "note": "Fit in the front frame behind the W5 blocks. Keep the back flush with the toggles."
+        "depth": 1.5
       },
       {
-        "id": "K12",
-        "wall": "W4",
-        "box": [
-          -188.625,
-          24.375,
-          122.375,
-          0.75,
-          23.25,
-          2
+        "cut": [
+          "W4F",
+          "rail",
+          6.25,
+          0.875,
+          131.25,
+          7.125,
+          132.0
         ],
-        "stock": "\u00be\u2033 \u00d7 2\u2033",
-        "role": "infill",
-        "note": "Fit in the front frame behind the W5 blocks. Keep the back flush with the toggles."
+        "depth": 2
       },
       {
-        "id": "K13",
-        "wall": "W4",
-        "box": [
-          -188.625,
-          48.375,
-          122.375,
-          0.75,
-          23.25,
-          2
+        "cut": [
+          "W4S",
+          "rail",
+          9.25,
+          0,
+          131.25,
+          9.25,
+          132.0
         ],
-        "stock": "\u00be\u2033 \u00d7 2\u2033",
-        "role": "infill",
-        "note": "Fit in the front frame behind the W5 blocks. Keep the back flush with the toggles."
+        "depth": 1.5
       },
       {
-        "id": "K14",
-        "wall": "W4",
-        "box": [
-          -188.625,
-          72.375,
-          122.375,
-          0.75,
-          22.875,
-          2
+        "cut": [
+          "W4F",
+          "seam",
+          6.25,
+          0.875,
+          95.25,
+          7.125,
+          96.75
         ],
-        "stock": "\u00be\u2033 \u00d7 2\u2033",
-        "role": "infill",
-        "note": "Fit in the front frame behind the W5 blocks. Keep the back flush with the toggles."
+        "depth": 2
       },
       {
-        "id": "K15",
-        "wall": "W4",
-        "box": [
-          -188.625,
-          96.75,
-          122.375,
+        "cut": [
+          "W4S",
+          "seam",
+          4.875,
+          0,
+          95.25,
+          4.875,
+          96.75
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W6F",
+          "stile",
+          35.25,
+          0,
           0.75,
+          0.75,
+          36
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W6F",
+          "stile",
+          116.25,
+          0,
+          36,
+          0.75,
+          152.25
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W6F",
+          "backer",
+          16,
+          0.75,
+          28,
+          1.5,
+          44
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W6F",
+          "corner",
+          107.25,
+          7.125,
+          0.75,
+          7.875,
+          108
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W6F",
+          "corner",
+          44.25,
+          7.125,
+          108,
+          7.875,
+          152.25
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W6F",
+          "backer",
+          16,
+          6.375,
+          100,
+          7.125,
+          116
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W6S",
+          "stile",
+          35.25,
+          3.625,
+          0.75,
+          4.375,
+          36
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W6S",
+          "stile",
+          116.25,
+          3.625,
+          36,
+          4.375,
+          152.25
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W6S",
+          "backer",
+          16,
+          2.875,
+          28,
+          3.625,
+          44
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W6F",
+          "rail",
+          7.875,
+          0,
+          0,
+          7.875,
+          0.75
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W6S",
+          "rail",
+          4.375,
+          0,
+          0,
+          4.375,
+          0.75
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W6F",
+          "rail",
+          7.875,
+          0,
+          152.25,
+          7.875,
+          153.0
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W6S",
+          "rail",
+          4.375,
+          0,
+          152.25,
+          4.375,
+          153.0
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W6F",
+          "seam",
+          6.375,
+          0.75,
+          95.25,
+          7.125,
+          96.75
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W6S",
+          "seam",
+          3.625,
+          0,
+          95.25,
+          3.625,
+          96.75
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W10F",
+          "stile",
+          35.25,
+          0,
+          0.75,
+          0.75,
+          36
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W10F",
+          "stile",
+          116.25,
+          0,
+          36,
+          0.75,
+          152.25
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W10F",
+          "backer",
+          16,
+          0.75,
+          28,
+          1.5,
+          44
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W10F",
+          "corner",
+          107.25,
+          7.125,
+          0.75,
+          7.875,
+          108
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W10F",
+          "corner",
+          44.25,
+          7.125,
+          108,
+          7.875,
+          152.25
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W10F",
+          "backer",
+          16,
+          6.375,
+          100,
+          7.125,
+          116
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W10S",
+          "stile",
+          35.25,
+          3.625,
+          0.75,
+          4.375,
+          36
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W10S",
+          "stile",
+          116.25,
+          3.625,
+          36,
+          4.375,
+          152.25
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W10S",
+          "backer",
+          16,
+          2.875,
+          28,
+          3.625,
+          44
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W10F",
+          "rail",
+          7.875,
+          0,
+          0,
+          7.875,
+          0.75
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W10S",
+          "rail",
+          4.375,
+          0,
+          0,
+          4.375,
+          0.75
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W10F",
+          "rail",
+          7.875,
+          0,
+          152.25,
+          7.875,
+          153.0
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W10S",
+          "rail",
+          4.375,
+          0,
+          152.25,
+          4.375,
+          153.0
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W10F",
+          "seam",
+          6.375,
+          0.75,
+          95.25,
+          7.125,
+          96.75
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W10S",
+          "seam",
+          3.625,
+          0,
+          95.25,
+          3.625,
+          96.75
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W12F",
+          "closure",
+          132,
+          0.125,
+          0,
+          0.875,
+          132
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W12F",
+          "corner",
+          132,
+          7.125,
+          0,
+          7.875,
+          132
+        ],
+        "depth": 3.5
+      },
+      {
+        "cut": [
+          "W12F",
+          "stile",
+          94.5,
+          2.625,
+          0.75,
+          3.375,
+          95.25
+        ],
+        "depth": 2
+      },
+      {
+        "cut": [
+          "W12F",
+          "stile",
           34.5,
-          2
-        ],
-        "stock": "\u00be\u2033 \u00d7 2\u2033",
-        "role": "infill",
-        "note": "Fit in the front frame behind the W5 blocks. Keep the back flush with the toggles."
-      },
-      {
-        "id": "K16",
-        "wall": "W12",
-        "box": [
-          187.875,
-          0.75,
-          122.375,
-          0.75,
-          22.875,
-          2
-        ],
-        "stock": "\u00be\u2033 \u00d7 2\u2033",
-        "role": "infill",
-        "note": "Fit in the front frame behind the W11 blocks. Keep the back flush with the toggles."
-      },
-      {
-        "id": "K17",
-        "wall": "W12",
-        "box": [
-          187.875,
-          24.375,
-          122.375,
-          0.75,
-          23.25,
-          2
-        ],
-        "stock": "\u00be\u2033 \u00d7 2\u2033",
-        "role": "infill",
-        "note": "Fit in the front frame behind the W11 blocks. Keep the back flush with the toggles."
-      },
-      {
-        "id": "K18",
-        "wall": "W12",
-        "box": [
-          187.875,
-          48.375,
-          122.375,
-          0.75,
-          23.25,
-          2
-        ],
-        "stock": "\u00be\u2033 \u00d7 2\u2033",
-        "role": "infill",
-        "note": "Fit in the front frame behind the W11 blocks. Keep the back flush with the toggles."
-      },
-      {
-        "id": "K19",
-        "wall": "W12",
-        "box": [
-          187.875,
-          72.375,
-          122.375,
-          0.75,
-          22.875,
-          2
-        ],
-        "stock": "\u00be\u2033 \u00d7 2\u2033",
-        "role": "infill",
-        "note": "Fit in the front frame behind the W11 blocks. Keep the back flush with the toggles."
-      },
-      {
-        "id": "K20",
-        "wall": "W12",
-        "box": [
-          187.875,
+          2.625,
           96.75,
-          122.375,
-          0.75,
-          34.5,
-          2
+          3.375,
+          131.25
         ],
-        "stock": "\u00be\u2033 \u00d7 2\u2033",
-        "role": "infill",
-        "note": "Fit in the front frame behind the W11 blocks. Keep the back flush with the toggles."
+        "depth": 2
+      },
+      {
+        "cut": [
+          "W12S",
+          "rail",
+          3.625,
+          5.625,
+          96,
+          9.25,
+          96.75
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W12S",
+          "stile",
+          130.5,
+          4.875,
+          0.75,
+          5.625,
+          131.25
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W12F",
+          "rail",
+          6.25,
+          0.875,
+          0,
+          7.125,
+          0.75
+        ],
+        "depth": 2
+      },
+      {
+        "cut": [
+          "W12S",
+          "rail",
+          5.625,
+          0,
+          0,
+          5.625,
+          0.75
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W12F",
+          "rail",
+          6.25,
+          0.875,
+          131.25,
+          7.125,
+          132.0
+        ],
+        "depth": 2
+      },
+      {
+        "cut": [
+          "W12S",
+          "rail",
+          9.25,
+          0,
+          131.25,
+          9.25,
+          132.0
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W12F",
+          "seam",
+          6.25,
+          0.875,
+          95.25,
+          7.125,
+          96.75
+        ],
+        "depth": 2
+      },
+      {
+        "cut": [
+          "W12S",
+          "seam",
+          4.875,
+          0,
+          95.25,
+          4.875,
+          96.75
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W14F",
+          "stile",
+          130.5,
+          0,
+          0.75,
+          0.75,
+          131.25
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W14F",
+          "corner",
+          130.5,
+          7.125,
+          0.75,
+          7.875,
+          131.25
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W14S",
+          "stile",
+          130.5,
+          5.625,
+          0.75,
+          6.375,
+          131.25
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W14F",
+          "rail",
+          7.875,
+          0,
+          0,
+          7.875,
+          0.75
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W14S",
+          "rail",
+          6.375,
+          0,
+          0,
+          6.375,
+          0.75
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W14F",
+          "rail",
+          7.875,
+          0,
+          131.25,
+          7.875,
+          132.0
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W14S",
+          "rail",
+          6.375,
+          0,
+          131.25,
+          6.375,
+          132.0
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W14F",
+          "seam",
+          6.375,
+          0.75,
+          95.25,
+          7.125,
+          96.75
+        ],
+        "depth": 1.5
+      },
+      {
+        "cut": [
+          "W14S",
+          "seam",
+          5.625,
+          0,
+          95.25,
+          5.625,
+          96.75
+        ],
+        "depth": 1.5
       }
     ],
-    "boards": 3,
-    "patterns": [
-      [
-        [
-          "K01",
-          "K06"
-        ],
-        [
-          "K02",
-          "K07"
-        ],
-        [
-          "K03",
-          "K08"
-        ],
-        [
-          "K04",
-          "K09"
-        ],
-        [
-          "K05",
-          "K10"
-        ]
-      ],
-      [
-        [
-          "K11"
-        ],
-        [
-          "K12"
-        ],
-        [
-          "K13"
-        ],
-        [
-          "K14"
-        ],
-        [
-          "K15"
-        ]
-      ],
-      [
-        [
-          "K16"
-        ],
-        [
-          "K17"
-        ],
-        [
-          "K18"
-        ],
-        [
-          "K19"
-        ],
-        [
-          "K20"
-        ]
-      ]
-    ],
-    "offcuts": [
-      16.625,
-      16.625,
-      16.625
-    ],
-    "rear": []
+    "boards": 0
   },
   "surround": {
     "parts": [

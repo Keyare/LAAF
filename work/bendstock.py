@@ -256,10 +256,10 @@ for j in range(blocks):
     label(x+7*blank/2,203,str(j+1),9,ink,'b','c')
 label(712-7*left09/2,202,'25⅞″ left',11.3,steel,'b','c')
 assert paragraph(40,171,672,'Allow four blocks at each end of W5 and W11. Each 1½″ thick triangle has a 1 13/16″ short leg and a 3⅝″ hypotenuse. The other leg runs about 3⅛″ across the board.',11.5,ink,15.5)>=151
-label(40,134,'If the rib offcuts are lost, the 29″ on board 08 and 25⅞″ on board 09 each yield three 8¼″ legs.',11.2,teal,'b',width=672)
+label(40,134,'Reserve the 29″ on board 08 for pillar seams on F07. The 25⅞″ on board 09 remains available.',11.2,teal,'b',width=672)
 line(730,132,730,270,rule,.8)
 label(752,256,'B02    /    18 ties for six heads',16.3,ink,'b')
-paragraph(752,232,426,'Each head uses three ¾ × 1½ × 2 in. ties. Cut 15 ties from the 32¾ in. B12 offcut and three from the 11¾ in. B11 offcut. See F07.',11.6,steel,16)
+paragraph(752,232,426,'Each head uses three ¾ × 1½ × 2 in. ties. Use the 74 in. A31 drop. Rip two 1½ in. strips and take nine ties per strip. See F07.',11.6,steel,16)
 paragraph(752,172,426,'Check the face grain and test the tightest part of each bend with a sample from the actual stock before cutting the liners.',11.6,ink,16)
 callout(40,61,673,60,'P06 AND P08    /    HOLD LEG CUTS AND ATTACHMENTS',
         'Confirm rise and bearing for 36 legs at 8¼″. Boards 04 and 05 give three each, then 06–08 give 11, 11 and 8.',True,11.1)

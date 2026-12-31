@@ -74,12 +74,38 @@ let q=group(g,x,0,-12);for(let s of [-1,1]){box(q,s*33,46.5,0,30,93,.9,0xb9a475)
 swag(g,0,102,36,false,false);swag(g,102,48,17,false,true);swag(g,150,102,36,true,false)}
 
 const sticks=[];
-function sketch(m,a,b,y,t){let g=m.frames;
-const add=(x0,y0,x1,y1,kind,c)=>{let l=Math.max(x1-x0,y1-y0);if(l<.75)return;box(g,(x0+x1)/2,(y0+y1)/2,-1.8,x1-x0,y1-y0,3.5,c);sticks.push([m.key,kind,l,x0,y0,x1,y1])};
-for(let u of [y,t-.75])add(a,u,b,u+.75,'rail',wood);
-let stops=[a+.375,b-.375,...m.panels.map(p=>p.x).filter(x=>x>a+.75&&x<b-.75)];
-stops=[...new Set(stops)].sort((a,b)=>a-b);
-for(let [i,u] of stops.entries()){add(u-.375,y+.75,u+.375,t-.75,'stile',green);let last=stops[i-1];if(i&&u-last>34&&!(m.id===8&&((last<50&&u>63)||(last<190&&u>203)))){let s=(u+last)/2;add(s-.375,y+.75,s+.375,t-.75,'infill',green)}}
+// All dimensions in inches relative to the stage floor. Two rails meet at 96.
+function sketch(m,a,b,y,t,g=m.frames,key=m.key,depth=3.5){
+ const add=(x0,y0,x1,y1,kind,c)=>{
+  const l=Math.max(x1-x0,y1-y0);
+  if(x1<=x0||y1<=y0)throw Error(key+' invalid '+kind+' '+[x0,y0,x1,y1]);
+  box(g,(x0+x1)/2,(y0+y1)/2,-.125-depth/2,x1-x0,y1-y0,depth,c);
+  sticks.push([key,kind,l,x0,y0,x1,y1]);
+ };
+ for(let u of [y,t-.75])add(a,u,b,u+.75,'rail',wood);
+ const niches=m.id===8&&y===0?[50,190.25].filter(x=>x>a&&x+13<b):[];
+ const edges=[a+.375,b-.375,...niches.flatMap(x=>[x-.375,x+13.375])];
+ if(!m.pillar)for(let p of m.panels)if(p.x>a+.75&&p.x<b-.75&&p.y<t&&p.y+p.h>y)edges.push(p.x);
+ let stops=[...new Set(edges)].sort((a,b)=>a-b),posts=[];
+ for(let u of stops){
+  let prev=posts.at(-1);
+  if(prev!==undefined&&u-prev>34){
+   let mid=(prev+u)/2;
+   posts.push(mid);add(mid-.375,y+.75,mid+.375,t-.75,'infill',green);
+  }
+  posts.push(u);add(u-.375,y+.75,u+.375,t-.75,'stile',green);
+ }
+ for(let i=1;i<posts.length;i++){
+  let left=posts[i-1]+.375,right=posts[i]-.375;
+  let atNiche=niches.some(x=>left===x&&right===x+13);
+  const toggle=centre=>add(left,centre-.375,right,centre+.375,'toggle',0xf0a33a);
+  for(let c=24;c<t;c+=24){
+   if(c-.375<y+.75||c+.375>t-.75)continue;
+   if(atNiche&&c>38.375&&c<85.375)continue;
+   toggle(c);
+  }
+  if(atNiche){toggle(38.375);toggle(85.375)}
+ }
 }
 for(let item of catalogue){let m=register(...item),{id,w,h,d,key,beauty:g,skins:k,frames:f,panels}=m,mask=typeof id==='string',lamps=([1,5,11,15].includes(id)?[9,w-10]:[]);
 let path=cutout(w,h,d,id);
@@ -96,8 +122,43 @@ for(let [a,b] of segs){sketch(m,a,b,0,96);if(h>96)sketch(m,a,b,96,h)}
 if(d!=null){sketch(m,d,d+32,84.25,h);let pts=[];for(let i=0;i<=24;i++){let t=i*pi/24;pts.push(V(d+16+16*Math.cos(t),76+8.25*Math.sin(t),-.4))}mesh(f,new T.TubeGeometry(new T.CatmullRomCurve3(pts),30,.58,6),red)}
 if(id===8){sketch(m,78.5,174.75,93,153);for(let x of [50,190.25])border(f,x,38.75,0,13,46.25,1,red)}
 }
-for(let [id,x,z,h] of [[2,-198.75,-70.5,132],[4,-193,-122.2,132],[6,-127.7,-160,153],[10,127.7,-160,153],[12,193,-122.2,132],[14,198.75,-70.5,132]]){
-let w=[4,12].includes(id)?10:8,m=register(id,w,h,x-w/2,z+4,0,null,'Corner return');for(let [g,c] of [[m.beauty,cream],[m.skins,0xa8a5a0],[m.frames,0x967867]])box(g,w/2,h/2,-4,w,h,8,c);box(m.beauty,w/2,4.5,-4,w+2,9,10,shade);for(let [u,v,j] of [[2,3,4],[6,5,2],[9,1,1]])box(m.beauty,w/2,h-u,-4,w+j,v,8+j,cream)}
+// Sheet 3 locates the exposed faces. These are gross rectangular allowances.
+// Local +x runs across the front toward the return. Flip handed units in place.
+const pillarPlan=[
+ [2,-204.75,-68.5,132,1],[4,-193.25,-122.25,132,-1],[6,-131.799,-156.23,153,1],
+ [10,123.799,-156.23,153,-1],[12,185.25,-122.25,132,1],[14,196.75,-68.5,132,-1]
+];
+for(let [id,x,z,h,hand] of pillarPlan){
+ const step=id===4||id===12,w=step?13.5:8;
+ const m=register(id,w,h,x,z,0,null,step?'Stepped pillar':'Corner pillar');
+ m.pillar=true;m.step=step;m.hand=hand;
+ const layer=root=>{let g=group(root,hand<0?w:0);g.scale.x=hand;return g};
+ let beauty=layer(m.beauty),skins=layer(m.skins),frames=layer(m.frames);
+ const sideRoot=group(skins,8,0,-.125,half);
+ const backRoot=group(skins,8,0,-2);
+ for(let p of m.panels){
+  let face=p.face,holder=face==='side'?sideRoot:face==='back'?backRoot:skins;
+  let st=tex(Math.ceil(p.w*12),Math.ceil(p.h*12),(c,W,H)=>{
+   c.fillStyle='#263b3d';c.fillRect(0,0,W,H);
+   c.fillStyle=(face==='side'?['#e8b267','#ffce84']:face==='back'?['#93c2df','#c4def2']:['#73c7b5','#b2e3cd'])[p.y?1:0];
+   c.fillRect(2,2,W-4,H-4);c.translate(W/2,H/2);c.scale(hand,1);c.rotate(-half);
+   c.textAlign='center';c.textBaseline='middle';c.fillStyle='#142e36';
+   c.font='bold '+Math.min(30,Math.floor(W*.68))+'px Arial';c.fillText(p.id+'   /   '+p.sheet,0,0);
+  });
+  box(holder,p.w/2,p.y+p.h/2,-.0625,p.w,p.h,.125,new T.MeshStandardMaterial({map:st}));
+ }
+ for(let [suffix,root,width] of [['F',frames,7.875],['S',step?group(frames,8,0,-2):group(frames,8,0,-1.625,half),step?5.5:6.375]]){
+  for(let [lo,hi] of [[0,96],[96,h]])sketch(m,0,width,lo,hi,root,m.key+suffix,1.5);
+ }
+ const dressed=(g,width,d)=>{
+  box(g,width/2,h/2,-d/2,width,h,d,cream);
+  box(g,width/2,4.5,-d/2,width+.9,9,d+1,shade);
+  for(let [u,v,j] of [[2,3,3],[6,5,2],[9,1,1]])box(g,width/2,h-u,-d/2,width+j,v,d+j,cream);
+ };
+ dressed(beauty,8,2);
+ if(step)dressed(group(beauty,8,0,-2),5.5,1.5);
+ else dressed(group(beauty,8,0,-2,half),6,2);
+}
 let outline=[[-84,0],...poly,[84,0]];profile(full,outline,.12,rise-.12,0x29292c);shadow(full,0,.1,US+63,245,155);
 function cloth(g,x,y,z,w,h,d){box(g,x,y+h/2,z,w,h,d,0xd6cbb8);for(let s of [-1,1]){for(let i=-w/2+1;i<w/2;i+=3)rod(g,[x+i,y,z+s*d/2],[x+i,y+h,z+s*d/2],1.3,cream,1.6);for(let i=-d/2+1;i<d/2;i+=3)rod(g,[x+s*w/2,y,z+i],[x+s*w/2,y+h,z+i],1.3,cream,1.6)}box(g,x,y+h,z,w+2,1,d+2,cream)}
 const coffin=group(props,0,rise,US+60);
@@ -139,7 +200,7 @@ function pose(v){let [name,x,y,z,u,b,d,f]=v,eye=V(x,y,z);focus.set(u,b,d);let ve
 function fit(){let r=W/H;if(plan){orthW=mode==='deck'?Math.max(228,172*r):Math.max(610,333*r);focus.set(0,0,mode==='deck'?US+56:-133);return}if(walk||preset==='seat')return;let coef=mode==='access'?205:mode==='deck'?223:610;if(['aud','bird','back','left','right','deck','access'].includes(preset))dist=Math.max(dist,coef/(2*Math.tan(persp.fov*pi/360)*W/H)+(mode==='show'?50:12))}
 function go(id){if(id==='seat'){mode='show';$('props').checked=true;$('number').checked=false}preset=id;solo=false;choice=null;plan=id==='plan';walk=['eye','e1','e2','e3','e4'].includes(id);if(id==='deck'||id==='access')mode=id;else if(id!=='plan'&&['deck','access'].includes(mode))mode='show';$('view').value=id;pose(views[id]);if(walk)focus.set(...views[id].slice(1,4));fit();update()}
 function showMode(s){off();mode=s;choice=null;$('number').checked=!['show'].includes(mode);go(['deck','access'].includes(mode)?mode:mode==='frame'?'back':mode==='skin'?'bird':'aud')}
-function isolate(k,back=false){off();if(mode==='deck'||mode==='access')mode='skin';choice=wallBy(k);if(!choice)return;solo=true;walk=plan=false;const {w,h,g,r}=choice;g.updateWorldMatrix(true,false);focus=g.localToWorld(V(w/2,h/2,0));el=0;az=r+(back?pi:0);persp.fov=38;persp.updateProjectionMatrix();dist=Math.max(h*1.35,(w+25)*1.2*H/W)/(2*Math.tan(19*pi/180));update()}
+function isolate(k,back=false){off();if(mode==='deck'||mode==='access')mode='skin';choice=wallBy(k);if(!choice)return;solo=true;walk=plan=false;const {w,h,g,r}=choice;g.updateWorldMatrix(true,false);focus=g.localToWorld(V(w/2,h/2,0));el=0;az=r+(back?pi:0)+(choice.pillar?choice.hand*(choice.step ? .38 : .73):0);persp.fov=38;persp.updateProjectionMatrix();dist=Math.max(h*1.35,(w+25)*1.2*H/W)/(2*Math.tan(19*pi/180));update()}
 function tag(txt,p,cb,sel=false){let n=document.createElement('button');n.innerText=txt;n.classList.toggle('on',sel);if(cb)n.onclick=cb;else n.style.pointerEvents='none';$('tags').append(n);tagList.push([n,p])}
 function chip(t,on,fn){let b=document.createElement('button');b.textContent=t;b.classList.toggle('on',on);b.onclick=()=>{off();fn();update()};$('switches').append(b)}
 const warning='Confirm the height, actor loads, internal framing, supports, connections, anchorage and emergency exit with the venue and structural reviewer before construction or use.';
@@ -152,7 +213,7 @@ shell.visible=!solo&&!special&&mode!=='show';deckOnly.visible=dec;acc.visible=ac
 for(let m of walls){let {key,g,beauty,skins,frames,w,h,id}=m;
 g.visible=(!solo||choice===m)&&(typeof id==='number'||$('mask').checked||choice===m);
 beauty.visible=mode==='show';skins.visible=mode==='skin';frames.visible=mode==='frame';g.updateWorldMatrix(true,false);
-if(labelsOn&&!special&&g.visible&&!solo){let corner=!m.panels.length;let p=plan?V(w/2,h,corner?-7:typeof id==='string'?-17:25):V(w/2,h+(corner?21:7),0);tag(key,g.localToWorld(p),()=>isolate(key),choice===m)}}
+if(labelsOn&&!special&&g.visible&&!solo){let corner=m.pillar;let p=plan?V(w/2,h,corner?-7:typeof id==='string'?-17:25):V(w/2,h+(corner?21:7),0);tag(key,g.localToWorld(p),()=>isolate(key),choice===m)}}
 $('switches').replaceChildren();let seating=preset==='seat'&&!solo&&mode==='show';$('seating').hidden=!seating;marker.visible=seating&&$('mark').checked;if(mode==='show')chip('Seat check',seating,()=>seatCheck());
 if(dec){chip('5 sheets',!altTop,()=>{altTop=false});chip('4 sheets',altTop,()=>{altTop=true});chip('Explode',exploded,()=>{exploded=!exploded});chip('Fascia',skinOn,()=>{skinOn=!skinOn});
 mod.visible=!altTop;alt.visible=altTop;fascia.visible=skinOn&&!exploded;rims.visible=!altTop;let parts=altTop?alt:mod;
@@ -163,8 +224,8 @@ $('view').value=preset;$('over').innerText=solo?'Wall study  /  '+choice.key:wal
 $('title').innerText=solo?choice.name:walk?'Walk the set':dec?(altTop?'Four-sheet alternative':'Two 4 × 8 centre units'):access?'Behind the casket':views[preset][0];
 $('guide').textContent=walk?'Drag to look · W A S D to move · Shift for speed · Camera passes through objects':'Drag to orbit · Scroll to zoom · Right-drag to pan · Pick a wall';
 $('warning').textContent=warning;$('kind').textContent=special?'Platform review':choice?'Wall detail':'Explore the set';$('pieces').innerHTML='';
-let text={show:['The funeral parlour','Choose a viewpoint or start the tour. Click a wall to identify it, then isolate it. Click the plan above to stand anywhere onstage.'],skin:['57 blanks · 28 sheets','The numbers on the ⅛″ faces match S01–S03. Select a wall for its list. Grey returns, recess linings, masking trim and arch shaping need separate checks.'],frame:['Remove the skins','Green shows proposed 1×4 uprights, amber shows rails. Rust marks openings that need custom backing. Corner blocks are schematic. No bracing, fastening or anchorage is designed here.'],deck:altTop?['Four sheets · eight pieces','The top uses 94.1% of four sheets. Small curved tips, grain direction, joint support and reversible faces need review. P03 shows the cuts.']:['Five sheets · six pieces','Two full 96 × 48 tops in teal. Blue wings and amber nose pieces use three sheets. Explode to see the centre perimeter concept. Internal ribs, legs, wing and nose support are unresolved. See P01–P02.'],access:['Hidden actor door','Orange marks the space to check between W8 and the casket. The hidden door size, swing and threshold are unknown. Both the door position and the escape route need a full-size check. A 36″ high opening measured from stage level would leave only 27″ above a 9″ deck.']}[mode];
-if(seating)text=['Balcony sightline','The coloured area sits in the wall behind the alcove. Use the real seat dimensions and recheck with the finished prop. The entrance and door operation are still on hold.'];if(choice&&!special){let m=choice;text=[m.key+' · '+m.name,(m.panels.length?m.w+'″ wide × ':'Corner envelope · ')+m.h+'″ high. '+(m.d!=null?'Arch 32″ wide with an 84¼″ peak. ':m.id===8?'Opening 96¼″ × 93″. Casket access on hold. ':'')+([9,11].includes(m.id)?'Skin allowance adds ¼″ pending mirror check. ':'')+(mode==='frame'?'Concept only. Bracing and attachment omitted.':'')];$('pieces').innerHTML=m.panels.map(p=>'<div class="pair"><span>'+p.id+' · '+p.w+' × '+p.h+'″</span><span>Sheet '+p.sheet+'</span></div>').join('')}
+let text={show:['The funeral parlour','Choose a viewpoint or start the tour. Click a wall to identify it, then isolate it. Click the plan above to stand anywhere onstage.'],skin:[cuts.length+' blanks · '+new Set(cuts.map(p=>p.sheet)).size+' sheets','Nine wall faces, six pillars and four masks. Select a wall or pillar to see its blank IDs and source sheets. Fit returns, openings and trim in the shop.'],frame:['Skin support every 24″','Uprights are green. Amber rails and toggles support the skins. The double rails at 96″ back the sheet joint. Red marks openings. Pillars use 1½″ rips. Bracing and anchorage need review.'],deck:altTop?['Four sheets · eight pieces','The top uses 94.1% of four sheets. Small curved tips, grain direction, joint support and reversible faces need review. P03 shows the cuts.']:['Five sheets · six pieces','Two full 96 × 48 tops in teal. Blue wings and amber nose pieces use three sheets. Explode to see the centre perimeter concept. Internal ribs, legs, wing and nose support are unresolved. See P01–P02.'],access:['Hidden actor door','Orange marks the space to check between W8 and the casket. The hidden door size, swing and threshold are unknown. Both the door position and the escape route need a full-size check. A 36″ high opening measured from stage level would leave only 27″ above a 9″ deck.']}[mode];
+if(seating)text=['Balcony sightline','The coloured area sits in the wall behind the alcove. Use the real seat dimensions and recheck with the finished prop. The entrance and door operation are still on hold.'];if(choice&&!special){let m=choice;text=[m.key+' · '+m.name,(m.panels.length?m.w+'″ wide × ':'Corner envelope · ')+m.h+'″ high. '+(m.d!=null?'Arch 32″ wide with an 84¼″ peak. ':m.id===8?'Opening 96¼″ × 93″. Casket access on hold. ':'')+([9,11].includes(m.id)?'Skin allowance adds ¼″ pending mirror check. ':'')+(m.pillar?(m.step?'8″ front, 2″ reveal and 5½″ setback. Verify the rear block. ':'8″ front and 7⅞″ side skin. '+([6,10].includes(m.id)?'Check the angled joint and upper step. ':'')):'')+(mode==='frame'?'24″ maximum spacing. '+(m.pillar?'¾ × 1½″ rips. ':'')+'Bracing and attachment omitted.':'')];$('pieces').innerHTML=m.panels.map(p=>'<div class="pair"><span>'+p.id+(p.face?' '+p.face:'')+' · '+p.w+' × '+p.h+'″</span><span>Sheet '+p.sheet+'</span></div>').join('')}
 $('wall').value=choice?.key||'W8';$('sectionName').textContent=text[0];$('description').innerHTML='<p>'+text[1]+'</p>'+(special?'<p><b>1,900 lb static subtotal</b><br>5 × 320 lb plus a 300 lb casket. Add deck weight and movement effects. Rise shown at 9″ by scale.</p>':'')}
 function depth(x){if(Math.abs(x)>84)return 0;let j=poly.findIndex(p=>p[0]>=x);if(!j)return poly[0][1];let [a,b]=poly[j-1],[d,e]=poly[j];return b+(e-b)*(x-a)/(d-a)}
 function floorAt(x,z){return z>=US&&z<US+depth(x)?rise:0}

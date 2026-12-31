@@ -2,10 +2,10 @@
 
 Theatre NorthWest · Scenic design by Hans Saefkow · Directed by Joshua Beaudry
 
-**Open [the walkthrough](outputs/Liars-Set-Walkthrough.html) in Edge or Chrome.** It runs offline. Use **Walk** and WASD, or choose **Tour**. **Skins** shows which blank goes where. **Platform** compares the two surface layouts. **Seat check** takes measured coordinates in inches. The sample seat is illustrative.
+**Open [the walkthrough](outputs/Liars-Set-Walkthrough.html) in Edge or Chrome.** From GitHub, download the HTML first. It runs offline. Use **Walk** and WASD, or choose **Tour**. **Skins** shows which blank goes where. **Platform** compares the two surface layouts. **Seat check** takes measured coordinates in inches. The sample seat is illustrative.
 
-- [Printable carpentry study](outputs/Liars-Carpentry-Study.pdf) · 15 pages at 17 × 11 inches
-- [Guided walk](outputs/Liars-Guided-Walk.mp4) · 49 seconds
+- [Printable carpentry study](outputs/Liars-Carpentry-Study.pdf) · 21 pages at 17 × 11 inches
+- The guided MP4 stays local. Recreate it with the Full target below.
 - [Project notes](docs/PROJECT.md) · dimensions, shop practice, discrepancies, unresolved decisions and review limits
 - [Change guide](docs/CHANGE-GUIDE.md) · exact source files, coordinate conventions, dependencies and checks
 
@@ -13,9 +13,9 @@ Theatre NorthWest · Scenic design by Hans Saefkow · Directed by Joshua Beaudry
 
 Open this directory in your editor. For a new chat, use the following prompt.
 
-> Continue the Theatre NorthWest LAAF set in this local Git repository. Read README.md, docs/PROJECT.md and docs/CHANGE-GUIDE.md. Check git status, the latest revision and any new shop decisions. Use the saved model, deck curve, skin layouts and frame data. Revisit only affected source drawings. Keep confirmed dimensions distinct from scaled assumptions. Rebuild and test the affected files. Keep the project local.
+> Continue the Theatre NorthWest LAAF set in the private Keyare/LAAF repository. Read README.md, docs/PROJECT.md and docs/CHANGE-GUIDE.md. Check git status, the latest revision and any new shop decisions. Use the saved model, deck curve, skin layouts and frame data. Revisit only affected source drawings. Keep confirmed dimensions distinct from scaled assumptions. Rebuild and test the affected files. Keep the MP4 local.
 
-The tag `laaf-study-01` preserves the original study. The 12 final PDFs in [work/plans](work/plans/) match the original Dec 16 archive in [reference](reference/) byte for byte. The two earlier drawings are retained there for context. Use final-sheet dimensions when the versions differ.
+The [original study](https://github.com/Keyare/LAAF/tree/5027d7d754ca937fb2e0ab8f575b55dc17fb1174) is preserved in the history. Study 02 includes frames and skins for all six pillars and horizontal supports at 24 in. intervals on all flats, including the masking flats. The 12 final PDFs in [work/plans](work/plans/) match the original Dec 16 archive in [reference](reference/) byte for byte. The two earlier drawings are retained there for context. Use final-sheet dimensions when the versions differ.
 
 ## What is editable
 
@@ -52,9 +52,9 @@ Study and Full use pinned versions in `work/package-lock.json` and `requirements
 
 ## Preserve a revision
 
-Run `python Verify.py` for the study 01 baseline checks. Use `git status` and `git diff` to review changes. Commit the affected source files, notes and regenerated deliverables together. If the design changes, reconcile the checks in Verify.py and the printed quantities against the revised design. The tag retains the first version.
+Run `python Verify.py` for the study 02 baseline checks. Use `git status` and `git diff` to review changes. Commit the affected source files, notes and regenerated deliverables together. If the design changes, reconcile the checks in Verify.py and the printed quantities against the revised design.
 
-The working folder is on Google Drive. Let sync finish before switching computers. Work from one checkout at a time and keep a separate backup of the history. No GitHub remote is configured by this project.
+The shared source is [Keyare/LAAF](https://github.com/Keyare/LAAF). Pull before editing and push reviewed changes when ready. For a checkout on Google Drive, let sync finish before switching machines and avoid simultaneous edits. The generated video in `outputs/Liars-Guided-Walk.mp4` is ignored by Git. The Full rebuild updates the video locally.
 
 **Review status.** The framing and cut layouts are planning studies. The rise, support design, connections, wall stability, concealed access and actual seat sightlines remain open. The model does not certify load capacity.
 

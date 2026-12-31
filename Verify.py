@@ -1,4 +1,4 @@
-"""Check LAAF study 01 without a browser, external packages, or PDF analysis."""
+"""Check LAAF study 02 without a browser, external packages, or PDF analysis."""
 from pathlib import Path
 import json
 import os
@@ -33,29 +33,77 @@ with zipfile.ZipFile(root/"reference"/"Liars Finals Dec 16 2026.zip") as z:
 print("12 original sheets match the designer archive.")
 skin = read("skins.json")
 check(skin == design.layout, "regenerate skins from skinlayout.py")
-check(len(skin)==57 and len(design.sheets)==28 and len(design.walls)==13, "skin takeoff")
+check(len(skin)==85 and len(design.sheets)==30 and len(design.walls)==19, "skin takeoff")
 curve = read("deck.json")
 check(len(curve)==63 and all(a[0]<b[0] for a,b in zip(curve,curve[1:])), "ordered trace")
 shape = [[-84,0]] + curve + [[84,0]]
 area = sum((u-x)*(y+v)/2 for (x,y),(u,v) in zip(shape,shape[1:]))/144
 check(abs(area-120.50432523)<0.00001, "platform area")
 pieces = read("sticks.json")
-bins = []
-for wall,kind,length,x,y,u,v in sorted(pieces,key=lambda a:-a[2]):
-    check(length==max(u-x,v-y) and length>0, "frame rectangle "+wall)
-    for i,used in enumerate(bins):
-        if used+length+.125<=144:
-            bins[i]+=length+.125
-            break
-    else:
-        bins.append(length+.125)
-check(len(pieces)==182 and len(bins)==86 and max(bins)<=144, "frame takeoff")
-print(f"{area:.3f} square feet, {len(skin)} blanks on {len(design.sheets)} skins, {len(pieces)} parts on {len(bins)} boards.")
+from collections import defaultdict
+from itertools import combinations
+
+frames=defaultdict(list)
+for wall,kind,length,x,y,u,v in pieces:
+    check(length==max(u-x,v-y) and min(u-x,v-y)==.75, "frame rectangle "+wall)
+    frames[wall].append((kind,x,y,u,v))
+pillars=["W2","W4","W6","W10","W12","W14"]
+expected=(set(design.walls)-set(pillars))|{w+f for w in pillars for f in "FS"}
+check(set(frames)==expected, "missing or extra frame faces")
+for w in pillars:
+    faces={"front","side","back"} if w in ("W4","W12") else {"front","side"}
+    for y in (0,96):
+        check({p["face"] for p in skin if p["wall"]==w and p["y"]==y}==faces,"pillar skins "+w)
+for wall,rows in frames.items():
+    for (_,x,y,u,v),(_,a,b,d,e) in combinations(rows,2):
+        check(x>=d or a>=u or y>=e or b>=v, "overlapping members "+wall)
+    # Check each bay between adjacent uprights. Rails back the 96-inch join.
+    levels=defaultdict(list)
+    for kind,x,y,u,v in rows:
+        if kind in ("stile","infill"):
+            levels[y,v].append((x,u))
+        if wall=="W8":
+            for a,b,d,e in [(78.5,0,174.75,93),(50,38.75,63,85),(190.25,38.75,203.25,85)]:
+                check(x>=d or a>=u or y>=e or b>=v,"W8 opening blocked")
+    for (y,v),posts in levels.items():
+        posts.sort()
+        for (_,left),(right,_) in zip(posts,posts[1:]):
+            if any(k=="stile" and x>=left and u<=right and b<v and d>y
+                   for k,x,b,u,d in rows):
+                continue
+            if (wall in ("W3","W7","W9","W13") and right-left==32) or (wall=="W8" and right-left==96.25):
+                continue
+            heights=sorted((b+d)/2 for k,x,b,u,d in rows if k=="toggle" and x==left and u==right and b>=y and d<=v)
+            want=[h for h in range(24,154,24) if y+.375<=h<=v-.375]
+            if wall=="W8" and left in (50,190.25) and y==.75:
+                want=[24,38.375,85.375]
+            check(heights==want, f"{wall} supports between {left} and {right} above {y}: {heights} vs {want}")
+def stock(ripped):
+    bins=[]
+    subset=[r for r in pieces if r[0].endswith(("F","S"))==ripped]
+    for wall,kind,length,x,y,u,v in sorted(subset,key=lambda a:-a[2]):
+        for i,used in enumerate(bins):
+            if used+length+.125<=144:
+                bins[i]+=length+.125
+                break
+        else:
+            bins.append(length+.125)
+    check(max(bins)<=144,"stock length")
+    return len(bins)
+whole,rips=stock(False),stock(True)
+check((len(pieces),whole,rips)==(522,107,28),"frame takeoff")
+check(sum(p[1]=="toggle" for p in pieces)==238, "toggle count")
+print(f"{area:.3f} square feet, {len(skin)} blanks on {len(design.sheets)} skins, {len(pieces)} parts on {whole+(rips+1)//2} boards.")
+print("Checked 24-inch grid, 6 pillar pairs of frames, W8 openings and rectangle clearances.")
 html = (out/"Liars-Set-Walkthrough.html").read_text(encoding="utf8")
 for source in ("skins.json","deck.json"):
     check((work/source).read_text(encoding="utf8") in html, "outdated viewer data for "+source)
 check((out/"Liars-Carpentry-Study.pdf").read_bytes().startswith(b"%PDF-"), "study PDF")
-with (out/"Liars-Guided-Walk.mp4").open('rb') as movie:
-    check(movie.read(12)[4:8]==b"ftyp","movie container")
+video=out/"Liars-Guided-Walk.mp4"
+if video.exists():
+    with video.open("rb") as movie:
+        check(movie.read(12)[4:8]==b"ftyp","movie container")
+else:
+    print("Optional local MP4 absent. Full rebuild generates it.")
 print("Viewer data and output headers checked. Geometry and counts only. No structural validation.")
 

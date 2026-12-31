@@ -47,6 +47,7 @@ def frac(x):
  return str(i) if f.denominator==1 else (str(i)+' ' if i else '')+str(f-i)
 def dim(w,h):return frac(w)+' × '+frac(h)
 def tint(w):
+ if w in pillars:return '#e0d5f1'
  if w in ['W1','W15','W5','W11']:return '#c6dae9'
  if w in ['W3','W13','W7','W9']:return '#abddd6'
  if w=='W8':return '#ffe0a5'
@@ -98,13 +99,13 @@ def face_row(arr,y,s):
  x=40
  for n in arr:face(n,x,y,s); x+=s*walls[n][0]+gap
 def wallpage():
- head(1,'Where the 57 skin blanks go','Read each face from the front. Match the panel ID and stock number to S02 and S03. T marks the upper blank above the 96-inch seam. M denotes an entrance mask.')
+ head(1,'Flats and masks  /  57 blanks','Read each face from the front. Match each ID and sheet number to S02 and S03. T marks the blank above the 96-inch seam. M denotes a mask. See S04 for the six pillars.')
  face_row(['W1','W3','W5','W7','W9','W11','W13','W15'],435,1.44)
  ln(40,389,1184,389,rule,.65)
  face_row(['W8','M1','M2','M3','M4'],160,1.44)
  textblock(40,61,361,60,'TEMPLATE THE FOUR ARCHES','Each head starts at 72 1/4. Check the spring line first. Lay out the 32-inch opening and 84 1/4-inch peak on the finished face.',hot,gold,10.3)
  textblock(411,61,375,60,'RESOLVE THE MIRROR DIFFERENCES','W9 and W11 allow 1/4 extra vs. sheet 8 to match W7 and W5. Keep the 32-inch entry clear when setting out the jambs.',hot,gold,10.3)
- textblock(796,61,388,60,'CHECK THE BACKING','Confirm support at all skin joints before cutting. Transfer the two niche outlines from a checked template on W8C and W8G.',hot,gold,10.3)
+ textblock(796,61,388,60,'CHECK THE BACKING','Allow 24-inch maximum centres on flats and masks. Check support at all joints. Use a verified template for the W8C and W8G niches.',hot,gold,10.3)
  c.showPage()
 wallpage()
 

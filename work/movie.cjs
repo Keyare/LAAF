@@ -6,7 +6,7 @@ let fps=24,scenes=[
 ['On stage','Downstage centre','The raised platform is 14 ft wide. Its 9 in. rise is scaled only.','show',4,[-68,64,-35,0,56,-182,67],[62,64,-45,0,51,-173,67]],
 ['On stage','Entrance 3   /   Stage left','Looking back across the playing area.','show',4,[145,64,-190,-4,42,-145,77],[98,64,-183,-44,41,-123,72]],
 ['Sightline check','Looking down from the house','Orange marks the rear opening. Check visibility from the actual seats.','show',5,[0,151,237,0,40,-198,32],[0,320,188,0,32,-197,22]],
-['Scenic carpentry','Wall skins','57 blanks from 28 sheets    /    Nine broad faces and four masks','skin',4,[-269,291,360,0,70,-143,46],[72,252,359,0,71,-143,45]],
+['Scenic carpentry','Wall skins','Nine wall faces, six pillars and four masks    /    Sheet IDs on each blank','skin',4,[-269,291,360,0,70,-143,46],[72,252,359,0,71,-143,45]],
 ['Scenic carpentry','Behind the flats','1×4 concept only    /    Bracing and anchorage need a separate design.','frame',4,[197,203,-620,0,66,-154,51],[-112,230,-620,0,67,-141,49]],
 ['Platform study','Two full 4 × 8 centre units','Blue wings and amber nose    /    Five top sheets in total','deck',4,[-81,175,15,0,6,-160,40],[0,266,-100,0,7,-167,38]],
 ['Access study','Hidden entrance behind the casket','Confirm the threshold, door swing, clear opening and assisted exit.','access',5,[127,91,-360,0,20,-224,52],[15,52,-369,0,16,-236,50]],

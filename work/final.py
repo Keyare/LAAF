@@ -111,8 +111,10 @@ frame_pages=3+sum(len(cuts)+(len(cols)+1)//2 for _,_,_,cuts,cols in runs)
 def section_range(prefix,pages):
     return f'{prefix}01–{pages:02}' if pages>1 else prefix+'01'
 
-sections=[('deck','P','Module layouts and curve stations'),('walls','W','Wall positions and dimensions'),('skins','S','Skin cuts and offcuts')]
+sections=[('deck','P','Module layouts and curve stations'),('platform','P','Framing and leg study'),('recovery','P','Offcuts'),('layout','G','Centres and flat angles'),('walls','W','Wall positions and dimensions'),('skins','S','Skin cuts and offcuts')]
 section_names={name:section_range(prefix,len(PdfReader(name+'.pdf').pages))+'    '+title for name,prefix,title in sections}
+section_names['platform']='P04–07    Framing and leg study'
+section_names['recovery']='P08    Recovery from curved drops'
 frame_title=section_range('F',frame_pages)+'    Skin supports and 1×4 stock patterns'
 
 
@@ -147,26 +149,26 @@ def tab(x,y,w,cols,head,rows,hh=27,sz=12):
    lab(x+off,yy+.31*hh,str(l),sz,ink if j else teal,'r' if j else 'b',maxw=(cols+[w])[j+1]-off-4)
 box(0,724,1224,68,ink)
 lab(40,748,'THEATRE NORTHWEST     /     SCENIC CARPENTRY',13,'#9ed8cb','b')
-lab(1184,748,'SKIN SUPPORT STUDY      /      FOR REVIEW ONLY',12,'#ffc894','b','r')
+lab(1184,748,'SCENIC STUDY 03      /      FOR REVIEW ONLY',12,'#ffc894','b','r')
 photo('house',0,392,1224,332)
 lab(40,337,'Liars at a Funeral',40,ink,'title')
 lab(40,309,'Scenic design by Hans Saefkow     /     Directed by Joshua Beaudry     /     Based on the 12 sheets dated 16 December 2026',13,steel)
 ln(40,284,1184,284,rule)
 
 for x,n,title,body in [
- (40,'05','¾ in. plywood tops','Two full 4 × 8 tops, two side wings and a two-piece nose. Save the long rips for review as perimeter stock.'),
+ (40,'05','¾ in. plywood tops','Two full 4 × 8 tops, two side wings and a two-piece nose. Allow two more ¾ in. sheets for framing if P02 and P08 drops are usable.'),
  (429,str(skin_count),'⅛ in. skins',f'{len(skins)} blanks for nine broad faces, four masks and six pillars. Confirm corner returns, arch templates and alcove lining.'),
  (817,str(board_count),'12 ft lengths of 1×4',f'{len(parts)} pieces including {toggle_count} toggles. Use {len(boards)} full-width boards and rip {rip_boards} boards for the pillars. Bracing and anchors are separate.')]:
  lab(x,231,n,32,teal,'b');lab(x+fm.stringWidth(n,'b',32)+16,234,title,16,ink,'b')
  para(x,205,349,body,12.4,steel,17)
 note(40,67,736,78,'ACTOR PLATFORM   /   STRUCTURAL DESIGN OPEN','The five actors and casket could total 1,900 lb before movement or deck weight. The surface plan gives no load rating. Hold the support design and hidden entrance for venue and engineering review.',True)
 lab(805,131,'FIND A DRAWING',11,teal,'b')
-for i,t in enumerate(['A01–02    Platform section and actor route',*section_names.values(),frame_title]):lab(805,113-14*i,t,11,ink)
+for i,t in enumerate(['A01–02    Platform section and actor route','P01–08    Deck, framing and stock recovery',section_names['layout'],section_names['walls'],section_names['skins'],frame_title]):lab(805,114-13*i,t,10.5,ink)
 lab(40,26,'PRELIMINARY MATERIAL ALLOWANCES    /    17 × 11 IN.    /    DO NOT SCALE    /    EXCLUDES STRUCTURAL SUPPORTS, HARDWARE, FINISHES AND WASTE RESERVE',10,steel,'b')
 c.showPage()
 hdr('A01','How your 4 × 8 platforms fit','Place the long sides across the stage. Both centre tops stay whole. Align the rear edge of the first module with the face of W8.')
 photo('platform',40,343,658,307)
-lab(40,321,'Exploded view   /   Top panels and centre rims only. All supports remain open.',11.8,steel,'b')
+lab(40,321,'Exploded view   /   Six tops over trial framing. See P04–07 for details.',11.8,steel,'b')
 lab(728,627,'Section through the outer edge',18,ink,'b')
 lab(728,605,'9 in. visual assumption   /   Finish thickness excluded',11.5,gold,'b')
 sx=754;sy=387;k=20
@@ -187,7 +189,7 @@ ln(40,277,1184,277,rule)
 lab(40,247,'Can the offcuts supply the two centre rims?',18,ink,'b')
 para(40,223,535,'If two 96 in. side rails run full length, each 48 in. end fits between two ¾ in. rails at 46½ in. The two rectangular rims would take four 96 in. strips and four 46½ in. strips, all 5¼ in. wide.',12,steel,17)
 para(40,150,535,'The wing offcuts can yield four 96 in. strips. The nose remainder can yield two more, each long enough for two ends. Check the actual widths and veneer direction. The nose rip leaves no trim margin. See P02.',12,steel,17)
-note(613,78,571,172,'HOLD THE 2×4 LEG COUNT AND FRAME ORDER','The rim calculation covers only the rectangular edges. It does not size ribs, seams, legs, blocking, braces, feet or connections. The side wings and curved edge also need a support design. Confirm panel grade, actual thickness, bearing at the theatre floor and how modules join. Use the approved support layout to nest the remaining ¾ in. material and 8 ft 2×4 stock.',True)
+note(613,78,571,172,'HOLD THE 2×4 LEG COUNT AND FRAME ORDER','P04–07 show a trial rib grid, faceted edge and proposed bearings for the five-sheet scheme. Confirm grade, spans, concentrated loads, connections, braces, edge support and floor bearing before cutting. Check the casket footprint and concealed route. The four-sheet alternative needs its own layout.',True)
 c.showPage()
 hdr('A02','The hidden casket entrance','W8 shows an opening in the wall behind the recess. The casket door is a separate opening. Check the entire route between the two.')
 photo('secret',40,362,537,287);photo('seat',597,362,587,287)
@@ -248,7 +250,7 @@ def elevation(key,x,y,k,scale_marks=True):
         box(x+a*k,y+b*k,(d-a)*k,(e-b)*k,member_color(kind))
     if key in ('W3','W7','W9','W13'):
         off={'W3':9,'W7':14.5,'W9':27,'W13':9.25}[key]
-        opening(x+off*k,y,32,84.25,8.25,k)
+        opening(x+off*k,y,32,84.25,8.5,k)
         lab(x+(off+16)*k,y+39*k,'32',10.5,open_col,'b','c')
     if key=='W8':
         for a in (50,190.25):

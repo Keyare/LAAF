@@ -4,12 +4,14 @@ Theatre NorthWest · Scenic design by Hans Saefkow · Directed by Joshua Beaudry
 
 **Open [the walkthrough](outputs/Liars-Set-Walkthrough.html) in Edge or Chrome.** From GitHub, download the HTML first. It runs offline. Use **Walk** and WASD, or choose **Tour**. **Skins** shows which blank goes where. **Platform** compares the two surface layouts. **Seat check** takes measured coordinates in inches. The sample seat is illustrative.
 
-- [Printable carpentry study](outputs/Liars-Carpentry-Study.pdf) · 21 pages at 17 × 11 inches
+- [Printable carpentry study](outputs/Liars-Carpentry-Study.pdf) · 30 pages at 17 × 11 inches
 - The guided MP4 stays local. Recreate it with the Full target below.
 - [Project notes](docs/PROJECT.md) · dimensions, shop practice, discrepancies, unresolved decisions and review limits
 - [Change guide](docs/CHANGE-GUIDE.md) · exact source files, coordinate conventions, dependencies and checks
 
 ## Resume work
+
+Start with [FAST-RESUME.md](FAST-RESUME.md). In **Layout**, G01 and G02 give platform centres and swing limits. G03 gives the arch and niche centres. G04 gives all flat angles. Under **Platform**, use **Framing**, **Legs** and **Plan** for the P04–08 review drawings.
 
 Open this directory in your editor. For a new chat, use the following prompt.
 
@@ -23,6 +25,8 @@ The [original study](https://github.com/Keyare/LAAF/tree/5027d7d754ca937fb2e0ab8
 | --- | --- |
 | `work/model.tpl` | 3D model, walls, props, lighting, controls and sightlines |
 | `work/deck.json`, `work/dl.json` | Traced 63-point curve and source linework from sheet 3 |
+| `work/platformlayout.py`, `work/platform.py`, `work/recovery.py` | Frame profiles, trial bearing points and plywood recovery |
+| `work/layout.py`, `work/flatangles.json` | Layout diagrams, curve pivots and face directions |
 | `work/skinlayout.py`, `work/skins.json` | Blank positions, cutting coordinates, sheet numbers and kerf tests |
 | `work/sticks.json`, `work/final.py` | Frame rectangles and 12 ft stock patterns |
 | `work/dispo.py`, `work/walls.py`, `work/skinpdf.py`, `work/skinpages.py` | Platform, elevation and skin diagrams |
@@ -44,7 +48,7 @@ Use PowerShell from this repository. Run only the target you need. These command
 .\Rebuild.ps1 -Target Full
 ```
 
-- **Quick** regenerates HTML offline from the existing JSON and poster with Node.js 20 or newer.
+- **Quick** regenerates HTML offline from the existing geometry and layout JSON and poster with Node.js 20 or newer.
 - **Study** regenerates the skin data, HTML, camera views, stick list and PDF. It requires Windows x64, Node.js, npm, Microsoft Edge, Python 3.12 and the Windows fonts Segoe UI, Georgia and Consolas.
 - **Full** adds video encoding and a complete decode check of the MP4.
 
@@ -52,7 +56,7 @@ Study and Full use pinned versions in `work/package-lock.json` and `requirements
 
 ## Preserve a revision
 
-Run `python Verify.py` for the study 02 baseline checks. Use `git status` and `git diff` to review changes. Commit the affected source files, notes and regenerated deliverables together. If the design changes, reconcile the checks in Verify.py and the printed quantities against the revised design.
+Run `python Verify.py` for the study 03 baseline checks. Use `git status` and `git diff` to review changes. Commit the affected source files, notes and regenerated deliverables together. If the design changes, reconcile the checks in Verify.py and the printed quantities against the revised design.
 
 The shared source is [Keyare/LAAF](https://github.com/Keyare/LAAF). Pull before editing and push reviewed changes when ready. For a checkout on Google Drive, let sync finish before switching machines and avoid simultaneous edits. The generated video in `outputs/Liars-Guided-Walk.mp4` is ignored by Git. The Full rebuild updates the video locally.
 

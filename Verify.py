@@ -1,4 +1,4 @@
-"""Check LAAF study 02 without a browser, external packages, or PDF analysis."""
+"""Check LAAF study 03 without a browser, external packages, or PDF analysis."""
 from pathlib import Path
 import json
 import os
@@ -95,8 +95,48 @@ check((len(pieces),whole,rips)==(522,107,28),"frame takeoff")
 check(sum(p[1]=="toggle" for p in pieces)==238, "toggle count")
 print(f"{area:.3f} square feet, {len(skin)} blanks on {len(design.sheets)} skins, {len(pieces)} parts on {whole+(rips+1)//2} boards.")
 print("Checked 24-inch grid, 6 pillar pairs of frames, W8 openings and rectangle clearances.")
+# Saved platform coordinates must agree with the rules, the viewer and the original trace.
+import platformlayout as plan
+platform_data=read("platform.json")
+check(platform_data == plan.data, "stale platform.json")
+check(platform_data["outline"]==[[-84,0]]+curve+[[84,0]],"wrong deck trace")
+check((plan.frame,plan.T,plan.top)==(5.25,.75,.75),"shop build-up")
+check(len(plan.members)==64 and len(plan.legs)==26,"platform layout counts")
+check(len({r["id"] for r in plan.members+plan.legs})==90,"duplicate location key")
+def signed_area(points):
+    return sum(x*v-d*u for (x,d),(u,v) in zip(points,points[1:]+points[:1]))/2
+def intersect(subject,clip):
+    # Clip against a convex polygon. All measurements in plan view.
+    sign=1 if signed_area(clip)>0 else -1
+    for (x,y),(u,v) in zip(clip,clip[1:]+clip[:1]):
+        if not subject: return 0
+        side=lambda p: sign*((u-x)*(p[1]-y)-(v-y)*(p[0]-x))
+        a=subject[-1]; result=[]
+        for b in subject:
+            fa,fb=side(a),side(b)
+            if (fa>=0)!=(fb>=0):
+                result.append([a[k]+(b[k]-a[k])*fa/(fa-fb) for k in (0,1)])
+            if fb>=0:result.append(b)
+            a=b
+        subject=result
+    return abs(signed_area(subject))
+for p in plan.members:
+    check(abs(signed_area(p["poly"]))>0 and p["length"]<=p["blank"]+.001<=96.001,p["id"]+" blank")
+    for x,d in p["poly"]:
+        check(abs(x)<=84.001 and 0<=d<=plan.on(curve,x)+.001,p["id"]+" outside trace")
+for a,b in combinations(plan.members,2):
+    check(intersect(a["poly"],b["poly"])<.001,"platform overlap "+a["id"]+" / "+b["id"])
+for j in plan.legs:
+    x,d,w,l=j["x"],j["d"],j["w"]/2,j["l"]/2
+    rect=[(x-w,d-l),(x+w,d-l),(x+w,d+l),(x-w,d+l)]
+    check(any(intersect(p["poly"],rect)>.01 for p in plan.members),j["id"]+" misses framing")
+print("Checked 64 profile outlines and 26 trial positions. Overlap in plan does not verify bearing capacity.")
+geo=read("layout.json")
+check(len(geo["pages"])==4 and len(geo["arcs"])==12 and len(geo["angles"])==19,"layout keys")
+check(geo["angles"]==read("flatangles.json"),"stale angles")
+check(max(a["max_error"] for a in geo["arcs"])<.041,"arc fit to trace")
 html = (out/"Liars-Set-Walkthrough.html").read_text(encoding="utf8")
-for source in ("skins.json","deck.json"):
+for source in ("skins.json","deck.json","platform.json","layout.json"):
     check((work/source).read_text(encoding="utf8") in html, "outdated viewer data for "+source)
 check((out/"Liars-Carpentry-Study.pdf").read_bytes().startswith(b"%PDF-"), "study PDF")
 video=out/"Liars-Guided-Walk.mp4"

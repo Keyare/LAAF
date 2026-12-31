@@ -83,7 +83,7 @@ def face(wall,X,Y,s):
   else:badge(x,y,w,h,p['id'],str(p['sheet']).zfill(2))
  if wall in ('W3','W7','W9','W13'):
   off=pieces[wall+'B']['x']
-  arch(X+off*s,Y,s*32,s*84.25,s*8)
+  arch(X+off*s,Y,s*32,s*84.25,s*8.5)
   ln(X+off*s,Y+72.25*s,X+(off+32)*s,Y+72.25*s,gold,.65,[2,2])
  if wall=='W8':
   for off in [50,190.25]:
@@ -103,7 +103,7 @@ def wallpage():
  face_row(['W1','W3','W5','W7','W9','W11','W13','W15'],435,1.44)
  ln(40,389,1184,389,rule,.65)
  face_row(['W8','M1','M2','M3','M4'],160,1.44)
- textblock(40,61,361,60,'TEMPLATE THE FOUR ARCHES','Each head starts at 72 1/4. Check the spring line first. Lay out the 32-inch opening and 84 1/4-inch peak on the finished face.',hot,gold,10.3)
+ textblock(40,61,361,60,'TEMPLATE THE FOUR ARCHES','Blank starts at 72 1/4. Spring at 75 3/4 per G03. Lay out the 32-inch opening and 84 1/4-inch peak on the finished face.',hot,gold,10.3)
  textblock(411,61,375,60,'RESOLVE THE MIRROR DIFFERENCES','W9 and W11 allow 1/4 extra vs. sheet 8 to match W7 and W5. Keep the 32-inch entry clear when setting out the jambs.',hot,gold,10.3)
  textblock(796,61,388,60,'CHECK THE BACKING','Allow 24-inch maximum centres on flats and masks. Check support at all joints. Use a verified template for the W8C and W8G niches.',hot,gold,10.3)
  c.showPage()

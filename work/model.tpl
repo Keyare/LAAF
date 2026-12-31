@@ -6,8 +6,8 @@ main{display:flex;flex:1;min-height:0;position:relative}#stage{position:relative
 aside{width:285px;background:#15222b;overflow:auto;border-left:1px solid #33404a;padding:18px;color:#c2ced3;font-size:13px}aside h2{color:white}section{border-bottom:1px solid #35434b;padding:0 0 13px;margin:0 0 15px}section:last-child{border:0}aside button{padding:6px 9px}
 #map{width:100%;margin:8px 0;display:block;cursor:pointer;background:#101a22;border-radius:8px}footer{padding:9px 18px;font-size:12px;color:#aebec6;border-top:1px solid #35444d}b{color:#f9d098;font-weight:600}#switches{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}#switches button{flex:auto}label{cursor:pointer;padding:3px 5px 3px 0}input{accent-color:#7fddc6}#caption{position:absolute;left:18px;top:16px;pointer-events:none;text-shadow:0 1px 4px #000;z-index:3}#caption span{display:block;font:normal 21px Georgia;margin:4px 0}#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}#tags button{position:absolute;transform:translate(-50%,-50%);padding:3px 6px;border-radius:4px;font:bold 11px 'Segoe UI';background:#10262ee8;border:1px solid #8ad7c7;color:white;pointer-events:auto}
 #dock{position:absolute;bottom:14px;left:16px;display:flex;gap:5px;flex-wrap:wrap;max-width:95%}#dock button{background:#111e28e8}#pad{position:absolute;right:18px;bottom:60px;display:grid;grid-template-columns:repeat(3,40px);gap:4px}#pad button{touch-action:none;font-size:18px}#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}[hidden]{display:none!important}.sub{font-size:12px;color:#a1b2bd}.pair{display:flex;align-items:center;justify-content:space-between}#pieces{line-height:1.8;color:#bcdacf}.clean header,.clean aside,.clean #dock,.clean #caption,.clean footer,.clean #pad{display:none}
-@media(max-width:940px){aside{width:239px;padding:13px}header{padding:8px 12px}h1{font-size:21px}button,select{padding:7px 8px}#dock button{font-size:11px}}@media(max-width:740px){header small,#guide{display:none}header nav{width:100%;overflow:auto}header nav button{flex:auto;white-space:nowrap;font-size:12px}aside{position:absolute;right:0;top:0;bottom:0;z-index:5;width:min(295px,90%);box-shadow:-10px 0 60px #0008}footer{font-size:11px;padding:6px 12px}#dock{left:9px;bottom:8px}}@media(max-height:500px){header h1,header small,footer{display:none}header{padding:4px}#caption{top:6px}#caption span{font-size:16px}#dock{bottom:4px}}@media(max-width:600px){header nav{gap:3px}header nav button{padding:7px 6px}}</style>
-<header><div><small>Theatre NorthWest &nbsp; / &nbsp; Scenic study</small><h1>Liars at a Funeral</h1></div><nav id="modes"><button data-mode="show">Dressed</button><button data-mode="skin">Skins</button><button data-mode="frame">Frames</button><button data-mode="deck">Platform</button><button data-mode="access">Access</button><button id="panel">Details ☰</button></nav></header>
+@media(max-width:940px){aside{width:239px;padding:13px}header{padding:8px 12px}h1{font-size:21px}button,select{padding:7px 8px}#dock button{font-size:11px}}@media(max-width:740px){header small,#guide{display:none}header nav{width:100%;overflow:auto}header nav button{flex:auto;white-space:nowrap;font-size:12px}aside{position:absolute;right:0;top:0;bottom:0;z-index:5;width:min(295px,90%);box-shadow:-10px 0 60px #0008}footer{font-size:11px;padding:6px 12px}#dock{left:9px;bottom:8px}}@media(max-height:500px){header h1,header small,footer{display:none}header{padding:4px}#caption{top:6px}#caption span{font-size:16px}#dock{bottom:4px}}@media(max-width:600px){header nav{gap:3px}header nav button{padding:7px 6px}}#geometry{margin:auto;padding:0;width:min(97vw,1500px);max-width:98vw;max-height:96vh;border:1px solid #567179;background:#132731;color:white;border-radius:10px;overflow:auto}#geometry::backdrop{background:#070f19df}#geoTabs{flex-wrap:wrap}#geoTabs button.on{background:#90d6c3;color:#10272a}#geoScroll{background:white;overflow:auto;max-height:calc(95vh - 65px)}#geoPage{min-width:640px}#geoPage svg{display:block;width:100%;height:auto}@media(max-width:840px){#geoTabs button{font-size:11px;padding:6px}#geoScroll{max-height:calc(92vh - 130px)}}</style>
+<header><div><small>Theatre NorthWest &nbsp; / &nbsp; Scenic study</small><h1>Liars at a Funeral</h1></div><nav id="modes"><button data-mode="show">Dressed</button><button data-mode="skin">Skins</button><button data-mode="frame">Frames</button><button data-mode="deck">Platform</button><button data-mode="access">Access</button><button id="layoutBtn">Layout</button><button id="panel">Details ☰</button></nav></header>
 <main><div id="stage"><img id="poster" alt="Set view" hidden><div id="caption"><small id="over"></small><span id="title"></span></div><div id="tags"></div>
 <div id="dock"><select id="view" aria-label="Camera viewpoint"></select><button id="walk">Walk</button><button id="tour">▷ Tour</button><button id="home">Reset</button></div>
 <div id="pad" hidden><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div>
@@ -17,9 +17,27 @@ aside{width:285px;background:#15222b;overflow:auto;border-left:1px solid #33404a
 </section><section id="seating" hidden><small>Seat check · inches</small><p class="sub">Sample seat only. Enter measured coordinates relative to the stage lip and floor. Orange shows exposed W8 access.</p><style>#seating label{display:flex;justify-content:space-between;align-items:center;padding:4px 0}#seating input{background:#0f1a22;color:white;font:13px Segoe UI;border:1px solid #51606c;padding:4px;width:75px;border-radius:4px}#seating input[type=checkbox]{width:auto}</style><label>Eye above stage <input type="number" id="eyeY" value="320" step="1"></label><label>Distance to lip <input type="number" id="eyeZ" value="188" min="1" step="1"></label><label>Off centre (+ house R) <input type="number" id="eyeX" value="0" step="1"></label><label>Mark the opening <input id="mark" type="checkbox" checked></label><div class="row" style="margin-top:7px"><button id="seatSet">Apply seat</button><button id="seatClose">Close-up</button></div><p class="sub">The casket, stand and opening are approximate. Orbiting moves away from the entered seat. Apply again to reset.</p></section><section><small id="kind">Selection</small><h2 id="sectionName"></h2><div id="description"></div><div id="selector"><select id="wall" aria-label="Inspect a wall" style="width:100%"></select><div class="row" style="margin:7px 0"><button id="solo">Isolate</button><button id="back">Reverse</button><button id="all">All walls</button></div></div><div id="pieces"></div></section>
 <section><small>Shop review only</small><p id="warning"></p><div class="sub">Scenic design by Hans Saefkow<br>Directed by Joshua Beaudry<br>Based on sheets 1–12 · 16 Dec 2026<br>Illustrative furniture, lighting &amp; trim.</div></section></aside></main>
 <footer><span id="guide">Drag to orbit · Scroll to zoom · Right-drag to pan · Pick a wall</span><b>Study only · No load rating or construction approval</b></footer>
+<dialog id="geometry" aria-label="Layout drawings"><div class="row" style="justify-content:space-between;flex-wrap:wrap;padding:10px"><nav id="geoTabs"></nav><div class="row"><button id="geoMinus" aria-label="Zoom out">−</button><button id="geoPlus" aria-label="Zoom in">+</button><button id="geoClose">Close ×</button></div></div><div id="geoScroll"><div id="geoPage"></div></div></dialog>
 <script>/*THREE*/</script><script>
 "use strict";
-const T=THREE,$=id=>document.getElementById(id),pi=Math.PI,half=pi/2,V=(...a)=>new T.Vector3(...a),root=$('stage'), scene=new T.Scene(),poly=/*DECK*/,cuts=/*CUTS*/,rise=9,US=-232.187;
+const T=THREE,$=id=>document.getElementById(id),pi=Math.PI,half=pi/2,V=(...a)=>new T.Vector3(...a),root=$('stage'), scene=new T.Scene(),poly=/*DECK*/,cuts=/*CUTS*/,deckData=/*FRAME*/,rise=deckData.rise,US=-232.187;
+const shopLayout=/*LAYOUT*/;
+const geoDialog=$('geometry'), geoPage=$('geoPage');let geoIndex=0,geoZoom=1;
+function renderGeo(i){
+ geoIndex=i;geoZoom=1;
+ geoPage.innerHTML=shopLayout.pages[i].svg;
+ geoPage.style.width='100%';$('geoScroll').scrollTo(0,0);
+ [...$('geoTabs').children].forEach((el,k)=>{el.classList.toggle('on',k===i);el.setAttribute('aria-pressed',String(i===k))});
+}
+['Platform centres','Swing limits','Arches & niches','Flat angles'].forEach((label,i)=>{
+ let el=document.createElement('button');el.textContent='G0'+(i+1)+' · '+label;el.onclick=()=>renderGeo(i);$('geoTabs').append(el);
+});
+function openGeo(i=0){geoDialog.showModal();renderGeo(i);$('geoClose').focus()}
+$('layoutBtn').onclick=()=>openGeo();
+$('geoClose').onclick=()=>geoDialog.close();
+$('geoPlus').onclick=()=>{geoZoom=Math.min(5,geoZoom+.5);geoPage.style.width=geoZoom*100+'%'};
+$('geoMinus').onclick=()=>{geoZoom=Math.max(1,geoZoom-.5);geoPage.style.width=geoZoom*100+'%'};
+geoDialog.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){renderGeo((geoIndex+(e.key==='ArrowRight'?1:3))%4);e.preventDefault()}e.stopPropagation()};
 let renderer;
 try{renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true})}catch(e){$('poster').src='/*POSTER*/';$('poster').hidden=false;$('over').innerText="Open in a browser with WebGL enabled to explore in 3D.";$('dock').hidden=$('side').hidden=$('modes').hidden=true;throw e}
 root.prepend(renderer.domElement);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
@@ -55,7 +73,7 @@ for(let x of lamps){let y=h-98;let a=c.createRadialGradient(x,y-6,0,x,y-6,30);a.
 });t.repeat.set(1/w,1/h);return new T.MeshStandardMaterial({map:t,side:T.DoubleSide})}
 function sconce(g,x){ball(g,x,96,1,3.1,3.3,1.2,brass);rod(g,[x,96,1],[x,96,6],.6,brass);rod(g,[x,96,6],[x,99,6],.75,brass);rod(g,[x,98,6],[x,104,6],3.4,0x304758,2.5);rod(g,[x,104,6],[x,104.4,6],3.4,flat(0xffedaa));rod(g,[x,97.7,6],[x,98.2,6],2.55,brass)}
 function crown(g,w,h){for(let [y,a,d,c] of [[0,1.5,3.8,cream],[1.5,1.2,4.9,white],[2.7,1,4.6,shade],[3.7,2,3.7,cream],[5.7,1,2.8,cream],[6.7,1.4,1.6,shade],[8.1,1.65,1.35,cream]])box(g,w/2,h-y-a/2,d/2-.09,w+.25,a,d,c)}
-function cutout(w,h,d,id){let p=new T.Shape();p.moveTo(0,0);if(d!=null){p.lineTo(d,0);p.lineTo(d,76);p.absellipse(d+16,76,16,8.25,pi,0,true);p.lineTo(d+32,0)}
+function cutout(w,h,d,id){let p=new T.Shape();p.moveTo(0,0);if(d!=null){p.lineTo(d,0);p.lineTo(d,75.75);p.absellipse(d+16,75.75,16,8.5,pi,0,true);p.lineTo(d+32,0)}
 if(id===8){p.lineTo(78.5,0);p.lineTo(78.5,93);p.lineTo(174.75,93);p.lineTo(174.75,0);for(let x of [50,190.25]){let b=new T.Path();b.moveTo(x,38.75);b.lineTo(x,78.5);b.absellipse(x+6.5,78.5,6.5,6.5,pi,0,true);b.lineTo(x+13,38.75);b.closePath();p.holes.push(b)}}
 p.lineTo(w,0);p.lineTo(w,h);p.lineTo(0,h);p.closePath();return p}
 function register(id,w,h,x,z,r,d=null,name=''){const g=group(built,x,0,z,r),beauty=group(g),skins=group(g),frames=group(g);
@@ -119,13 +137,13 @@ let st=tex(Math.round(w*6),Math.round(h*6),(c,W,H)=>{c.scale(6,6);c.fillStyle='#
 extrusion(k,path,.125,new T.MeshStandardMaterial({map:st,side:T.DoubleSide}),0,0,-.125);
 let segs=id===8?[[0,78.5],[174.75,w]]:ranges;
 for(let [a,b] of segs){sketch(m,a,b,0,96);if(h>96)sketch(m,a,b,96,h)}
-if(d!=null){sketch(m,d,d+32,84.25,h);let pts=[];for(let i=0;i<=24;i++){let t=i*pi/24;pts.push(V(d+16+16*Math.cos(t),76+8.25*Math.sin(t),-.4))}mesh(f,new T.TubeGeometry(new T.CatmullRomCurve3(pts),30,.58,6),red)}
+if(d!=null){sketch(m,d,d+32,84.25,h);let pts=[];for(let i=0;i<=24;i++){let t=i*pi/24;pts.push(V(d+16+16*Math.cos(t),75.75+8.5*Math.sin(t),-.4))}mesh(f,new T.TubeGeometry(new T.CatmullRomCurve3(pts),30,.58,6),red)}
 if(id===8){sketch(m,78.5,174.75,93,153);for(let x of [50,190.25])border(f,x,38.75,0,13,46.25,1,red)}
 }
 // Sheet 3 locates the exposed faces. These are gross rectangular allowances.
 // Local +x runs across the front toward the return. Flip handed units in place.
 const pillarPlan=[
- [2,-204.75,-68.5,132,1],[4,-193.25,-122.25,132,-1],[6,-131.799,-156.23,153,1],
+ [2,-204.75,-68.5,132,1],[4,-198.75,-122.25,132,-1],[6,-131.799,-156.23,153,1],
  [10,123.799,-156.23,153,-1],[12,185.25,-122.25,132,1],[14,196.75,-68.5,132,-1]
 ];
 for(let [id,x,z,h,hand] of pillarPlan){
@@ -178,7 +196,27 @@ let m=group(g);let top=profile(m,p,8.25,.75,c);let edge=new T.LineSegments(new T
 const mod=group(deckOnly),alt=group(deckOnly),rims=group(deckOnly),fascia=group(deckOnly);
 for(let args of [['M1',-48,48,0,48,green,0,24],['M2',-48,48,48,96,teal,0,72],['L1',-84,-48,0,96,blue,-66,40],['R1',48,84,0,96,blue,66,40],['N1',-70,0,96,120,wood,-24,104],['N2',0,70,96,120,wood,24,104]])partition(mod,...args);
 for(let args of [['A1',-72,-24,0,96,teal,-48,53],['B1',24,72,0,96,teal,48,53],['C1',-24,24,18.5,120,green,0,63],['D1',-84,-72,0,96,wood,-78,35],['D2',72,84,0,96,wood,78,35],['D3',-24,24,0,18.5,blue,0,9],['D4',-72,-24,96,120,wood,-38,101],['D5',24,72,96,120,wood,38,101]])partition(alt,...args);
-for(let d of [0,48]){for(let z of [.375,47.625])box(rims,0,5.625,US+d+z,96,5.25,.75,ply);for(let x of [-47.625,47.625])box(rims,x,5.625,US+d+24,.75,5.25,46.5,ply)}
+// P04–07. Same footprint polygons drive both the print and interactive studies.
+const feet=group(deckOnly),ghostLines=group(deckOnly),guideMarkers=group(deckOnly);
+const bearing=rise-deckData.top-deckData.frame;
+const outlineMesh=q=>q.add(new T.LineSegments(new T.EdgesGeometry(q.geometry),new T.LineBasicMaterial({color:0x1b3544})));
+for(let p of deckData.members){
+ const colours={rib:0x75c7bb,rim:0xc99a60,rail:0xebb978,chord:0xf58f55};
+ const q=profile(rims,p.poly,bearing,deckData.frame,colours[p.kind]);
+ q.userData.part=p.id;outlineMesh(q);
+}
+for(let p of deckData.legs){
+ let leg=box(feet,p.x,bearing/2,US+p.d,p.w,bearing,p.l,0xff753b);
+ leg.userData.part=p.id;outlineMesh(leg);
+ let marker=rod(guideMarkers,[p.x,bearing+.02,US+p.d],[p.x,bearing+.17,US+p.d],2.05,flat(0xffb56d));
+}
+for(let part of mod.children){
+ let ghostTop=part.children[0].clone();
+ ghostTop.material=new T.MeshBasicMaterial({color:0x83bfce,transparent:true,opacity:.09,side:T.DoubleSide,depthWrite:false});
+ ghostTop.children[0].material=new T.LineBasicMaterial({color:0xa3c7ce,transparent:true,opacity:.72});
+ ghostLines.add(ghostTop);
+}
+
 band(fascia,0,9,0xb79162);
 let aZone=group(acc);casket(group(aZone,0,9,US+60));profile(aZone,outline,0,9,0x51646d);
 let ghost=new T.MeshBasicMaterial({color:0xc1d3db,transparent:true,opacity:.22,depthWrite:false,side:T.DoubleSide});
@@ -188,7 +226,7 @@ box(aZone,.625,64.5,US-12,36,57,1,0x637a88);border(aZone,-17.375,0,US-12.7,36,36
 box(aZone,.625,23,US-5,33,27,95,new T.MeshBasicMaterial({transparent:true,opacity:.27,color:0xff8f3c,side:T.DoubleSide,depthWrite:false}));
 for(let i=0;i<6;i++){let z=US-45+i*15;for(let s of [-1,1])rod(aZone,[s*6,10,z],[0,10,z+6],.7,flat(0xffbd6b))}
 
-let W,H,mode='show',choice=null,solo=false,walk=false,plan=false,altTop=false,exploded=false,skinOn=true,az=0,el=.28,dist=650,focus=V(0,62,-140),orthW=615,dirty=true,tour=0,tick=0;
+let W,H,mode='show',choice=null,solo=false,walk=false,plan=false,altTop=false,exploded=false,skinOn=true,layer='top',az=0,el=.28,dist=650,focus=V(0,62,-140),orthW=615,dirty=true,tour=0,tick=0;
 const views={'aud':['House centre',0,101,450,0,57,-140,40],'seat':['Seat check',0,320,188,.625,25,US-12,38],'left':['House left',-365,92,230,0,60,-140,48],'right':['House right',365,92,230,0,60,-140,48],'bird':['Overhead',0,490,320,0,50,-135,43],'plan':['Plan view',0,750,-134,0,0,-134,42],'back':['Backstage',-225,270,-655,0,57,-150,46],'eye':['Actor eye',-26,64,-32,0,60,-222,72],'e1':['Entrance 1',-220,64,-99,-6,55,-149,77],'e2':['Entrance 2',-145,64,-189,35,46,-134,77],'e3':['Entrance 3',145,64,-189,-35,46,-134,77],'e4':['Entrance 4',220,64,-99,6,55,-149,77],'deck':['Platform study',-81,156,10,0,6,-175,38],'access':['Hidden entrance',95,77,-371,0,26,-215,49]};
 let marker=box(scene,.625,18,US-12,35.98,35.98,.18,flat(0xff741d));marker.visible=false;
 function seatCheck(close=false){off();views.seat=['Seat check',+$('eyeX').value,+$('eyeY').value,Math.max(1,+$('eyeZ').value),.625,25,US-12,close?13:38];mode='show';$('props').checked=true;$('number').checked=false;go('seat');if(innerWidth<=740)$('side').hidden=true;size()}
@@ -215,17 +253,46 @@ g.visible=(!solo||choice===m)&&(typeof id==='number'||$('mask').checked||choice=
 beauty.visible=mode==='show';skins.visible=mode==='skin';frames.visible=mode==='frame';g.updateWorldMatrix(true,false);
 if(labelsOn&&!special&&g.visible&&!solo){let corner=m.pillar;let p=plan?V(w/2,h,corner?-7:typeof id==='string'?-17:25):V(w/2,h+(corner?21:7),0);tag(key,g.localToWorld(p),()=>isolate(key),choice===m)}}
 $('switches').replaceChildren();let seating=preset==='seat'&&!solo&&mode==='show';$('seating').hidden=!seating;marker.visible=seating&&$('mark').checked;if(mode==='show')chip('Seat check',seating,()=>seatCheck());
-if(dec){chip('5 sheets',!altTop,()=>{altTop=false});chip('4 sheets',altTop,()=>{altTop=true});chip('Explode',exploded,()=>{exploded=!exploded});chip('Fascia',skinOn,()=>{skinOn=!skinOn});
-mod.visible=!altTop;alt.visible=altTop;fascia.visible=skinOn&&!exploded;rims.visible=!altTop;let parts=altTop?alt:mod;
-for(let m of parts.children){let {tx,td,id,delta}=m.userData;m.position.copy(delta).multiplyScalar(exploded?1:0);m.position.y=exploded?22:0;if(labelsOn)tag(id,V(tx,10,US+td).add(m.position))}}
+if(dec){
+ const layers=(name)=>{layer=name;altTop=exploded=false;plan=name==='feet';preset='deck';if(plan){fit()}else{pose(views.deck);fit()}};
+ chip('5 sheets',layer==='top'&&!altTop&&!exploded,()=>layers('top'));
+ chip('4 sheets',altTop,()=>{layers('top');altTop=true});
+ chip('Explode',exploded,()=>{if(layer!=='top')layers('top');exploded=!exploded});
+ chip('Framing',layer==='frame',()=>layers('frame'));
+ chip('Legs',layer==='feet',()=>layers('feet'));
+ if(layer==='top')chip('Fascia',skinOn,()=>{skinOn=!skinOn});
+ if(layer!=='top')chip(plan?'3D':'Plan',false,()=>{plan=!plan;if(!plan)pose(views.deck);fit()});
+ mod.visible=layer==='top'&&!altTop;alt.visible=altTop;fascia.visible=skinOn&&!exploded&&layer==='top';
+ rims.visible=!altTop&&layer!=='feet';feet.visible=!altTop;
+ guideMarkers.visible=layer==='feet'&&plan;ghostLines.visible=layer!=='top';
+ let parts=altTop?alt:mod;
+ for(let m of parts.children){let {tx,td,id,delta}=m.userData;m.position.copy(delta).multiplyScalar(exploded?1:0);m.position.y=exploded?32:0;
+ if(labelsOn&&layer!=='feet')tag(id,V(tx,10,US+td).add(m.position))}
+ if(labelsOn&&layer==='feet')for(let p of deckData.legs)tag(p.id,V(p.x,bearing+1,US+p.d-(p.d>106?-5:5)));
+}
 else if(access){chip('From behind',az>1,()=>go('access'));chip('From stage',az<1,()=>{pose(['',59,58,-57,0,25,US,46]);plan=false;walk=false;fit()});if(labelsOn){tag('W8 · check opening',V(0,41,US-14));tag('Casket',V(0,60,US+60));tag('Route study',V(0,13,US-52))}}
 else {chip('Overhead',preset==='bird'&&!solo,()=>go('bird'));chip('Plan',plan,()=>go('plan'));chip('Rear',preset==='back'&&!solo,()=>go('back'))}
-$('view').value=preset;$('over').innerText=solo?'Wall study  /  '+choice.key:walk?'Eye height  /  64″ above surface':({show:'Dressed set',skin:'⅛″ skin layout',frame:'1×4 flat concept',deck:'¾″ plywood  /  surface study',access:'Actor access  /  hold'})[mode];
-$('title').innerText=solo?choice.name:walk?'Walk the set':dec?(altTop?'Four-sheet alternative':'Two 4 × 8 centre units'):access?'Behind the casket':views[preset][0];
+$('view').value=preset;$('over').innerText=solo?'Wall study  /  '+choice.key:walk?'Eye height  /  64″ above surface':({show:'Dressed set',skin:'⅛″ skin layout',frame:'1×4 flat concept',deck:'¾″ plywood  /  framing study',access:'Actor access  /  hold'})[mode];
+$('title').innerText=solo?choice.name:walk?'Walk the set':dec?(layer==='frame'?'Plywood framing':layer==='feet'?'Proposed leg locations':altTop?'Four-sheet alternative':'Two 4 × 8 centre units'):access?'Behind the casket':views[preset][0];
 $('guide').textContent=walk?'Drag to look · W A S D to move · Shift for speed · Camera passes through objects':'Drag to orbit · Scroll to zoom · Right-drag to pan · Pick a wall';
 $('warning').textContent=warning;$('kind').textContent=special?'Platform review':choice?'Wall detail':'Explore the set';$('pieces').innerHTML='';
-let text={show:['The funeral parlour','Choose a viewpoint or start the tour. Click a wall to identify it, then isolate it. Click the plan above to stand anywhere onstage.'],skin:[cuts.length+' blanks · '+new Set(cuts.map(p=>p.sheet)).size+' sheets','Nine wall faces, six pillars and four masks. Select a wall or pillar to see its blank IDs and source sheets. Fit returns, openings and trim in the shop.'],frame:['Skin support every 24″','Uprights are green. Amber rails and toggles support the skins. The double rails at 96″ back the sheet joint. Red marks openings. Pillars use 1½″ rips. Bracing and anchorage need review.'],deck:altTop?['Four sheets · eight pieces','The top uses 94.1% of four sheets. Small curved tips, grain direction, joint support and reversible faces need review. P03 shows the cuts.']:['Five sheets · six pieces','Two full 96 × 48 tops in teal. Blue wings and amber nose pieces use three sheets. Explode to see the centre perimeter concept. Internal ribs, legs, wing and nose support are unresolved. See P01–P02.'],access:['Hidden actor door','Orange marks the space to check between W8 and the casket. The hidden door size, swing and threshold are unknown. Both the door position and the escape route need a full-size check. A 36″ high opening measured from stage level would leave only 27″ above a 9″ deck.']}[mode];
+let text={show:['The funeral parlour','Choose a viewpoint or start the tour. Click a wall to identify it, then isolate it. Click the plan above to stand anywhere onstage.'],skin:[cuts.length+' blanks · '+new Set(cuts.map(p=>p.sheet)).size+' sheets','Nine wall faces, six pillars and four masks. Select a wall or pillar to see its blank IDs and source sheets. Fit returns, openings and trim in the shop.'],frame:['Skin support every 24″','Uprights are green. Amber rails and toggles support the skins. The double rails at 96″ back the sheet joint. Red marks openings. Pillars use 1½″ rips. Bracing and anchorage need review.'],deck:altTop?['Four sheets · eight pieces','The top uses 94.1% of four sheets. Small curved tips, grain direction, joint support and reversible faces need review. P03 shows the cuts.']:['Five sheets · six pieces','Two full 96 × 48 tops in teal. Blue wings and amber nose pieces use three sheets. Choose Framing to remove the top or Legs to compare support IDs with P06. P04–07 show the review layout.'],access:['Hidden actor door','Orange marks the space to check between W8 and the casket. The hidden door size, swing and threshold are unknown. Both the door position and the escape route need a full-size check. A 36″ high opening measured from stage level would leave only 27″ above a 9″ deck.']}[mode];
+if(dec&&layer!=='top'){
+ const isLeg=layer==='feet';
+ text=isLeg?['2×4 leg study · '+deckData.legs.length+' stations','Markers show sample bearings below the frames. The 9″ rise leaves 3″ below the 6″ assembly. Hold leg cuts until height, feet, connections and bearing are confirmed. X is from centre. D is from W8.']:
+ ['5¼″ plywood frames','Amber edges, teal ribs and orange curve segments follow P04–07. Trial spacing is 16″. Curved ends need templates. Confirm supports, joint details and dynamic loads before use.'];
+ $('pieces').innerHTML=isLeg?deckData.legs.map(p=>'<div class="pair"><span>'+p.id+' · '+p.unit+'</span><span>X '+p.x+'  /  D '+p.d+'</span></div>').join(''):
+ ['M1','M2','L1','R1','N1','N2'].map(id=>'<div class="pair"><span>'+id+'</span><span>'+deckData.members.filter(p=>p.unit===id).length+' pieces</span></div>').join('');
+}
 if(seating)text=['Balcony sightline','The coloured area sits in the wall behind the alcove. Use the real seat dimensions and recheck with the finished prop. The entrance and door operation are still on hold.'];if(choice&&!special){let m=choice;text=[m.key+' · '+m.name,(m.panels.length?m.w+'″ wide × ':'Corner envelope · ')+m.h+'″ high. '+(m.d!=null?'Arch 32″ wide with an 84¼″ peak. ':m.id===8?'Opening 96¼″ × 93″. Casket access on hold. ':'')+([9,11].includes(m.id)?'Skin allowance adds ¼″ pending mirror check. ':'')+(m.pillar?(m.step?'8″ front, 2″ reveal and 5½″ setback. Verify the rear block. ':'8″ front and 7⅞″ side skin. '+([6,10].includes(m.id)?'Check the angled joint and upper step. ':'')):'')+(mode==='frame'?'24″ maximum spacing. '+(m.pillar?'¾ × 1½″ rips. ':'')+'Bracing and attachment omitted.':'')];$('pieces').innerHTML=m.panels.map(p=>'<div class="pair"><span>'+p.id+(p.face?' '+p.face:'')+' · '+p.w+' × '+p.h+'″</span><span>Sheet '+p.sheet+'</span></div>').join('')}
+if(choice&&!special){
+ const a=shopLayout.angles.find(r=>r.id===choice.key),door=shopLayout.doors.find(r=>r[0]===choice.key);
+ if(a)text[1]+='<br><b>Flat axis '+a.angle+'° to W8</b>'+(a.second!=null?' · second face '+a.second+'°':'')+(a.reveal?' · reveal 90°':'')+'.';
+ if(door)text[1]+='<br>Ellipse centre ('+door[1]+', 75¾) in. Half-axes 16 × 8½ in.';
+ if(choice.id===8)text[1]+='<br>Niches R 6½ in. Centres (56½, 78½) and (196¾, 78½). Check G03 before cutting.';
+ chip('Flat angles',false,()=>openGeo(3));if(door||choice.id===8)chip('Arch centres',false,()=>openGeo(2));
+}
+if(dec&&!altTop)chip('Curve centres',false,()=>openGeo(0));
 $('wall').value=choice?.key||'W8';$('sectionName').textContent=text[0];$('description').innerHTML='<p>'+text[1]+'</p>'+(special?'<p><b>1,900 lb static subtotal</b><br>5 × 320 lb plus a 300 lb casket. Add deck weight and movement effects. Rise shown at 9″ by scale.</p>':'')}
 function depth(x){if(Math.abs(x)>84)return 0;let j=poly.findIndex(p=>p[0]>=x);if(!j)return poly[0][1];let [a,b]=poly[j-1],[d,e]=poly[j];return b+(e-b)*(x-a)/(d-a)}
 function floorAt(x,z){return z>=US&&z<US+depth(x)?rise:0}

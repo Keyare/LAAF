@@ -1,0 +1,451 @@
+[
+  {
+    "id": "W1",
+    "angle": 0,
+    "second": null,
+    "remark": "Parallel to W8. Outside wall on stage right.",
+    "source": "Sheet 3 layout and model.tpl catalogue.",
+    "confidence": "High for direction.",
+    "datum": "Plan from above. Audience below. W8 = 0 degrees, +X right, +D downstage. Clockwise positive. Both signs of 90 describe parallel axes. No saw settings.",
+    "modelAngle": 0,
+    "sourceAngle": 0,
+    "sampleXD": [
+      [
+        -277.00971,
+        161.78373
+      ],
+      [
+        -198.63471,
+        161.78373
+      ]
+    ],
+    "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
+    "modelFaceWidth": 78.5
+  },
+  {
+    "id": "W2",
+    "angle": 0,
+    "second": -90,
+    "remark": "Front parallel to W8. Return toward W3.",
+    "source": "Sheet 3 layout, sheet 6 bare section and model.tpl pillarPlan.",
+    "confidence": "High for direction.",
+    "datum": "Plan from above. Audience below. W8 = 0 degrees, +X right, +D downstage. Clockwise positive. Both signs of 90 describe parallel axes. No saw settings.",
+    "modelAngle": 0,
+    "sourceAngle": 0,
+    "sampleXD": [
+      [
+        -204.75641,
+        163.85931
+      ],
+      [
+        -196.75641,
+        163.85931
+      ]
+    ],
+    "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
+    "modelFaceWidth": 8
+  },
+  {
+    "id": "W3",
+    "angle": -90,
+    "second": null,
+    "remark": "Entrance 1. Perpendicular to W8.",
+    "source": "Sheet 3 layout and model.tpl catalogue.",
+    "confidence": "High for direction.",
+    "datum": "Plan from above. Audience below. W8 = 0 degrees, +X right, +D downstage. Clockwise positive. Both signs of 90 describe parallel axes. No saw settings.",
+    "modelAngle": -90,
+    "sourceAngle": -90,
+    "sampleXD": [
+      [
+        -198.73975,
+        158.25833
+      ],
+      [
+        -198.73975,
+        108.02532
+      ]
+    ],
+    "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
+    "modelFaceWidth": 50.25
+  },
+  {
+    "id": "W4",
+    "angle": 0,
+    "second": 0,
+    "reveal": 90,
+    "joiningAxis": -30,
+    "remark": "Both faces parallel to W8. Square reveal. Fit the W5 junction separately.",
+    "source": "Sheet 3 layout, sheet 6 bare section and model.tpl pillarPlan.",
+    "confidence": "High for direction.",
+    "datum": "Plan from above. Audience below. W8 = 0 degrees, +X right, +D downstage. Clockwise positive. Both signs of 90 describe parallel axes. No saw settings.",
+    "modelAngle": 0,
+    "sourceAngle": 0,
+    "sampleXD": [
+      [
+        -193.2392,
+        110.12247
+      ],
+      [
+        -185.2392,
+        110.12247
+      ]
+    ],
+    "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
+    "modelFaceWidth": 8,
+    "fitCheck": "Check rear block dimensions on sheets 5 to 8. Fitted sloping contact follows the neighbouring angled wall only approximately."
+  },
+  {
+    "id": "W5",
+    "angle": -30,
+    "second": null,
+    "remark": "Table wall slopes upstage to the right. 60 degrees to W3 and W7.",
+    "source": "Sheet 3 layout and model.tpl catalogue.",
+    "confidence": "High for direction.",
+    "datum": "Plan from above. Audience below. W8 = 0 degrees, +X right, +D downstage. Clockwise positive. Both signs of 90 describe parallel axes. No saw settings.",
+    "modelAngle": -30,
+    "sourceAngle": -30,
+    "sampleXD": [
+      [
+        -187.64651,
+        107.6185
+      ],
+      [
+        -127.74204,
+        73.03264
+      ]
+    ],
+    "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
+    "modelFaceWidth": 69.25,
+    "fitCheck": "Traced edge 69.172 in. Model width 69.25 in. Verify jamb, return or overlap allowances."
+  },
+  {
+    "id": "W6",
+    "angle": 0,
+    "second": -90,
+    "joiningAxis": -30,
+    "remark": "Return toward W7. Fit the angled back to W5.",
+    "source": "Sheet 3 layout, sheet 6 bare section and model.tpl pillarPlan.",
+    "confidence": "High for direction.",
+    "datum": "Plan from above. Audience below. W8 = 0 degrees, +X right, +D downstage. Clockwise positive. Both signs of 90 describe parallel axes. No saw settings.",
+    "modelAngle": 0,
+    "sourceAngle": 0,
+    "sampleXD": [
+      [
+        -131.79948,
+        75.95695
+      ],
+      [
+        -123.79948,
+        75.95695
+      ]
+    ],
+    "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
+    "modelFaceWidth": 8
+  },
+  {
+    "id": "W7",
+    "angle": -90,
+    "second": null,
+    "remark": "Entrance 2. Perpendicular to W8.",
+    "source": "Sheet 3 layout and model.tpl catalogue.",
+    "confidence": "High for direction.",
+    "datum": "Plan from above. Audience below. W8 = 0 degrees, +X right, +D downstage. Clockwise positive. Both signs of 90 describe parallel axes. No saw settings.",
+    "modelAngle": -90,
+    "sourceAngle": -90,
+    "sampleXD": [
+      [
+        -126,
+        70.04968
+      ],
+      [
+        -126,
+        -3.5
+      ]
+    ],
+    "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
+    "modelFaceWidth": 73.5,
+    "fitCheck": "Traced edge 73.55 in. Model width 73.5 in. Verify jamb, return or overlap allowances."
+  },
+  {
+    "id": "W8",
+    "angle": 0,
+    "second": null,
+    "remark": "Upstage wall. Use its face as the zero line.",
+    "source": "Sheet 3 layout and model.tpl catalogue.",
+    "confidence": "High for direction.",
+    "datum": "Plan from above. Audience below. W8 = 0 degrees, +X right, +D downstage. Clockwise positive. Both signs of 90 describe parallel axes. No saw settings.",
+    "modelAngle": 0,
+    "sourceAngle": 0,
+    "sampleXD": [
+      [
+        -126,
+        0
+      ],
+      [
+        126,
+        0
+      ]
+    ],
+    "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
+    "modelFaceWidth": 252
+  },
+  {
+    "id": "W9",
+    "angle": 90,
+    "second": null,
+    "remark": "Entrance 3. Perpendicular to W8.",
+    "source": "Sheet 3 layout and model.tpl catalogue.",
+    "confidence": "High for direction.",
+    "datum": "Plan from above. Audience below. W8 = 0 degrees, +X right, +D downstage. Clockwise positive. Both signs of 90 describe parallel axes. No saw settings.",
+    "modelAngle": 90,
+    "sourceAngle": 90,
+    "sampleXD": [
+      [
+        126.0372,
+        -3.5
+      ],
+      [
+        126.0372,
+        69.95593
+      ]
+    ],
+    "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
+    "modelFaceWidth": 73.25,
+    "fitCheck": "Traced edge 73.456 in. Model width 73.25 in. Verify jamb, return or overlap allowances."
+  },
+  {
+    "id": "W10",
+    "angle": 0,
+    "second": 90,
+    "joiningAxis": 30,
+    "remark": "Return toward W9. Fit the angled back to W11.",
+    "source": "Sheet 3 layout, sheet 8 bare section and model.tpl pillarPlan.",
+    "confidence": "High for direction.",
+    "datum": "Plan from above. Audience below. W8 = 0 degrees, +X right, +D downstage. Clockwise positive. Both signs of 90 describe parallel axes. No saw settings.",
+    "modelAngle": 0,
+    "sourceAngle": 0,
+    "sampleXD": [
+      [
+        123.83068,
+        75.93154
+      ],
+      [
+        131.83068,
+        75.93154
+      ]
+    ],
+    "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
+    "modelFaceWidth": 8
+  },
+  {
+    "id": "W11",
+    "angle": 30,
+    "second": null,
+    "remark": "Chair wall slopes downstage to the right. 60 degrees to W9 and W13.",
+    "source": "Sheet 3 layout and model.tpl catalogue.",
+    "confidence": "High for direction.",
+    "datum": "Plan from above. Audience below. W8 = 0 degrees, +X right, +D downstage. Clockwise positive. Both signs of 90 describe parallel axes. No saw settings.",
+    "modelAngle": 30,
+    "sourceAngle": 30,
+    "sampleXD": [
+      [
+        127.83365,
+        73.0421
+      ],
+      [
+        187.55705,
+        107.52343
+      ]
+    ],
+    "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
+    "modelFaceWidth": 69,
+    "fitCheck": "Traced edge 68.963 in. Model width 69 in. Verify jamb, return or overlap allowances."
+  },
+  {
+    "id": "W12",
+    "angle": 0,
+    "second": 0,
+    "reveal": -90,
+    "joiningAxis": 30,
+    "remark": "Both faces parallel to W8. Square reveal. Fit the W11 junction separately.",
+    "source": "Sheet 3 layout, sheet 8 bare section and model.tpl pillarPlan.",
+    "confidence": "High for direction.",
+    "datum": "Plan from above. Audience below. W8 = 0 degrees, +X right, +D downstage. Clockwise positive. Both signs of 90 describe parallel axes. No saw settings.",
+    "modelAngle": 0,
+    "sourceAngle": 0,
+    "sampleXD": [
+      [
+        185.29033,
+        110.09706
+      ],
+      [
+        193.29033,
+        110.09706
+      ]
+    ],
+    "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
+    "modelFaceWidth": 8,
+    "fitCheck": "Check rear block dimensions on sheets 5 to 8. Fitted sloping contact follows the neighbouring angled wall only approximately."
+  },
+  {
+    "id": "W13",
+    "angle": 90,
+    "second": null,
+    "remark": "Entrance 4. Perpendicular to W8.",
+    "source": "Sheet 3 layout and model.tpl catalogue.",
+    "confidence": "High for direction.",
+    "datum": "Plan from above. Audience below. W8 = 0 degrees, +X right, +D downstage. Clockwise positive. Both signs of 90 describe parallel axes. No saw settings.",
+    "modelAngle": 90,
+    "sourceAngle": 90,
+    "sampleXD": [
+      [
+        198.77095,
+        108.02532
+      ],
+      [
+        198.77095,
+        158.25833
+      ]
+    ],
+    "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
+    "modelFaceWidth": 50.25
+  },
+  {
+    "id": "W14",
+    "angle": 0,
+    "second": 90,
+    "remark": "Front parallel to W8. Return toward W13.",
+    "source": "Sheet 3 layout, sheet 8 bare section and model.tpl pillarPlan.",
+    "confidence": "High for direction.",
+    "datum": "Plan from above. Audience below. W8 = 0 degrees, +X right, +D downstage. Clockwise positive. Both signs of 90 describe parallel axes. No saw settings.",
+    "modelAngle": 0,
+    "sourceAngle": 0,
+    "sampleXD": [
+      [
+        196.78761,
+        163.8339
+      ],
+      [
+        204.78761,
+        163.8339
+      ]
+    ],
+    "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
+    "modelFaceWidth": 8
+  },
+  {
+    "id": "W15",
+    "angle": 0,
+    "second": null,
+    "remark": "Parallel to W8. Outside wall on stage left.",
+    "source": "Sheet 3 layout and model.tpl catalogue.",
+    "confidence": "High for direction.",
+    "datum": "Plan from above. Audience below. W8 = 0 degrees, +X right, +D downstage. Clockwise positive. Both signs of 90 describe parallel axes. No saw settings.",
+    "modelAngle": 0,
+    "sourceAngle": 0,
+    "sampleXD": [
+      [
+        198.66592,
+        161.75833
+      ],
+      [
+        277.04092,
+        161.75833
+      ]
+    ],
+    "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
+    "modelFaceWidth": 78.5
+  },
+  {
+    "id": "M1",
+    "angle": 0,
+    "second": null,
+    "remark": "Entrance 1 mask. Check placement on the dressed plan.",
+    "source": "Sheet 4 dressed plan and model.tpl catalogue. Masks are absent from sheet 3.",
+    "confidence": "High for direction. Placement provisional.",
+    "datum": "Plan from above. Audience below. W8 = 0 degrees, +X right, +D downstage. Clockwise positive. Both signs of 90 describe parallel axes. No saw settings.",
+    "modelAngle": 0,
+    "sourceAngle": 0,
+    "sampleXD": [
+      [
+        -269.85837,
+        108.02532
+      ],
+      [
+        -198.73975,
+        108.02532
+      ]
+    ],
+    "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
+    "modelFaceWidth": 71
+  },
+  {
+    "id": "M2",
+    "angle": 0,
+    "second": null,
+    "remark": "Entrance 2 mask. Check placement on the dressed plan.",
+    "source": "Sheet 4 dressed plan and model.tpl catalogue. Masks are absent from sheet 3.",
+    "confidence": "High for direction. Placement provisional.",
+    "datum": "Plan from above. Audience below. W8 = 0 degrees, +X right, +D downstage. Clockwise positive. Both signs of 90 describe parallel axes. No saw settings.",
+    "modelAngle": 0,
+    "sourceAngle": 0,
+    "sampleXD": [
+      [
+        -185.24432,
+        14.4629
+      ],
+      [
+        -129.58129,
+        14.4629
+      ]
+    ],
+    "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
+    "modelFaceWidth": 55.75
+  },
+  {
+    "id": "M3",
+    "angle": 0,
+    "second": null,
+    "remark": "Entrance 3 mask. Check placement on the dressed plan.",
+    "source": "Sheet 4 dressed plan and model.tpl catalogue. Masks are absent from sheet 3.",
+    "confidence": "High for direction. Placement provisional.",
+    "datum": "Plan from above. Audience below. W8 = 0 degrees, +X right, +D downstage. Clockwise positive. Both signs of 90 describe parallel axes. No saw settings.",
+    "modelAngle": 0,
+    "sourceAngle": 0,
+    "sampleXD": [
+      [
+        129.54569,
+        14.4375
+      ],
+      [
+        185.20872,
+        14.4375
+      ]
+    ],
+    "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
+    "modelFaceWidth": 55.75
+  },
+  {
+    "id": "M4",
+    "angle": 0,
+    "second": null,
+    "remark": "Entrance 4 mask. Check placement on the dressed plan.",
+    "source": "Sheet 4 dressed plan and model.tpl catalogue. Masks are absent from sheet 3.",
+    "confidence": "High for direction. Placement provisional.",
+    "datum": "Plan from above. Audience below. W8 = 0 degrees, +X right, +D downstage. Clockwise positive. Both signs of 90 describe parallel axes. No saw settings.",
+    "modelAngle": 0,
+    "sourceAngle": 0,
+    "sampleXD": [
+      [
+        202.29177,
+        108.77532
+      ],
+      [
+        269.88958,
+        108.77532
+      ]
+    ],
+    "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
+    "modelFaceWidth": 71
+  }
+]

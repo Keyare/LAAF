@@ -130,7 +130,7 @@ def elev(x,y,n,desc,w,h,left=None,entry=None,flag=False):
  dimv(X+w*s+27,y,Y,X+w*s+2,num(h),teal,11)
  if left is not None:
   xx=X+left*s
-  arch(xx,y,32*s,84.25*s,8.25*s)
+  arch(xx,y,32*s,84.25*s,8.5*s)
   txt(xx+16*s,y+55,entry,11.5,'b',muted,'c')
   dimv(X-22,y,y+84.25*s,xx+16*s,'84¼')
   for a,b in [(0,left),(left,left+32),(left+32,w)]:

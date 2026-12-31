@@ -16,7 +16,7 @@ Hans Saefkow designed the set for director Joshua Beaudry. The source sheets are
 | 5, 7 and 9 | Trim placement, alcove and profiles. |
 | 10–12 | Colour, furniture and sightline references. The virtual furnishings, lights and cloth are illustrative. |
 
-In the **derived** 21-page study, A01–02 cover the platform section and actor route, P01–03 the two deck options, W01–04 the wall plan and checks, S01–04 the skin layouts and F01–07 the flat frame concept. In this document, W8 means the physical upstage wall. W03 means a study page.
+In the **derived** 30-page study, A01–02 cover the platform section and actor route, P01–08 the deck options and framing study, G01–04 the curve and angle layouts, W01–04 the wall plan and checks, S01–04 the skin layouts and F01–07 the flat frame concept. In this document, W8 means the physical upstage wall. W03 means a study page.
 
 ## Shop information supplied by Brad
 
@@ -26,7 +26,7 @@ In the **derived** 21-page study, A01–02 cover the platform section and actor 
 
 ## Layout in inches
 
-Facing the stage from the audience, stage right is on your left. W1 starts on stage right. W8 is upstage and W15 ends on stage left. The wall ends are 277 in. either side of centreline, 554 in. overall. The four entrances are W3, W7, W9 and W13 in that order. Each is 32 in. wide and peaks at 84¼ in. The model uses a 76 in. spring line by scale. Confirm the curve with a template.
+Facing the stage from the audience, stage right is on your left. W1 starts on stage right. W8 is upstage and W15 ends on stage left. The wall ends are 277 in. either side of centreline, 554 in. overall. The four entrances are W3, W7, W9 and W13 in that order. Each is 32 in. wide and peaks at 84¼ in. The half-ellipses use a 16 in. horizontal half-axis and an 8½ in. rise measured from the vector profiles. The printed peak implies a 75¾ in. spring line. Confirm the curve with a template.
 
 | Wall | Bare width × height | Check |
 | --- | --- | --- |
@@ -42,12 +42,18 @@ W2/14, W4/12 and W6/10 are corner details. W4 and W12 show rear dimensions of 9�
 ## Platform and cut studies
 
 - The platform spans 168 in. Its sides run about 62.92 in. from W8 before the curved front. Total centre depth is about 114.34 in. The 117¾ in. on sheet 3 is the distance from the stage lip to the nose. The top area is about 120.50 sq ft.
-- **Five-sheet option, P01–02.** M1 and M2 are intact 96 × 48 centre tops, one behind the other. L1 and R1 are the side wings. N1 and N2 share the nose sheet. The wing and nose remnants can theoretically supply the two centre perimeters, four 96 in. and four 46½ in. strips at 5¼ in. wide. The final rip pair has no trim margin. Additional framing is uncounted.
-- **Four-sheet option, P03.** A1, B1, C1 and D1–D5 use about 94.1% of the area. Review the extra joints, narrow tips, grain axis and reversed D4 face. Choose one top scheme. Neither scheme specifies support spacing.
+- **Five-sheet option, P01–02.** M1 and M2 are intact 96 × 48 centre tops, one behind the other. L1 and R1 are the side wings. N1 and N2 share the nose sheet. The wing and nose remnants can theoretically supply the two centre perimeters, four 96 in. and four 46½ in. strips at 5¼ in. wide. The final rip pair has no trim margin. The P04–08 review layout adds 16 new 96 in. strips, from two more sheets subject to grade and recovery. See P08 for the three short pieces in curved waste. Allow a 5¼ × 43 spare if these drops fail.
+- **Four-sheet option, P03.** A1, B1, C1 and D1–D5 use about 94.1% of the area. Review the extra joints, narrow tips, grain axis and reversed D4 face. Choose one top scheme. The P04–08 trial framing applies only to the five-sheet option.
 - **Skins.** 85 rectangular blanks on 30 sheets cover nine broad faces, six pillars and four masks. Of the 28 pillar blanks, 16 fit on shared sheets. The layout uses 920.81 of 960 sq ft before shaping and allows a ⅛ in. kerf. Recess linings, trim, spares and the complete platform fascia are extra. Keep the two optional 8 × 21 upper patches. The remaining drops can supply up to 152½ linear inches of 9 in. fascia. Allow extra stock for the balance after measuring the curve and checking bend direction.
 - **1×4 estimate.** 522 parts including 238 toggles, using 107 full boards plus 14 ripped into 28 strips. All boards are 12 ft. The broad faces and masks use actual ¾ × 3½ on edge. Confirm whether the drawn 3½ in. includes the skin. Allow separately for shaping, specialty backing, bracing, joints and attachment.
 - **Shop direction.** Every flat gets horizontal support on 24 in. centres from stage level. At 96 in. the two section rails meet and support the skin joint. Keep openings clear. Frame each W8 niche at its 38¾ in. sill and 85 in. head. Arch and niche curves still need fitted backing.
 - **Pillars.** The allowance uses ¾ × 1½ rips for shallow frames. Use the F03 elevations with the skin diagrams. W2/14 and W6/10 have 8 in. fronts and 7⅞ in. return skins. W4/12 have 8 in. fronts, 2 in. reveals and 5½ in. setback faces. Confirm the rear block, angle, reveal, overlap and upper step before cutting. W6/10 frames are gross rectangles. The angled joint to W5/11 needs relief and custom edge backing.
+
+## Layout on the shop floor
+
+G01–02 approximate the sheet 3 deck trace with twelve three-point arcs. The largest radial difference from the line segments is 0.0403 in. before rounding. This is a check against the source trace only. Keep the trace and verify the full-size template. W8 is the upstage reference. X increases to the right in plan and D toward the audience. The long central radii use pivots upstage of W8.
+
+G03 follows the written 13 in. niche width for R 6½. The vector opening implies R 6 7/16, so confirm casing and liner. G04 measures axes clockwise from W8. W5 is −30° and W11 is +30°. W4 has been realigned with the handed setback from sheet 3. Mitres and blade settings need the joint details. Loose fabric, ornamental profiles without dimensions and illustrative props are outside the carpentry curve schedule.
 
 ## Before releasing work
 

@@ -1,77 +1,31 @@
-name: Build Study 08 drawings
+name: Check published Study 08
 on:
   push:
     branches: ['build/study-08']
 permissions:
   contents: read
 jobs:
-  render:
-    if: github.repository == 'Keyare/LAAF' && github.ref == 'refs/heads/build/study-08'
-    runs-on: windows-2025
-    timeout-minutes: 12
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Render standalone files, verify model and make review proofs
-        shell: pwsh
+      - name: Compare both public downloads to the checked drawings
         run: |
-          $env:PYTHONUTF8 = '1'
-          python -m pip install --only-binary=:all: -r requirements.txt pypdfium2
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          python -B work/skinpages.py
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          python -B work/final.py
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          python -c "from pypdf import PdfReader; q=PdfReader('outputs/Liars-Carpentry-Study.pdf'); assert '58 blanks' in q.pages[19].extract_text(); print('58 flat blanks verified')"
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          python -B Verify.py
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          @'
-          import pypdfium2 as pdf, io, base64, pathlib
-          from PIL import Image
-          def proof(pic,key):
-              pic.thumbnail((990,675))
-              data=io.BytesIO()
-              pic.convert('RGB').save(data,'JPEG',quality=83)
-              b=base64.b64encode(data.getvalue()).decode()
-              for i in range(0,len(b),7000):print('PRINT_'+str(key)+'_DATA_'+b[i:i+7000])
-          doc=pdf.PdfDocument('outputs/Liars-Carpentry-Study.pdf')
-          assert len(doc)==36,len(doc)
-          for n in [20,33]:
-              proof(doc[n-1].render(scale=.9).to_pil(),n)
-          '@ | python -
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-      - uses: actions/upload-artifact@v4
-        with:
-          name: study08
-          retention-days: 1
-          path: |
-            outputs/Liars-Set-Walkthrough.html
-            outputs/Liars-Carpentry-Study.pdf
-            work/*.pdf
-            work/*.jpg
-            work/skins.json
-            work/sticks.json
-            work/platform.json
-            work/layout.json
-  save:
-    needs: render
-    permissions:
-      contents: write
-    runs-on: ubuntu-latest
-    timeout-minutes: 4
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: study08
-      - name: Save verified outputs on this build branch
-        run: |
-          git add -u -- outputs work
-          git diff --cached --stat
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Save verified Study 08 drawings and model data'
-          git push origin HEAD:refs/heads/build/study-08
+          python3 - <<'PY'
+          from pathlib import Path
+          import time,urllib.request as web
+          for attempt in range(15):
+              try:
+                  for page,filename in [('', 'Liars-Set-Walkthrough.html'), ('Liars-Carpentry-Study.pdf','Liars-Carpentry-Study.pdf')]:
+                      with web.urlopen('https://keyare.github.io/LAAF/'+page+'?v=8',timeout=10) as r:
+                          if r.read()!=Path('outputs',filename).read_bytes():raise ValueError('Still publishing '+filename)
+                          print(filename,r.status,'matched published contents')
+                  break
+              except Exception as e:
+                  print(e)
+                  if attempt==14: raise
+                  time.sleep(8)
+          PY

@@ -1,4 +1,4 @@
-"""Check LAAF study 07 without a browser, external packages, or PDF analysis."""
+"""Check LAAF study 08 without a browser, external packages, or PDF analysis."""
 from pathlib import Path
 import json
 import os
@@ -33,7 +33,7 @@ with zipfile.ZipFile(root/"reference"/"Liars Finals Dec 16 2026.zip") as z:
 print("12 original sheets match the designer archive.")
 skin = read("skins.json")
 check(skin == design.layout, "regenerate skins from skinlayout.py")
-check(len(skin)==85 and len(design.sheets)==30 and len(design.walls)==19, "skin takeoff")
+check(len(skin)==86 and len(design.sheets)==30 and len(design.walls)==19, "skin takeoff")
 curve = read("deck.json")
 check(len(curve)==63 and all(a[0]<b[0] for a,b in zip(curve,curve[1:])), "ordered trace")
 shape = [[-84,0]] + curve + [[84,0]]
@@ -54,7 +54,7 @@ for w in pillars:
     faces={"front","side","back"} if w in ("W4","W12") else {"front","side"}
     for y in (0,96):
         check({p["face"] for p in skin if p["wall"]==w and p["y"]==y}==faces,"pillar skins "+w)
-packing_stock=0
+
 for w in pillars:
     front,side=frames[w+"F"],frames[w+"S"]
     sw=max(u for _,_,_,u,_ in side)
@@ -63,11 +63,12 @@ for w in pillars:
         def horizontal(rows):
             return sorted((kind,y,v) for kind,_,y,_,v in rows if kind in ("rail","toggle"))
         rows=horizontal(front)
-        check(rows==horizontal(side) and len(rows)==7 and sum(k=="rail" for k,_,_ in rows)==4, "packing rows "+w)
+        check(rows==horizontal(side) and len(rows)==7 and sum(k=="rail" for k,_,_ in rows)==4, "front and setback rows "+w)
         run=7.875-(13.5-sw)
         check(run=={"W4":3.625,"W12":3.875}[w], "setback overlap "+w)
-        packing_stock+=len(rows)*(run+.125)
-check(packing_stock==54.25,"packing lengths and kerfs")
+head=sorted((x+u)/2 for k,x,y,u,v in frames['W8'] if k in ('stile','infill') and y==93.75)
+check(head==[78.875,102.625,126.625,150.625,174.375],"W8 centre uprights")
+check(sorted((p['x'],p['w'],p['h']) for p in skin if p['wall']=='W8' and p['y']==93)==[(78.5,24.125,60),(102.625,48,60),(150.625,24.125,60)],"W8 head skin joints")
 for wall,rows in frames.items():
     for (_,x,y,u,v),(_,a,b,d,e) in combinations(rows,2):
         check(x>=d or a>=u or y>=e or b>=v, "overlapping members "+wall)
@@ -89,6 +90,7 @@ for wall,rows in frames.items():
                 continue
             heights=sorted((b+d)/2 for k,x,b,u,d in rows if k=="toggle" and x==left and u==right and b>=y and d<=v)
             want=[h for h in range(24,154,24) if y+.375<=h<=v-.375 and (h==96 or v+.75-h>12)]
+            if wall=="W8" and y==93.75:want=[120]
             if wall=="W8" and left in (50,190.25) and y==.75:
                 want=[24,38.375,87.375]
             if not (wall=='W8' and left in (50,190.25) and y==.75):
@@ -96,26 +98,21 @@ for wall,rows in frames.items():
                 for i,(lo,hi) in enumerate(zip(points,points[1:])):
                     check(hi-lo<=(36 if i in (0,len(points)-2) else 24),wall+' support spacing at '+str(lo))
             check(heights==want, f"{wall} supports between {left} and {right} above {y}: {heights} vs {want}")
-def stock(ripped):
-    bins=[]
-    subset=[r for r in pieces if r[0].endswith(("F","S"))==ripped]
-    for wall,kind,length,x,y,u,v in sorted(subset,key=lambda a:-a[2]):
-        for i,used in enumerate(bins):
-            if used+length+.125<=144:
-                bins[i]+=length+.125
-                break
-        else:
-            bins.append(length+.125)
-    check(max(bins)<=144,"stock length")
-    if not ripped:
-        check(max(144-used for used in bins)>=56>=packing_stock,"allow 56 in. for trial packing")
+import recess
+from stock08 import stock_groups
+boards,narrow,wide=stock_groups(pieces,recess)
+bins=[]
+for length in sorted(narrow, reverse=True):
+    for i,used in enumerate(bins):
+        if used+length+.125<=144:
+            bins[i]+=length+.125
+            break
     else:
-        check(sum(144-used>=19.125 for used in bins)>=2,"two arch tie offcuts")
-    return len(bins)
-whole,rips=stock(False),stock(True)
-check((len(pieces),whole,rips)==(474,102,28),"frame takeoff")
-check(sum(p[1]=="toggle" for p in pieces)==190, "toggle count")
-print(f"{area:.3f} square feet, {len(skin)} blanks on {len(design.sheets)} skins, {len(pieces)} parts on {whole+(rips+1)//2} boards.")
+        bins.append(length+.125)
+check(max(bins)<=144 and sum(144-used>=19.125 for used in bins)>=2,"stock B and tie drops")
+check((len(pieces),len(boards),len(bins),len(wide))==(467,99,24,22),"frame takeoff")
+check(sum(p[1]=="toggle" for p in pieces)==184,"toggle count")
+print(f"{area:.3f} square feet, {len(skin)} blanks on {len(design.sheets)} skins, {len(pieces)} parts on 99 + 12 + 4 boards.")
 print("Checked 24-inch grid and 36-inch edge limit, 6 pillar pairs of frames, W8 openings and rectangle clearances.")
 # Saved platform coordinates must agree with the rules, the viewer and the original trace.
 import platformlayout as plan
@@ -208,7 +205,7 @@ for bay in ('F','N1','N2'):
                 check(w==.125 and all(b[0]==x+w for b in members),'right return lining '+bay)
             if face!='back':
                 check(d+t==12.125,'inside corner '+bay)
-print("Checked pillar widths and trial packing, rear skins and inside returns of all three W8 openings.")
+print("Checked pillar widths and direct joints, rear skins and inside returns of all three W8 openings.")
 for p in recess.frames:
     if p['kind']=='stile':
         x,y,d,w,h,t=p['box']

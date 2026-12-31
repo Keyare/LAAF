@@ -1,13 +1,51 @@
 const fs=require('fs'),path=require('path'),pw=require('playwright');process.chdir(__dirname);
-(async()=>{let b=await pw.chromium.launch({channel:'msedge',args:['--enable-unsafe-swiftshader','--no-first-run','--disable-dev-shm-usage']});try{
-let p=await b.newPage({viewport:{width:1536,height:868}});p.on('pageerror',e=>console.log('ERROR',e));p.on('console',msg=>{if(msg.type()==='error')console.log(msg.text().slice(0,200))});
+(async()=>{let b=await pw.chromium.launch({channel:'msedge',args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--no-first-run','--disable-dev-shm-usage']});try{
+let p=await b.newPage({viewport:{width:1536,height:868}});p.on('pageerror',e=>console.log('ERROR',e));p.on('console',msg=>{if(msg.type()==='error'||msg.text().includes('CONTEXT'))console.log(msg.text().slice(0,200))});
 await p.goto(require('url').pathToFileURL(path.resolve('../outputs/Liars-Set-Walkthrough.html')).href);await p.waitForTimeout(500);
 if(!await p.evaluate(()=>document.querySelector('#studyPdf')?.getAttribute('href')==='Liars-Carpentry-Study.pdf'&&document.querySelector('#studyPdf')?.target==='_blank'&&document.querySelector('#review')?.innerText.includes('Structural review pending')))throw Error('Missing PDF link or review warning');
+await p.waitForTimeout(1200);
+await p.waitForFunction(()=>!renderer.getContext().isContextLost());
+await p.evaluate(()=>{size();paint()});
 await p.screenshot({path:'ui.jpg',quality:90});let data=await p.evaluate(()=>({sticks,walls:walls.length,objs:renderer.info.render.calls,views:Object.keys(views)}));console.log(data.walls,data.sticks.length,data.objs);fs.writeFileSync('sticks.json',JSON.stringify(data.sticks));
 for(let [k,s] of [['house',"go('aud')"],['high',"go('bird')"],['framing',"showMode('frame');$('number').checked=false;go('structure')"],['platform',"showMode('deck');exploded=true;update()"],['secret',"showMode('access')"],['entrance',"showMode('skin');isolate('W7')"],['seat',"$('eyeY').value='320';$('eyeZ').value='188';seatCheck(true)"],['side',"showMode('show');go('right')"]]){
-let d=await p.evaluate(s=>{document.body.classList.add("clean");size();eval(s);paint();return renderer.domElement.toDataURL('image/jpeg',.94)},s);fs.writeFileSync(k+'.jpg',Buffer.from(d.split(',')[1],'base64'));console.log(k,d.length)}
+// Let the compositor present the new view, including on software-rendered runners.
+await p.evaluate(s=>{document.body.classList.add('clean');size();eval(s);paint()},s);
+for(let attempt=1;attempt<=10;attempt++){
+ await p.waitForTimeout(attempt===1?200:900);
+ const info=await p.evaluate(()=>{paint();const gl=renderer.getContext();gl.finish();return [gl.isContextLost(),W,H,renderer.info.render.calls]});
+ await p.waitForTimeout(110);
+ const still=await p.screenshot({path:k+'.jpg',quality:94,type:'jpeg'});
+ console.log(k,still.length,info);
+ if(still.length>=24000&&!info[0])break;
+ if(attempt===10){console.log('EMPTY_PREVIEW_'+still.toString('base64').slice(0,60000));throw Error('Blank drawing preview '+k)}
+}
+}
 await p.evaluate(()=>{document.body.classList.remove('clean');size();showMode('show')});
 for(let sel of ['frame','skin','deck','access','show']){await p.locator('[data-mode="'+sel+'"]').click();await p.waitForTimeout(100);console.log(sel,await p.locator('#title').innerText())}
+async function compareModes(){
+ const camera=()=>p.evaluate(()=>{paint();return [cam.matrixWorld.toArray(),cam.projectionMatrix.toArray(),focus.toArray(),dist,orthW,plan,walk]});
+ for(const shot of ['back','plan','eye']){
+  await p.evaluate(shot=>{showMode('show');go(shot);if(!walk){focus.x+=11;az+=.28;el-=.09;zoom(.77)}},shot);
+  const before=JSON.stringify(await camera());
+  for(const sel of ['frame','skin','pillars','deck','access','show']){
+   await p.locator(sel==='pillars'?'#pillars':'[data-mode="'+sel+'"]').click();
+   if(JSON.stringify(await camera())!==before)throw Error('Camera moved '+shot+' / '+sel)
+  }
+ }
+ await p.evaluate(()=>{
+  go('back');paint();
+  if(!walls.every(m=>m.beauty.visible&&m.frames.visible&&!m.skins.visible))throw Error('Dressed framing');
+  const meshes=[];w8.g.traverseVisible(q=>{if(q.isMesh)meshes.push(q)});
+  for(const sign of [1,-1]){
+   const ray=new T.Raycaster(V(.625,113,US+sign*18),V(0,0,-sign),0,40);
+   const first=ray.intersectObjects(meshes,false)[0]?.object;
+   if(!first||(sign===1?!first.userData.finish:first.parent!==w8.frames))throw Error('W8 front/back material order')
+  }
+ });
+ console.log('Camera kept for all tabs from orbit, plan and walking views. Dressed W8 finished face and timber rear checked.');
+}
+await compareModes();
+await p.screenshot({path:'check-DressedBack.jpg',quality:90});
 async function verifyStructure(){
  await p.locator('[data-mode="frame"]').click();
  const r=await p.evaluate(()=>{
@@ -67,9 +105,9 @@ await p.locator('#pillars').click();
 for (const key of ['W2','W4','W6','W10','W12','W14']){
  await pickDetail(key);
  const ok=await p.evaluate(key=>{
-  const visible=[],packs=[];
-  scene.traverseVisible(q=>{if(q.userData.pillarFace)visible.push(q.userData.pillarFace);if(q.userData.packing)packs.push(q)});
-  return choice.key===key&&visible.includes(key+'F')&&visible.includes(key+'S')&&visible.length===sticks.filter(s=>s[0]===key+'F'||s[0]===key+'S').length&&packs.length===(choice.step?7:0);
+  const visible=[],packs=[],depths={};
+  scene.traverseVisible(q=>{if(q.userData.pillarFace){visible.push(q.userData.pillarFace);depths[q.userData.pillarFace]=q.scale.z;}if(q.userData.packing)packs.push(q)});
+  return choice.key===key&&visible.includes(key+'F')&&visible.includes(key+'S')&&visible.length===sticks.filter(s=>s[0]===key+'F'||s[0]===key+'S').length&&packs.length===0&&depths[key+'F']===(choice.step?2:1.5)&&depths[key+'S']===1.5;
  },key);
  if(!ok)throw Error('Pillar framing '+key);
 }
@@ -107,7 +145,7 @@ await p.locator('[data-mode="skin"]').click();
 if((await visibleBackings()).liner!==6)throw Error('Opening liners');
 await verifyStructure();
 
-await p.screenshot({path:'check-Frames.jpg',quality:92});
+await p.evaluate(()=>go('structure'));await p.screenshot({path:'check-Frames.jpg',quality:92});
 await p.locator('#switches').getByText('Platform frame',{exact:true}).click();
 if(!await p.evaluate(()=>mode==='deck'&&layer==='frame'&&rims.visible&&feet.visible&&!mod.visible))throw Error('Frame closeup');
 await p.screenshot({path:'check-Close.jpg',quality:92});
@@ -136,5 +174,5 @@ await p.evaluate(()=>{showMode('frame');isolate('W5')});
 if(!((await p.locator('#description').innerText()).includes('-30°')))throw Error('Missing W5 angle');
 await p.evaluate(()=>{showMode('show');go('aud')});
 console.log('Layout G01-G04 and W5 angle verified');
-await p.locator('#walk').click();await p.keyboard.down('w');await p.waitForTimeout(300);await p.keyboard.up('w');console.log('walk',await p.evaluate(()=>[walk,focus.z]));await p.locator('#tour').click();await p.waitForTimeout(500);console.log('tour',await p.evaluate(()=>tour));await p.locator('#tour').click();await p.setViewportSize({width:412,height:815});await p.locator('#close').click();await p.locator('#home').click();await p.screenshot({path:'mobile.jpg',quality:90})
+await p.locator('#walk').click();await p.keyboard.down('w');await p.waitForTimeout(300);await p.keyboard.up('w');console.log('walk',await p.evaluate(()=>[walk,focus.z]));await p.locator('#tour').click();await p.waitForTimeout(500);console.log('tour',await p.evaluate(()=>tour));await p.locator('#tour').click();await p.setViewportSize({width:412,height:815});await p.locator('#close').click();await p.locator('#home').click();await p.screenshot({path:'mobile.jpg',quality:90});await compareModes()
 }finally{await b.close()}})()

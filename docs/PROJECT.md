@@ -1,4 +1,4 @@
-# Liars at a Funeral · Study 07
+# Liars at a Funeral · Study 08
 
 **Working record for the scenery shop.** Start with the [carpentry study](../outputs/Liars-Carpentry-Study.pdf) and the [interactive model](../outputs/Liars-Set-Walkthrough.html). Use the [change guide](CHANGE-GUIDE.md) to edit them. Preserve the original 12 PDFs in [work/plans](../work/plans/).
 
@@ -59,7 +59,7 @@ The traced top is 168 in. wide and 114.34 in. deep at centre, covering 120.504 s
 | B01 and B03 · 17 full-height posts | Both 26¾ in. tails yield three 8¼ in. posts each. One additional board yields 11 more posts. |
 | P06 and P08 · 19 trial short supports | One 8 ft length for nineteen 3 in. supports under the frame. Check actual stage and frame levels. |
 
-Allow **seven ¾ in. plywood sheets** for the five-sheet deck, frame and arch formers, **seven 8 ft 2×4s** for the ribs and trial supports, **35 sheets of ⅛ in. skin** and **129 twelve-foot 1×4s**. Check the P02 and P08 offcuts, kerf and grain before ordering. Allow extra for bracing, blocking, hardware, finish and waste.
+Allow **seven ¾ in. plywood sheets** for the five-sheet deck, frame and arch formers, **seven 8 ft 2×4s** for the ribs and trial supports, **35 sheets of ⅛ in. skin** and **128 twelve-foot 1×4s**. Check the P02 and P08 offcuts, kerf and grain before ordering. Allow extra for bracing, blocking, hardware, finish and waste.
 
 ### Platform wrap
 
@@ -85,17 +85,19 @@ B02 allows 2 in. above the rough crowns for spandrel formers. Check the full-siz
 
 | Scope | ⅛ in. skin, 48 × 96 sheets | 12 ft 1×4 boards |
 | --- | --- | --- |
-| Flats, masks and pillars · S01–04, F01–07 | Sheets 1–30 for 85 blanks | 102 full and 14 ripped into 28 strips for 474 parts, including 190 toggles |
+| Flats, masks and pillars · S01–04, F01–07 | Sheets 1–30 for 86 blanks | 99 full and 16 ripped for 467 parts, including 184 toggles |
 | Fascia and arch liners · B01–03 | Six fascia runs on sheet 31. Six short-grain liners share sheet 35 with W8 | Recover 18 short ties from pillar offcuts |
 | W8 recess and niches · W05–07 | Sheets 32–35 for 13 blanks | 9 full and 4 ripped into 8 strips for 71 parts, including 19 toggles, six sill supports and two rear sill rails |
-| **Combined allowance** | **35 sheets** | **129 boards** comprising 111 full and 18 ripped |
+| **Combined allowance** | **35 sheets** | **128 boards** comprising 108 full and 20 ripped |
 
-The frame schedules cover 545 parts, including 209 toggles. Count the 18 recovered ties and 14 proposed packing pieces separately. The broad faces and masks use ¾ × 3½ in. boards on edge. Confirm finished thickness at each joint.
+The frame schedules cover 538 parts, including 203 toggles. Count the 18 recovered ties separately. The broad faces and masks use ¾ × 3½ in. boards on edge. Confirm finished thickness at each joint.
 
 - **Flat skins.** The first 30 sheets use 920.81 of 960 sq ft before shaping with a ⅛ in. kerf. Sixteen of 28 pillar blanks share stock with walls and masks. Reserve the two optional 8 × 21 patches.
 - **Flat support spacing.** Keep 24 in. centres across the field. Only omit a support close to a panel edge if the gap to that edge remains at most 36 in. Keep all seam, sill and opening backing. On 132 in. flats omit the 120 row. On 153 in. flats keep 120 and omit 144. On 96 in. masks retain 24, 48 and 72. The W8 rear panel above the 36 in. access opening and the niche backs and returns above 38¾ in. sills go directly to 72.
-- **Pillars.** Use ¾ × 1½ rips for the F03 frame study. S04 shows 8 in. fronts, 7⅞ in. returns on W2/14 and W6/10, and 2 in. reveals with 5½ in. setbacks on W4/12. Verify the upper step and allow for relief and edge backing at the W5/W6 and W10/W11 joints.
-- **Stepped corners.** The exposed 5½ in. is a skin dimension. The setback frames extend behind the front. Sheet 6 gives W4 a width of 9¼ in. W12 uses 9½ in. from sheet 8 for review. Sheet 7 gives 9¼ in. Hold W12 cuts. The viewer and F03 show ½ × ¾ in. trial packing at four rails and three toggles per pillar. Seven pieces at 3⅝ in. on W4 and seven at 3⅞ in. on W12 need 54¼ in. including ⅛ in. kerfs. Reserve a sound 56 in. stock A drop and check the reveal, packing and fixing details.
+- **Pillars.** Use ¾ × 1½ rips apart from the two stepped fronts. S04 shows 8 in. fronts, 7⅞ in. returns on W2/14 and W6/10, and 2 in. reveals with 5½ in. setbacks on W4/12. Verify the upper step and allow for relief and edge backing at the W5/W6 and W10/W11 joints.
+- **Stepped corners.** W4F and W12F use ¾ × 2 in. stock. Each meets its 1½ in. setback frame directly at 2⅛ in. behind the finished face. The 5½ in. width describes the exposed skin. W4 uses a 9¼ in. setback and W12 shows 9½ in. for review. Hold W12 cuts until sheets 7 and 8 are reconciled.
+- **Stock.** Stock A uses 99 full-width 1×4s. Stock B uses 12 boards ripped into 24 strips at 1½ in. Stock C uses four boards ripped to 2 in. and the 93 in. W8 offcut from W06. Cut four 7⅞ in. rails and two 6⅜ in. toggles from that offcut. The rest of the 1×4 allowance is 13 boards for the W8 recesses. Check end trim, kerf and usable length before cutting. Some A patterns leave only ⅛ in.
+- **Centre head.** The W8 centre head has continuous 60 in. skins between 93 and 153 in. Only the wings have a 96 in. joint. Over the centre opening keep the 120 in. row. The four upright spacings are 23¾, 24, 24 and 23¾ in. on centre. W8D, W8E and W8F are 24⅛, 48 and 24⅛ in. wide. See S01, S03 and F02.
 - **Alcove finishes.** See W07 for the view from the house. Skin all three rear frames on their audience faces, line both returns on the inside and cover both niche sills. Leave the lighting wells clear. The shown access cutout has no separate jamb or head liners. Check masking, edges and the performer route before fitting trim.
 
 ## Layout on the shop floor

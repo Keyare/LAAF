@@ -99,7 +99,7 @@ def face_row(arr,y,s):
  x=40
  for n in arr:face(n,x,y,s); x+=s*walls[n][0]+gap
 def wallpage():
- head(1,'Flats and masks  /  57 blanks','Read each face from the front. Match each ID and sheet number to S02 and S03. T marks the blank above the 96-inch seam. M denotes a mask. See S04 for the six pillars.')
+ head(1,f"Flats and masks  /  {sum('face' not in item for item in layout)} blanks",'Read each face from the front. Match each ID and sheet number to S02 and S03. T marks the blank above the 96-inch seam. M denotes a mask. See S04 for the six pillars.')
  face_row(['W1','W3','W5','W7','W9','W11','W13','W15'],435,1.44)
  ln(40,389,1184,389,rule,.65)
  face_row(['W8','M1','M2','M3','M4'],160,1.44)

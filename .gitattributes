@@ -1,9 +1,0 @@
-# Preserve original bytes across Windows clones and the offline HTML build.
-* -text
-*.pdf binary
-*.mp4 binary
-*.jpg binary
-*.png binary
-*.zip binary
-*.min.js binary
-

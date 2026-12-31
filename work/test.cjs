@@ -30,12 +30,57 @@ await verifyStructure();
 const visibleBackings=()=>p.evaluate(()=>{let groups={};scene.traverseVisible(q=>{const k=q.userData.back;if(k)groups[k]=(groups[k]||0)+1});return groups});
 await p.locator('#switches').getByText('W8 alcoves',{exact:true}).click();
 const boxCount=()=>p.evaluate(()=>{let keys=new Set();scene.traverseVisible(q=>{if(q.userData.recess)keys.add(q.userData.recess)});return keys.size});
+const pickDetail=async label=>p.locator('#partTools').getByText(label,{exact:true}).click({timeout:4000});
+async function checkSightlines(access=false){
+ const misses=await p.evaluate(access=>{
+  const root=access?accessWall:w8.g,parts=[],failed=[];
+  scene.updateMatrixWorld(true);
+  root.traverseVisible(o=>{if(o.isMesh)parts.push(o)});
+  const first=(x,y,dx=0)=>{
+   const r=new T.Raycaster(V(x-126,y,US+1),V(dx,0,-1).normalize(),0,20);
+   return r.intersectObjects(parts,false)[0]?.object.userData.recess||'-'
+  };
+  for(const [x,id,left,right] of [[56.5,'N1B','N1L','N1R'],[196.75,'N2B','N2L','N2R'],[94,'FB1'],[126.625,'FH'],[159,'FB2']]){
+   for(const y of [40,48,55,72,80])if(first(x,y)!==id)failed.push([x,y,id,first(x,y)]);
+   if(left)for(const [dx,expect] of [[-.6,left],[.6,right]])if(first(x,52,dx)!==expect)failed.push([x,dx,expect,first(x,52,dx)]);
+  }
+  if(first(126.625,18)!=='-')failed.push('rear access blocked');
+  return failed;
+ },access);
+ if(misses.length)throw Error('W8 audience sightlines '+JSON.stringify(misses));
+}
+if(await boxCount()!==84)throw Error('W8 assembled count');
+await checkSightlines();await p.screenshot({path:'check-W8-Front.jpg',quality:92});
+await pickDetail('Backstage');await p.screenshot({path:'check-W8-Rear.jpg',quality:92});
+await pickDetail('Bare frames');
 if(await boxCount()!==71)throw Error('W8 box frame count');
 await p.screenshot({path:'check-W8.jpg',quality:92});
-await p.locator('#switches').getByText('Look down',{exact:true}).click();
+await pickDetail('Look down');
 await p.screenshot({path:'check-W8-Top.jpg',quality:92});
-await p.locator('#switches').getByText('Box skins',{exact:true}).click();
+await pickDetail('Skins only');
 if(await boxCount()!==13)throw Error('W8 box skin count');
+await p.locator('[data-mode="access"]').click();
+await checkSightlines(true);
+await p.locator('#switches').getByText('From stage',{exact:true}).click();
+await p.screenshot({path:'check-Access.jpg',quality:92});
+await p.locator('#pillars').click();
+for (const key of ['W2','W4','W6','W10','W12','W14']){
+ await pickDetail(key);
+ const ok=await p.evaluate(key=>{
+  const visible=[],packs=[];
+  scene.traverseVisible(q=>{if(q.userData.pillarFace)visible.push(q.userData.pillarFace);if(q.userData.packing)packs.push(q)});
+  return choice.key===key&&visible.includes(key+'F')&&visible.includes(key+'S')&&visible.length===sticks.filter(s=>s[0]===key+'F'||s[0]===key+'S').length&&packs.length===(choice.step?7:0);
+ },key);
+ if(!ok)throw Error('Pillar framing '+key);
+}
+for(const key of ['W2','W4']){
+ await pickDetail(key);
+ for(const label of ['Corner','96″ joint','Above','Separate','Skinned','Reverse','Full height']){
+  await pickDetail(label);
+  await p.screenshot({path:'check-'+key+'-'+label.replace(/[^a-z]/ig,'')+'.jpg',quality:90});
+ }
+}
+console.log('All six pillar pairs and W8 audience sightlines verified.');
 await verifyStructure();
 const backsSeen=await visibleBackings();
 for(const [k,n] of Object.entries({former:12,tie:18}))if(backsSeen[k]!==n)throw Error('Backings '+JSON.stringify(backsSeen));

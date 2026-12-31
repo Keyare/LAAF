@@ -1,21 +1,26 @@
-# Liars at a Funeral · Study 06
+# Liars at a Funeral · Study 07
 
 Theatre NorthWest · Scenic design by Hans Saefkow · Directed by Joshua Beaudry
 
-[Open the walkthrough](https://keyare.github.io/LAAF/) · [Open the 35-page PDF](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf)
+[Open the walkthrough](https://keyare.github.io/LAAF/) · [Open the 36-page PDF](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf)
 
 For offline use, download [the HTML](outputs/Liars-Set-Walkthrough.html) and [the PDF](outputs/Liars-Carpentry-Study.pdf) into the same folder. Open the HTML directly in Edge or Chrome. The PDF uses 17 × 11 in. paper.
 
 | To inspect | In the walkthrough | In the PDF |
 | --- | --- | --- |
 | Actor route and sightlines | **Walk** with WASD, **Tour**, **Access** and **Seat check**. Enter measured seat coordinates in inches. | A01–02 |
+| Six pillar corners, frame joints and skins | **Pillars** → select a wall → **Above**, **Separate** or **96″ joint** | F03, S04 and W04 |
 | Wall and platform framing together | **Frames** | W01–04 and F01–07 |
 | Deck panels, blue 2×4 ribs and trial supports | **Platform** → **Framing**, **Legs**, **Plan** or **Explode** | P01–08 |
 | Three tangent arcs, arch centres and flat angles | **Layout** | P01–03 and G01–04 |
 | Bent fascia and full-height perimeter legs | **Frames** or **Platform** → **Wrap detail** | A01, P04–08 and B01 |
 | Arch formers, grain direction and skin cuts | **Frames** and **Skins** | B02–03 and W06 |
 | Wall, mask and pillar skin cuts | **Skins** | S01–04 |
-| W8 central recess, two niches and rear opening | **Frames** or **Skins** → **W8 alcoves** | W05–06, after B03 |
+| W8 central recess, two niches and rear opening | **Frames** or **Skins** → **W8 alcoves** | W05–07, after B03 |
+
+**W8 alcoves** opens on the finished audience side. The ⅛ in. skin covers the front of the rear frames and both inside returns. Compare **Backstage** and **Bare frames** to see the structure. The proposed actor opening remains clear and needs a masking and access check.
+
+**Pillars** isolates each pair. Teal is the front and amber is the return or setback. Purple marks proposed ½ in. packing on W4 and W12. The setback skin shows 5½ in. Hold W12 for the 9¼ vs 9½ in. discrepancy on sheets 7 and 8.
 
 Use **Platform** → **Centre joint** for the seam section and **Wrap detail** for the four assembly views. Option B has two 4 × 8 ft risers and two 36 in. wings. Ten 2×4 ribs stand on edge at 24 in. centres inside straight sections only. The 20 standard ¾ × 5¼ in. plywood parts include one diagonal across each shoulder. No rim or ribs follow the curved nose. CL-01 stands 8¼ in. tall under the nose seam from the straight rail to E07. Its ¾ in. width leaves ⅜ in. nominal bearing under each panel when centred. Check both edges and fixings with the structural reviewer.
 

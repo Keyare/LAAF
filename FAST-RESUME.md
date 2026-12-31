@@ -1,8 +1,14 @@
-# Liars at a Funeral · Study 06
+# Liars at a Funeral · Study 07
 
-[Open the walkthrough](https://keyare.github.io/LAAF/) · [Open the 35-page PDF](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf)
+[Open the walkthrough](https://keyare.github.io/LAAF/) · [Open the 36-page PDF](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf)
 
 Resume [Keyare/LAAF](https://github.com/Keyare/LAAF) from the live main branch. Check local edits and read [the shop decisions](docs/PROJECT.md) and [change guide](docs/CHANGE-GUIDE.md). Preserve the twelve source sheets. Use the saved geometry for edits.
+
+## Study 07 changes
+
+**Frames** or **Skins** → **W8 alcoves** starts with the three finished recesses. The rear skin faces the house. Access uses the lined assembly. Keep the light wells and proposed concealed opening clear. See W05–07.
+
+**Pillars** isolates all six pairs. See F03 for plans and elevations. W4 and W12 show 5½ in. of skin over rear frames that extend behind the front. Use 9¼ and 9½ in. respectively for the study. Hold W12 until the conflict on sheets 7 and 8 is resolved. The fourteen purple ½ in. packing pieces are tentative and come from stock A offcuts. Review the joint, reveal support and fixings before building.
 
 ## Approved layout for review
 
@@ -22,6 +28,6 @@ Hold construction and occupied use for venue and structural review. No load rati
 
 ## Rebuild and publish
 
-Run [Rebuild.ps1](Rebuild.ps1) with `-Target Study`, then `python Verify.py`. Check the combined PDF and the desktop and mobile viewer. Keep the 35-page study, editable sources, saved geometry, cutting lists, test code and stills on main. Never make another video.
+Run [Rebuild.ps1](Rebuild.ps1) with `-Target Study`, then `python Verify.py`. Check the combined PDF and the desktop and mobile viewer. Keep the 36-page study, editable sources, saved geometry, cutting lists, test code and stills on main. Never make another video.
 
 Publish the verified HTML from `outputs` as `index.html` at the root of `gh-pages`. Include only that file, `Liars-Carpentry-Study.pdf` and `.nojekyll`. Check both live files against the local outputs. A push to main alone does not update this branch.

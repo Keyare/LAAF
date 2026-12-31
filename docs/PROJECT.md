@@ -1,4 +1,4 @@
-# Liars at a Funeral · Study 06
+# Liars at a Funeral · Study 07
 
 **Working record for the scenery shop.** Start with the [carpentry study](../outputs/Liars-Carpentry-Study.pdf) and the [interactive model](../outputs/Liars-Set-Walkthrough.html). Use the [change guide](CHANGE-GUIDE.md) to edit them. Preserve the original 12 PDFs in [work/plans](../work/plans/).
 
@@ -16,7 +16,7 @@ Hans Saefkow designed the set for director Joshua Beaudry. The source sheets are
 | 5, 7 and 9 | Trim placement, alcove and profiles. |
 | 10–12 | Colour, furniture and sightline references. The virtual furnishings, lights and cloth are illustrative. |
 
-The [35-page study index](../README.md) maps each task to its sheets. W8 is the upstage wall. W03 is a review sheet.
+The [36-page study index](../README.md) maps each task to its sheets. W8 is the upstage wall. W03 is a review sheet.
 
 ## Shop information supplied by Brad
 
@@ -41,7 +41,7 @@ W2/14, W4/12 and W6/10 are corner details. W4 and W12 show rear dimensions of 9�
 
 ### W8 recess and niches
 
-Choose **W8 alcoves** under **Frames** and **Skins**. Compare both views with W05–06, immediately after B03. Sheet 6 shows an 8½ in. gap behind the front frame. Allow 3½ in. for the front flat, 8½ in. clear and 3½ in. for the rear frame, plus two ⅛ in. skins. That gives **15¾ in. overall** from the finished front face to the back of the rear framing.
+Choose **W8 alcoves** under **Frames** and **Skins**. Compare both views with W05–07, immediately after B03. Sheet 6 shows an 8½ in. gap behind the front frame. Allow 3½ in. for the front flat, 8½ in. clear and 3½ in. for the rear frame, plus two ⅛ in. skins. That gives **15¾ in. overall** from the finished front face to the back of the rear framing.
 
 Dry-fit the 12 in. return skins in the shop. Above the 78½ in. spring, notch the front 3½ in. of each niche return to meet the B02 liner. Fit one 13 in. rear rail and three 8½ in. supports under each niche sill. Hold the scaled 36 × 36 in. rear opening until the casket route is tested. The front opening remains 96¼ × 93 in.
 
@@ -87,14 +87,16 @@ B02 allows 2 in. above the rough crowns for spandrel formers. Check the full-siz
 | --- | --- | --- |
 | Flats, masks and pillars · S01–04, F01–07 | Sheets 1–30 for 85 blanks | 102 full and 14 ripped into 28 strips for 474 parts, including 190 toggles |
 | Fascia and arch liners · B01–03 | Six fascia runs on sheet 31. Six short-grain liners share sheet 35 with W8 | Recover 18 short ties from pillar offcuts |
-| W8 recess and niches · W05–06 | Sheets 32–35 for 13 blanks | 9 full and 4 ripped into 8 strips for 71 parts, including 19 toggles, six sill supports and two rear sill rails |
+| W8 recess and niches · W05–07 | Sheets 32–35 for 13 blanks | 9 full and 4 ripped into 8 strips for 71 parts, including 19 toggles, six sill supports and two rear sill rails |
 | **Combined allowance** | **35 sheets** | **129 boards** comprising 111 full and 18 ripped |
 
-The frame schedules cover 545 parts, including 209 toggles. Count the 18 recovered ties separately. The broad faces and masks use ¾ × 3½ in. boards on edge. Confirm finished thickness at each joint.
+The frame schedules cover 545 parts, including 209 toggles. Count the 18 recovered ties and 14 proposed packing pieces separately. The broad faces and masks use ¾ × 3½ in. boards on edge. Confirm finished thickness at each joint.
 
 - **Flat skins.** The first 30 sheets use 920.81 of 960 sq ft before shaping with a ⅛ in. kerf. Sixteen of 28 pillar blanks share stock with walls and masks. Reserve the two optional 8 × 21 patches.
 - **Flat support spacing.** Keep 24 in. centres across the field. Only omit a support close to a panel edge if the gap to that edge remains at most 36 in. Keep all seam, sill and opening backing. On 132 in. flats omit the 120 row. On 153 in. flats keep 120 and omit 144. On 96 in. masks retain 24, 48 and 72. The W8 rear panel above the 36 in. access opening and the niche backs and returns above 38¾ in. sills go directly to 72.
 - **Pillars.** Use ¾ × 1½ rips for the F03 frame study. S04 shows 8 in. fronts, 7⅞ in. returns on W2/14 and W6/10, and 2 in. reveals with 5½ in. setbacks on W4/12. Verify the upper step and allow for relief and edge backing at the W5/W6 and W10/W11 joints.
+- **Stepped corners.** The exposed 5½ in. is a skin dimension. The setback frames extend behind the front. Sheet 6 gives W4 a width of 9¼ in. W12 uses 9½ in. from sheet 8 for review. Sheet 7 gives 9¼ in. Hold W12 cuts. The viewer and F03 show ½ × ¾ in. trial packing at four rails and three toggles per pillar. Seven pieces at 3⅝ in. on W4 and seven at 3⅞ in. on W12 need 54¼ in. including ⅛ in. kerfs. Reserve a sound 56 in. stock A drop and check the reveal, packing and fixing details.
+- **Alcove finishes.** See W07 for the view from the house. Skin all three rear frames on their audience faces, line both returns on the inside and cover both niche sills. Leave the lighting wells clear. The shown access cutout has no separate jamb or head liners. Check masking, edges and the performer route before fitting trim.
 
 ## Layout on the shop floor
 

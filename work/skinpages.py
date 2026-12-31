@@ -114,7 +114,7 @@ def pillar_page():
  lab(1076,324,'B   5 1/2',10.8,ink,'b','c')
  lab(1017,251,'Audience side',10,steel,'r','c')
  para(863,225,308,'The 8-inch front and 5 1/2-inch setback run parallel. Allow 2 inches for the reveal. Scribe it between the two faces, accounting for both skin edges.',10.8,ink,14.7)
- para(863,170,308,'Verify the backing at the angled joint. Sheets 6 and 8 differ on its length, 9 1/4 versus 9 1/2.',10.3,gold,13.6,'b')
+ para(863,170,308,'The 5½ in. skin covers only the exposed face. Confirm W12 rear width on sheets 7 and 8.',10.3,gold,13.6,'b')
  textblock(40,62,452,65,'PROPOSED PILLAR FRAMES','Use two frames of 3/4 × 1 1/2 ripped stock on edge per pillar. Keep 24 in. centres, up to 36 in. at an edge only. Back the 96 in. seam.',pale,teal,10.5)
  textblock(504,62,334,65,'L-SHAPED CORNERS','Pair a front frame with a perpendicular return. Mirror the assembly to suit its position on stage.',pale,teal,10.3)
  textblock(850,62,334,65,'STEPPED CORNERS','Pair the front frame with a parallel setback frame. Verify the reveal backing and corner angles before cutting.',pale,teal,10.3)

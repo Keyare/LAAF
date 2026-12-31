@@ -1,4 +1,4 @@
-"""W05–06. W8 recess frames and additional stock, independent of the face flat.
+"""W05–07. W8 recess frames, stock and finished faces, independent of the face flat.
 
 Coordinates are inches from the stage-right end of W8, above the stage
 and upstage from the face of W8. Use the rectangular envelopes in recess.py.
@@ -176,7 +176,7 @@ def swatch(x,y,col,caption):
 
 
 header(5,'W8   /   Alcove and niche framing',
-       'These three boxes sit behind the W8 face flat. The plan and front view share the same horizontal scale. Measure X from the stage-right end of W8.',
+       'The plan shows the inner skins. Elevations show the framing only, with skins removed. See W07 for the finished audience view.',
        'Source sheets 3, 5 and 6    /    Face frame on F02')
 k = 3.96
 floor = 146
@@ -213,7 +213,7 @@ dimension(D(3.625),D(12.125),X(87),'8½',True,10.2)
 for d_mark in (3.625,12.125):
     line(X(78.625),D(d_mark),X(87.75),D(d_mark),steel,.6)
 label(X(126.625),554,'FRONT FACE OF W8   /   AUDIENCE',10.5,steel,'b','c')
-label(36,531,'Front   /   Back frames visible through the openings',14,ink,'b')
+label(36,531,'Rear frames   /   Skins removed',14,ink,'b')
 for x,col,t in [(436,teal,'Stile'),(508,colors['rail'],'Rail'),(571,colors['toggle'],'Skin support')]:
     swatch(x,531,col,t)
 line(36,522,761,522,rule,.75)
@@ -271,7 +271,7 @@ label(36,67,'Keep the rail over the rear opening at 36 in. The next row on that 
 
 
 # Side projections with the return skins omitted. Depth is positive upstage.
-label(796,654,'Side views   /   Return frames',14,ink,'b')
+label(796,654,'Return frames   /   Skins removed',14,ink,'b')
 label(796,632,'Front at left. L and R are as seen from the audience.',11.6,steel)
 paragraph(796,611,386,'The source plan gives an 8½ in. gap behind the face flat. With two 3½ in. frames and two ⅛ in. skins, the proposed assembly is 15¾ in. deep. Check the finished reveal.',11.4,steel,15.6)
 line(796,560,1188,560,rule,.75)
@@ -424,5 +424,142 @@ label(sx+6.5*z,sy-86,'Face flat    /    8½ in. gap behind',10.6,steel,'b','c')
 callout(619,63,568,90,'CHECK LINERS, SILL SUPPORT AND TOP LIGHT',
         'Turn the niche backs and returns upright. Notch the front 3½ in. of each niche return skin above the 78½ in. spring to meet the B02 liner. Leave the tops open. Check the sill supports, finish height and prop weight before use.',True,11.2)
 c.showPage()
+
+# W07. Finished audience elevation and enlarged construction sections.
+header(7,'W8   /   Finished alcove faces',
+       'The ⅛ in. skin covers the audience side of each rear frame. Line the inside of both returns and the top of each niche sill.',
+       'Bare frames on W05    /    Skin IDs on W06')
+line(700,63,700,660,rule,.85)
+label(36,653,'Audience elevation   /   All three openings',15,ink,'b')
+label(36,631,'Looking upstage at the lined recesses. Trim, flowers, casket and platform omitted.',11.6,steel)
+green, amber, sky = '#b5ded5', '#f8d399', '#b8d6ee'
+wood, woodedge = '#e6dec8', '#736751'
+for x,col,caption in [(36,green,'Back skin'),(161,amber,'Return skin'),(302,sky,'Sill skin'),(414,wood,'Timber in section'),(575,hot,'Rear access')]:
+    swatch(x,605,col,caption)
+# Check all skin IDs against their actual relationship to the frame.
+for bay in bays:
+    back=pieces(bay,'back',r.skins)
+    assert all(p['box'][2]==12.125 and p['box'][5]==.125 for p in back)
+    assert all(p['box'][2]==12.25 and p['box'][5]==3.5 for p in pieces(bay,'back') if p['kind']!='sill')
+    for face in ('L','R'):
+        side,=pieces(bay,face,r.skins)
+        sx,sy,sd,sw,sh,st=side['box']
+        assert (sd,sw,st)==(.125,.125,12)
+        left,_,_,right,_,_=bounds(bay,face)
+        assert (sx==right if face=='L' else sx+sw==left)
+    if bay!='F':
+        shelf,=pieces(bay,'sill',r.skins)
+        assert shelf['box'][1]==38.75 and shelf['box'][4]==.125
+
+scale=3.68
+X=lambda x:358+(x-126.625)*scale
+Y=lambda y:211+y*scale
+rect(36,Y(0),644,374,mist)
+# Back panels meet edge to edge. The access opening is open through the frame.
+for p in pieces('F','back',r.skins):
+    x,y,d,w,h,t=p['box']
+    rect(X(x),Y(y),w*scale,h*scale,green)
+    label(X(x+w/2),Y(65),p['id'],14,teal,'b','c')
+for x in (108.625,144.625):
+    line(X(x),Y(36),X(x),Y(93),teal,.7,[3,3])
+line(X(78.5),Y(0),X(78.5),Y(93),ink,1.1)
+line(X(174.75),Y(0),X(174.75),Y(93),ink,1.1)
+line(X(78.5),Y(93),X(174.75),Y(93),ink,1.1)
+rect(X(108.625),Y(0),36*scale,36*scale,hot,orange,1.1)
+label(358,Y(23),'REAR ACCESS',10.6,orange,'b','c')
+label(358,Y(17),'≈ 36 × 36',15,ink,'b','c')
+label(358,Y(11),'Hold for review',10.8,orange,'b','c')
+label(358,Y(47),'Skin joints',11.5,ink,'r','c')
+for sign in (-1,1):
+    line(358+sign*32,Y(48),358+sign*18*scale,Y(48),teal,.7)
+label(358,Y(80),'FUNERARY ALCOVE',12.2,ink,'b','c')
+dimension(X(78.5),X(174.75),Y(93)+13,'96¼')
+dimension(Y(0),Y(93),X(78.5)-15,'93',True)
+for bay in ('N1','N2'):
+    a,b=openings[bay]
+    left,right=X(a+.125),X(b-.125)
+    mid=(left+right)/2
+    spring=Y(78.5)
+    crown=Y(84.875)
+    side=(right-left)/2
+    foot=Y(38.875)
+    shape=c.beginPath()
+    shape.moveTo(left,foot)
+    shape.lineTo(left,spring)
+    shape.curveTo(left,spring+side*.5523,mid-side*.5523,crown,mid,crown)
+    shape.curveTo(mid+side*.5523,crown,right,spring+side*.5523,right,spring)
+    shape.lineTo(right,foot)
+    shape.close()
+    c.saveState()
+    c.setFillColor(HexColor(green))
+    c.setStrokeColor(HexColor(ink))
+    c.drawPath(shape,fill=1,stroke=1)
+    c.restoreState()
+    rect(left,Y(38.75),right-left,.125*scale,blue,blue,.5)
+    label(mid,Y(58),bay+'B',11.6,teal,'b','c')
+    label(mid,Y(38.75)-20,bay+'S   /   Sill',10.8,blue,'b','c')
+    label(mid,foot-42,'38¾ above stage',10.7,steel,'r','c')
+    label(mid,crown+23,'Top light',11.2,ink,'b','c')
+    line(mid,crown+18,mid,crown+4,teal,.9)
+    poly([(mid,crown+4),(mid-3,crown+10),(mid+3,crown+10)],teal,None)
+line(36,Y(0),680,Y(0),ink,1.3)
+label(36,190,'STAGE RIGHT',10.6,steel,'b')
+label(358,190,'STAGE FLOOR',10.6,steel,'b','c')
+label(680,190,'STAGE LEFT',10.6,steel,'b','r')
+callout(36,63,644,101,'REAR ACCESS   /   CHECK THE VIEW FROM THE SEATS',
+        'Keep the opening clear through the backing and skin. Check the visible jambs, header and masking from the side seats and balcony with the casket in place. The cut list allows no separate liners for these edges. Confirm the concealed route before fitting trim.',True,11.6)
+
+label(720,653,'Plan detail   /   Left corner of each recess',15,ink,'b')
+label(720,631,'Mirror at the right edge. D increases from the W8 face toward backstage.',11.6,steel)
+k=13.2
+X=lambda x:811+x*k
+D=lambda d:390+d*k
+def planbox(x,d,w,t,fill,stroke=woodedge):
+    rect(X(x),D(d),w*k,t*k,fill,stroke,.75)
+planbox(-4.5,.125,4.5,3.5,wood)
+planbox(-1.5,3.625,1.5,12.125,wood)
+planbox(0,12.25,12.5,3.5,wood)
+planbox(-4.5,0,4.5,.125,'#93a4ac',steel)
+planbox(0,.125,.125,12,amber,gold)
+planbox(0,12.125,12.5,.125,green,teal)
+label(X(6.25),D(14.0)-4,'3½ in. rear frame',11.5,ink,'b','c')
+label(X(6.25),D(15.75)+9,'BACKSTAGE',10.6,steel,'b','c')
+label(X(6.25),D(0)-6,'AUDIENCE',10.6,teal,'b','c')
+line(X(6.25),D(.15),X(6.25),D(1.65),teal,1.4)
+poly([(X(6.25),D(1.85)),(X(6.25)-3.5,D(1.14)),(X(6.25)+3.5,D(1.14))],teal,None)
+dimension(D(3.625),D(12.125),766,'8½ clear',True)
+for d in (3.625,12.125):
+    line(766,D(d),X(-1.5),D(d),steel,.6,[3,2])
+def leader(x,y,u,v,t,sub,color):
+    line(x,y,u-20,y,color,.85)
+    line(u-20,y,u-9,v+3,color,.85)
+    label(u,v,t,11.8,color,'b',width=1188-u)
+    label(u,v-17,sub,11,steel,width=1188-u)
+leader(X(12.5),D(14),1007,573,'Back frame','D 12¼ to 15¾',woodedge)
+leader(X(12.5),D(12.1875),1007,532,'⅛ in. rear skin','D 12⅛ to 12¼',teal)
+leader(X(.125),D(7.2),1007,481,'⅛ in. return skin','Line the inside face.',gold)
+leader(X(0),D(2.3),1007,418,'W8 front frame','3½ in. behind the face skin',steel)
+line(720,359,1188,359,rule,.85)
+label(720,333,'Vertical section   /   Both niche sills',15,ink,'b')
+label(720,311,'Audience at left. Keep the light well open above the niche.',11.6,steel)
+k=13.2
+D=lambda d:745+d*k
+Y=lambda y:219+(y-38.75)*k
+def sidebox(d,y,w,h,fill,stroke=woodedge):
+    rect(D(d),Y(y),w*k,h*k,fill,stroke,.75)
+sidebox(.125,35,3.5,3.75,wood)
+sidebox(0,35,.125,3.75,'#93a4ac',steel)
+sidebox(3.625,38,8.5,.75,wood)
+sidebox(12.125,38,3.5,.75,wood)
+sidebox(12.25,38.75,3.5,5,wood)
+sidebox(.125,38.75,12,.125,sky,blue)
+sidebox(12.125,38.75,.125,5,green,teal)
+dimension(D(.125),D(12.125),Y(41.4),'12 in. sill skin')
+label((D(3.625)+D(12.125))/2,Y(38)-18,'8½ in. bearer',10.9,steel,'b','c')
+leader(D(12.125),Y(42.95),1007,271,'Rear skin','In front of the frame',teal)
+leader(D(12.125),Y(38.8125),1007,217,'Sill skin','Over the three bearers',blue)
+callout(720,63,468,89,'FIT THE INSIDE FACES',
+        'Check that the rear skin meets both return skins. Fit the sill skin between the returns. For the arched tops, match the return notches to the bent liners on B02.',False,11.45)
+c.showPage()
 c.save()
-print(f'W05-06: {len(r.frames)} pieces, {boards} boards, {len(r.skins)} skins, {len(sheets)} sheets.')
+print(f'W05-07: {len(r.frames)} pieces, {boards} boards, {len(r.skins)} skins, {len(sheets)} sheets.')

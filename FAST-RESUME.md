@@ -1,19 +1,14 @@
-# Liars at a Funeral · Theatre NorthWest
+# Liars at a Funeral · Study 04
 
-Resume from the latest main of [Keyare/LAAF](https://github.com/Keyare/LAAF). Study 03 adds the platform framing study and the curve and angle layouts. The original drawings and the earlier studies remain in history.
+Resume [Keyare/LAAF](https://github.com/Keyare/LAAF) from current main. Check local changes and recent shop decisions. Read the [shop record](docs/PROJECT.md) and [change guide](docs/CHANGE-GUIDE.md). Reuse the saved geometry. Reopen the original drawings for disputed details or revised sheets.
 
-1. Read [shop decisions and open items](docs/PROJECT.md) and the [change guide](docs/CHANGE-GUIDE.md). Check the worktree and recent changes. For ordinary revisions, use the saved data below. Reopen an original drawing only to settle a specific question or incorporate a revised sheet.
-2. Open the [30-page study](outputs/Liars-Carpentry-Study.pdf). The [offline HTML](outputs/Liars-Set-Walkthrough.html) has Layout for G01–04 and Platform for Framing, Legs, Plan and Explode. Use the local file in a browser.
-3. Edit sources and rerun the appropriate [rebuild target](README.md). Review regenerated outputs and run `python Verify.py`. Keep the rendered MP4 local. The camera source and stills remain tracked.
+1. Open the [offline walkthrough](outputs/Liars-Set-Walkthrough.html). **Frames** shows the platform with the flats. Use **Platform** → **Framing** and **Legs** to isolate the support study. Use **Layout** for G01–04.
+2. Review the [35-page PDF](outputs/Liars-Carpentry-Study.pdf). The five-sheet top has 38 plywood members and 26 blue nominal 2×4 ribs on edge. Their tops meet the deck underside. Rib bottoms sit 1¾ in. above plywood bottoms. P07–08 allow six plywood sheets including tops if P02 strips are usable, plus ten 8 ft 2×4s for the ribs. Allow separately for legs and an extra sheet for the arch formers. The four-sheet top has no framing plan.
+3. Keep the 63-point sheet 3 trace in `work/deck.json` for the model and stock. The three tangent arcs on P01–03 and G01–02 differ by up to 0.684 in. Use them for template review only until approved.
+4. Keep 24 in. maximum horizontal support spacing on every flat, including the masks and six pillars. Review all 26 proposed leg locations against the plywood, particularly J18/J23 and J20/J25.
+5. Read B01–03 for nose backing, curved formers and bend stock. Preserve rough door and niche peaks at 84¼ and 85 in. Their header undersides move to 86¼ and 87 in. Check clearance after the ⅛ in. liner.
+6. After B03, compare W05–06 with **W8 alcoves** under **Frames** and **Skins**. Check the 8½ in. gap on sheet 6, fit the recess skins in the shop and hold the rear 36 × 36 in. opening for review. The 78 extra frame pieces and 13 skin blanks bring the totals to 134 twelve-foot 1×4s and 35 sheets of ⅛ in. skin.
+7. Edit the sources and run the [rebuild](README.md#rebuild-on-windows) followed by `python Verify.py`. **Quick** refreshes HTML. **Study** refreshes HTML and PDF. **Full** aliases Study. Never generate a video.
 
-## Saved work
-
-- P01–08 use the 63 points in `work/deck.json` and sheet 3 linework in `work/dl.json`. The two 96 × 48 centre tops, two wings and two nose halves are the five-sheet option. The P03 alternative has no framing plan.
-- `work/platformlayout.py` generates `work/platform.json`. The PDF, HTML and stock estimates share the profiles. P04–07 come from `work/platform.py` and P08 from `work/recovery.py`. Check the P02 and P08 recovery assumptions before using seven sheets as a budget.
-- `work/layout.py` builds G01–04 in both formats using the trace and `work/flatangles.json`. The fitted deck arcs approximate the drawn curve. Preserve the source points. Confirm the two W8 recesses before choosing the printed or traced radii.
-- Skin supports at 24 in. intervals apply to every flat, including masks and the six pillars. `work/model.tpl` generates the frame rectangles. `work/skinlayout.py` controls blank placement.
-
-## Unresolved before fabrication
-
-The shop uses 5¼ in. deep plywood frames, ¾ in. tops and nominal 2×4 legs. The 9 in. rise is inferred. The 3 in. difference below the frame is not a leg cut. The 16 in. rib grid and 26 bearing locations are trial geometry. Review the 300 lb casket and five actors up to 320 lb each, including movement, concentrated loads, entry, attachment, stability and floor bearing with the venue and structural reviewer. No structural rating or hardware schedule has been approved.
+**Outstanding review.** The 9 in. rise is inferred. The 3 in. below the plywood frame is a clearance, with leg lengths and connections still open. Check five actors up to 320 lb each, the 300 lb casket, movement, concentrated loads, stage bearing, wall stability and concealed entry and exit with the venue and structural reviewer. No load rating is established.
 

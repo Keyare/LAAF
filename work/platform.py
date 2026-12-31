@@ -139,7 +139,7 @@ def table(x, y, w, columns, headings, rows, height=25, size=11.4):
         for j, (value, left) in enumerate(zip(row, columns)):
             right = (columns + [w])[j+1]
             label(x+left, y+.5*height-.35*size, value, 10.2 if not index else size,
-                  white if not index else (ink if j else teal), 'r' if index and j else 'b',
+                  white if not index else (blue if str(value).startswith('2×4') else ink if j else teal), 'r' if index and j else 'b',
                   width=right-left-5)
     line(x, y, x+w, y, rule, .7)
     return y
@@ -156,8 +156,15 @@ def number(value, denominator=8):
 
 
 parts, legs = data['members'], data['legs']
+plywood = [p for p in parts if p['material'] == 'plywood']
+ribs = [p for p in parts if p['material'] == '2x4']
+assert len(parts) == len(ribs)+len(plywood)
+assert all((p['material'] == '2x4') == (p['kind'] == 'rib') for p in parts)
 rise, frame, top, thickness = (data[k] for k in ('rise', 'frame', 'top', 'thickness'))
 gap = rise - frame - top
+assert all((m['width'],m['height']) == (thickness,frame) for m in plywood)
+assert all((m['width'],m['height']) == (1.5,3.5) for m in ribs)
+assert all(abs(m['bottom'] + m['height'] - (rise-top)) < .001 for m in parts)
 outline = data['outline']
 units = {
     'M1': (-48, 48, 0, 48), 'M2': (-48, 48, 48, 96),
@@ -207,7 +214,9 @@ def draw_frame(project, show_panels=True, show_members=True, leg_markers=False):
             poly(pts, fill, rule, .75)
     if show_members:
         for p in parts:
-            fill = '#8ba1aa' if leg_markers else colors[p['kind']]
+            fill = colors[p['kind']]
+            if leg_markers:
+                fill = '#b1cdea' if p['material'] == '2x4' else '#617d80'
             poly([project(*v) for v in p['poly']], fill, white, .25)
     poly([project(*v) for v in outline], None, ink, 1)
     if leg_markers:
@@ -223,7 +232,7 @@ def bullet(x, y, text, col):
 
 # P04. Individual drawing tags are the last two digits of each member ID.
 header(4, 'Platform framing plan',
-       'Five-sheet option from P01–02, viewed from above with the deck removed. The 16 in. layout is a proposal for review. It has no rated span.')
+       'Five-sheet top option from P01–02, viewed with the deck removed. The 16 in. spacing is for review. Bent nose fascia backing is additional. See B01.')
 cx, rear, k = 426, 591, 4.12
 plan = projection(cx, rear, k)
 draw_frame(plan)
@@ -295,7 +304,7 @@ label(796, 72, 'Curve stations on P01', 11, steel, 'b', 'r')
 line(817, 66, 817, 653, rule, .85)
 label(839, 630, 'Find a member', 17, ink, 'b')
 paragraph(839, 608, 342, 'Combine the unit and two-digit tag. For example, 05 on M1 identifies M1-05. The same numbers repeat on its companion unit.', 11.5, steel)
-for index, (caption, color) in enumerate([('Straight rims and rails', teal), ('Interior ribs', blue), ('Short chords below the curved edge', orange)]):
+for index, (caption, color) in enumerate([('¾ × 5¼ plywood rims and rails', teal), ('2×4 ribs on edge   /   actual 1½ × 3½', blue), ('¾ × 5¼ plywood chords under the curve', orange)]):
     bullet(839, 546-index*22, caption, color)
 line(839, 486, 1184, 486, rule, .75)
 label(839, 461, 'Centre units   /   M1 and M2', 14, ink, 'b')
@@ -304,8 +313,8 @@ label(839, 367, 'Wings   /   L1 and R1', 14, ink, 'b')
 paragraph(839, 346, 340, 'Ribs run across each wing at D = 16, 32, 48, 64 and 80 from W8. The outer rail turns into four chords. Resolve the angled ends against the P01 template.')
 label(839, 273, 'Nose   /   N1 and N2', 14, ink, 'b')
 paragraph(839, 252, 340, 'The two halves meet at centreline. Each has ribs 16, 32 and 48 from centre and a rail at the D = 96 joint. Check bearing where the edge tapers to a point.')
-callout(839, 66, 345, 122, 'REVIEW THE DECK AS ONE ASSEMBLY',
-        'Confirm plywood grade and orientation, spans, edge support, joint details and resistance to movement. The top layout on P03 has different seams and needs a separate frame design.', True)
+callout(839, 66, 345, 122, 'PIVOTS   /   LAYOUT ESTIMATE ONLY',
+        'C01 and C03 are at X ±47, D 62.924, radius 37. C02 is at X 0, D −6.467, radius 120.810. See G01–02 for the three arcs. The original trace controls the top edge. Confirm the template and joint support.', True)
 c.showPage()
 
 
@@ -338,13 +347,13 @@ def prism(pts, baseline, h, lid, side, edge=ink, pen=.45):
 def flush_layer():
     """Draw overlapping vertical faces from back to front, then all top faces.
 
-    The profiles in each layer occupy the same height range. In the projection
-    the lower edge closer to the viewer wins wherever two x-ranges overlap.
+    The profiles in each layer share a top elevation. Sort on the upper
+    edges so the shallower ribs stay aligned with the plywood rails.
     """
     from graphlib import TopologicalSorter
 
     def height(face, x):
-        (l, a), (r, b) = face[:2]
+        (l, a), (r, b) = face[2:]
         return a + (b-a)*(x-l)/(r-l)
 
     order = TopologicalSorter()
@@ -388,7 +397,8 @@ flush_layer()
 shades = {teal:'#408e88', blue:'#6395c0', orange:'#eba264'}
 for p in parts:
     color = colors[p['kind']]
-    prism(p['poly'], middle, frame, white, shades[color], color, .65)
+    up = axon(0, 0, p['bottom'] - gap)[1]
+    prism(p['poly'], middle+up, p['height'], white, shades[color], color, .65)
 flush_layer()
 for key in units:
     prism(panel(key), upper, top, tints[key[0]], steel, ink, .85)
@@ -399,8 +409,8 @@ for key, x, d in [('M1',0,24), ('M2',0,72), ('L1',-66,40), ('R1',66,40),
     label(u, upper+v-4, key, 13 if key[0] != 'N' else 11, ink, 'b', 'c', -10)
 for y, n, title, caption in [
     (641, '01', 'Top panels', 'Six pieces   /   P01–02'),
-    (442, '02', 'Plywood frame', f'{len(parts)} profiles   /   P04'),
-    (247, '03', '2×4 markers', f'{len(legs)} positions   /   P06'),
+    (442, '02', 'Frame', f'{len(plywood)} edges   /   {len(ribs)} ribs   /   P04'),
+    (247, '03', 'Leg markers', f'{len(legs)} positions   /   P06'),
 ]:
     rect(40, y-5, 26, 22, pale)
     label(53, y+1, n, 11.5, teal, 'b', 'c')
@@ -433,15 +443,32 @@ for q, x, text in [(rise-top*.5, sx+6*z, f'{number(top)} top'),
     label(1057, f(q)-4, text, 12, ink, 'b')
 label(1057, sy+7, 'Stage floor', 11, steel)
 label(786, 307, 'Two ¾ in. plywood rails on edge at the joint', 12.5, ink, 'b')
-paragraph(786, 285, 389, 'The 2×4 symbol spans the paired rails in this section. Bearing, blocking and the way the units join remain open. No feet, shims or finish are included.', 11.5, steel)
+paragraph(786, 285, 389, 'The orange leg marker spans the paired plywood rails. The blue 2×4 ribs finish flush under the deck. Their bottoms sit 1¾ in. above the rail bottoms. See P08 for the stepped section.', 11.5, steel)
 callout(776, 66, 408, 142, 'HOLD THE LEG LENGTH',
         f'{number(rise)} − {number(frame)} − {number(top)} = {number(gap)} in. from the stage floor to the frame underside. This gap is not a leg cut length. A leg attached alongside a rail could extend higher. Check the actual floor, finished rise and approved connection before sizing the 2×4s.', True)
 c.showPage()
 
 
+def footprint_overlap(leg, part):
+    """Plan overlap only. This is not an engineering bearing check."""
+    x,d = leg['x'], leg['d']
+    w,l = leg['w']/2, leg['l']/2
+    points = part['poly']
+    for i, q in enumerate([x-w, x+w, d-l, d+l]):
+        points = clip(points, i//2, q, -1 if i%2 else 1)
+    return abs(sum(x*v-d*u for (x,d),(u,v) in zip(points, points[1:]+points[:1])))/2
+
+
+
+ply_areas = {j['id']:sum(footprint_overlap(j,p) for p in plywood) for j in legs}
+# Flag the smallest overlaps for discussion. There is no design threshold here.
+flagged = [key for key, area in ply_areas.items() if area < 1]
+missing = [key for key, area in ply_areas.items() if area < 1e-5]
+if missing:
+    raise ValueError('Leg markers with no plywood under them in plan: '+', '.join(missing))
 # P06. Position markers are intentionally separate from the stock takeoff.
-header(6, 'Proposed 2×4 support locations',
-       'Orange footprints mark positions to check. The structural reviewer must set the final spacing, quantity, bearing, bracing and connections.')
+header(6, 'Proposed 2×4 leg locations',
+       'Orange marks show proposed legs under the dark plywood edges. The pale blue ribs stop 1¾ in. above those edges. See P08 for the two levels.')
 cx, rear, k = 379, 592, 3.65
 plan = projection(cx, rear, k)
 draw_frame(plan, leg_markers=True)
@@ -467,27 +494,26 @@ for j in legs:
     elif d > 102:
         ty = v-20
     line(u, v, tx, ty, brick, .7)
-    rect(tx-12.8, ty-6.7, 25.6, 13.4, white)
+    flag = j['id'] in flagged
+    rect(tx-13.5, ty-7.4, 27, 14.8, hot if flag else white, gold if flag else None, .75)
     label(tx, ty-3.7, j['id'], 10.8, brick, 'b', 'c')
 label(40, 170, 'STAGE RIGHT   /   −X', 10.4, teal, 'b')
 label(721, 170, '+X   /   STAGE LEFT', 10.4, teal, 'b', 'r')
-callout(40, 65, 697, 76, 'CHECK THE JOINTS AND THE ACTOR ROUTE',
-        'At D = 48 and 96 some locations fall below two adjoining frames. Check for full bearing and movement between units. Keep the route from W8 to the hidden casket door clear. See A02.', True)
+callout(40, 65, 697, 76, 'CHECK THE TAPERED EDGES AND SHARED JOINTS',
+        f"{', '.join(flagged)} each overlap less than 1 sq in. of plywood in plan. Review the bearing, blocking and connections at every location. Keep the casket route clear. See A02.", True)
 line(758, 66, 758, 653, rule, .8)
 label(780, 635, f'{len(legs)} review positions', 17, ink, 'b')
 label(780, 615, 'Centre of footprint in inches. X = 0 at centreline.', 11.4, steel)
 rows = [[p['id'], f"{p['x']:g}", f"{p['d']:g}", f"{p['w']:g} × {p['l']:g}"] for p in legs]
 bottom = table(780, 599, 404, [10, 88, 175, 270],
                ['ID', 'X', 'D', 'FOOTPRINT  X × D'], rows, min(20, 457/(len(rows)+1)), 11.2)
-paragraph(780, bottom-22, 402, 'The marks show possible positions for nominal 2×4 stock. They do not release a leg count, length or order for 8 ft stock. Include the occupied casket, clustered actors and movement in the load review.', 11.3, steel)
+paragraph(780, bottom-22, 402, 'Legs are separate from the 2×4 rib order. Hold their number, length and connections for review of the occupied casket, clustered actors and movement.', 11.3, steel)
 c.showPage()
 
 
 # P07. Geometry-only nesting. Use complete 96 in. rips as-is, otherwise
-# charge one kerf per crosscut. P08 shows three extra curved offcuts.
-reserved = {'N2-09': 14.25, 'L1-06': 14, 'R1-06': 14}
-assert {p['id']: p['blank'] for p in parts if p['id'] in reserved} == reserved, 'Recheck P08'
-remaining = [p for p in parts if p['id'] not in reserved]
+# charge one kerf per crosscut. Only P02's rectangular offcuts are credited.
+remaining = plywood
 kerf = .125
 full = 96
 strip = 30.875
@@ -519,10 +545,10 @@ shorts = len(used)-longs
 new = max(0, longs - supply[full])
 per_sheet = yield_count(48)
 additional = math.ceil(new/per_sheet)
-total_blanks = sum(m['blank'] for m in parts)
+total_blanks = sum(m['blank'] for m in plywood)
 
 header(7, 'Frame blanks and plywood yield',
-       f'{len(parts)} geometric profiles from {number(thickness)} in. plywood ripped {number(frame)} in. wide. Quantities are for the P04 frame concept only. Hold cutting until the structure is reviewed.')
+       f'{len(plywood)} plywood rims, rails and chords use ¾ × 5¼ in. strips. The blue entries cover {len(ribs)} nominal 2×4 ribs. See P08 for their separate stock layout.')
 label(40, 631, 'Member lengths by unit', 17, ink, 'b')
 label(40, 608, 'Read each column once for each unit in its heading. All lengths are inches.', 11.5, steel)
 groups = [('M1','M2'), ('L1','R1'), ('N1','N2')]
@@ -534,7 +560,8 @@ for a,b in groups:
 
 def blank_name(p):
     mark = ' *' if p['fit'] else ''
-    return p['kind'].capitalize()+'   '+number(p['blank'])+mark
+    name = '2×4 rib' if p['material'] == '2x4' else p['kind'].capitalize()
+    return name+'   '+number(p['blank'])+mark
 
 
 headers = ['TAG'] + [a+'  /  '+b for a,b in groups]
@@ -554,26 +581,24 @@ callout(40, 66, 528, 100, 'REVIEW THE RECOVERED STOCK',
         'Allow a ⅛ in. kerf for each rip. The wing offcuts on P02 can supply four 96 in. strips, the nose rip two more and the two nose ends six short strips. The nose rip has no trim margin. Check grade, grain, edge condition and actual sizes.', True)
 
 line(588, 66, 588, 654, rule, .8)
-label(610, 631, 'One possible strip layout', 17, ink, 'b')
+label(610, 631, 'Plywood only   /   5¼ in. rips', 17, ink, 'b')
 label(610, 608, 'Repeat each row by quantity. Full 96 in. rips stay whole. Other crosscuts use ⅛ in.', 11.5, steel)
 rows = [[number(stock), qty, '   +   '.join(map(number, row)), number(tail)]
         for (stock, row, tail), qty in patterns.items()]
-rows.append(['P08', '1 set', '   +   '.join(map(number, reserved.values()))+'   from curved offcuts', '—'])
 yp = table(610, 588, 574, [10, 95, 154, 500],
-           ['STOCK', 'QTY', 'BLANKS FROM EACH STRIP', 'LEFT'], rows, min(22.5, 314/(len(rows)+1)))
-label(610, yp-21, f'{longs} full strips   +   {shorts} short strips   +   3 offcuts    /    {number(total_blanks)} in. of blanks', 12.5, teal, 'b')
-label(610, 230, f'{new} new 96 in. strips after P02 and P08 recovery', 14.5, ink, 'b')
+           ['STOCK', 'QTY', 'BLANKS FROM EACH STRIP', 'LEFT'], rows, min(26, 278/(len(rows)+1)))
+label(610, yp-21, f'{longs} full strips   +   {shorts} short strips    /    {number(total_blanks)} in. of plywood blanks', 12.5, teal, 'b')
+label(610, 270, f'{new} new 96 in. strips after P02 recovery', 15, ink, 'b')
 scale = 237/48
-for i in range(per_sheet):
-    rect(610+i*(frame+kerf)*scale, 191, frame*scale, 24, '#80bbae', teal, .5)
-left = (frame+kerf)*per_sheet
-rect(610+left*scale, 191, (48-left)*scale, 24, mist, steel, .5)
-label(610, 174, f'48 in. sheet width    /    {per_sheet} rips + {number(48-left)} in. left', 11.1, steel)
-paragraph(865, 209, 319, f'Each 48 × 96 sheet gives {per_sheet} strips. Allow {additional} new sheets beyond the five tops, before blocking, bracing or spare stock.', 11.6)
-backup = sum(length + kerf for length in reserved.values())
-text = (f'Check the P08 offcuts for N2-09, L1-06 and R1-06. If all three are lost, allow {number(backup)} in. with kerfs. '
-        f'One spare {number(frame)} × {math.ceil(backup)} in. strip can cover them. Otherwise allow another sheet.')
-callout(610, 66, 574, 87, 'CHECK THE CURVED OFFCUTS BEFORE ORDERING', text)
+take = min(new,per_sheet)
+for i in range(take):
+    rect(610+i*(frame+kerf)*scale, 214, frame*scale, 39, '#80bbae', teal, .5)
+left = (frame+kerf)*take
+rect(610+left*scale, 214, (48-left)*scale, 39, mist, steel, .5)
+label(610, 191, f'48 in. wide   /   {take} rips + {number(48-left)} in. left', 11.4, steel)
+paragraph(865, 246, 319, f'Allow one more 48 × 96 sheet for the frame. A sheet can yield {per_sheet} rips. The uncut remainder could supply one extra if needed. Keep the long grain along the 96 in. edge.', 11.6)
+callout(610, 66, 574, 100, 'PLATFORM MATERIALS   /   CHECK THE SHEET COUNT',
+        f'The five top sheets and the new frame sheet total {5+additional} sheets of ¾ in. plywood if all stated offcuts are usable. Allow separately for the blue 2×4 ribs, legs, blocking, bracing and bent fascia backing. See P08 and B01.')
 c.showPage()
 c.save()
 print(f'P04-07: {len(parts)} frame profiles, {len(legs)} sample positions, {new} new 96 in. rips.')

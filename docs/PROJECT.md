@@ -1,4 +1,4 @@
-# Liars at a Funeral | Theatre NorthWest
+# Liars at a Funeral · Study 04
 
 **Working record for the scenery shop.** Start with the [carpentry study](../outputs/Liars-Carpentry-Study.pdf) and the [interactive model](../outputs/Liars-Set-Walkthrough.html). Use the [change guide](CHANGE-GUIDE.md) to edit them. Preserve the original 12 PDFs in [work/plans](../work/plans/).
 
@@ -12,21 +12,21 @@ Hans Saefkow designed the set for director Joshua Beaudry. The source sheets are
 | --- | --- |
 | 1 | Elevation and sections. Platform rise scales to approximately 9 in. No written height. |
 | 2–4 | Wall IDs, floor layout and dressed plan respectively. Sheet 3 supplies the platform outline. |
-| 6 and 8 | Bare wall sizes and openings. W15 appears on sheet 8 even though its title ends at 14. |
+| 6 and 8 | Bare wall sizes and openings. The W8 plan on sheet 6 controls the recess depth. W15 appears on sheet 8 even though its title ends at 14. |
 | 5, 7 and 9 | Trim placement, alcove and profiles. |
 | 10–12 | Colour, furniture and sightline references. The virtual furnishings, lights and cloth are illustrative. |
 
-In the **derived** 30-page study, A01–02 cover the platform section and actor route, P01–08 the deck options and framing study, G01–04 the curve and angle layouts, W01–04 the wall plan and checks, S01–04 the skin layouts and F01–07 the flat frame concept. In this document, W8 means the physical upstage wall. W03 means a study page.
+The [35-page study index](../README.md) maps each task to its sheets. W8 is the upstage wall. W03 is a review sheet.
 
 ## Shop information supplied by Brad
 
 - Stock is 48 × 96 in. plywood at ¾ in., 48 × 96 in. scenic skin at ⅛ in., 8 ft 2×4s and 12 ft 1×4s.
 - The normal shop platform is 4 × 8 ft. The ¾ in. plywood frame is 5¼ in. deep. The ¾ in. top is additional, making 6 in. before legs and finish. Legs are 2×4 and the front is skinned. No existing modules or finished rise were confirmed.
-- Five actors at once, 120–320 lb each, with a casket up to 300 lb. Actors use a concealed door into the casket. Count the casket separately from its occupants. Five at 320 lb plus 300 lb total **1,900 lb static**, excluding deck, other scenery and movement. Confirm whether a person inside is one of the five. A sixth person at 320 lb would raise that subtotal to 2,220 lb.
+- Five actors at once, 120–320 lb each, with a casket up to 300 lb. Actors use a concealed door into the casket. Count the casket separately from its occupants. Five at 320 lb plus 300 lb total **1,900 lb static**, excluding deck, other scenery and movement. Confirm whether a person inside is one of the five.
 
 ## Layout in inches
 
-Facing the stage from the audience, stage right is on your left. W1 starts on stage right. W8 is upstage and W15 ends on stage left. The wall ends are 277 in. either side of centreline, 554 in. overall. The four entrances are W3, W7, W9 and W13 in that order. Each is 32 in. wide and peaks at 84¼ in. The half-ellipses use a 16 in. horizontal half-axis and an 8½ in. rise measured from the vector profiles. The printed peak implies a 75¾ in. spring line. Confirm the curve with a template.
+W1 starts on stage right (audience left), W8 is upstage and W15 ends on stage left. The outer ends sit 277 in. from centreline, 554 in. overall. Entrances W3, W7, W9 and W13 have 32 in. rough openings with half-elliptical heads. The vector profiles give a 16 in. horizontal half-axis and 8½ in. rise. The 84¼ in. peak implies a 75¾ in. spring line.
 
 | Wall | Bare width × height | Check |
 | --- | --- | --- |
@@ -39,25 +39,66 @@ Facing the stage from the audience, stage right is on your left. W1 starts on st
 
 W2/14, W4/12 and W6/10 are corner details. W4 and W12 show rear dimensions of 9¼ and 9½. Check the mitres, return depths and overlaps before duplicating any pair. W8 niches are 13 wide × 46¼ high, sill 38¾. Confirm the second offset and keep the inset tops open for the lighting design.
 
-## Platform and cut studies
+### W8 recess and niches
 
-- The platform spans 168 in. Its sides run about 62.92 in. from W8 before the curved front. Total centre depth is about 114.34 in. The 117¾ in. on sheet 3 is the distance from the stage lip to the nose. The top area is about 120.50 sq ft.
-- **Five-sheet option, P01–02.** M1 and M2 are intact 96 × 48 centre tops, one behind the other. L1 and R1 are the side wings. N1 and N2 share the nose sheet. The wing and nose remnants can theoretically supply the two centre perimeters, four 96 in. and four 46½ in. strips at 5¼ in. wide. The final rip pair has no trim margin. The P04–08 review layout adds 16 new 96 in. strips, from two more sheets subject to grade and recovery. See P08 for the three short pieces in curved waste. Allow a 5¼ × 43 spare if these drops fail.
-- **Four-sheet option, P03.** A1, B1, C1 and D1–D5 use about 94.1% of the area. Review the extra joints, narrow tips, grain axis and reversed D4 face. Choose one top scheme. The P04–08 trial framing applies only to the five-sheet option.
-- **Skins.** 85 rectangular blanks on 30 sheets cover nine broad faces, six pillars and four masks. Of the 28 pillar blanks, 16 fit on shared sheets. The layout uses 920.81 of 960 sq ft before shaping and allows a ⅛ in. kerf. Recess linings, trim, spares and the complete platform fascia are extra. Keep the two optional 8 × 21 upper patches. The remaining drops can supply up to 152½ linear inches of 9 in. fascia. Allow extra stock for the balance after measuring the curve and checking bend direction.
-- **1×4 estimate.** 522 parts including 238 toggles, using 107 full boards plus 14 ripped into 28 strips. All boards are 12 ft. The broad faces and masks use actual ¾ × 3½ on edge. Confirm whether the drawn 3½ in. includes the skin. Allow separately for shaping, specialty backing, bracing, joints and attachment.
-- **Shop direction.** Every flat gets horizontal support on 24 in. centres from stage level. At 96 in. the two section rails meet and support the skin joint. Keep openings clear. Frame each W8 niche at its 38¾ in. sill and 85 in. head. Arch and niche curves still need fitted backing.
-- **Pillars.** The allowance uses ¾ × 1½ rips for shallow frames. Use the F03 elevations with the skin diagrams. W2/14 and W6/10 have 8 in. fronts and 7⅞ in. return skins. W4/12 have 8 in. fronts, 2 in. reveals and 5½ in. setback faces. Confirm the rear block, angle, reveal, overlap and upper step before cutting. W6/10 frames are gross rectangles. The angled joint to W5/11 needs relief and custom edge backing.
+Choose **W8 alcoves** under **Frames** and **Skins**. Compare both views with W05–06, immediately after B03. Sheet 6 shows an 8½ in. gap behind the front frame. Allow 3½ in. for the front flat, 8½ in. clear and 3½ in. for the rear frame, plus two ⅛ in. skins. That gives **15¾ in. overall** from the finished front face to the back of the rear framing.
+
+Dry-fit the 12 in. return skins in the shop. Above the 78½ in. spring, notch the front 3½ in. of each niche return to meet the B02 liner. Fit one 13 in. rear rail and three 8½ in. supports under each niche sill. Hold the scaled 36 × 36 in. rear opening until the casket route is tested. The front opening remains 96¼ × 93 in.
+
+## Platform and curved skins
+
+The traced top is 168 in. wide and 114.34 in. deep at centre, covering 120.504 sq ft. Sheet 3 puts the nose 117¾ in. upstage of the stage lip. **Frames** in the walkthrough places the platform among the walls. Open **Platform** → **Framing** and **Legs** for the support study.
+
+- **P01–02, five top sheets.** M1 and M2 each use a full 96 × 48 panel. L1 and R1 are the wings. N1 and N2 share the nose sheet. P04–08 apply to this option only.
+- **P03, four top sheets.** A1, B1, C1 and D1–D5 use about 94.1% of the sheet area. Review the extra joints, narrow tips, grain direction and reversed D4 face. This option needs its own frame design.
+
+| Five-sheet framing concept | Stock allowance |
+| --- | --- |
+| P07 · 38 plywood parts, comprising 10 rims, 10 rails and 18 chords | 1,393½ in. of blanks. Cut from thirteen 96 in. and six 30⅞ in. strips, all 5¼ in. wide. P02 supplies six long and all six short strips if usable. One extra sheet supplies the other seven long strips. |
+| P08 · 26 blue interior ribs | Ten 8 ft nominal 2×4s for 885½ in. of blanks. Actual section 1½ × 3½ in. on edge. |
+| P04–06 · 26 proposed leg positions | Leg stock, lengths and attachment details remain open. Check bearing against plywood at every position, especially J18/J23 on the wings and J20/J25 on the nose. |
+
+**Six plywood sheets** cover the five-sheet top and frame if the P02 strips pass inspection. The P07 remainder supplies eight curved shoes and 24 upright packers. Allow a seventh sheet for 12 arch formers unless usable offcuts cover them. At the assumed 9 in. rise, both member types sit flush under the top at 8¼ in. The ribs end at 4¾ in., or 1¾ in. above the plywood bottoms at 3 in.
+
+B01 shows the curved nose support and B03 the bend stock. B02 allows 2 in. above the rough crowns for spandrel formers. Check the full-size template and finished clearance after the ⅛ in. liner.
+
+| Opening | Rough peak | Header underside |
+| --- | --- | --- |
+| W3, W7, W9, W13 doors | 84¼ in. | 86¼ in. |
+| W8 niches | 85 in. | 87 in. |
+
+## Skin and 1×4 allowances
+
+| Scope | ⅛ in. skin, 48 × 96 sheets | 12 ft 1×4 boards |
+| --- | --- | --- |
+| Flats, masks and pillars · S01–04, F01–07 | Sheets 1–30 for 85 blanks | 107 full and 14 ripped into 28 strips for 522 parts, including 238 toggles |
+| Fascia and arch liners · B01–03 | Sheet 31 for four fascia strips and six liners | Recover 18 short ties from pillar offcuts |
+| W8 recess and niches · W05–06 | Sheets 32–35 for 13 blanks | 9 full and 4 ripped into 8 strips for 78 parts, including 26 toggles, six sill supports and two rear sill rails |
+| **Combined allowance** | **35 sheets** | **134 boards** comprising 116 full and 18 ripped |
+
+The two frame schedules cover 600 parts, including 264 toggles. Count the 18 recovered ties separately. Allow for bracing, hardware, fitting and waste. The broad faces and masks use actual ¾ × 3½ in. boards on edge. Confirm finished thickness at each joint.
+
+- **Flat skins.** The first 30 sheets use 920.81 of 960 sq ft before shaping with a ⅛ in. kerf. Sixteen of 28 pillar blanks share stock with walls and masks. Reserve the two optional 8 × 21 patches.
+- **Shop direction.** Every flat gets horizontal support on 24 in. centres from stage level. At 96 in. the two section rails meet and support the skin joint. Leave openings clear and retain the 38¾ in. W8 sill. Use B02 to coordinate curved formers with the revised headers.
+- **Pillars.** Use ¾ × 1½ rips for the F03 frame study. S04 shows 8 in. fronts, 7⅞ in. returns on W2/14 and W6/10, and 2 in. reveals with 5½ in. setbacks on W4/12. Verify the upper step and allow for relief and edge backing at the W5/W6 and W10/W11 joints.
 
 ## Layout on the shop floor
 
-G01–02 approximate the sheet 3 deck trace with twelve three-point arcs. The largest radial difference from the line segments is 0.0403 in. before rounding. This is a check against the source trace only. Keep the trace and verify the full-size template. W8 is the upstage reference. X increases to the right in plan and D toward the audience. The long central radii use pivots upstage of W8.
+P01–03 and G01–02 show three tangent arcs for a full-size template. Set X = 0 at centreline and D = 0 at the face of W8. Positive X is right in plan. Positive D runs toward the audience. All values below are inches.
+
+| Arc | Pivot (X, D) | Radius | Tangent limits |
+| --- | --- | --- | --- |
+| C01 | (−47, 62.92371) | 37 | Left side at X = −84 to (−67.7494, 93.558) |
+| C02 | (0, −6.46688) | 120.80963 | (−67.7494, 93.558) to (+67.7494, 93.558) |
+| C03 | (+47, 62.92371) | 37 | (+67.7494, 93.558) to right side at X = +84 |
+
+The maximum normal discrepancy from the original trace is under 0.684 in. **The sheet 3 trace controls the model and stock layouts until template approval.**
 
 G03 follows the written 13 in. niche width for R 6½. The vector opening implies R 6 7/16, so confirm casing and liner. G04 measures axes clockwise from W8. W5 is −30° and W11 is +30°. W4 has been realigned with the handed setback from sheet 3. Mitres and blade settings need the joint details. Loose fabric, ornamental profiles without dimensions and illustrative props are outside the carpentry curve schedule.
 
 ## Before releasing work
 
 1. Confirm the finished rise, floor finish and module details. At a 9 in. rise, the difference below the 6 in. assembly is 3 in. Actual leg lengths depend on how they bear and attach.
-2. Get the structural reviewer and venue to confirm loads at their actual positions, moving or clustered performers, casket feet, ribs, seams, edges, leg and module connections, stage bearing and wall stability. Leave the 2×4 count open until these details are agreed.
+2. Get the structural reviewer and venue to confirm loads at their actual positions, moving or clustered performers, casket feet, ribs, seams, edges, leg and module connections, stage bearing and wall stability. Price leg stock separately once the bearing details and lengths are agreed.
 3. Mock up the W8 backing opening and the separate prop door. The former scales to about 36 × 36 in. A top 36 in. above stage level would leave just 27 in. above a 9 in. deck. Confirm thresholds, door travel, interior release, air, communication and assisted exit. The orange area in Access marks a question to resolve.
 4. Use **Seat check** with measured eye heights above stage, distances to the stage lip and lateral offsets. The initial 320 in. height, 188 in. distance and zero offset are illustrative. Check actual seats, casket size, open and closed positions, light leaks and masking. The walk camera can pass through objects.

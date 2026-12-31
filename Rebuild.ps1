@@ -5,7 +5,7 @@ Rebuild the local Liars at a Funeral files from the saved model and geometry.
 Quick makes the standalone HTML using deck.json, platform.json, skins.json and the saved poster.
 Study also regenerates skin coordinates from skinlayout.py, renders in Edge,
 updates the stills and the stick list, then assembles the shop PDF.
-Full does all of the above and re-encodes the guided MP4.
+Full is a compatibility alias for Study. Outputs are HTML and PDF only.
 Run from a clean working tree. Generated files are replaced after a successful run.
 The original plans are never opened. A rebuild never commits or pushes anything.
 .EXAMPLE
@@ -39,7 +39,7 @@ $runtime = Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runti
 $node = (Get-Command node.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
 Invoke-LAAFCommand $node @('-e',"if (Number(process.versions.node.split('.')[0]) < 20) throw Error('Node 20 or newer required')")
 $common = @('build.cjs','model.tpl','deck.json','layout.json','platform.json','skins.json','house.jpg')
-$study = @('package.json','package-lock.json','test.cjs','movie.cjs','dispo.py','skinlayout.py',
+$study = @('package.json','package-lock.json','test.cjs','curve3.py','dispo.py','skinlayout.py','recess.py','bends.py','archbacks.py','bendstock.py','alcoves.py',
            'platformlayout.py','platform.py','layout.py','flatangles.json','recovery.py','skinpdf.py','skinpages.py','walls.py','final.py')
 $inputs = $common
 if ($Target -ne 'Quick') {
@@ -126,32 +126,14 @@ try {
         Invoke-LAAFCommand $node @('work/test.cjs')
         # Refresh the offline poster after rendering the current house view.
         Invoke-LAAFCommand $node @('work/build.cjs')
-        foreach ($file in 'walls.py','dispo.py','skinpages.py','platform.py','recovery.py','final.py') {
+        foreach ($file in 'walls.py','dispo.py','skinpages.py','platform.py','recovery.py','bends.py','archbacks.py','bendstock.py','alcoves.py','final.py') {
             Invoke-LAAFCommand $PythonExe @('-B',"work/$file")
         }
         $deliver += @('outputs/Liars-Carpentry-Study.pdf','work/skins.json','work/sticks.json',
-                       'work/layout.pdf','work/layout.json','work/recovery.pdf','work/platform.pdf','work/platform.json','work/walls.pdf','work/deck.pdf','work/skins.pdf','work/intro.pdf')
+                       'work/layout.pdf','work/layout.json','work/recovery.pdf','work/platform.pdf','work/platform.json','work/walls.pdf','work/deck.pdf','work/skins.pdf','work/intro.pdf','work/bends.pdf','work/archbacks.pdf','work/bendstock.pdf','work/alcoves.pdf')
         foreach ($view in 'house','high','framing','platform','secret','entrance','seat','side','ui','mobile') {
             $deliver += "work/$view.jpg"
         }
-    }
-    if ($Target -eq 'Full') {
-        $start = [DateTime]::UtcNow.AddSeconds(-2)
-        Invoke-LAAFCommand $node @('work/movie.cjs')
-        $movie = Get-Item -LiteralPath (Join-Path $jobs 'walk-v2.mp4')
-        if ($movie.LastWriteTimeUtc -lt $start -or $movie.Length -lt 1024) { throw 'No fresh video was produced.' }
-        $ffmpeg = Join-Path $jobs 'node_modules\@ffmpeg-installer\win32-x64\ffmpeg.exe'
-        Invoke-LAAFCommand $ffmpeg @('-v','error','-xerror','-i',$movie.FullName,'-map','0:v:0','-f','null','-')
-        Copy-Item -LiteralPath $movie.FullName -Destination (Join-Path $out 'Liars-Guided-Walk.mp4') -Force
-        $deliver += 'outputs/Liars-Guided-Walk.mp4'
-        foreach ($still in (Get-ChildItem -LiteralPath $jobs -Filter 'v*.jpg' -File)) {
-            if ($still.Name -match '^v[0-9]+\.jpg$' -and $still.LastWriteTimeUtc -ge $start) {
-                $deliver += "work/$($still.Name)"
-            }
-        }
-    }
-    foreach ($file in $deliver) {
-        if ((Get-Item -LiteralPath (Join-Path $stage $file)).Length -eq 0) { throw "Empty result $file" }
     }
     [void][IO.Directory]::CreateDirectory((Join-Path $repo 'outputs'))
     foreach ($file in $deliver) {

@@ -85,6 +85,37 @@ def hdim(x,u,y,label,s=10):
 def vdim(x,y,v,label):
  ln(x,y,x,v,steel,.7);ln(x-3,y-2.5,x+3,y+2.5,steel,.9);ln(x-3,v-2.5,x+3,v+2.5,steel,.9)
  lab(x-5,(y+v)/2,label,10.2,steel,'b','c',90)
+import curve3 as cv
+def pivot(cx,cy):
+ c.saveState();c.setFillColor(hx(white));c.setStrokeColor(hx(red));c.setLineWidth(1.3);c.circle(cx,cy,4.4,stroke=1,fill=1);c.restoreState()
+ ln(cx-8,cy,cx+8,cy,red,1.1);ln(cx,cy-8,cx,cy+8,red,1.1)
+def tagp(x,y,t,ds=10):
+ width=fm.stringWidth(t,'b',ds)
+ box(x-width/2-3,y-2.5,width+6,ds+4,white)
+ lab(x,y,t,ds,red,'b','c')
+def centres(X,Y,k,option):
+ for i in range(3):
+  q=cv.sweep(i)
+  for n in range(0,len(q)-1,2):ln(X(q[n][0]),Y(q[n][1]),X(q[n+1][0]),Y(q[n+1][1]),red,1.2)
+  x,d=cv.centres[i];cx,cy=X(x),Y(d)
+  a,b=q[36] if i!=1 else q[26]
+  ln(cx,cy,X(a),Y(b),red,.84,[4,3])
+  pivot(cx,cy)
+  if i!=1:
+   sig=-1 if x<0 else 1
+   tx=X(sig*33);ty=cy+9 if option==1 else cy-11
+   tagp(tx,ty,('C01' if i==0 else 'C03')+'   R 37',10.6)
+   tagp(tx,ty-13,f'X {x:+.0f}   D 62.924',9.7)
+   ln(cx+(-5*sig),cy,tx+sig*19,ty+2,red,.7)
+  else:
+   tagp(cx+78,cy-3,'C02    R 120.810    X 0    D −6.467',9.4)
+ for sign in (-1,1):
+  a,b=X(sign*cv.tx),Y(cv.td)
+  box(a-2,b-2,4,4,red)
+  lab(a+sign*12,b-8,'T',10,red,'b','c')
+def leader(x,y,u,v):
+ ln(x,y,u,v,red,1,[4,2]);angle=math.atan2(v-y,u-x)
+ for t in (angle-.45,angle+.45):ln(u,v,u-6*math.cos(t),v-6*math.sin(t),red,1.3)
 def plan(x0,y0,k,option=1):
  def X(x):return x0+k*x
  def Y(y):return y0-k*y
@@ -94,8 +125,8 @@ def plan(x0,y0,k,option=1):
  ln(x0,Y(0)+9,x0,Y(114.35)-11,teal,.85,[6,4,1,4])
  lab(x0,Y(114.35)-24,'CL   /   DOWNSTAGE',10,teal,'b','c')
  cuts=[-84,-48,48,84] if option==1 else [-84,-72,-24,24,72,84]
- for xx in cuts:ln(X(xx),y0+2,X(xx),y0+(32 if abs(xx)==84 else 17),axis,.65)
- hdim(X(-84),X(84),y0+30,'168  /  14 ft    -    W8 face',11)
+ for xx in cuts:ln(X(xx),y0+2,X(xx),y0+(45 if abs(xx)==84 else 17),axis,.65)
+ hdim(X(-84),X(84),y0+43,'168  /  14 ft    -    W8 face',11)
  for a,b in zip(cuts,cuts[1:]):hdim(X(a),X(b),y0+13,str(b-a))
  for d in [0,96,114.34275]:
   end={0:-84,96:-64.30,114.34275:0}[d]
@@ -123,10 +154,11 @@ def plan(x0,y0,k,option=1):
   lab(X(-81),Y(0)-16,'SR',9.5,teal,'b');lab(X(81),Y(0)-16,'SL',9.5,teal,'b','r')
   lab(X(-83),Y(112),'D = 96 at nose seams',10.2,steel,'b')
   lab(X(83),Y(112),'8 pieces   /   4 sheets',10.2,steel,'b','r')
-head(1,'Casket platform  /  two centre modules','Two intact 4 x 8 platforms occupy the centre. Two 3/4 in sheets for the centre plus three for the wings and nose give five sheets in all.')
+ centres(X,Y,k,option)
+head(1,'Casket platform  /  two centre modules','Red crosses locate three pivots. Red dashes show the swing. The dark edge follows sheet 3. Check up to 0.684 in. difference on a template first.')
 plan(414,608,3.965)
 ln(811,66,811,652,rule,.85)
-lab(836,638,'Front curve stations',17,ink,'b')
+lab(836,638,'Original trace stations',17,ink,'b')
 para(836,615,344,'Measure X either way from centreline. Measure D downstage from the face of wall 8. Fair a smooth curve through the points. Values are scaled to the nearest 1/8 in.',11.4,steel,15.9)
 box(836,543,348,21,ink)
 for xx,t in [(849,'X  /  OFFSET'),(1052,'D  /  DEPTH'),(1172,'PAST 96')]:lab(xx,549,t,10,white,'b','l' if xx==849 else 'r')
@@ -137,8 +169,8 @@ for i,x in enumerate(stations):
  if x in [0,24,48,72,84]:box(836,y-4.5,3,16.65,teal)
  for xx,t in [(849,frac(x)),(1052,frac(d)),(1172,frac(d-96) if d>96 else '-')]:lab(xx,y,t,10.9,ink,'m','l' if xx==849 else 'r')
 ln(836,187,1184,187,rule,.7)
-para(836,168,346,'The D = 96 seam meets the curve about 64.30 in each side of CL. The 9 ft 9 3/4 in label on sheet 3 locates the nose from the stage lip. Depth from W8 is about 114 3/8 in.',11.15,steel,15.2)
-para(836,104,346,'Rise scales to about 9 in on sheet 1. Confirm rise, finish, wall offsets and casket access before laying out a full-size template.',11.1,gold,15.3,'b')
+para(836,166,346,'T = arc change at X ±67.749, D 93.558. C01 and C03 start on the straight sides. C02 is 6.467 in. upstage of W8. See G01–02 for the three swings.',11.2,steel,15)
+para(836,99,347,'At D 96, trace X ≈ ±64.30. Swing X ≈ ±64.00. Verify before cutting.',11.2,gold,15,'b')
 warn(40,63,744,62,'ACTOR-BEARING PLATFORM   /   LOAD REVIEW REQUIRED','Five actors at 320 lb each plus a 300 lb casket total 1,900 lb before movement, scenery and deck weight. Review concentrated loads and the hidden access route with the venue and structural designer. This is a surface layout only.')
 c.showPage()
 def stock(x0,y0,k,mappts,names):
@@ -155,8 +187,14 @@ head(2,'Module option  /  three sheets for the wings and nose','Allow a 1/8 in s
 kk=3.75
 for x,part,which in [(40,'L1','Stage right wing'),(432,'R1','Stage left wing')]:
  lab(x,635,part+'    /    '+which,15,ink,'b')
- stock(x,618,kk,{part:(mod,lambda u,v:(v,-48-u if part=='L1' else 84-u))},[(41,17,part+'   /   96 x 36',12.5),(48,42,'Keep   /   96 x 11 7/8',11)])
- lab(x,419,'W8 edge at left. Trace the curved corner at right.',10.8,steel)
+ stock(x,618,kk,{part:(mod,lambda u,v:(v,-48-u if part=='L1' else 84-u))},[(22,17,part+'   /   96 x 36',11),(24,42,'Keep   /   96 x 11 7/8',10)])
+ px=x+cv.s*kk;py=618-kk*(-1 if part=='L1' else 37)
+ pivot(px,py);a,b=cv.sweep(0 if part=='L1' else 2)[36]
+ ln(px,py,x+b*kk,618-kk*(-48-a if part=='L1' else 84-a),red,1,[4,2])
+ tagp(px-24,569 if part=='L1' else 519,('C01' if part=='L1' else 'C03')+'   R 37',11)
+ lab(x,419,'Pivot 62.924 from left, 1 in. '+('above blank.' if part=='L1' else 'below 36 in. blank.'),10.8,red,'b')
+ tagp(x+302,453,'C02  R 120.810',9.4)
+
 lab(824,635,'N1 + N2    /    Downstage nose',15,ink,'b')
 stock(824,618,kk,{'N1':(mod,lambda x,y:(65+x,y-96)),'N2':(mod,lambda x,y:(x,y-96+18.625))},
  [(44,6.8,'N1   /   CL at right',10.5),(19,25.45,'N2   /   CL at left',10.5),(48,42.5,'Keep   /   96 x 10 3/4',11)])
@@ -164,16 +202,21 @@ for i in range(2):
  ln(824+65*kk,618-i*18.625*kk,824+65*kk,618-i*18.625*kk-18.5*kk,steel,.6,[4,2])
  lab(824+80.5*kk,618-(9.25+i*18.625)*kk-3,'30 7/8 x 18 1/2',10,steel,'b','c')
  ln(824,618-(18.5+i*18.625)*kk,1184,618-(18.5+i*18.625)*kk,steel,.6,[4,2])
-lab(824,419,'Two 65 x 18 1/2 blanks. Keep the long upper edges straight.',10.8,steel)
+for j,u in enumerate([65,0]):
+ xx=824+u*kk; yy=618-j*18.625*kk
+ leader(xx,yy-52,xx,yy+9)
+ tagp(xx+(-57 if not j else 61),yy-45,'C02   R 120.810',10)
+lab(824,419,'Pivot 102.467 above each D 96 edge, on its CL extension.',10.7,red,'b')
+
 ln(40,400,1184,400,rule,.8)
 lab(40,368,'Lay out the curved edges',17,ink,'b')
 def item(x,y,num,title,desc,w=502):
  box(x,y-6,24,21,pale);lab(x+12,y,num,10.8,teal,'b','c')
  lab(x+37,y,title,12.2,teal,'b')
  return para(x+37,y-18,w-37,desc,11.3,ink,16)
-item(40,335,'01','Confirm the platform outline','The outline on sheet 3 gives a 168 in width, about 62 7/8 in of straight side per wing and 215 3/4 in of curved edge. Place the P01 stations on a full-size template before dividing the surface.',547)
-item(40,249,'02','Fit wings to the two centre tops','At X = 48 the wings run the full 96 in. At X = 84 each wing ends where the curve starts. Match the two centre module edges before transferring the template to the wing blanks.',547)
-item(40,166,'03','Transfer the nose in two halves','For both halves measure from CL along the D = 96 edge. Use the P01 past-96 column to mark depth. The curve meets that edge about 64.30 in out. Keep the kerf entirely on the waste side.',547)
+item(40,335,'01','L1 and R1    /    Side radius 37','Rotate the wings as shown. Lay out the marked pivot 1 in. beyond the 36 in. width. Swing from D 62.924 to T at D 93.558, 19.749 from the inner seam.',547)
+item(40,249,'02','C02    /    Finish each wing with the centre swing','Extend the W8 end 6.467 in. to the left. The pivot is 48 in. beyond the inner seam toward centreline. Swing R 120.810 from T to the nose seam. Use a full-size template to transfer this short segment.',547)
+item(40,166,'03','N1 and N2    /    Use the same centre','At D 96, the three-centre swing meets each blank 63.996 in. from CL. The saved trace meets it about 64.30 in. out. Reconcile the difference before trimming. See G01–02.',547)
 ln(610,70,610,373,rule,.8)
 lab(636,368,'Save these offcuts',17,ink,'b')
 lab(636,345,'Potential 5 1/4 in strips, subject to grade and actual sheet sizes.',11.4,steel)
@@ -186,22 +229,26 @@ for ii,r in enumerate([('L1 and R1','2 at 96 x 11 7/8','4 at 96 x 5 1/4'),('Nose
 para(636,206,548,'* Two full strips here leave no trim allowance with two 1/8 in saw passes. These quantities describe recoverable stock only. Check suitability and orientation before counting any piece toward framing.',11.2,steel,15.5)
 warn(636,66,548,85,'BEFORE RELEASE','Verify seams, support under the narrow tips, load paths, panel orientation, module connections and access with the qualified structural reviewer. Test the bend of the 1/8 in fascia against the confirmed template.')
 c.showPage()
-head(3,'Alternate  /  four sheets from fresh stock','For a new build, the full surface can fit four 3/4 in sheets. It adds seams and uses a different panel layout. Choose one option.')
+head(3,'Alternate  /  four sheets from fresh stock','Red crosses locate pivots. T marks changes at X ±67.749, D 93.558. The three swings differ from the dark trace by up to 0.684 in. Verify before cutting.')
 plan(327,600,3.045,2)
 ln(626,65,626,648,rule,.85)
 lab(658,625,'Sheet D   /   five pieces from one sheet',16.2,ink,'b')
 k=5.44
 stock(658,603,k,{'D1':(parts,lambda x,y:(y,-x-72)),'D2':(parts,lambda x,y:(y,84-x+12.125)),
  'D3':(parts,lambda x,y:(x+24,24.25+y)),'D4':(parts,lambda x,y:(48.125-24-x,24.25+y-96)),'D5':(parts,lambda x,y:(96-x+24,48-y+96))},
- [(41,6,'D1   /   96 x 12 blank',12),(41,18,'D2   /   96 x 12 blank',12),(24,33.5,'D3   /   48 x 18 1/2',12),(57,28.8,'D4',11),(87,43.5,'D5',11)])
+ [(24,6,'D1   /   96 x 12 blank',12),(24,18,'D2   /   96 x 12 blank',12),(24,33.5,'D3   /   48 x 18 1/2',12),(57,28.8,'D4',11),(87,43.5,'D5',11)])
 ln(658+48*k,603-42.75*k,658+48*k,603-48*k,steel,.75,[3,2])
-lab(658,319,'The two curved tips nest in the 47 7/8 x 23 3/4 remainder at lower right.',11.2,steel)
+for n,txt in enumerate(['D1 / C01  R 37','D2 / C03  R 37']):
+ xx=658+cv.s*k; yy=603-k*(6+n*12.125)
+ leader(xx,yy,xx,yy+(31 if n==0 else -32));tagp(xx-60,yy-3,txt,10.3)
+tagp(1045,412,'C02   R 120.810',10.5)
+para(658,326,528,'D1 and D2 pivots are 62.924 from the left, 25 beyond the inner long edge toward CL. D4 and D5 use C02 on the CL extension, 102.467 upstage of their D 96 seam.',10.6,red,13.3,'b')
 ln(658,302,1184,302,rule,.75)
 item(658,272,'01','Assign the outer strips and rear cap','Allow a 1/8 in kerf per pass. Rip two 12 in strips, leaving 23 3/4 in. Crosscut 48 in from the remaining strip and rip it to 18 1/2 in for D3. Trace D1 and D2 with the wall edge at left.',524)
 item(658,188,'02','Nest the tips from opposite corners','Use the P01 curve beyond D = 96, from X = 24 to about 64.30. D4 begins against the upper left of the small blank and D5 against its lower right. D4 reverses its face in this nest.',524)
-para(658,105,524,'Use only if the panel faces are interchangeable. D4 and D5 run across stage. The A1, B1, C1, D1 and D2 long axes run up and downstage.',11.3,teal,16.3,'b')
-lab(40,202,'Sheets A, B and C   /   one panel each',15.5,ink,'b')
-para(40,177,555,'Start A1 and B1 at the wall and trace the outside corners to D = 96. Shift C1 downstage by 18 1/2 in. Its centre extends about 95 7/8 in from that seam to the nose. Confirm the template fits the sheet before cutting.',11.3,ink,16.2)
+para(658,105,524,'D4 reverses face. Transfer the approved template before nesting. Use the same three pivots shown on the assembled plywood diagram.',11.3,teal,16.3,'b')
+lab(40,202,'A1 and B1   /   R 37 to T, then R 120.810',15.5,ink,'b')
+para(40,177,555,'Each side pivot is 23 in. from the inner A1 or B1 edge, D 62.924. C1 starts at D 18½. Its C02 pivot lies 24.967 in. behind that edge on CL. Check template fit.',11.3,ink,16.2)
 warn(40,65,553,75,'94.1% TOP AREA USE   /   120.5 OF 128 SQ FT','Four sheets are the area minimum for one top layer. This excludes all framing, legs, fascia and finish. Resolve every seam and support with the structural reviewer before fabrication.')
 c.showPage()
 c.save()

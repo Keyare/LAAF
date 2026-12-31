@@ -1,50 +1,56 @@
-# Editing the set without retracing the plans
+# Editing Study 04
 
-Read [PROJECT.md](PROJECT.md) for the shop decisions, source hierarchy and open questions. Start with the editable files below. Reopen an original PDF only for a disputed dimension, a new detail or a revised sheet. Ordinary rebuilds use saved geometry.
+Consult [the shop record](PROJECT.md) for source dimensions and decisions. Keep the original sheets intact and edit the files under `work/`. Recheck related diagrams and viewer text after each change.
 
-## Where to make a change
+## Sources and dependencies
 
-Paths in this table are relative to the repository root. The scripts have several independent copies of dimensions. Editing one diagram does not update all of them.
-
-| Change | Main edit | Also check |
+| Edit | Main source | Cross-check |
 | --- | --- | --- |
-| Wall sizes, locations and entrances | `work/model.tpl` → `catalogue`, `cutout`, pillarPlan, `alcove` | `walls.py`, `skinlayout.py`, arch and niche outlines in `skinpdf.py`, frame counts, study notes |
-| Surface outline | `work/deck.json` | `dispo.py` definitions `mod` and `parts`, curve stations, labels and nests. Check `profile`, `partition`, `depth`, `floorAt` and plan drawing in the model. |
-| Deck rise or build-up | `model.tpl` → `rise`, `shell`, `rims`, `fascia`, `partition`, `aZone`, `seatCheck` | Several literal heights use 9, 8.25, 5.625 or 3. Check the casket, camera height, clearance, section in `final.py`, offcuts in `skinpages.py`, `dispo.py` and video captions. |
-| Hidden entry and casket | `model.tpl` → `alcove`, `coffin`, `casket`, `aZone`, `marker`, `map` | Update both the dressed and cutaway objects. Check W03, A02, seat defaults, `test.cjs` seat capture and `movie.cjs`. |
-| Skin blanks or kerf | `work/skinlayout.py` → `define`, `K`, `row`, `add` | `skinpdf.py` and `skinpages.py` for cut order, offcuts, dimensions, letter IDs and totals. Update the model and cover quantities. |
-| 1×4 frames | `model.tpl` → `sketch` and calls for each rectangular section | `final.py` stock lengths, kerf, F01–07 drawings and schedules, count checks, text and cover |
-| Colour, furniture, room views | `model.tpl` lighting, materials, prop builders, `views`, `tourList` | PDF stills use `test.cjs`. The MP4 uses a separate scene list in `movie.cjs`. |
-| Occupancy or prop weight | `final.py`, `dispo.py`, `model.tpl`, `movie.cjs` and project notes | Revisit the load cases with the technical team. These scripts do not calculate structural capacity. |
+| Stage, openings and wall sizes | `model.tpl` definitions `catalogue`, `cutout`, `pillarPlan` and `alcove` | `walls.py`, `skinlayout.py`, `skinpdf.py`, `final.py` and `flatangles.json` |
+| W8 recess and niche boxes | `recess.py` via `platformlayout.py` | `alcoves.py` for W05–06, `recessParts` in `model.tpl`, B02, F02, rear access and lighting |
+| Surface outline and panel cuts | `deck.json` and `dispo.py` | Trace, seams, area, stock, viewer floor and all platform geometry |
+| Three tangent arcs | `curve3.py` | `dispo.py` for P01–03 and `layout.py` for G01–02. Keep the original trace until template approval. |
+| Arch, niche and flat angles | `layout.py` and `flatangles.json` | G03–04, `model.tpl`, `skinpdf.py` and `walls.py` |
+| Platform rise, members and legs | `platformlayout.py` | `platform.py`, `recovery.py`, `model.tpl`, `dispo.py`, `final.py`, fascia, camera height and access |
+| Curved skins and backing | `bends.py`, `archbacks.py` and `bendstock.py` | B01–03, `platformlayout.py`, G01–03, F02 and W05–06 |
+| Casket, occupancy and sightlines | `model.tpl` definitions `coffin`, `aZone`, `seatCheck` and `map` | Both dressed and cutaway views, A01–02, W03, `test.cjs` and venue review |
+| Skin blanks and kerf | `skinlayout.py` | `skinpdf.py` and `skinpages.py` for IDs, offcuts, orientation and S01–04 |
+| Flat framing | `model.tpl` function `sketch` | `final.py`, F01–07, stock packing and `Verify.py` |
+| Colour, props or tour | `model.tpl` lighting, builders, `views` and `tourList` | Browser views and stills captured by `test.cjs` |
 
 ## Coordinate systems
 
 - **World in the model.** Inches. The origin is the stage lip at centreline. X is positive to house right (stage left), Y is height above the stage, and Z increases downstage. The upstage wall face uses `US = -232.187` by scale. The centreline nose is therefore about 117.84 in. upstage by the model versus 117¾ in. labelled on sheet 3. Preserve the written reference when setting out.
-- **Curve.** `deck.json` contains 63 ordered pairs `[X,D]`. D is depth downstage from the W8 face. Use `Z = US + D`. The straight rear corners `[-84,0]` and `[84,0]` are added by the scripts. The front is traced, so never replace it silently with a semicircle. For the original sheet 3 only, the saved PDF line endpoints in `dl.json` are in points measured from the upper left. Subtract 1308.3569532 from PDF X and 285.4584936 from downward PDF Y, then divide each result by 3 to get X and D. All 63 saved points match this transform to within 0.000007 in. That describes numerical rounding only.
+- **Curve.** `deck.json` contains 63 ordered pairs `[X,D]`. D is depth downstage from the W8 face. Use `Z = US + D`. The straight rear corners `[-84,0]` and `[84,0]` are added by the scripts. For the original sheet 3 only, the saved PDF line endpoints in `dl.json` are in points measured from the upper left. Subtract 1308.3569532 from PDF X and 285.4584936 from downward PDF Y, then divide each result by 3 to get X and D. All 63 saved points match this transform to within 0.000007 in. This precision reflects coordinate rounding only.
 - **Walls.** In `catalogue` a row is `[id,width,height,worldX,worldZ,yaw,doorOffset,name]`. Yaw is radians. Local X runs from the viewer’s left across the wall when facing its finished side. The 32 in. arch starts at the door offset. Top-view location keys and trim are partly schematic.
 - **Skins.** In `skins.json`, each record gives the wall, blank ID, lower-left installed `x,y`, installed width and height `w,h`, and source sheet number. W7AT means wall 7, strip A, upper blank above the 96 in. seam. Arch heads start at 72¼ in. before shaping. W8 centre blanks start at 93 in. Only the Python `sheets` tuples carry the actual cutting coordinates and rotation. W13CT turns 90° on sheet 27. M1–M4 in the skin records mean entrance masks. M1–M2 on the deck pages mean centre modules.
 - **Pillars.** Use `pillarPlan` in `model.tpl` for position and handedness. Skin coordinates are unfolded. The face field selects front, side or back. W4/12 turn at two edges, with the setback parallel to the front. Check S04 and F03 before changing face widths.
-- **Frame estimate.** `sticks.json` rows are `[wall,kind,length,x0,y0,x1,y1]`. The last four values bound a rectangle on that wall in local inches. A pillar frame key ends in F (front) or S (side or setback). Frame keys and skin IDs are separate. Pack 1½ in. strips separately from full boards, using two rips per board and a ⅛ in. crosscut kerf. Check the 24 in. grid in `sketch` and `Verify.py`. The 96 in. double rail replaces one row of toggles. Red curves need additional backing.
+- **Frame estimate.** `sticks.json` rows are `[wall,kind,length,x0,y0,x1,y1]`. The last four values bound a rectangle on that wall in local inches. A pillar frame key ends in F (front) or S (side or setback). Frame keys and skin IDs are separate. Pack 1½ in. strips separately from full boards, using two rips per board and a ⅛ in. crosscut kerf. Check the 24 in. grid in `sketch` and `Verify.py`. The 96 in. double rail replaces one row of toggles. Check the B02 formers and header elevations at all six curved openings.
 
-## Study 03 additions
+## W8 recesses
 
-Edit `platformlayout.py` for the 64 frame profiles and 26 provisional 2×4 bearing points. Dimensions are in stage inches. A fitted blank uses the projected stock extent plus one inch, rounded up to a quarter. The centreline lengths are geometric. Changes affect `platform.py`, `recovery.py`, the model and A01. The leg markers have no approved cut length. P08 checks the three drops with kerf against the traced edge.
+Edit `recess.py` for the central bay F and side niches N1 and N2. The latter names also identify nose modules on the platform sheets. Each recess box uses `[x, y, d, width, height, depth]` from W8’s left edge and stage level. Here **d increases upstage** from the finished face. Use `Z = US − d` for the near face. In the skin list, `blank`, `sheet`, `sx` and `sy` describe cutting stock.
 
-Edit `layout.py` for the G sheets and `flatangles.json` for the measured axes. Source samples come from sheets 3 and 4. The JSON output contains the same SVG diagrams seen under Layout. Match any revised opening to `walls.py`, `model.tpl`, `skinpdf.py` and `final.py`. The derived frame and layout JSON files are generated by Study or Full before the viewer is built.
+Sheet 6 gives an 8½ in. gap between the front frame and rear skin. Two 3½ in. frames and two ⅛ in. skins bring total depth to 15¾ in. Check both rear sill rails, six short supports, clear light wells and the return notches at the arch liners. Fit skins in the shop. Hold the proposed rear 36 × 36 in. opening for an access mock-up.
 
-## How a rebuild works
+`platformlayout.py` embeds the recess frames and skins under `recess` in `platform.json`. Keep these quantities separate from the flat schedules in `sticks.json` and `skins.json`. Compare **W8 alcoves** under **Frames** and **Skins** with W05–06 after B03.
 
-Use the repository rebuild command in the root instructions. This dependency list helps diagnose changes. Run individual commands from the repository root, especially `work/walls.py`, which writes relative to the working directory.
+## Platform and curved skins
 
-1. `skinlayout.py` writes `skins.json`. `skinpages.py` imports `skinpdf.py` and `skinlayout.py` to write the full `skins.pdf`. `skinopt.py` is an earlier experimental search with different W8 pieces. Keep it out of the regular build.
-2. `dispo.py` reads `deck.json` to produce `deck.pdf`. `walls.py` draws `walls.pdf` from its own dimension definitions.
-3. `build.cjs` embeds Three.js, the template, the saved geometry and layout JSON files and the available fallback image in the standalone HTML. `test.cjs` opens that file in Edge, captures the new stills and exports `sticks.json`. Rebuild the HTML again after capture to update its fallback poster.
-4. `final.py` uses drawing helpers from the beginning of `dispo.py` and creates `intro.pdf` from the stills and stick list. It joins those pages with the report sections in the 30-page study. Keep the `def head(` boundary in `dispo.py` synchronized with the helper extraction in `final.py`.
-5. `movie.cjs` renders the browser model and encodes the guided walk. Changes to the model, cameras or captions require a video rebuild. An unchanged exported MP4 will otherwise continue to show the previous set.
+`curve3.py` uses two 37 in. side radii and solves the centre radius by tangency. Compare the full trace segments, including their interiors, to the arcs. The current maximum normal discrepancy rounds up to 0.684 in. Keep the traced model outline and stock basis until the template is approved.
 
-## Check the change
+`platformlayout.py` generates the 64 profiles and 26 proposed leg positions in `platform.json`. Use each member’s material, width, height, bottom elevation and footprint. The 26 interior 2×4 ribs are 1½ × 3½ on edge. The 38 plywood rims, rails and chords are ¾ × 5¼. Both meet the underside at 8¼ in. for the assumed 9 in. rise. Only the plywood reaches the 3 in. bearing level. Check J18/J23 and J20/J25 individually. No leg cut length is approved.
 
-- Keep an unchanged revision available. Record the affected source sheet, the shop decision, units and status before editing the corresponding definitions.
-- Check the baseline of **15 walls plus four masks**, **85 blanks on 30 sheets**, **522 frame parts on 121 boards**, **120.504 sq ft** for each deck layout and **30 PDF pages**. A design change can legitimately change these figures. Reconcile it before updating the expected values or printed captions. Keep Python assertions enabled.
-- The nesting checks cover sheet fit, kerf, overlaps and intended opening areas. Deck area checks compare partitions with the traced outline. They do not establish strength, bearing or clearance. Inspect the sharp curved tips and all support-sensitive joints separately.
-- Inspect the final PDF at print size. Compare the three-dimensional model, drawings and captions. Check a doorway from both sides, walk the camera, inspect the seat and access views, and sample the exported video. Archive the revised editable inputs and regenerated outputs together.
+For a fitted blank, add one inch to its projected extent and round up to the next quarter inch. Preserve the separate centreline length. Reconcile the plywood schedule on P07 and 2×4 rib schedule on P08 after any change to thickness, profile, material or kerf.
+
+Coordinate the curved nose support (B01), doorway and niche spandrel formers (B02) and bend stock (B03). Leave the rough crowns at 84¼ and 85 in. respectively. The header undersides are 86¼ and 87 in. to allow a 2 in. band above each crown. A ⅛ in. liner reduces finished clearance. Check the finished template, the model framing and the stock counts together.
+
+## Rebuild and verify
+
+Use the [PowerShell targets](../README.md#rebuild-on-windows) from the repository root. **Quick** refreshes the HTML using existing generated data. After geometry or print edits use **Study**. **Full** aliases Study. Keep the deliverables to HTML and PDF. Never generate a video.
+
+1. Regenerate `skins.json`, `platform.json` and `layout.json` before building the viewer. The earlier `skinopt.py` experiment uses different W8 pieces and stays out of this build.
+2. `build.cjs` embeds Three.js, the template, data and poster. `test.cjs` opens the HTML in Edge, captures stills and writes `sticks.json`. A second build refreshes the poster.
+3. The drawing scripts produce the sections. `final.py` uses the helpers before `def head(` in `dispo.py` and assembles the 35-page PDF.
+4. Run `python Verify.py` with assertions enabled. Expect 15 walls, four masks and 120.504 sq ft in either deck layout. Reconcile 85 flat blanks on sheets 1–30, the B03 bend stock on sheet 31 and 13 W8 blanks on sheets 32–35. The 522 main frame pieces and 78 recess pieces use 121 and 13 boards respectively, or 134 twelve-foot 1×4s in total.
+5. Inspect the PDF at print size and compare it with **Frames**, **Platform** → **Framing** and **Legs**, and **Layout**. Check entrances, the seat view and the actor route. Geometry checks cannot establish capacity, bearing or safe passage.

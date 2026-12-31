@@ -1,4 +1,4 @@
-"""Check LAAF study 03 without a browser, external packages, or PDF analysis."""
+"""Check LAAF study 04 without a browser, external packages, or PDF analysis."""
 from pathlib import Path
 import json
 import os
@@ -76,7 +76,7 @@ for wall,rows in frames.items():
             heights=sorted((b+d)/2 for k,x,b,u,d in rows if k=="toggle" and x==left and u==right and b>=y and d<=v)
             want=[h for h in range(24,154,24) if y+.375<=h<=v-.375]
             if wall=="W8" and left in (50,190.25) and y==.75:
-                want=[24,38.375,85.375]
+                want=[24,38.375,87.375]
             check(heights==want, f"{wall} supports between {left} and {right} above {y}: {heights} vs {want}")
 def stock(ripped):
     bins=[]
@@ -120,7 +120,10 @@ def intersect(subject,clip):
             a=b
         subject=result
     return abs(signed_area(subject))
+check(sum(p["kind"]=="rib" for p in plan.members)==26,"rib quantity")
 for p in plan.members:
+    spec=('2x4',1.5,3.5,4.75) if p["kind"]=='rib' else ('plywood',.75,5.25,3)
+    check(tuple(p[k] for k in ["material","width","height","bottom"])==spec,p["id"]+" cross section")
     check(abs(signed_area(p["poly"]))>0 and p["length"]<=p["blank"]+.001<=96.001,p["id"]+" blank")
     for x,d in p["poly"]:
         check(abs(x)<=84.001 and 0<=d<=plan.on(curve,x)+.001,p["id"]+" outside trace")
@@ -129,21 +132,34 @@ for a,b in combinations(plan.members,2):
 for j in plan.legs:
     x,d,w,l=j["x"],j["d"],j["w"]/2,j["l"]/2
     rect=[(x-w,d-l),(x+w,d-l),(x+w,d+l),(x-w,d+l)]
-    check(any(intersect(p["poly"],rect)>.01 for p in plan.members),j["id"]+" misses framing")
+    check(all(intersect(p["poly"],rect)<.001 for p in plan.shoes+plan.risers),j["id"]+" clashes with nose backing")
+    check(any(intersect(p["poly"],rect)>.01 for p in plan.members if p["material"]=="plywood"),j["id"]+" misses framing")
 print("Checked 64 profile outlines and 26 trial positions. Overlap in plan does not verify bearing capacity.")
 geo=read("layout.json")
-check(len(geo["pages"])==4 and len(geo["arcs"])==12 and len(geo["angles"])==19,"layout keys")
+check(len(geo["pages"])==4 and len(geo["arcs"])==3 and len(geo["angles"])==19,"layout keys")
 check(geo["angles"]==read("flatangles.json"),"stale angles")
-check(max(a["max_error"] for a in geo["arcs"])<.041,"arc fit to trace")
+import curve3 as cv, math, recess
+check(json.loads(json.dumps(cv.arcs))==geo["arcs"] and cv.err<=.684,"three-centre overlay")
+for a,b in zip(cv.arcs,cv.arcs[1:]):
+    check(a['end']==b['start'] and abs(math.dist(a['centre'],b['centre'])-abs(a['radius']-b['radius']))<1e-6,"arc tangency")
+    check(abs(math.dist(a['centre'],a['end'])-a['radius'])<1e-6 and abs(math.dist(b['centre'],b['start'])-b['radius'])<1e-6,"arc meeting")
+check((len(plan.shoes),len(plan.risers),len(plan.strips))==(8,24,4),"fascia backing")
+check(all(p["length"]<p["blank"]<=96 for p in plan.strips),"skin blanks")
+for p in plan.risers:
+    check(sum(intersect(p["poly"],m["poly"]) for m in plan.members if m['material']=='plywood')>.01,'riser misses rim')
+check((len(recess.frames),len(recess.skins),len(recess.whole),len(recess.rips))==(78,13,9,8),"W8 takeoff")
+for p in recess.frames:
+    if p['kind']=='stile':
+        x,y,d,w,h,t=p['box']
+        want=[i for i in (24,48,72) if y<i<y+h]
+        for level in want:
+            check(any(q['kind']=='toggle' and q['box'][1]+.375==level and q['bay']==p['bay'] and q['face']==p['face'] and
+                (q['box'][0] in (x+w,) or q['box'][0]+q['box'][3]==x if p['face']=='back' else
+                 q['box'][2]==d+t or q['box'][2]+q['box'][5]==d) for q in recess.frames),p['id']+' toggle')
+print("Three tangent arcs, 8 shoes, 24 risers, 4 fascia blanks, 78 W8 frame parts and 13 W8 skin blanks checked.")
 html = (out/"Liars-Set-Walkthrough.html").read_text(encoding="utf8")
 for source in ("skins.json","deck.json","platform.json","layout.json"):
     check((work/source).read_text(encoding="utf8") in html, "outdated viewer data for "+source)
 check((out/"Liars-Carpentry-Study.pdf").read_bytes().startswith(b"%PDF-"), "study PDF")
-video=out/"Liars-Guided-Walk.mp4"
-if video.exists():
-    with video.open("rb") as movie:
-        check(movie.read(12)[4:8]==b"ftyp","movie container")
-else:
-    print("Optional local MP4 absent. Full rebuild generates it.")
 print("Viewer data and output headers checked. Geometry and counts only. No structural validation.")
 

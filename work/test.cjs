@@ -3,10 +3,53 @@ const fs=require('fs'),path=require('path'),pw=require('playwright');process.chd
 let p=await b.newPage({viewport:{width:1536,height:868}});p.on('pageerror',e=>console.log('ERROR',e));p.on('console',msg=>{if(msg.type()==='error')console.log(msg.text().slice(0,200))});
 await p.goto(require('url').pathToFileURL(path.resolve('../outputs/Liars-Set-Walkthrough.html')).href);await p.waitForTimeout(500);
 await p.screenshot({path:'ui.jpg',quality:90});let data=await p.evaluate(()=>({sticks,walls:walls.length,objs:renderer.info.render.calls,views:Object.keys(views)}));console.log(data.walls,data.sticks.length,data.objs);fs.writeFileSync('sticks.json',JSON.stringify(data.sticks));
-for(let [k,s] of [['house',"go('aud')"],['high',"go('bird')"],['framing',"showMode('frame');$('number').checked=false;go('back')"],['platform',"showMode('deck');exploded=true;update()"],['secret',"showMode('access')"],['entrance',"showMode('skin');isolate('W7')"],['seat',"$('eyeY').value='320';$('eyeZ').value='188';seatCheck(true)"],['side',"showMode('show');go('right')"]]){
+for(let [k,s] of [['house',"go('aud')"],['high',"go('bird')"],['framing',"showMode('frame');$('number').checked=false;go('structure')"],['platform',"showMode('deck');exploded=true;update()"],['secret',"showMode('access')"],['entrance',"showMode('skin');isolate('W7')"],['seat',"$('eyeY').value='320';$('eyeZ').value='188';seatCheck(true)"],['side',"showMode('show');go('right')"]]){
 let d=await p.evaluate(s=>{document.body.classList.add("clean");size();eval(s);paint();return renderer.domElement.toDataURL('image/jpeg',.94)},s);fs.writeFileSync(k+'.jpg',Buffer.from(d.split(',')[1],'base64'));console.log(k,d.length)}
 await p.evaluate(()=>{document.body.classList.remove('clean');size();showMode('show')});
 for(let sel of ['frame','skin','deck','access','show']){await p.locator('[data-mode="'+sel+'"]').click();await p.waitForTimeout(100);console.log(sel,await p.locator('#title').innerText())}
+async function verifyStructure(){
+ await p.locator('[data-mode="frame"]').click();
+ const r=await p.evaluate(()=>{
+  const list=[]; scene.traverseVisible(o=>{if(o.userData.part)list.push(o)});
+  const ribs=list.filter(o=>deckData.members.some(m=>m.id===o.userData.part&&m.material==='2x4'));
+  return [list.length, ribs.length, ribs.every(o=>{
+    let box=new T.Box3().setFromObject(o);
+    return Math.abs(box.min.y-4.75)<.001 && Math.abs(box.max.y-8.25)<.001;
+  }), !shell.visible&&!mod.visible&&!alt.visible&&!fascia.visible && built.visible]
+ });
+ if(JSON.stringify(r)!==JSON.stringify([90,26,true,true]))throw Error('Frame view failed '+r);
+ console.log('Frames: 38 plywood, 26 flush 2x4, 26 feet');
+}
+await verifyStructure();
+const visibleBackings=()=>p.evaluate(()=>{let groups={};scene.traverseVisible(q=>{const k=q.userData.back;if(k)groups[k]=(groups[k]||0)+1});return groups});
+await p.locator('#switches').getByText('W8 alcoves',{exact:true}).click();
+const boxCount=()=>p.evaluate(()=>{let keys=new Set();scene.traverseVisible(q=>{if(q.userData.recess)keys.add(q.userData.recess)});return keys.size});
+if(await boxCount()!==78)throw Error('W8 box frame count');
+await p.screenshot({path:'check-W8.jpg',quality:92});
+await p.locator('#switches').getByText('Look down',{exact:true}).click();
+await p.screenshot({path:'check-W8-Top.jpg',quality:92});
+await p.locator('#switches').getByText('Box skins',{exact:true}).click();
+if(await boxCount()!==13)throw Error('W8 box skin count');
+await verifyStructure();
+const backsSeen=await visibleBackings();
+for(const [k,n] of Object.entries({shoe:8,riser:24,former:12,tie:18}))if(backsSeen[k]!==n)throw Error('Backings '+JSON.stringify(backsSeen));
+await p.locator('#switches').getByText('Nose backing',{exact:true}).click();
+if(!await p.evaluate(()=>layer==='bend'&&plan&&backs.visible&&!rims.visible))throw Error('Nose');
+await p.screenshot({path:'check-Bends.jpg',quality:90});
+await p.locator('#switches').getByText('Bent skin',{exact:true}).click();
+if(!await p.evaluate(()=>fascia.visible&&fascia.children.length===4))throw Error('Fascia');
+await p.locator('[data-mode="skin"]').click();
+if((await visibleBackings()).liner!==6)throw Error('Opening liners');
+await verifyStructure();
+
+await p.screenshot({path:'check-Frames.jpg',quality:92});
+await p.locator('#switches').getByText('Platform frame',{exact:true}).click();
+if(!await p.evaluate(()=>mode==='deck'&&layer==='frame'&&rims.visible&&feet.visible&&!mod.visible))throw Error('Frame closeup');
+await p.screenshot({path:'check-Close.jpg',quality:92});
+await p.locator('#switches').getByText('4 sheets',{exact:true}).click();
+await verifyStructure();
+await p.locator('[data-mode="deck"]').click();
+await p.locator('#switches').getByText('5 sheets',{exact:true}).click();
 await p.locator('[data-mode="deck"]').click();
 for(const k of ['Framing','Plan','Legs','3D','4 sheets','5 sheets']){
  await p.locator('#switches').getByText(k,{exact:true}).click({timeout:3000});

@@ -53,68 +53,142 @@ def note(x,y,width,title,strings):
     for i,s in enumerate(strings):
         assert fm.stringWidth(s,'r',11.8)<width-23,s
         text(x+14,y+42+17*i,s,11.8,ink)
-def arc(i,j):
-    x,y=p[i];u,v=p[(i+j)//2];l,h=p[j];U,V,L,H=u-x,v-y,l-x,h-y
-    f=(U*U+V*V)/2;g=(L*L+H*H)/2
-    X=x+(f*H-g*V)/(U*H-L*V);Y=y+(g*U-f*L)/(U*H-L*V)
-    r=math.hypot(X-x,Y-y)
-    errors=[]
-    for (a,b),(d,e) in zip(p[i:j],p[i+1:j+1]):
-        t=max(0,min(1,((X-a)*(d-a)+(Y-b)*(e-b))/((d-a)**2+(e-b)**2)))
-        for k in (0,t,1):errors.append(abs(math.hypot(X-a-k*(d-a),Y-b-k*(e-b))-r))
-    return dict(start=i,end=j,centre=[X,Y],radius=r,max_error=max(errors))
-idx=[0,5,10,15,20,25,31,37,42,47,52,57,62]
-arcs=[arc(i,j) for i,j in zip(idx,idx[1:])]
-err=max(a["max_error"] for a in arcs)
-assert err<.063
-page('Platform edge    /    centres for twelve arcs','Plan from above. Origin is centre of the W8 face. Positive X goes right on the drawing. Positive D goes toward the audience.')
-def ptxy(v):return 431+3.79*v[0],242+3.79*v[1]
-for x in range(-80,81,16):line(*ptxy([x,-20]),*ptxy([x,116]),'#e4eaed',.65)
-for y in range(0,113,16):line(*ptxy([-84,y]),*ptxy([84,y]),'#e4eaed',.65)
-line(431,133,431,694,axis,1)
-path([ptxy(q) for q in [p[0],[-84,0],[84,0],p[-1]]],ink,2.1)
-text(112,230,'−84',11,ink,'b');text(750,230,'+84',11,ink,'b','r')
-text(442,259,'0, 0    /    W8',11,ink,'b')
+import curve3 as cv
+arcs=cv.arcs
+err=cv.err
+assert cv.points==p and len(arcs)==3 and err<.684
 for i,a in enumerate(arcs):
-    m,n=a['start'],a['end'];u,v=ptxy(a['centre']);k,l=ptxy(p[(m+n)//2])
-    color=[teal,ink][i%2];line(u,v,k,l,'#a7b9be',.9)
-    path([ptxy(q) for q in p[m:n+1]],color,4)
-    pt(*ptxy(p[m]),2.8,gold);cross(u,v,5)
-    side=-1 if i<6 else 1
-    tx,ty=u+side*13,v-9
-    if i in (5,6):tx,ty=u+side*29,v-9
-    if i in (4,7):tx,ty=u+side*11,v+17
-    text(tx,ty,'%02d'%(i+1),11,gold,'b','c')
-    normal=math.hypot(k-u,l-v)
-    text(k+31*(k-u)/normal,l+26*(l-v)/normal+4,'C%02d'%(i+1),11.5,color,'b','c')
-pt(*ptxy(p[-1]),2.8,gold)
-text(431,730,'DOWNSTAGE    /    AUDIENCE',10.5,teal,'b','c')
-table(818,143,366,[12,76,175,272],['ARC','CENTRE X','CENTRE D','RADIUS'],[[f'C{i+1:02}',*[f'{t:.3f}' for t in (*a['centre'],a['radius'])]] for i,a in enumerate(arcs)],30,12.3)
-note(818,552,366,'CIRCULAR APPROXIMATION',[
- 'Gold crosses are pivot locations. Use G02 for the',
- 'start and end of each swing. C06 and C07 have',
- 'nearby but distinct pivots upstage of W8.',
- 'The sheet 3 trace has 63 points. It governs the',
- 'final template. No single circle fits the full edge.',
- f'Maximum radial difference before rounding is',
- f'{err:.4f} in. This measures fit to the saved linework.'])
+    for q in [a['start'],a['end']]:
+        assert abs(math.dist(q,a['centre'])-a['radius'])<1.e-7
+    if i:
+        assert a['start']==arcs[i-1]['end']
+        assert abs(math.dist(a['centre'],arcs[i-1]['centre'])-abs(a['radius']-arcs[i-1]['radius']))<1.e-7
+def dashed(a,b,color=axis,width=1,pattern=(5,4)):
+    x,y=a;u,v=b
+    ln(x,h-y,u,h-v,color,width,list(pattern))
+    st=' '.join(map(str,pattern))
+    svg.append(f'<line x1="{x}" y1="{y}" x2="{u}" y2="{v}" stroke="{color}" stroke-width="{width}" stroke-dasharray="{st}"/>')
+def tag(x,y,s,color=ink,size=11.5):
+    span=fm.stringWidth(s,'b',size)+11
+    rect(x-span/2,y-size-2,span,size+6,white)
+    text(x,y,s,size,color,'b','c')
+def pivot(x,y):
+    pt(x,y,5.5,red);pt(x,y,4.25,white);cross(x,y,8,red)
+def number(t):return f'{t:.5f}'.rstrip('0').rstrip('.')
+def atX(x):
+    for (a,b),(u,v) in zip(p,p[1:]):
+        if a<=x<=u:return b+(v-b)*(x-a)/(u-a)
+    raise ValueError(x)
+def atD(d,k):
+    for (a,b),(u,v) in zip(p,p[1:]):
+        if k*(a+u)>0 and min(b,v)<=d<=max(b,v):return a+(u-a)*(d-b)/(v-b)
+    raise ValueError((d,k))
+page('Platform edge    /    three tangent arcs','Plan from above. Set the origin at the centre of W8. Measure X right or left from centreline and D downstage from W8. All dimensions are in inches.')
+def mapPoint(q):return 403+3.78*q[0],220+3.78*q[1]
+line(46,149,72,149,teal,3)
+text(81,153,'Sheet 3 trace',11.5,ink,'b')
+dashed((200,149),(232,149),red,1.8)
+text(242,153,'Trial arcs',11.5,ink,'b')
+pivot(367,149);text(383,153,'Pivot',11.5,ink,'b')
+pt(483,149,3.6,gold);text(496,153,'Tangent point',11.5,ink,'b')
+text(754,153,'P01–03   /   G02',11,steel,'b','r')
+for x in range(-80,81,16):line(*mapPoint([x,0]),*mapPoint([x,114]),'#e4eaed',.65)
+for y in range(0,113,16):line(*mapPoint([-84,y]),*mapPoint([84,y]),'#e4eaed',.65)
+path([mapPoint(q) for q in [p[0],[-84,0],[84,0],p[-1]]],ink,2.1)
+text(86,210,'X −84',11.5,ink,'b')
+text(720,210,'X +84',11.5,ink,'b','r')
+text(168,210,'W8 FACE    /    D 0',11,teal,'b')
+text(418,238,'0, 0',11,steel,'b')
+text(102,260,'STAGE RIGHT',10,steel,'b')
+text(703,260,'STAGE LEFT',10,steel,'b','r')
+# Common pivot rays mark tangency. Both side pivots and their joins align with C02.
+for i in (0,2):
+    dashed(mapPoint(cv.centres[1]),mapPoint(cv.ends[1 if i==0 else 2]),'#a15e47',1.15)
+    dashed(mapPoint(cv.centres[i]),mapPoint(cv.ends[0 if i==0 else 3]),red,1.15)
+dashed(mapPoint(cv.centres[1]),mapPoint([0,cv.h]),red,1.1)
+dashed(mapPoint([atD(96,-1),96]),mapPoint([atD(96,1),96]),axis,1.05,(7,4))
+path([mapPoint(q) for q in p],teal,3.5)
+for i,a in enumerate(arcs):
+    pts=cv.sweep(i,120)
+    for j in range(0,120,4):
+        path([mapPoint(q) for q in pts[j:j+2+(i!=1)]],red,1.85)
+    pivot(*mapPoint(a['centre']))
+    if i!=1:
+        sx,sy=mapPoint(a['centre'])
+        tag(sx,sy-33,a['id']+'    R '+number(a['radius']),red,13)
+        tag(sx,sy-16,f'X {a["centre"][0]:+.0f}    D {cv.s:.3f}',red,10.8)
+for i,key in enumerate(('S','T1','T2','E')):
+    x,d=mapPoint(cv.ends[i]);pt(x,d,5.2,white);pt(x,d,3.9,gold)
+    side=-1 if i<2 else 1
+    dx=side*(24 if i in (0,3) else 41)
+    dy=30 if i in (0,3) else 21
+    line(x+side*4,d+3,x+dx*.78,d+dy*.78,gold,1)
+    tag(x+dx,d+dy+5,key,gold,12)
+tag(512,199,'C02    X 0    D '+f'{cv.c:.3f}',red,12)
+tag(403,364,'C02    R '+f'{cv.R:.3f}',red,12.8)
+tag(403,220+96*3.78+4,'D 96    /    NOSE JOINT',steel,10.3)
+tag(152,529,'C01',teal,12);tag(654,529,'C03',teal,12)
+tag(403,628,'C02',teal,12)
+pt(*mapPoint((0,cv.h)),3.5,ink)
+text(403,674,f'Nose    /    X 0    D {cv.h:.5f}',12.5,ink,'b','c')
+text(403,721,'DOWNSTAGE    /    AUDIENCE',11,teal,'b','c')
+line(768,139,768,723,rule,.8)
+text(788,156,'Pivot coordinates',17,ink,'b')
+table(788,169,396,[12,90,177,289],['ARC','X','D','RADIUS'],[[a['id'],*[number(t) for t in (*a['centre'],a['radius'])]] for a in arcs],29,12.4)
+text(788,317,'Swing limits',17,ink,'b')
+table(788,330,396,[12,83,182,282],['POINT','X','D','MEETING'],[[key,number(x),number(d),meet] for key,(x,d),meet in zip(['S','T1','T2','E'],cv.ends,['Side / C01','C01 / C02','C02 / C03','C03 / side'])],29,12)
+note(788,489,396,'ALIGN THE PIVOTS',[
+ 'C02 sits 6.467 in. upstage of W8 on centreline.',
+ 'Line up C02, C01 and T1. Repeat with C02, C03 and T2.',
+ 'The arcs meet without a kink along each pivot line.',
+ 'The two end arcs meet the straight sides at S and E.'])
+rect(788,614,396,110,hot)
+text(802,635,'THE ORIGINAL TRACE CONTROLS',11,gold,'b')
+for i,s in enumerate([
+ 'The three swings approximate the 63-point trace.',
+ 'Maximum normal gap is about 11/16 in. (under 0.684 in.).',
+ 'Keep the trace for stock and 3D geometry until the',
+ 'full-size template is approved. Compare stations on G02.']):
+    text(802,655+17*i,s,11.8,ink)
 done()
-page('Platform edge    /    swing limits','Mark the 13 break points before positioning pivots. The positions are in inches from the same W8 origin used on G01 and P04.')
+page('Platform edge    /    swing limits and station checks','Follow S to E from left to right on G01. Tangent directions are measured clockwise from the positive X axis, with D increasing toward the audience.')
+def tang(a,q):
+    x,d=q;cx,cd=a['centre']
+    v=math.degrees(math.atan2(cx-x,d-cd))
+    return f'{v:+.2f}°'
 rows=[]
 for i,a in enumerate(arcs):
-    q=p[a['start']];r=p[a['end']]
-    rows.append([f'C{i+1:02}',*[f'{z:.3f}' for z in (*q,*r,*a['centre'],a['radius'])],f'{a["max_error"]:.4f}'])
-table(40,143,1144,[14,117,249,380,509,636,775,905,1025],['ARC','START X','START D','END X','END D','CENTRE X','CENTRE D','RADIUS','MAX Δ'],rows,33,13)
-note(40,593,551,'LAY OUT THE CURVE',[
- 'Strike the W8 baseline and its perpendicular centreline. Mark the signed X',
- 'coordinate along the baseline, then offset by D. Negative D goes upstage.',
- 'Swing only between the two shown endpoints. Use a temporary extension',
- 'for a pivot beyond the sheet. Keep the good side of the trace.'])
-note(609,593,575,'CHECK THE TEMPLATE',[
- 'Each arc passes through the two endpoints and one intermediate trace point.',
- 'The maximum difference includes the straight segments between saved points.',
- 'Check transitions with a flexible batten before shaping the fascia. Do not use',
- 'these radii for the straight chord blanks or as a claim about drawing accuracy.'])
+    q=a['start'];u=a['end']
+    rows.append([a['id'],['S to T1','T1 to T2','T2 to E'][i],*[number(t) for t in (*q,*u,*a['centre'],a['radius'])],tang(a,q),tang(a,u)])
+table(40,136,1144,[12,82,187,294,403,515,621,717,823,940,1047],
+      ['ARC','SWING','START X','START D','END X','END D','PIVOT X','PIVOT D','RADIUS','TAN. START','TAN. END'], rows,32,12.4)
+text(40,301,'Depths at matching X stations',17,ink,'b')
+text(730,301,'Inches from the W8 face',11,steel,'b','r')
+rows=[]
+def delta(t):return '0.000' if abs(t)<.0005 else f'{t:+.3f}'
+for x in (0,8,16,24,32,40,48,56,64,cv.tx,72,76,80,82,84):
+    a=atX(-x);b=atX(x);d=cv.depth3(x)
+    rows.append([f'{x:.3f}' if x==cv.tx else str(x),f'{a:.3f}',f'{b:.3f}',f'{d:.3f}',delta(d-a),delta(d-b)])
+table(40,318,690,[13,107,226,350,455,575],
+      ['|X|','TRACE D  −X','TRACE D  +X','ARC D  ±X','ΔD  AT  −X','ΔD  AT  +X'],rows,25.5,12.2)
+text(756,301,'Full-size layout',17,ink,'b')
+note(756,318,428,'1    MARK THE SWING LIMITS',[
+ 'Mark the pivots, S, T1, T2 and E from W8. Use a temporary',
+ 'extension upstage for C02. Swing C01 from S to T1, then C02',
+ 'from T1 to T2 and C03 from T2 to E. Check that the tangent',
+ 'direction agrees at each join. These angles describe the edge.'])
+note(756,442,428,'2    COMPARE THE DEPTHS',[
+ 'Read −X on the drawing left and +X on the right. Trace depths',
+ 'use straight interpolation between the saved sheet 3 points.',
+ 'ΔD is arc depth minus trace depth at the same X. Positive',
+ 'values place the arc farther downstage. A depth difference',
+ 'can exceed the normal gap where the curve is steep.'])
+note(756,583,428,'3    CHECK THE NOSE JOINT AT D 96',[
+ f'Trace X runs from {atD(96,-1):.3f} to +{atD(96,1):.3f} in.',
+ f'The trial arcs cross this line at X ±{math.sqrt(cv.R**2-(96-cv.c)**2):.3f} in.',
+ 'Keep the original trace until the template is approved.',
+ 'Transfer the approved profile to the fascia backing and',
+ 'recheck the seam, bearing and edge clearances. See B01.'])
 done()
 page('Arch heads    /    centres and radii','Front elevations. Measure local X from the left edge of each finished face and Y up from stage level. Check the opening with a full-size template.')
 text(40,155,'W3, W7, W9, W13    /    Half-ellipse',18,teal,'b')
@@ -132,13 +206,13 @@ for side in (-1,1):
     pt(325+side*14*f,335,4,gold)
     text(325+side*14*f,354,'F1' if side<0 else 'F2',11,gold,'b','c')
 text(325,355,'Centre Y 75¾',11,gold,'b','c')
-text(325,386,'32 in. clear    /    Horizontal half-axis 16    /    Rise 8½',12,steel,'b','c')
+text(325,386,'32 in. rough    /    Horizontal half-axis 16    /    Rise 8½',12,steel,'b','c')
 line(741,335,1094,335,axis);line(918,180,918,361,axis)
 bow(918,335,8.25*17,8.25*17,gold);bow(918,335,6.5*17,6.5*17,teal)
 line(918,335,996.13,256.87,teal,1.2)
 text(983,304,'R 6½',12,teal,'b');text(1033,223,'R 8¼ trim',12,gold,'b')
 text(918,355,'Centre Y 78½',11,gold,'b','c')
-text(918,386,'13 in. clear    /    Sill 38¾    /    Peak 85',12,steel,'b','c')
+text(918,386,'13 in. rough    /    Sill 38¾    /    Peak 85',12,steel,'b','c')
 doors=[['W3',25],['W7',30.5],['W9',43],['W13',25.25]]
 table(40,414,557,[12,105,211,319,437],['FLAT','CENTRE X','CENTRE Y','LEFT FOCUS X','RIGHT FOCUS X'],[[k,f'{x:g}','75.75',f'{x-f:.3f}',f'{x+f:.3f}'] for k,x in doors],30)
 table(630,414,554,[13,135,251,356,444],['NICHE','CENTRE X','CENTRE Y','INNER R','OUTER R'],[['W8 left','56.50','78.50','6.50','8.25'],['W8 right*','196.75','78.50','6.50','8.25']],30)
@@ -153,7 +227,7 @@ note(630,587,554,'DIMENSION CHECK    /    CONFIRM BEFORE CUTTING',[
  'The printed 13 in. opening gives R 6½. The traced opening is 12⅞ wide,',
  'giving R 6 7/16 and about R 8 3/16 outside. Traced centres are about',
  '(56.61, 78.51) and (196.69, 78.51). The model follows the nominal table.',
- 'Confirm clearances, liner and casing together on the same template.'])
+ 'See B02. Check clearances with the ⅛ in. liner and casing on the template.'])
 done()
 page('Flat angles    /    plan from above','Use the W8 face as 0°. Looking down, clockwise is positive. X runs right and D downstage. The audience is at the bottom of this page.')
 cx=415;cy=194;k=1.30
@@ -190,5 +264,5 @@ note(40,588,744,'PILLARS AND RETURNS',[
 done()
 c.save()
 Path("layout.json").write_bytes(json.dumps(dict(pages=pages,angles=angles,arcs=arcs,doors=doors),ensure_ascii=False).encode("utf8"))
-print('G01–04',len(arcs),'arcs. Max radial error',err)
+print('G01–04',len(arcs),'arcs. Max normal discrepancy',err)
 

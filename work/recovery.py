@@ -1,10 +1,12 @@
-"""P08, recover three framing blanks from waste outside the deck profile.
+"""P08, the 2x4 rib schedule for the platform. Executed as recovery.py.
 
 X is positive to house right, D positive downstage from W8. Z starts at
 the theatre floor. All dimensions and input data are in inches.
 """
+from fractions import Fraction
 from pathlib import Path
 import json
+import math
 from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -18,14 +20,14 @@ for name, file in [('r', 'segoeui'), ('b', 'segoeuib'), ('m', 'consola')]:
     pdfmetrics.registerFont(TTFont(name, 'C:/Windows/Fonts/' + file + '.ttf'))
 
 c = canvas.Canvas(str(here / 'recovery.pdf'), pagesize=(1224, 792))
-c.setTitle('Liars at a Funeral | Platform offcut recovery')
+c.setTitle('Liars at a Funeral | Platform rib schedule')
 c.setAuthor('Theatre NorthWest | Scenic design by Hans Saefkow')
 
 ink, teal, gold = '#172d41', '#006d6a', '#9d5413'
 pale, mist, steel = '#eef5f4', '#f2f5f7', '#466173'
 rule, hot, white = '#b5c7cf', '#fff2dc', '#ffffff'
 brick, blue, orange = '#983c2b', '#225e9b', '#cb6f24'
-
+tints = {'M': '#abddd6', 'L': '#c6dae9', 'R': '#c6dae9', 'N': '#ffda96'}
 
 
 def measure(text, size, face):
@@ -126,132 +128,117 @@ def dimension(a, b, at, text, vertical=False, size=10.8):
         label((a+b)/2, at+5, text, size, steel, 'b', 'c')
 
 
-def clip(points, axis, boundary, sign):
-    result = []
-    for a, b in zip(points[-1:] + points[:-1], points):
-        keep = lambda v: sign * (v[axis] - boundary) >= 0
-        if keep(a) != keep(b):
-            t = (boundary - a[axis]) / (b[axis] - a[axis])
-            result.append(tuple(i + (j-i)*t for i, j in zip(a, b)))
-        if keep(b):
-            result.append(b)
-    return result
+
+def number(value, denominator=8):
+    f = Fraction(round(value * denominator), denominator)
+    if f < 0:
+        return '−' + number(-value, denominator)
+    whole = int(f)
+    if f == whole:
+        return str(whole)
+    return (f'{whole} ' if whole else '') + str(f-whole)
 
 
-def crop(points, bounds):
-    """Clip against a rectangle, retaining vertices and boundary crossings."""
-    for i, edge in enumerate(bounds):
-        points = clip(points, i//2, edge, -1 if i%2 else 1)
-    return points
+# The drawing keeps mirrored pairs together. Repack if the frame grid changes.
+stock, kerf = 96, .125
+ribs = {m['id']: m for m in data['members'] if m['material'] == '2x4'}
+assert all(m['kind'] == 'rib' and (m['width'],m['height']) == (1.5,3.5) for m in ribs.values())
+assert all(m['bottom'] + m['height'] == data['rise'] - data['top'] for m in ribs.values())
+runs = [[f'M1-{i:02}', f'M2-{i:02}'] for i in range(5,10)]
+for wing, nose in [('L1','N1'), ('R1','N2')]:
+    runs += [[wing+'-11', wing+'-08', nose+'-08'],
+             [wing+'-09', wing+'-10', nose+'-09', nose+'-10']]
+runs.append(['L1-12','R1-12'])
 
 
-# In P02 sheet coordinates the horizontal axis is always the long grain.
-# Limits are left, right, top, bottom. The curved waste is below the panel.
-kerf = .125
-width = data['frame']
-sizes = {m['id']: m['blank'] for m in data['members']}
-assert width == 5.25 and data['thickness'] == .75
-jobs = [
-    ('N1', 'R1-06', 14, lambda x,d: (65+x, d-96), (65, 18.5),
-     (.75, 15, 13, 18.25), (0, 20, 8, 18.5), 'Outer tip at left   /   Centreline at right'),
-    ('N2', 'N2-09', 14.25, lambda x,d: (x, d-96), (65, 18.5),
-     (50, 64.25, 13, 18.25), (45, 65, 8, 18.5), 'Centreline at left   /   Outer tip at right'),
-    ('L1', 'L1-06', 14, lambda x,d: (d, -x-48), (96, 36),
-     (81.75, 95.75, 30.5, 35.75), (76, 96, 25.5, 36), 'W8 at left   /   Outer edge at bottom'),
-]
-assert len({j[1] for j in jobs}) == len(jobs)
-spare = sum(j[2] + kerf for j in jobs)
-assert spare == 42.625
-details = []
-for source, tag, length, transform, sheet, target, window, caption in jobs:
-    w, h = sheet
-    a, b, u, v = target
-    assert length == sizes[tag]
-    assert v-u == width and b-a >= length
-    if b-a > length:
-        assert b-a-length >= kerf
-    # Check all four margins, including the short edge of the curved tip.
-    assert a >= kerf and u >= kerf and b+kerf <= w and v+kerf <= h
-    xa, xb, ya, yb = window
-    assert 0 <= xa <= a < b <= xb <= w and 0 <= ya <= u < v <= yb <= h
-    board = crop([transform(*pt) for pt in data['outline']], (0,w,0,h))
-    assert board
-    # A full extra kerf around each blank must clear the *entire* traced deck,
-    # including oblique segments that have no vertex inside the kerf envelope.
-    expanded = a-kerf, b+kerf, u-kerf, v+kerf
-    if crop(board, expanded):
-        raise ValueError(f'{source} offcut encroaches on deck. Recheck P07 and P08.')
-    band = crop(board, (a,b,0,h))
-    clearance = u-max(y for x,y in band)
-    assert clearance > kerf
-    details.append((source, tag, length, sheet, target, window, caption, board, clearance))
+def used(board):
+    return sum(ribs[key]['blank'] + kerf for key in board)
 
 
-def diagram(origin, top, span, viewport, panel, target, window, tag=None):
-    xa, xb, ya, yb = viewport
-    k = span/(xb-xa)
-    X = lambda x: origin+k*(x-xa)
-    Y = lambda y: top-k*(y-ya)
-    rect(origin, Y(yb), span, k*(yb-ya), mist)
-    poly([(X(x), Y(y)) for x,y in crop(panel, viewport)], '#b9dcd7', teal, .9)
-    a, b, u, v = target
-    if tag:
-        rect(X(a-kerf), Y(v+kerf), (b-a+2*kerf)*k, (v-u+2*kerf)*k, white)
-    rect(X(a), Y(v), (b-a)*k, (v-u)*k, '#ffda96', gold, .95)
-    rect(origin, Y(yb), span, k*(yb-ya), None, ink, .85)
-    if tag:
-        x0, y0 = X((a+b)/2), Y((u+v)/2)
-        dim = '14¼' if b-a == 14.25 else '14'
-        label(x0, y0+9, tag, 16, ink, 'b', 'c')
-        label(x0, y0-10, f'{dim} × 5¼', 12, gold, 'b', 'c')
-        line(X(a)+24, y0-24, X(b)-24, y0-24, gold)
-        for end, sign in [(X(a)+24, 1), (X(b)-24, -1)]:
-            poly([(end,y0-24),(end+sign*7,y0-21),(end+sign*7,y0-27)], gold, None)
-        for x in (a, b):
-            line(X(x), Y(v)-2, X(x), Y(yb)-17, steel, .65)
-        dimension(X(a), X(b), Y(yb)-18, dim)
-        at = X(b)+17 if a-xa < xb-b else X(a)-17
-        for y in (u, v):
-            line(X(b)+2 if at > X(b) else X(a)-2, Y(y), at, Y(y), steel, .65)
-        dimension(Y(v), Y(u), at, '5¼', True)
-    else:
-        x1, x2, y1, y2 = window
-        points = [(X(x1),Y(y1)), (X(x2),Y(y1)), (X(x2),Y(y2)), (X(x1),Y(y2))]
-        for p, q in zip(points, points[1:] + points[:1]):
-            line(*p, *q, brick, 1.4, [3, 2])
+gross = sum(r['blank'] for r in ribs.values())
+minimum = math.ceil((gross+len(ribs)*kerf)/stock)
+if sorted(k for row in runs for k in row) != sorted(ribs) or any(used(row)>stock for row in runs):
+    runs = []
+    for name in sorted(ribs, key=lambda k:-ribs[k]['blank']):
+        for row in runs:
+            if used(row + [name]) <= stock:
+                row.append(name)
+                break
+        else:
+            runs.append([name])
+
+assert sorted(k for row in runs for k in row) == sorted(ribs)
+assert all(used(row) <= stock for row in runs)
+assert len(runs) >= minimum
+total_tail = sum(stock-used(row) for row in runs)
+assert total_tail + gross + kerf*len(ribs) == len(runs)*stock
 
 
-header(8, 'Three frame blanks from the curved offcuts',
-       'The P02 blanks are shown in sheet orientation. The amber pieces sit outside the finished deck. Grain runs left to right in every view.')
-for x, caption, color in [(40, 'Deck to retain', '#b9dcd7'), (213, 'Trim waste', mist), (367, 'Frame blank', '#ffda96')]:
-    rect(x, 644, 20, 10, color, rule, .6)
-    label(x+28, 645, caption, 11, ink, 'b')
-line(535, 649, 560, 649, brick, 1.3, [3, 2])
-label(568, 645, 'Enlarged corner', 11, ink, 'b')
-label(1184, 645, '|X| = distance from centreline     /     D = depth from W8', 11, steel, 'b', 'r')
-for i, (source, tag, length, sheet, target, window, caption, board, clearance) in enumerate(details):
-    left = 40+390*i
-    w, h = sheet
-    if i:
-        line(left-13, 151, left-13, 625, rule, .8)
-    label(left, 607, f'{source}    /    {tag}', 17, ink, 'b')
-    title = '96 × 36' if source == 'L1' else '65 × 18½'
-    label(left+364, 607, f'{title} top blank', 11.8, teal, 'b', 'r')
-    label(left, 588, caption, 11.3, steel)
-    diagram(left+12, 574, 340, (0,w,0,h), board, target, window)
-    label(left, 423, 'CORNER DETAIL', 10.8, teal, 'b')
-    label(left+364, 423, f'{clearance:.2f} in. gap across grain', 10.7, steel, 'r', 'r')
-    diagram(left+12, 411, 340, window, board, target, window, tag)
-    limits = '|X|   78½–83¾      /      D   81¾–95¾' if source == 'L1' else '|X|   50–64¼      /      D   109–114¼'
-    label(left+182, 191, limits, 12.3, teal, 'b', 'c')
-    text = {'N1': 'Trim the 14¼ in. reserve to a 14 in. blank for R1-06.',
-            'N2': 'Keep the full 14¼ in. reserve for N2-09.',
-            'L1': 'The long edge follows D. Keep 14 in. for L1-06.'}[source]
-    label(left+182, 171, text, 11.4, ink, 'r', 'c', width=360)
-callout(40, 65, 624, 85, 'CHECK THE FULL-SIZE CURVE AND BLADE PATH',
-        'Each reserve clears the traced deck by a ⅛ in. kerf on all sides. The gaps above are measured across the grain before kerf. Check the full-size template, sheet edges, grain and grade before counting these blanks.', True)
-callout(681, 65, 503, 85, 'FALLBACK    /    P07',
-        'If these offcuts are unsuitable, one spare 5¼ × 43 in. strip covers all three blanks. The 14¼ + 14 + 14 in. lengths and three ⅛ in. crosscuts total 42⅝ in. Allow another sheet if no suitable spare is available.')
+header(8, '2×4 rib layout and frame depths',
+       'These boards cover only the blue interior ribs on P04. The leg markers on P06 are separate. Verify the grade, actual lengths and blade kerf before ordering.')
+label(40, 633, f'{len(runs)} boards   /   8 ft each   /   {len(ribs)} ribs', 17, ink, 'b')
+label(40, 611, 'Each segment gives a P04 member ID and a blank length. The grey tail is unused stock.', 11.5, steel)
+rect(40, 572, 690, 25, ink)
+for x, caption in [(50,'BOARD'), (122,'MEMBER AND LENGTH   /   ⅛ IN. PER CROSSCUT'), (665,'LEFT')]:
+    label(x, 580, caption, 10.5, white, 'b')
+row_height = 392/len(runs)
+scale = 536/stock
+for i,row in enumerate(runs):
+    y = 572-(i+1)*row_height
+    if i%2 == 0:
+        rect(40, y, 690, row_height, mist)
+    label(50, y+.5*row_height-4, f'{i+1:02}', 11.8, teal, 'b')
+    x = 116
+    rect(x, y+3, stock*scale, row_height-6, '#cbd8de')
+    for k, tag in enumerate(row):
+        p = ribs[tag]
+        size = p['blank']
+        span = size*scale
+        rect(x,y+3,span,row_height-6, blue if k%2==0 else '#3974a3')
+        label(x+span/2, y+.5*row_height+2, tag, 10, white, 'b', 'c', width=span-2)
+        label(x+span/2, y+.5*row_height-10, number(size)+(' *' if p['fit'] else ''),
+              10.7, white, 'r', 'c', width=span-2)
+        x += span
+        rect(x,y+3,kerf*scale,row_height-6,white)
+        x += kerf*scale
+    label(665, y+.5*row_height-4, number(stock-used(row)), 11.6, gold, 'b')
+line(40, y, 730, y, rule, .75)
+label(40, 158, f'{number(gross)} in. in blanks   +   {number(kerf*len(ribs))} in. in kerfs   +   {number(total_tail)} in. left   =   {len(runs)*stock} in. of stock', 12.1, teal, 'b')
+callout(40, 65, 690, 75, 'FITTING ALLOWANCES   /   SEE P07',
+        '* The wing and nose blanks marked above include extra stock for the angled ends. Confirm the traced outline before transferring the bevels. The grey tails are unassigned. Check actual end condition.')
+
+line(750, 65, 750, 651, rule, .8)
+label(774, 633, 'Where a rib meets a rail', 17, ink, 'b')
+paragraph(774, 611, 406, 'Section along a centre rib. Both pieces meet the underside of the ¾ in. deck. The plywood rail hangs lower.', 11.5, steel)
+base, scale = 348, 34
+edge = 859
+frame, top = data['frame'], data['top']
+rib_height = next(iter(ribs.values()))['height']
+step = frame-rib_height
+joint = edge + data['thickness']*scale
+deck = base + frame*scale
+rib = base + step*scale
+right = 1139
+rect(edge, deck, right-edge, top*scale, '#abddd6', ink, 1)
+rect(edge, base, joint-edge, frame*scale, '#68a9a2', teal, 1)
+rect(joint, rib, right-joint, rib_height*scale, '#d5e6f7', blue, 1)
+label((edge+right)/2, deck+8, '¾ in. plywood deck', 11.4, ink, 'b', 'c')
+label((edge+joint)/2+4, (deck+base)/2, '¾ in. plywood rail', 11.6, ink, 'b', 'c', 90)
+label((joint+right)/2, rib+66, '2×4 interior rib', 14.2, blue, 'b', 'c')
+label((joint+right)/2, rib+43, '1½ wide × 3½ deep', 12, blue, 'b', 'c')
+for v in (base, deck):
+    line(814, v, edge, v, steel, .65)
+dimension(base, deck, 821, '5¼', True, 12)
+for v in (deck, rib):
+    line(right, v, right+36, v, steel, .65)
+dimension(rib, deck, right+30, '3½', True, 12)
+line(joint, base, right, base, rule, .8, [4,3])
+dimension(base, rib, joint+42, '1¾', True, 11.4)
+label(joint+58, base+26, 'Difference below rib', 11.5, steel, 'b')
+label(774, 313, 'Check the connection at both ends', 14.5, ink, 'b')
+paragraph(774, 289, 403, 'The 1¾ in. step continues to the curved edges. A leg marker under a plywood rail does not reach the bottom of a rib. Check the load path, joint details and any needed blocking with the structural reviewer.', 11.7, steel, 16.8)
+callout(774, 65, 410, 130, 'HOLD THE LEG ORDER',
+        'The proposed supports on P06 are shown for review only. Confirm floor conditions, attachments, finished rise and bracing before sizing or ordering legs. Allow for the occupied casket, clustered actors and movement.', True)
 c.showPage()
 c.save()
-print('P08: three checked deck offcuts.', ', '.join(f'{d[0]} gap {d[-1]:.3f} in.' for d in details))
+print(f'P08: {len(ribs)} ribs from {len(runs)} boards, {gross} in. gross. Excludes legs.')

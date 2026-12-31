@@ -1,0 +1,11 @@
+{
+  "name": "laaf-scenic-tools",
+  "description": "Local scenic walkthrough and film tools for Liars at a Funeral",
+  "dependencies": {
+    "three": "0.160.0",
+    "playwright": "1.62.1",
+    "@ffmpeg-installer/win32-x64": "4.1.0"
+  },
+  "private": true,
+  "version": "1.0.0"
+}

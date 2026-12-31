@@ -1,0 +1,11 @@
+const fs=require('fs'),path=require('path'),pw=require('playwright');process.chdir(__dirname);
+(async()=>{let b=await pw.chromium.launch({channel:'msedge',args:['--enable-unsafe-swiftshader','--no-first-run','--disable-dev-shm-usage']});try{
+let p=await b.newPage({viewport:{width:1536,height:868}});p.on('pageerror',e=>console.log('ERROR',e));p.on('console',msg=>{if(msg.type()==='error')console.log(msg.text().slice(0,200))});
+await p.goto(require('url').pathToFileURL(path.resolve('../outputs/Liars-Set-Walkthrough.html')).href);await p.waitForTimeout(500);
+await p.screenshot({path:'ui.jpg',quality:90});let data=await p.evaluate(()=>({sticks,walls:walls.length,objs:renderer.info.render.calls,views:Object.keys(views)}));console.log(data.walls,data.sticks.length,data.objs);fs.writeFileSync('sticks.json',JSON.stringify(data.sticks));
+for(let [k,s] of [['house',"go('aud')"],['high',"go('bird')"],['framing',"showMode('frame');$('number').checked=false;go('back')"],['platform',"showMode('deck');exploded=true;update()"],['secret',"showMode('access')"],['entrance',"showMode('skin');isolate('W7')"],['seat',"$('eyeY').value='320';$('eyeZ').value='188';seatCheck(true)"],['side',"showMode('show');go('right')"]]){
+let d=await p.evaluate(s=>{document.body.classList.add("clean");size();eval(s);paint();return renderer.domElement.toDataURL('image/jpeg',.94)},s);fs.writeFileSync(k+'.jpg',Buffer.from(d.split(',')[1],'base64'));console.log(k,d.length)}
+await p.evaluate(()=>{document.body.classList.remove('clean');size();showMode('show')});
+for(let sel of ['frame','skin','deck','access','show']){await p.locator('[data-mode="'+sel+'"]').click();await p.waitForTimeout(100);console.log(sel,await p.locator('#title').innerText())}
+await p.locator('#walk').click();await p.keyboard.down('w');await p.waitForTimeout(300);await p.keyboard.up('w');console.log('walk',await p.evaluate(()=>[walk,focus.z]));await p.locator('#tour').click();await p.waitForTimeout(500);console.log('tour',await p.evaluate(()=>tour));await p.locator('#tour').click();await p.setViewportSize({width:412,height:815});await p.locator('#close').click();await p.locator('#home').click();await p.screenshot({path:'mobile.jpg',quality:90})
+}finally{await b.close()}})()

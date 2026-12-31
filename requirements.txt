@@ -1,0 +1,5 @@
+# Windows x64, CPython 3.12. Rebuild.ps1 creates a private environment if needed.
+reportlab==4.4.9
+pypdf==6.21.4
+Pillow==13.0.0
+charset-normalizer==3.5.3

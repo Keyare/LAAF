@@ -1,0 +1,3 @@
+const fs=require('fs'),path=require('path');process.chdir(__dirname);let read=p=>fs.readFileSync(p,"utf8");
+let html=read("model.tpl").replace("/*THREE*/",()=> '/*'+read('node_modules/three/LICENSE')+'*/'+read('node_modules/three/build/three.min.js')).replace('/*DECK*/',()=>read("deck.json")).replace('/*CUTS*/',()=>read('skins.json')).replace('/*POSTER*/',()=>fs.existsSync('house.jpg')?'data:image/jpeg;base64,'+fs.readFileSync('house.jpg').toString('base64'):'');
+new Function(html.split('</script><script>')[1].split('</script>')[0]);fs.writeFileSync("../outputs/Liars-Set-Walkthrough.html",html);

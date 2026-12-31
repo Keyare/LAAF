@@ -1,0 +1,4 @@
+# Optional, for the separate exploratory work/skinopt.py script.
+# The checked 28-sheet layout in work/skinlayout.py does not need this solver.
+highspy==1.16.1
+numpy==2.6.0

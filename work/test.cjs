@@ -5,7 +5,12 @@ await p.goto(require('url').pathToFileURL(path.resolve('../outputs/Liars-Set-Wal
 if(!await p.evaluate(()=>document.querySelector('#studyPdf')?.getAttribute('href')==='Liars-Carpentry-Study.pdf'&&document.querySelector('#studyPdf')?.target==='_blank'&&document.querySelector('#review')?.innerText.includes('Structural review pending')))throw Error('Missing PDF link or review warning');
 await p.screenshot({path:'ui.jpg',quality:90});let data=await p.evaluate(()=>({sticks,walls:walls.length,objs:renderer.info.render.calls,views:Object.keys(views)}));console.log(data.walls,data.sticks.length,data.objs);fs.writeFileSync('sticks.json',JSON.stringify(data.sticks));
 for(let [k,s] of [['house',"go('aud')"],['high',"go('bird')"],['framing',"showMode('frame');$('number').checked=false;go('structure')"],['platform',"showMode('deck');exploded=true;update()"],['secret',"showMode('access')"],['entrance',"showMode('skin');isolate('W7')"],['seat',"$('eyeY').value='320';$('eyeZ').value='188';seatCheck(true)"],['side',"showMode('show');go('right')"]]){
-let d=await p.evaluate(s=>{document.body.classList.add("clean");size();eval(s);paint();return renderer.domElement.toDataURL('image/jpeg',.94)},s);fs.writeFileSync(k+'.jpg',Buffer.from(d.split(',')[1],'base64'));console.log(k,d.length)}
+// Let the compositor present the new view, including on software-rendered runners.
+await p.evaluate(s=>{document.body.classList.add('clean');size();eval(s);paint()},s);
+await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true)))));
+const still=await p.screenshot({path:k+'.jpg',quality:94,type:'jpeg'});
+if(still.length<24000)throw Error('Blank drawing preview '+k);
+console.log(k,still.length)}
 await p.evaluate(()=>{document.body.classList.remove('clean');size();showMode('show')});
 for(let sel of ['frame','skin','deck','access','show']){await p.locator('[data-mode="'+sel+'"]').click();await p.waitForTimeout(100);console.log(sel,await p.locator('#title').innerText())}
 async function compareModes(){
@@ -31,6 +36,7 @@ async function compareModes(){
  console.log('Camera kept for all tabs from orbit, plan and walking views. Dressed W8 finished face and timber rear checked.');
 }
 await compareModes();
+await p.screenshot({path:'check-DressedBack.jpg',quality:90});
 async function verifyStructure(){
  await p.locator('[data-mode="frame"]').click();
  const r=await p.evaluate(()=>{
@@ -130,7 +136,7 @@ await p.locator('[data-mode="skin"]').click();
 if((await visibleBackings()).liner!==6)throw Error('Opening liners');
 await verifyStructure();
 
-await p.screenshot({path:'check-Frames.jpg',quality:92});
+await p.evaluate(()=>go('structure'));await p.screenshot({path:'check-Frames.jpg',quality:92});
 await p.locator('#switches').getByText('Platform frame',{exact:true}).click();
 if(!await p.evaluate(()=>mode==='deck'&&layer==='frame'&&rims.visible&&feet.visible&&!mod.visible))throw Error('Frame closeup');
 await p.screenshot({path:'check-Close.jpg',quality:92});

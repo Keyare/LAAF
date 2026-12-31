@@ -36,10 +36,12 @@ jobs:
               for i in range(0,len(b),7000):print('PRINT_'+str(key)+'_DATA_'+b[i:i+7000])
           doc=pdf.PdfDocument('outputs/Liars-Carpentry-Study.pdf')
           assert len(doc)==36,len(doc)
-          for n in [21,22,31,32,35,36]:
+          for n in [1,2,3,20,23,28,33,34,36]:
               proof(doc[n-1].render(scale=.9).to_pil(),n)
           for file in pathlib.Path.home().joinpath('AppData/Local/Temp/LAAF-build').glob('*/render-*/work/check-W4-Above.jpg'):
               proof(Image.open(file),'W4')
+              proof(Image.open(file.with_name('check-DressedBack.jpg')),'Rear')
+              proof(Image.open(file.with_name('check-Frames.jpg')),'Frames')
           '@ | python -
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4

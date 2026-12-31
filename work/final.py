@@ -456,8 +456,8 @@ for code,keys,bins,cut_pages,pattern_columns in runs:
         note_pair(strip)
         c.showPage()
     for j in range(0,len(pattern_columns),2):
-        frame_heading(f'{code}   /   12 ft cutting patterns for {face_name}',
-            f'Each row shows cuts from one 144 in. length of {stock_name}. Repeat it for the quantity shown. Each crosscut uses ⅛ in. No end trim is allowed.')
+        frame_heading('B + C   /   12 ft cutting patterns for pillars' if strip else f'{code}   /   12 ft cutting patterns for {face_name}',
+            'Stock B at left uses 1½ in. strips. Stock C at right uses 2 in. strips for W4F and W12F. Allow ⅛ in. per cut and check for end trim.' if strip else f'Each row shows cuts from one 144 in. length of {stock_name}. Repeat it for the quantity shown. Each crosscut uses ⅛ in. No end trim is allowed.')
         for col_no,column in enumerate(pattern_columns[j:j+2]):
             x=40+col_no*582
             y=650
@@ -495,7 +495,7 @@ for code,keys,bins,cut_pages,pattern_columns in runs:
         text=(f'Allow {rip_boards} boards for {unit_count} B strips plus four boards for stock C. Each 3½ in. board yields two 1½ in. strips after two ⅛ in. rip cuts. '
               if strip else 'Use full-width boards here. Keep the pillar rips separate. ')
         text+=(f'Cut nine 2 in. arch ties from each of two {fmt(tie_left)} in. drops from {tie_stock}. Each leaves {fmt(tie_left-9*(2+kerf))} in. after nine ⅛ in. cuts. See B02.'
-               if strip else 'The grey tail shows available stock. Check each pattern against actual board length and blade kerf. Reserve suitable sound offcuts for reviewed short parts.')
+               if strip else 'Several patterns leave only ⅛ in. Check actual board lengths, end trim and blade kerf. Allow extra stock for defects, bracing and connections.')
         para(40,94,1130,text,11.5,steel,15.4)
         c.showPage()
 assert next_frame==frame_pages+1

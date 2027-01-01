@@ -67,6 +67,77 @@ async function verifyStructure(){
  console.log('Frames: 20 plywood plus upright joint, 10 flush 2x4, 13 edge + 4 posts + 19 J');
 }
 await verifyStructure();
+// A single touching rail is not enough. Test front and return separately
+// at the actual timber planes, including the handed entrance and bevel cuts.
+await p.evaluate(()=>{
+ scene.updateMatrixWorld(true);
+ const assert=(ok,s)=>{if(!ok)throw Error('Bare joint '+s)};
+ const close=(a,b)=>Math.abs(a-b)<.0001;
+ const members=m=>{
+  const out=[];
+  m.frames.traverse(o=>{
+   if(o.isMesh&&o.userData.stickIndex!=null)out.push({o,b:new T.Box3().setFromObject(o)});
+  });
+  return out
+ };
+ const meets=(a,b)=>{
+  const v=['x','y','z'].map(k=>Math.min(a.max[k],b.max[k])-Math.max(a.min[k],b.min[k])).sort((a,b)=>a-b);
+  return close(v[0],0)&&v[1]>.01
+ };
+ // Coordinates of real vertices in the adjacent flat's frame.
+ const relative=(o,m)=>{
+  const a=o.geometry.attributes.position;
+  return Array.from({length:a.count},(_,i)=>m.g.worldToLocal(o.localToWorld(V().fromBufferAttribute(a,i))))
+ };
+ for(const id of [2,4,6,10,12,14]){
+  const m=wallBy('W'+id),timber=members(m);
+  const at=(face,h,n)=>{
+   const target=members(wallBy(typeof n==='string'?n:'W'+n));
+   const hit=timber.some(({o,b})=>o.userData.pillarFace===m.key+face&&b.min.y<=h&&b.max.y>=h&&target.some(t=>t.b.min.y<=h&&t.b.max.y>=h&&meets(b,t.b)));
+   assert(hit,m.key+face+' / '+n+' at '+h)
+  };
+  if(!m.turn){
+   for(const h of [.375,96,131.625]){
+    at('F',h,id===2?1:15);at('S',h,id===2?3:13)
+   }
+   continue
+  }
+  const flat=wallBy(id<8?'W5':'W11');
+  // Square flat ends meet the hypotenuse of every block. Each
+  // opposite leg bears against a post, not just the finished skin.
+  const end=[4,10].includes(id)?0:flat.w;
+  const row=(a,h)=>a.min.y<=h&&a.max.y>=h;
+  assert(m.cornerBlocks.length===4,m.key+' block rows');
+  for(const block of m.cornerBlocks){
+   const v=relative(block,flat).filter(q=>close(q.x,end)),h=block.userData.y;
+   assert(v.some(q=>close(q.z,0))&&v.some(q=>close(q.z,-3.625)),m.key+' block to flat '+h);
+   const box=new T.Box3().setFromObject(block);
+   assert(timber.some(t=>t.o.userData.kind==='stile'&&row(t.b,h)&&meets(t.b,box)),m.key+' block to post '+h);
+  }
+  if(m.step){
+   at('S',.375,id===4?'M1':'M4');
+   for(const h of [96.375,131.625])at('S',h,id===4?3:13);
+   const bevel=relative(timber.find(t=>t.o.userData.profile).o,flat).filter(q=>close(q.z,-.125));
+   const trim=trimRange(flat.id,flat.w)[id===4?0:1];
+   assert(bevel.length&&bevel.some(q=>close(q.x,trim)),m.key+' scribe against bare outer bay');
+   assert(close(Math.max(...bevel.map(q=>q.x))-Math.min(...bevel.map(q=>q.x)),.75/Math.cos(Math.PI/6)),m.key+' bevel bearing');
+   assert(close(Math.abs(trim-end),2.276352413),m.key+' skin cutback');
+  }else{
+   const n=id===6?7:9,entrance=wallBy('W'+n);
+   for(const h of [.375,96,152.625]){at('F',h,n);at('S',h,n)}
+   for(const h of [24,48,72,120,144])at('S',h,n);
+   for(const {o} of timber.filter(t=>t.o.userData.pillarFace===m.key+'S')){
+    const local=relative(o,entrance);
+    assert(close(o.scale.z,2.25)&&close(Math.min(...local.map(q=>q.z)),-.125),m.key+' return flush to frame')
+   }
+   const [left,right]=trimRange(n,entrance.w);
+   assert(close(right-left,67.9375)&&close(id===6?left:entrance.w-right,4.375),m.key+' skin stops at return');
+  }
+ }
+});
+console.log('Bare front and return contact, masked steps, two bevelled posts and 16 block seats checked.');
+
+
 // Test the actual world-space footprints, including both mirrored skin layers.
 // The triangles touch the square ends. No frame may enter another face.
 await p.evaluate(()=>{
@@ -221,11 +292,14 @@ for (const key of ['W2','W4','W6','W10','W12','W14']){
  const ok=await p.evaluate(key=>{
   const visible=[],packs=[],depths={};
   scene.traverseVisible(q=>{if(q.userData.pillarFace){visible.push(q.userData.pillarFace);depths[q.userData.pillarFace]=q.scale.z;}if(q.userData.packing)packs.push(q)});
-  return choice.key===key&&visible.includes(key+'F')&&visible.includes(key+'S')&&visible.length===sticks.filter(s=>s[0]===key+'F'||s[0]===key+'S').length&&packs.length===0&&depths[key+'F']===(choice.step?2:choice.turn?3.5:1.5)&&depths[key+'S']===1.5;
+  return choice.key===key&&visible.includes(key+'F')&&visible.includes(key+'S')&&visible.length===sticks.filter(s=>s[0]===key+'F'||s[0]===key+'S').length&&packs.length===0&&depths[key+'F']===(choice.step?2:choice.turn?3.5:1.5)&&depths[key+'S']===(choice.turn&&!choice.step?2.25:1.5);
  },key);
  if(!ok)throw Error('Pillar framing '+key);
  if(!await p.evaluate(()=>adjacentWalls[choice.id].every(id=>wallBy('W'+id).g.visible&&wallBy('W'+id).frames.visible&&!wallBy('W'+id).skins.visible)))throw Error('Wall assembly '+key);
  if(['W10','W2','W4'].includes(key))await p.screenshot({path:'check-'+key+'-both.jpg',quality:92});
+ await pickDetail('Bare plan');
+ if(!await p.evaluate(()=>plan&&cam.isOrthographicCamera&&adjacentWalls[choice.id].every(id=>wallBy('W'+id).g.visible&&!wallBy('W'+id).skins.visible)&&!choice.skins.visible))throw Error('Bare plan '+key);
+ await p.screenshot({path:'check-'+key+'-plan.jpg',quality:92});
  await pickDetail('Fit skins');
  if(!await p.evaluate(()=>adjacentWalls[choice.id].every(id=>wallBy('W'+id).skins.visible)))throw Error('Covered neighbors');
  await pickDetail('Both walls');

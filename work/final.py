@@ -61,7 +61,7 @@ def pack(keys):
     assert sum(lengths)+sum(remnants)+len(lengths)*kerf==stock*len(bins)
     return bins
 
-from stock08 import stock_groups,WIDE,C_PATTERNS,seam_patterns,narrow_patterns
+from stock08 import stock_groups,WIDE,C_PATTERNS,seam_patterns,narrow_patterns,DEEP,D_PATTERNS,A_RECOVERY
 boards,narrow_parts,wide_parts=stock_groups(parts,recess)
 seam_boards=seam_patterns(parts)
 seams=[p for p in parts if p[1]=='seam']
@@ -71,14 +71,14 @@ assert sorted(length_num(p[2]) for p in seams if p[0] in flats)==sorted(v for r 
 assert all(sum(r)+len(r)*kerf<=96 for r in seam_boards)
 assert all(p[0] in ('W7','W8','W9','W6F','W10F','W6S','W10S') and p[2]==16 and (p[4]+p[6])/2 in (36,108) for p in backers)
 deep_fronts=['W6F','W10F']
-returns=[key for key in returns if key not in WIDE and key not in deep_fronts]
+returns=[key for key in returns if key not in WIDE and key not in deep_fronts and key not in DEEP]
 strips=narrow_patterns(narrow_parts)
 rip_boards=(len(strips)+1)//2
-board_count=len(boards)+rip_boards+len(C_PATTERNS)
+board_count=len(boards)+rip_boards+len(C_PATTERNS)+len(D_PATTERNS)
 toggle_count=sum(p[1]=='toggle' for p in parts)
 skin_count=len({piece['sheet'] for piece in skins})
 assert Fraction(7,2)>=2*(Fraction(3,2)+kerf)
-print(f'{len(parts)} frame pieces including {toggle_count} toggles. A {len(boards)} full boards, B {rip_boards} ripped pairs, C {len(C_PATTERNS)} plus the W06 drop.')
+print(f'{len(parts)} frame pieces including {toggle_count} toggles. A {len(boards)} full boards, B {rip_boards} ripped pairs, C {len(C_PATTERNS)}, D {len(D_PATTERNS)} plus the W06 and W11 drops.')
 
 def pieces_text(values,always_count):
     out=[]
@@ -119,8 +119,8 @@ for code,keys,bins in [('A',flats+masks+deep_fronts,boards),('B',returns,strips)
         for kind,width in [('rail',190),('upright',258),('toggle',434),('backer',95)]:
             lengths=[length_num(p[2]) for p in items if (p[1] if p[1] in ('rail','toggle','backer') else 'upright')==kind]
             cols.append(wrap_cells(pieces_text(lengths,True),width,11.8,'    /    '))
-        cut_rows.append((key,cols,len(items),(23 if code=='A' else 27)+15*(max(map(len,cols))-1)))
-    assert sum(row[2] for row in cut_rows)==sum(map(len,bins))+(2 if code=='B' else 0)
+        cut_rows.append((key,cols,len(items),23+15*(max(map(len,cols))-1)))
+    assert sum(row[2] for row in cut_rows)==sum(map(len,bins))+(2 if code=='B' else len(A_RECOVERY))
     cut_pages=pages_of(cut_rows,455)
     patterns=collections.Counter(tuple(row) for row in bins)
     pattern_rows=[]
@@ -154,10 +154,7 @@ sections=[
 section_names={name:code+'    '+title for name,code,title in sections}
 frame_title=section_range('F',frame_pages)+'    Flat layouts, splices and cuts'
 total_pages=3+frame_pages+sum(len(PdfReader(name+'.pdf').pages) for name,_,_ in sections)
-# Reserve a full-width offcut for two strips of nine arch ties.
-tie_source=next((idx,left) for col in runs[0][4] for idx,pcs,n,left,lines,h in col if left>=9*(2+kerf))
-assert tie_source[1]==74
-tie_note=f'From the 74″ A{tie_source[0]:02} drop recover two 1½″ strips, nine 2″ arch ties each.'
+tie_note='Each 45⅜″ upper mantel rip offcut on W11 yields one 5⅝″ B rail and nine 2″ arch ties.'
 print(tie_note)
 def hdr(n,t,sub):
  lab(40,753,'THEATRE NORTHWEST    /    SCENERY SHOP' if n=='F09' else 'LIARS AT A FUNERAL    /    THEATRE NORTHWEST',11,teal,'b')
@@ -190,7 +187,7 @@ def tab(x,y,w,cols,head,rows,hh=27,sz=12):
 box(0,724,1224,68,ink)
 lab(40,748,'THEATRE NORTHWEST     /     SCENIC CARPENTRY',13,'#9ed8cb','b')
 # W14, the masking support detail, is appended after these sheets.
-lab(1184,748,f'SCENIC STUDY 13      /      {total_pages+2} PAGES      /      FOR REVIEW ONLY',12,'#ffc894','b','r')
+lab(1184,748,f'SCENIC STUDY 14      /      {total_pages+2} PAGES      /      FOR REVIEW ONLY',12,'#ffc894','b','r')
 photo('house',0,392,1224,332)
 lab(40,337,'Liars at a Funeral',40,ink,'title')
 lab(40,309,'Scenic design by Hans Saefkow     /     Directed by Joshua Beaudry     /     Based on the 12 sheets dated 16 December 2026',13,steel)
@@ -434,9 +431,8 @@ for i,key in enumerate(pillars):
         def profile(a,b,da,db,col):
             polygon([(ax+91+scale*(u-overall/2)*(-1 if mirrored else 1),base+scale*(v+.125))
                      for u,v in [(a,0),(b,0),(b,db),(a,da)]],col,ink,.55)
-        d0,d1,d2=sightlines.edge
-        profile(.125,.875,d1,d2,closure_col)
-        profile(0,.125,d0,d1,ink)
+        profile(.125,.875,*sightlines.edge[1:],closure_col)
+        profile(0,.125,*sightlines.skin_edge,ink)
     else:plan_part(0,.125,fw,3.5 if deep else 1.5,'#62c5b8')
     plan_part(0,0,8,.125,ink)
     plan_part(7.875,.125,.125,2 if stepped else 7.875,ink)
@@ -446,7 +442,8 @@ for i,key in enumerate(pillars):
         plan_part(8,2,5.5,.125,ink)
 
     else:
-        plan_part(6.375,3.625 if deep else 1.625,1.5,sw,'#ffb969')
+        depth=2.25 if deep else 1.5
+        plan_part(7.875-depth,3.625 if deep else 1.625,depth,sw,'#ffb969')
     ln(ax+9,508,ax+173,508,rule,.55)
     for n in ([0,36,96,108,h] if deep else [0,96,h]):
         ln(ax+37,yy+n*k,ax+160,yy+n*k,grid_col,.6,[1.3,2])
@@ -460,7 +457,7 @@ ln(40,194,1184,194,rule)
 for ax,title,body in [
     (40,'W2 / W14   •   Outer corners','The front corner upright also takes the side skin. Butt the return rails to it. The adjoining flats supply the end stiles at the joints. Omit the previous yellow infills.'),
     (426,'W4 / W12   •   Stepped corners','One full 1×4 backs the reveal. Setback rails start behind the skin corner. Use 5⅝″ below the mask top and 9¼″ above. Keep the 2″ post behind the wedges. Check W09 and W13.'),
-    (812,'W6 / W10   •   Staggered splices','From the floor, joint the shared post at 108″. Joint the two outside posts at 36″. Centre 16″ backers inside each joint. See F08 for cuts. Confirm the proposed splices before use.')]:
+    (812,'W6 / W10   •   Staggered splices','Rip the returns to 2¼″ to meet bare W7 and W9. Splice the shared post at 108″ and the other two at 36″. Centre 16″ backers on the joints. Check splices before use.')]:
     note(ax,65,372,113,title,body,ax!=40)
 c.showPage()
 
@@ -473,11 +470,11 @@ def frame_heading(title,sub):
 
 def note_pair(is_strip):
     if is_strip:
-        note(40,66,552,72,'PILLAR STOCK AND ARCH TIES',f'Cut {len(strips)} strips at 1½″ wide from {rip_boards} boards. {tie_note}')
-        note(610,66,574,72,'STOCK C    /    SEE F07','Keep four 132″ blanks full width. Profile two and leave two square. The W06 shelf drop supplies two stock B cuts.',True)
+        note(40,66,552,72,'STOCK B    /    PILLARS AND ARCH TIES',f'Cut {len(strips)} strips at 1½″ wide from {rip_boards} boards. {tie_note}')
+        note(610,66,574,72,'STOCK D    /    W6S AND W10S','Each return needs a 2¼″ rip. Recover the two 35¼″ lower stiles from the shelf and mantel drops on F07 before ripping the remaining stock.',True)
     else:
-        note(40,66,552,72,'WALLS AND MASKS',f'These pieces include {sum(p[0] in flats+deep_fronts for p in backers)} splice backers. Allow {len(boards)} full-width boards, or {board_count} boards including B and C for pillars. Add the 2×4 seam rails on F08.')
-        note(610,66,574,72,'HOLD FOR REVIEW','Confirm wall stability, bracing and connections. Set aside the 47¼ in. shelf board drop on W06 for stock B on F07.',True)
+        note(40,66,552,72,'WALLS AND MASKS',f'These pieces include {sum(p[0] in flats+deep_fronts for p in backers)} splice backers. Allow {len(boards)} full-width boards, or {board_count} boards including B, C and D for pillars. Add the 2×4 seam rails on F08.')
+        note(610,66,574,72,'HOLD FOR REVIEW','Confirm wall stability, bracing and connections. Reserve four C02 offcuts, the W06 shelf drop and both W11 cap drops for F07.',True)
 
 for code,keys,bins,cut_pages,pattern_columns in runs:
     strip=code=='B'
@@ -488,8 +485,8 @@ for code,keys,bins,cut_pages,pattern_columns in runs:
     part_count=sum(map(len,bins))
     util=float(sum(sum(row) for row in bins)/(len(bins)*stock))
     for page_no,rows in enumerate(cut_pages,1):
-        frame_heading('B + C   /   Frame pieces for pillars' if strip else f'{code}   /   Frame pieces for {face_name}',
-            f'Stock {code} uses {stock_name} on edge. Read each entry as quantity × length in inches. The slash between groups separates different lengths.')
+        frame_heading('B + C + D   /   Frame pieces for pillars' if strip else f'{code}   /   Frame pieces for {face_name}',
+            'B uses 1½″ strips. C uses 2″ rips and full-width posts. D uses 2¼″ rips. Quantities × inches. Take the 2×4 seam blocks separately from F07.' if strip else f'Stock {code} uses {stock_name} on edge. Each entry gives quantity × length in inches. The eight recovered pieces on F07 are included.')
         y=650
         offsets=[10,68,272,544,990,1087]
         box(40,y-29,1144,29,ink)
@@ -507,8 +504,15 @@ for code,keys,bins,cut_pages,pattern_columns in runs:
         assert y>=164
         ln(40,y,1184,y,rule)
         if strip:
-            lab(40,354,f'Stock B total   /   {part_count+2} pieces. Cut {part_count} from {unit_count} strips and two from W06. W4S and W12S extend 3⅝″ over the masks. See W14.',11.6,teal,'b')
-            lab(40,323,'C    /    Front frames with continuous closure posts',16,ink,'b')
+            lab(40,433,f'Stock B   /   {part_count+2} pieces. Cut {part_count} from {unit_count} strips and two from W11. W4S and W12S extend 3⅝″ over the masks. See W14.',11.6,teal,'b')
+            lab(40,407,'D    /    W6 and W10 returns    •    Rip every piece to 2¼″',15,ink,'b')
+            deep_rows=[]
+            for key in DEEP:
+                groups=['    /    '.join(pieces_text([p[2] for p in by_face[key] if p[1]==kind],True)) for kind in ('rail','stile','backer')]
+                deep_rows.append([key,*groups,len(by_face[key])-1])
+            tab(40,389,1144,[10,68,272,544,1087],
+                ['ID','RAILS','STILE CUTS','BACKERS','PCS'],deep_rows,26,11.8)
+            lab(40,286,'C    /    Front frames with continuous closure posts',15,ink,'b')
             fronts=[]
             for key in WIDE:
                 row=[]
@@ -516,17 +520,17 @@ for code,keys,bins,cut_pages,pattern_columns in runs:
                     lengths=[length_num(p[2]) for p in by_face[key] if p[1]==kind]
                     row.append('    /    '.join(pieces_text(lengths,True)))
                 fronts.append([key,*row,len(by_face[key])-1])
-            tab(40,302,1144,[10,68,272,544,838,1087],
-                ['ID','RAILS    /    2″ RIPS','STILES    /    2″ RIPS','SHARED 1×4 CORNER','PROFILED POST BLANK','PCS'],fronts,28,11.8)
-            lab(40,194,'Stock C total   /   12 pieces from six boards. Seam blocks are counted separately. See W12 and F08.',11.6,teal,'b')
+            tab(40,268,1144,[10,68,272,544,838,1087],
+                ['ID','RAILS    /    2″ RIPS','STILES    /    2″ RIPS','SHARED 1×4 CORNER','PROFILED POST BLANK','PCS'],fronts,26,11.8)
+            lab(40,166,'Stock C   /   12 pieces from six boards.     Stock D   /   10 pieces from two boards and two drops. See F07 for the cutting order.',11.6,teal,'b')
         if not strip:
-            lab(40,149,f'Stock {code} total   /   {part_count} pieces from {unit_count} {unit}   /   {sum(count_for(k) for k in keys)} toggles',11.6,teal,'b')
+            lab(40,149,f'Stock {code}   /   {part_count+len(A_RECOVERY)} pieces   •   {part_count} from {unit_count} boards and eight from F07   /   {sum(count_for(k) for k in keys)} toggles',11.6,teal,'b')
         lab(1184,149,f'Frame schedule   {page_no} of {len(cut_pages)}',11,steel,'b','r')
         note_pair(strip)
         c.showPage()
     for j in range(0,len(pattern_columns),2):
-        frame_heading('B + C   /   12 ft cutting patterns for pillars' if strip else f'{code}   /   12 ft cutting patterns for {face_name}',
-            'Stock B uses 1½″ strips. Stock C uses 2″ strips and four full-width post blanks for W4F and W12F. Allow ⅛″ per cut and check for end trim.' if strip else f'Each row shows cuts from one 144 in. length of {stock_name}. Repeat it for the quantity shown. Each crosscut uses ⅛ in. No end trim is allowed.')
+        frame_heading('B + C + D   /   Pillar cuts and recovered stock' if strip else f'{code}   /   12 ft cutting patterns for {face_name}',
+            'Use four 12′ boards for B, six for C and two for D. Crosscut full-width parts before ripping the remaining stock. Allow ⅛″ per cut.' if strip else f'Each row shows cuts from one 144 in. length of {stock_name}. Repeat it for the quantity shown. Each crosscut uses ⅛ in. No end trim is allowed.')
         for col_no,column in enumerate(pattern_columns[j:j+2]):
             x=40+col_no*582
             y=650
@@ -553,30 +557,35 @@ for code,keys,bins,cut_pages,pattern_columns in runs:
             ln(x,y,x+562,y,rule)
         ln(611,144,611,649,rule)
         if strip and j+1==len(pattern_columns):
-            lab(40,441,'Pillar seams   /   Use the two 2×4 drops',16,ink,'b')
-            lab(40,416,'Full cut lengths and installed depths are on W12. Keep a 1½″ face at 96″.',11.7,steel)
-            tab(40,397,562,[10,120,468],['BOARD','CUTS FROM REMAINDER','BALANCE'],
+            lab(40,510,'D    /    W6S and W10S',16,ink,'b')
+            tab(40,491,562,[10,130,464],['SOURCE','CUTS FROM EACH 2¼″ RIP','BALANCE'],
+                [['2 × 144″','116¼″ + 16″ + 4⅜″ + 4⅜″','2½″']],26,11.7)
+            lab(40,416,'Add one 35¼″ lower stile to each return from the drops at right.',11.7,teal,'b')
+            lab(40,376,'Pillar seams   /   Use the two 2×4 drops',16,ink,'b')
+            lab(40,351,'Keep a 1½″ face at 96″. See W12 for each joint and F08 for board 15.',11.7,steel)
+            tab(40,332,562,[10,120,468],['BOARD','CUTS FROM REMAINDER','BALANCE'],
                 [['08    /    29″','2 × 6⅜″ full depth  +  2 × 6¼″ at 2″ depth','3¼″'],
-                 ['15    /    25¾″','21″ for the eight shallow pieces','4⅝″']],28,11.7)
-            note(40,168,562,120,'BOARD 15    /    TWO 1½″ RIPS FROM THE 21″ LENGTH',
-                 'Each strip yields 6⅜″, 5⅝″, 4⅞″ and 3⅝″, allowing four ⅛″ kerfs. Check the actual stock. The 29″ on board 08 is committed here. Replace lost leg stock separately. See P08 and B03.')
+                 ['15    /    25¾″','2 × 3⅝″ at 2¼″ depth  +  17¼″ for six cuts','⅞″']],26,11.7)
+            note(40,149,562,92,'BOARD 15    /    W6S AND W10S FIRST',
+                 'Reserve both 3⅝″ blocks before ripping the 17¼″ section. Rip that section into two 1½″ strips. Each yields 6⅜″, 5⅝″ and 4⅞″ with three ⅛″ kerfs. Check the available length first.')
             lab(627,631,'C    /    Stepped corner frames',16,ink,'b')
-            tab(627,613,556,[10,66,196,463],['ID','SOURCE','CUTS PER LENGTH','LEFTOVER'],
+            tab(627,613,556,[10,80,179,456],['ID','SOURCE','CUTS PER LENGTH','BALANCE'],
                 [['C01','2 × 144″','94½″ + 34½″ + 6¼″ + 6¼″','2″'],
-                 ['C02','4 × 144″','132″','11⅞″'],
-                 ['B extra','W06    /    47¼″','35¼″ on each of two rips','11⅞″']],29,12)
-            note(627,359,556,114,'C01    /    TWO 12 FT BOARDS',
-                 'Rip one 2″ strip per board. Cut a 94½″ and a 34½″ upright for the wedge backing. The 2×4 seam piece fits between their ends. Cut two 6¼″ rails from each strip.')
-            note(627,256,556,92,'C02    /    FOUR FULL-WIDTH BOARDS',
-                 'Keep both shared corner posts square. Scribe the other two posts against the angled walls as shown on W13. Check all four at full height before fitting the skins.',True)
-            note(627,154,556,91,'B EXTRA    /    SAVE THE W06 SHELF DROP',
-                 'Rip two 1½″ strips from the 47¼″ end. Use one 35¼″ piece on each of W6S and W10S. The short rear stile cuts are included on F06. Keep them separate from the 10 full strips.')
+                 ['C02a','2 × 144″','132″ + 9¼″ for A','2½″'],
+                 ['C02b','2 × 144″','132″ + 9″ for A','2¾″']],26,11.8)
+            note(627,397,556,96,'C01    /    RIP TO 2″       •       C02    /    KEEP FULL WIDTH',
+                 'C01 supplies the split stiles and four rails. Keep two C02 posts square and profile two on W13. The four short rails go to W3 and W13, one 9″ and one 9¼″ per entrance.')
+            lab(627,367,'Recovery   /   Additional cuts from saved ends',15.5,ink,'b')
+            tab(627,350,556,[10,148,463],['SOURCE','CROSSCUTS IN ORDER','BALANCE'],
+                [['W06   /   47¼″','A  7½″   +   D  35¼″','4¼″'],
+                 ['W11 cap   /   45⅜″','A  7½″   +   D  35¼″','2⅜″'],
+                 ['W11 cap   /   21⅝″','A  7½″   +   A  6¼″','7⅝″'],
+                 ['W11   /   2 × 45⅜″','Each 1½″ strip   •   B  5⅝″   +   9 × 2″ ties','20½″']],25,11.6)
+            para(627,203,550,'Keep all A cuts at 3½″ depth. Rip the two D blanks to 2¼″. Take the B cuts and arch ties from the upper mantel bottom and lip offcuts. These quantities are included in the schedules.',11.6,steel,15.5)
         lab(40,118,f'Stock {code}    /    {unit_count} {unit}    /    {part_count} pieces    /    {util:.1%} of length in parts',13,teal,'b')
         lab(1184,118,f'Pattern sheet   {1+j//2} of {(len(pattern_columns)+1)//2}',11,steel,'b','r')
-        text=(f'Allow {rip_boards} boards for {unit_count} B strips plus six boards for stock C. Each 3½ in. board yields two 1½ in. strips after two ⅛ in. rip cuts. '
-              if strip else 'Use full-width boards here. Keep the pillar rips separate. ')
-        text+=(f'{tie_note} See B02.'
-               if strip else 'Each 48″ flat has two stiles and its own top and bottom rails. The ten standard frames are included in these patterns. Count the 2×4 seam rails separately on F08.')
+        text=('The four C02 rails and four A pieces in the recovery table complete F04. Keep these eight parts separate from the 101 full boards on F05.'
+              if strip else 'Recover the other eight full-width pieces from C02, W06 and the W11 mantel caps on F07. Count the 2×4 seam rails separately on F08.')
         para(40,94,1130,text,11.5,steel,15.4)
         c.showPage()
 # Shop details use the same cut records as the elevations above.
@@ -741,7 +750,7 @@ standalone.add_page(PdfReader('intro.pdf').pages[3+frame_pages-1])
 standalone.add_metadata({'/Title':'Standard 48″ flats • Back views','/Author':'Theatre NorthWest scenic carpentry study'})
 standalone.write('../outputs/Standard-Flats.pdf')
 assert len(PdfReader('../outputs/Standard-Flats.pdf').pages)==1
-w.add_metadata({'/Title':'Liars at a Funeral • Study 13 • Option B • Structural review required','/Author':'Scenic study based on the design by Hans Saefkow for Theatre NorthWest'})
+w.add_metadata({'/Title':'Liars at a Funeral • Study 14 • Option B • Structural review required','/Author':'Scenic study based on the design by Hans Saefkow for Theatre NorthWest'})
 out='../outputs/Liars-Carpentry-Study.pdf'
 w.write(out)
 doc=PdfReader(out)

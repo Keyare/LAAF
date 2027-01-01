@@ -112,8 +112,8 @@ def surround_pages():
     for y,t,body in [
         (628,'A    /    Four boards','From each board cut one upright at 84″. Cut three, three, two and two 7 1/2″ rails respectively. Save the four tails.'),
         (577,'A    /    Rip the tails','Rip tails 1 and 2 into pairs of 1 1/2″ strips. Cut five, five and three short uprights from three strips. Rip the fourth to 3/4″ for 13 lip blocks. Rip one 1 1/8″ strip from each remaining tail for the four front and four side base rails.'),
-        (496,'B    /    Two boards','Rip each to 3 3/8″. Cut one top at 122 1/4″ and the other at 98 1/2″.'),
-        (454,'C    /    Two boards','Rip each into two 1 1/2″ strips. One pair makes the lower bottom and lip. The other pair makes the upper bottom and lip.')]:
+        (496,'B    /    Two boards','Crosscut 122¼″ and 98½″ tops, then rip to 3⅜″. Save both full-width ends for F07.'),
+        (454,'C    /    Two boards','Rip two 1½″ strips per board. Cut a bottom and lip per tier. Keep the two 45⅜″ upper tier drops for F07.')]:
         label(608,y,t,11.5,teal,'b')
         paragraph(608,y-16,577,body,11.1,ink,14.4)
     line(608,407,1188,407,rule,.8)

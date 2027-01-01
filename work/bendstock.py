@@ -259,7 +259,7 @@ assert paragraph(40,171,672,'Allow four blocks at each end of W5 and W11. Each 1
 label(40,134,'Reserve the 29″ on board 08 for pillar seams on F07. The 25⅞″ on board 09 remains available.',11.2,teal,'b',width=672)
 line(730,132,730,270,rule,.8)
 label(752,256,'B02    /    18 ties for six heads',16.3,ink,'b')
-paragraph(752,232,426,'Each head uses three ¾ × 1½ × 2 in. ties. Use the 74 in. A31 drop. Rip two 1½ in. strips and take nine ties per strip. See F07.',11.6,steel,16)
+paragraph(752,232,426,'Each head takes three ¾ × 1½ × 2″ ties. From each 45⅜″ upper mantel strip left on W11 cut a 5⅝″ rail and nine ties. See F07.',11.6,steel,16)
 paragraph(752,172,426,'Check the face grain and test the tightest part of each bend with a sample from the actual stock before cutting the liners.',11.6,ink,16)
 callout(40,61,673,60,'P06 AND P08    /    HOLD LEG CUTS AND ATTACHMENTS',
         'Confirm rise and bearing for 36 legs at 8¼″. Boards 04 and 05 give three each, then 06–08 give 11, 11 and 8.',True,11.1)

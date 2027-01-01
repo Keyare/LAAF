@@ -4,7 +4,15 @@ tip = 131.75 + 64.125 * math.cos(math.pi/6)
 face = 185.25
 def depth(x):
     return 2 + (tip - (face + x)) * math.tan(math.pi/6)
-edge = [depth(x) for x in (0,.125,.875)]
+# Two parallel planes. The reveal skin ends on the angled finish.
+# The bevelled timber reaches the bare flat, 1/8 inch farther normal to it.
+cos30 = math.cos(math.pi/6)
+skin_edge = [depth(x) for x in (0,.125)]
+edge = [skin_edge[0]] + [depth(x)+.125/cos30 for x in (.125,.875)]
+# Trim back a square end along W11 (mirror W5). Its rear corner
+# touches the outside edge of the post. Its face meets the reveal skin.
+trim = (tip - (face+.125) + .125*math.sin(math.pi/6))/cos30
+assert 0 < trim < 3 and edge[1] < 3.5
 assert 3 < edge[0] < 3.25 and 2 < edge[-1] < edge[1]
 # The front is unchanged. Offset the post by the thickness of the new skin.
 skins=[]
@@ -22,4 +30,4 @@ def check(recess):
         for b,l,t,s,u in placed:
             assert a!=b or x+w+.125<=l or l+s+.125<=x or y+h+.125<=t or t+u+.125<=y,(v,b,l,t,s,u)
         placed.append((a,x,y,w,h))
-data=dict(depths=edge,skins=skins,bevel=30,tip=tip)
+data=dict(depths=edge,skinDepths=skin_edge,trim=trim,skins=skins,bevel=30,tip=tip)

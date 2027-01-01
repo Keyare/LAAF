@@ -1,4 +1,4 @@
-# Liars at a Funeral · Study 13
+# Liars at a Funeral · Study 14
 
 **Working record for the scenery shop.** Start with the [carpentry study](../outputs/Liars-Carpentry-Study.pdf) and the [interactive model](../outputs/Liars-Set-Walkthrough.html). Use the [change guide](CHANGE-GUIDE.md) to edit them. Preserve the original 12 PDFs in [work/plans](../work/plans/).
 
@@ -26,13 +26,21 @@ The [46-page study index](../README.md) maps each task to its sheets. W8 is the 
 - The normal shop platform is 4 × 8 ft. The ¾ in. plywood frame is 5¼ in. deep. The ¾ in. top is additional, making 6 in. before legs and finish. The crew fits the curved plywood to the frame first. Perimeter 2×4 legs extend from the stage floor to the deck underside and attach to the frame wherever possible. The ⅛ in. skin wraps around their faces and the plywood edge in a smooth sweep. No existing modules or finished rise were confirmed.
 - Five actors at once, 120–320 lb each, with a casket up to 300 lb. Actors use a concealed door into the casket. Count the casket separately from its occupants. Five at 320 lb plus 300 lb total **1,900 lb static**, excluding deck, other scenery and movement. Confirm whether a person inside is one of the five.
 
+## Bare pillar joints
+
+In **Pillars**, select any corner and choose **Bare plan** to look straight down at both adjoining walls. **Both walls** gives an oblique view. **Fit skins** shows the covering. See [W09 on page 31](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=14#page=31) and [W12–13 on pages 34–35](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=14#page=34).
+
+- W6S and W10S meet bare W7 and W9. Rip all return parts to 2¼″, including the 3⅝″ seam blocks. The front stays full depth. Stop each entrance skin 4⅜″ from the pillar end and ⅛″ at W8. The 72 7/16″ frame and 32″ opening stay unchanged.
+- W4 and W12 use 30° bevels scribed to the bare W5 and W11 frames. Keep the reveal skin on the finished plane. Use the full-size joint to mark the outer wall skins at about 45¾″. Retain both 48″ frames.
+- W2 and W14 retain the existing 1½″ rips. Check the three pairs on the floor before cutting skins. Confirm backing at trimmed edges, attachments and restraint separately.
+
 ## Shared pillar corners and standard flats
 
 Press **F** or tap **Standards** beside Reset to turn pink highlighting on and off. The current view stays in place. Turn **Masking** on to include the four entrance masks. **Frames** shows the actual boards. **Skins** and **Dressed** show the exposed areas. The plan also marks the standard frames.
 
-[See F10, page 46](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=13#page=46) for the 10 standard and 15 custom wall and masking frames. Fourteen customs start at floor level and one spans the W8 opening. Count each entrance under its continuous rail as one frame. The six pillars and the alcove interiors and trim are separate. No remaining opening accepts an unchanged upright standard. Rotating a 4′ × 8′ flat into the head would require a 12″ extension, a ¼″ width adjustment and revised skin and mantel backing.
+[See F10, page 46](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=14#page=46) for the 10 standard and 15 custom wall and masking frames. Fourteen customs start at floor level and one spans the W8 opening. Count each entrance under its continuous rail as one frame. The six pillars and the alcove interiors and trim are separate. No remaining opening accepts an unchanged upright standard. Rotating a 4′ × 8′ flat into the head would require a 12″ extension, a ¼″ width adjustment and revised skin and mantel backing.
 
-[W12 on page 34](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=13#page=34) shows each corner at the skin seam. The cyan upright in the viewer serves both faces. The return uses its rear upright and the shared front post. Keep the original end stiles on the adjoining flats. Pillar rails meet the wall framing directly wherever the faces line up. The yellow infill stacks are gone. The angled flats still meet the triangular blocks and a solid backing post.
+[W12 on page 34](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=14#page=34) shows each corner at the skin seam. The cyan upright in the viewer serves both faces. The return uses its rear upright and the shared front post. Keep the original end stiles on the adjoining flats. The rails meet the bare flats before any skin goes on. The yellow infill stacks are gone. The angled flats still meet the triangular blocks and a solid backing post.
 
 Keep top and bottom rails. Fit one 2×4 piece centred at 96″ on each pillar front and one on the return or setback. Leave a 1½″ stapling face, ripping the depth only where needed. F03 shows the staggered 36″ and 108″ joints and 16″ backers proposed for the tall pillars. The narrow pillar faces omit intermediate toggles. Keep the 24″ grid on the flats.
 
@@ -53,7 +61,7 @@ W2/14, W4/12 and W6/10 are corner details. W4 and W12 show rear dimensions of 9�
 
 ## Mask joints from the dressed plan
 
-Use **Liars at a Funeral Pg 4 Plan View Dressed** for the four masking flats. The designer’s top view is on [W14, page 45](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=13#page=45). The joint dimensions and fittings are shop proposals. In the walkthrough, choose **Frames → Mask joints**. Select M1 through M4 and toggle **Fit skins** to see the covered edges.
+Use **Liars at a Funeral Pg 4 Plan View Dressed** for the four masking flats. The designer’s top view is on [W14, page 45](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=14#page=45). The joint dimensions and fittings are shop proposals. In the walkthrough, choose **Frames → Mask joints**. Select M1 through M4 and toggle **Fit skins** to see the covered edges.
 
 - M1 runs behind W3 and ends against the W4 setback. M4 mirrors it behind W13 to W12. Each 71″ frame leaves 3⅝″ of bare face for the entrance wall to meet. The upper setback continues behind the wall above the 96″ mask.
 - M2 and M3 are 55¾″ masks that butt against the backs of W7 and W9. Check the timber contacts at 24″, 48″ and 72″. Keep the openings at 32″.
@@ -61,7 +69,7 @@ Use **Liars at a Funeral Pg 4 Plan View Dressed** for the four masking flats. Th
 
 The model checks timber contact. The venue still needs to review fasteners, restraint, floor anchorage, bracing, actor routes and stability before construction or use.
 
-**Hold for a full-size fit.** The trial lengths of W7 and W9 are both 72 7/16″, with 72 5/16″ fitted faces. W5 and W11 are both 64⅛″ in the trial. Keep the gross blanks. Resolve the 9¼″ versus 9½″ W12 setback from sheets 7 and 8. Check the 30° scribe on the new W4 and W12 returns before cutting.
+**Hold for a full-size fit.** The trial lengths of W7 and W9 are both 72 7/16″, with 67 15/16″ fitted faces. W5 and W11 are both 64⅛″ in the trial. Keep the gross blanks. Resolve the 9¼″ versus 9½″ W12 setback from sheets 7 and 8. Check the 30° scribe on the new W4 and W12 returns before cutting.
 
 ## Reusable shop flats
 
@@ -88,13 +96,13 @@ Relative to Study 09, shift W2 and W14 each ½″ outward and ½″ upstage. Mov
 | W4 and W12 | 2″ backing at wedge and a full shared corner | Inside the fronts behind the angled blocks. The upper setback overlaps each entrance wall. |
 | W6 and W10 | Full-depth 1×4 front frames | Direct contact with W7 and W9 |
 
-**W12 and W13 details, pages 34–35.** Fit the pillars against both bare wall frames before skinning. W2 and W14 keep 1½″ rips. W6 and W10 use full-depth 1×4 fronts in contact with W7 and W9, with 4⅜″ return frames. W4 and W12 have 2″ front rips and a full-height profiled 1×4 at the exposed edge. Each supports 3¼″ wide return blanks at 96″ and 36″ high. Use sheets 32, 33 and 35. Scribe to W5 and W11 and check from both extreme audience seats.
+**W12 and W13 details, pages 34–35.** Fit the pillars against both bare wall frames before skinning. W2 and W14 keep 1½″ rips. W6 and W10 use full-depth 1×4 fronts in contact with W7 and W9, with 4⅜″ return frames ripped to 2¼″ deep. W4 and W12 have 2″ front rips and a full-height profiled 1×4 at the exposed edge. Each supports 3¼″ wide return blanks at 96″ and 36″ high. Use sheets 32, 33 and 35. Scribe to W5 and W11 and check from both extreme audience seats.
 
 ### W09 · Junctions at the angled walls
 
 **Pillars → W10 → Wall joint** shows the inner end of W11. Choose **Joint 3D** or **Lift blocks** to inspect the square ends. Select W12 for the outer end. W5 mirrors these joints at W6 and W4. See W09. Template both flats against the actual bare pillars before any cuts. Allow for the ⅛″ skins at the exposed faces.
 
-The elevations give 69¼″ for W5 and 69″ for W11. Both gross skin layouts allow 69¼″. The trial frame and fitted face are 64⅛″ on each wall. Keep the 48″ outer bay. The proposed inner bay at W6 or W10 is 16⅛″ for W5B, W11A and both tops, leaving 5⅛″ for fitting from each 21¼″ blank.
+The elevations give 69¼″ for W5 and 69″ for W11. Both gross skin layouts allow 69¼″. The trial frames are 64⅛″. Scribe each skin to about 61⅞″ overall. Keep the 48″ outer bay. The proposed inner bay at W6 or W10 is 16⅛″ for W5B, W11A and both tops, leaving 5⅛″ for fitting from each 21¼″ blank.
 
 | End of angled wall | Neighbour | Lower skin | Upper skin | Proposed width |
 | --- | --- | --- | --- | --- |
@@ -177,15 +185,15 @@ B02 allows 2 in. above the rough crowns for spandrel formers. Check the full-siz
 | Scope | ⅛ in. skin, 48 × 96 sheets | 12 ft 1×4 boards |
 | --- | --- | --- |
 | Flats, masks and pillars · S01–04, F01–10 | Sheets 1–30 and 37 for 84 blanks. Four closure strips share 32, 33 and 35. | 113 boards for 358 pieces |
-| Fascia and arch liners · B01–03 | Sheet 31 plus shared sheet 35 | Recover 18 ties from A31 |
+| Fascia and arch liners · B01–03 | Sheet 31 plus shared sheet 35 | Recover 18 ties from W11 mantel strips |
 | Recesses · W05–07 | Sheets 32–35 for 13 blanks | Seven boards for 62 pieces |
 | W8 surround · W10–11 | Sheet 36 and saved column cutouts from sheets 17 and 13 for 20 blanks | Eight boards for 54 pieces |
 | Pillar contacts · W12 | Trim covered edges only | Shared posts included above |
 | **Combined** | **37 sheets** | **128 boards** |
 
-The 391 frame parts include 142 toggles, 23 backers and 33 seam pieces. The 358 scheduled 1×4 pieces for the walls, masks and pillars take 113 boards. A uses 102 boards. B uses five ripped to ten strips plus two 35¼″ lengths recovered from the W06 shelf drop. C uses six boards including two square and two profiled corner blanks. Take the 18 short arch ties from A31. Add seven boards for the recesses and eight for the surround for 128 boards and 474 scheduled pieces plus the ties.
+The 391 frame parts include 142 toggles, 23 backers and 33 seam pieces. The 358 scheduled 1×4 pieces for the walls, masks and pillars take 113 boards. Use 101 full-width boards for A, four for B, six for C and two for D. Follow F07 to recover eight short full-width A pieces, two 5⅝″ B rails and two 35¼″ lower stiles for D. Take the 18 arch ties from the W11 upper mantel strips. Reserve the four C02 offcuts, the W06 shelf drop and the two W11 mantel cap drops before ripping. Add seven boards for the recesses and eight for the surround for 128 boards and 474 scheduled pieces plus the ties.
 
-F07 allocates the 29″ remainder of 2×4 board 08 and 25¾″ of board 15 to the twelve pillar seams. Cut two full-depth W6/W10 fronts and two 2″ deep W4/W12 fronts from 08. The remaining eight shallower pieces use two 1½″ strips cut from a 21″ section of 15. Check kerf and usable length. Replace any missing drops separately.
+F07 allocates the 29″ remainder of 2×4 board 08 and 25¾″ of board 15 to the twelve pillar seams. Cut two full-depth W6/W10 fronts and two 2″ deep W4/W12 fronts from 08. From 15 cut two 3⅝″ return blocks for W6S and W10S and rip them to 2¼″ deep. Use a 17¼″ section for the other six blocks, three per 1½″ strip. Check kerf and usable length. Replace any missing drops separately.
 
 - **Alcove finishes.** See W07 for the view from the house. Skin all three rear frames on their audience faces, line both returns on the inside and cover both niche sills. Leave the lighting wells clear. The shown access cutout has no separate jamb or head liners. Check masking, edges and the performer route before fitting trim.
 

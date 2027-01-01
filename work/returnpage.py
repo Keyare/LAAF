@@ -17,14 +17,15 @@ def closures():
     def strip(a,b,c0,c1,fill,stroke):
         shape([(a,c0),(b,c0),(b,c1),(a,c1)],fill,stroke)
     d0,d1,d2=sl.edge
+    s0,s1=sl.skin_edge
     strip(.875,4,0,2,'#e9f4f0',postedge)
     strip(0,4,-.125,0,surface,surface)
     shape([(.125,0),(.875,0),(.875,d2),(.125,d1)],post,postedge)
-    shape([(0,0),(.125,0),(.125,d1),(0,d0)],'#f4b06e',surface)
+    shape([(0,0),(.125,0),(.125,s1),(0,s0)],'#f4b06e',surface)
     # W5 face and the 30 degree corner block at the same offset.
     u=sl.tip-sl.face
     wall=lambda a,b:(u-a*math.cos(math.pi/6)+b*.5,2+a*.5+b*math.cos(math.pi/6))
-    shape([wall(a,b) for a,b in ((0,0),(3,0),(3,.125),(0,.125))],surface,surface)
+    shape([wall(a,b) for a,b in ((sl.trim,0),(3,0),(3,.125),(sl.trim,.125))],surface,surface)
     shape([wall(a,b) for a,b in ((0,.125),(3,.125),(3,.69),(0,.69))],'#c5deef',blue)
     shape([(u,2),(u+.375,2),(u+.375,2+.75*math.cos(math.pi/6))],'#d9c1ef','#753c87')
     label(174,375,'W4 front frame',13,teal,'b','c')
@@ -39,7 +40,7 @@ def closures():
     dimension(327,327+2*k,65,'2″',True,12)
     for y in [327,327+2*k]:line(64,y,82,y,steel,.7,[2,2])
     label(36,267,'Profile from a full 1×4',14.5,ink,'b')
-    paragraph(36,241,516,'Keep the straight front edge against the back of the 8″ skin. The outside of the post sits ⅛″ inside the front edge. Scribe its rear edge to the angled wall. The full-height post replaces the end stiles on this side.',12,ink,17)
+    paragraph(36,241,516,'Keep the straight front edge against the back of the 8″ skin. The outside of the post sits ⅛″ inside the front edge. Scribe its rear edge to the bare angled frame. The full-height post replaces the end stiles on this side.',12,ink,17)
     callout(36,69,522,96,'MATCH THE OTHER CORNER',
            'On W4, close the right side toward W5. On W12, close the left side toward W11. Directions are from the audience. Reverse the bevel on the second post.',False,11.8)
     table(615,622,572,[10,132,247,362,467],['PART','MATERIAL','BLANK','BASE','SOURCE'],[
@@ -50,8 +51,8 @@ def closures():
         ['W12RT','⅛″ skin','3¼″ × 36″','96″','Sheet 35']],28,11.6)
     label(615,424,'Trial depths   /   Measured from behind the front skin',14.3,ink,'b')
     table(615,404,572,[10,236,388],['PROFILE','LONG EDGE','SHORT EDGE'],
-          [['¾″ post',number(d1)+'″',number(d2)+'″'],['⅛″ side skin',number(d0)+'″',number(d1)+'″']],29,12)
-    paragraph(615,285,566,'The 3¼″ dimension is a cutting allowance. Mark the rear edge in place. These lengths come from the trial fit at W5 and W11, rounded to 1/16″. Keep the triangular blocks beside the post as shown on W09.',12,ink,17)
+          [['¾″ post',number(d1)+'″',number(d2)+'″'],['⅛″ side skin',number(s0)+'″',number(s1)+'″']],29,12)
+    paragraph(615,285,566,'Scribe the post to bare W5 or W11. Stop the wall skin at the post. Keep the reveal skin shorter so it meets the finished face. Start with a 3¼″ skin blank. Depths are rounded to 1/16″. See W09.',12,ink,17)
     paragraph(615,209,566,'Save one long strip from each of sheets 32 and 33. Crosscut both upper pieces from the last 29⅜″ of sheet 35 after laying out the arch liners. See W06.',12,ink,17)
     callout(615,69,572,92,'CHECK THE VIEW FROM BOTH SIDES OF THE HOUSE',
            'Dry-fit the bare joint and then the skins. Look for exposed wood or daylight along the full height. Confirm the allowable fastening pattern, bracing and setback in the shop.',True,11.7)
@@ -94,7 +95,7 @@ def masks_page():
         label(x,257,title,14,ink,'b')
         paragraph(x,233,360,body,11.6,ink,15.4)
     callout(36,63,557,79,'TRIAL FIT    /    W7 AND W9',
-          'Each working frame is 72 7/16″ long. Allow 72 5/16″ for the fitted face. Keep both openings at 32″. Hold the original blanks for a full-size template.',False,11.5)
+          'Keep the 72 7/16″ frame and 32″ opening. Stop the skin 4⅜″ from the pillar end and ⅛″ at W8. The fitted face spans 67 15/16″. Check edge backing.',False,11.5)
     callout(608,63,580,79,'CONNECTIONS AND RESTRAINT    /    SHOP REVIEW',
           'Fasten adjoining frames before skinning. The plan shows timber contact only. The venue must confirm hardware, anchorage, bracing and actor routes before use.',True,11.5)
     c.showPage();c.save()

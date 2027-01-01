@@ -1,4 +1,5 @@
 from skinlayout import *
+import sightlines
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics as fm
 from reportlab.pdfbase.ttfonts import TTFont
@@ -79,9 +80,10 @@ fits={}
 for wall,n,edge in [
  ('W1B',24.125,'R'),('W15A',24.125,'L'),
  ('W3A',6.125,'L'),('W13C',6.125,'R'),
+ ('W5A',48-sightlines.trim,'L'),('W11B',48-sightlines.trim,'R'),
  ('W5B',16.125,'R'),('W11A',16.125,'L'),
- ('W7A',13.4375,'L'),('W7C',26.875,'R'),
- ('W9A',26.875,'L'),('W9C',13.4375,'R'),
+ ('W7A',9.0625,'L'),('W7C',26.875,'R'),
+ ('W9A',26.875,'L'),('W9C',9.0625,'R'),
  ('M1B',19.375,'R'),('M4A',19.375,'L')]:
  for suffix in ('','T'):
   if wall+suffix in pieces:fits[wall+suffix]=(n,edge)
@@ -124,7 +126,7 @@ def face(wall,X,Y,s):
  if wall in ('W7','W9'):
   lab(X+W*s*.5,Y-30,'72 7/16″ frame × 153″',9.5,gold,'b','c')
  elif wall in ('W5','W11'):
-  lab(X+W*s*.5,Y-30,'69¼″ gross   /   64⅛″ trial',9.6,gold,'b','c')
+  lab(X+W*s*.5,Y-30,'64⅛″ frame   /   61⅞″ skin',9.6,gold,'b','c')
  elif wall in ('M1','M4'):
   lab(X+W*s*.5,Y-30,'71″ × 96″ gross',9.8,gold,'b','c')
  else:lab(X+W*s*.5,Y-30,dim(W,H),10.2,steel,'r','c')
@@ -139,7 +141,7 @@ def wallpage():
  ln(40,389,1184,389,rule,.65)
  face_row(['W8','M1','M2','M3','M4'],160,1.44)
  textblock(40,61,361,60,'ARCHES   /   FOUR 32″ OPENINGS','The head blank starts at 72¼″. Spring at 75¾″ and peak at 84¼″. For the 8½″ rise see G03. Keep the opening clear.',hot,gold,10.3)
- textblock(411,61,375,60,'W7 AND W9   /   72 5/16″ FITTED SKIN','W7 jambs finish at 13 7/16″ left and 26⅞″ right. Reverse for W9. The skin stops ⅛″ short of the 72 7/16″ frame at W8.',hot,gold,10.3)
+ textblock(411,61,375,60,'W7 AND W9   /   67 15/16″ FITTED SKIN','W7 skin spans 9 1/16″ left and 26⅞″ right. Mirror for W9. Stop 4⅜″ from the pillar end and ⅛″ at W8. See W12.',hot,gold,10.3)
  textblock(796,61,388,60,'MASKS   /   TRIAL FIT ON W14','From the audience, trim 3⅝″ off the right end of M1 and the left end of M4. Confirm against W3 and W13.',hot,gold,10.3)
  c.showPage()
 wallpage()

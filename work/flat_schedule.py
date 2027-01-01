@@ -181,7 +181,7 @@ def draw(schedule):
     block(40,146,3,86,gold)
     label(54,211,'TRIAL WIDTHS    /    KEEP THE GROSS BLANKS',11,gold,'b')
     bottom = paragraph(54,190,674,
-        'Fit W5 and W11 against the 30° corners before trimming. Check W7 and W9 between the pillar fronts and W8. Each trial frame is 72 7/16″ wide with a fitted skin of 72 5/16″. Keep both 32″ door openings clear.')
+        'Fit W5 and W11 against the 30° corners before trimming. Check W7 and W9 between the pillar fronts and W8. Each trial frame is 72 7/16″ wide with a fitted skin of 67 15/16″. Keep both 32″ door openings clear.')
     assert bottom>=155
     label(40,116,'25 wall and mask frames   /   6 separate pillars',14,ink,'b')
     bottom = paragraph(40,94,694,

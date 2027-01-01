@@ -1,10 +1,17 @@
-"""Stock cuts in inches from the individual Study 12 frame rectangles."""
+"""Stock cuts in inches from the individual Study 14 frame rectangles."""
 from collections import Counter
 from fractions import Fraction
 
 WIDE = ('W4F', 'W12F')
 # Two 2″ rips, two shared corner stiles and two full blanks for the profiled edge.
 C_PATTERNS = [[94.5,34.5,6.25,6.25]]*2 + [[132]]*4
+# D is ripped to 2¼″. The two short lower stiles come from existing drops.
+DEEP = ('W6S', 'W10S')
+D_PATTERNS = [[116.25,16,4.375,4.375]]*2
+D_RECOVERY = [35.25]*2
+# The 9¼″ and 9″ rails come from the four C02 ends. Recover the rest
+# before ripping the W06 shelf drop and the mantel cap boards on W11.
+A_RECOVERY = [9.25,9.25,9,9,7.5,7.5,7.5,6.25]
 KERF = Fraction(1, 8)
 
 
@@ -65,29 +72,61 @@ def seam_patterns(parts):
     cuts=[(k,v) for k,t,v,*_ in parts if k.endswith(('F','S')) and t=='seam']
     assert len(cuts)==12 and dict(cuts)==expected
     assert 96-8*(8.25+KERF)==29 and 29-cut_length([6.375]*2+[6.25]*2)==3.25
-    assert 25.75-21-KERF==4.625 and cut_length([6.375,5.625,4.875,3.625])==21
-    assert 2*(1.5+KERF)<=3.5
+    # Leave board 15 full width for the pair of 2¼″-deep returns.
+    # The 17¼″ section supplies two 1½″ strips, three blocks per strip.
+    assert 25.75-cut_length([3.625,3.625,17.25])==.875
+    assert cut_length([6.375,5.625,4.875])==17.25
+    assert 2*(1.5+KERF)<=3.5 and 2.25+KERF<=3.5
     return wall
 
 def narrow_patterns(b):
-    # Rip the 47¼″ W06 shelf drop to yield the two short rear stile pieces.
+    # One bottom rail each for W4S and W12S from the two upper mantel rips.
     lengths=list(b)
     for _ in range(2):
-        lengths.remove(35.25)
+        lengths.remove(5.625)
     bins=_pack(lengths,144)
-    assert 47.25-cut_length([35.25])==11.875
-    assert len(bins)==10
+    assert len(bins)==8
     return bins
+
+def _wall_patterns(lengths):
+    """Free the last 144″ board by sharing eight short cuts with C02, W06 and W11."""
+    rows=_pack(lengths,144)
+    # With the 9″ and 9¼″ rails off the four long boards, place four 6¼″
+    # and two 7½″ pieces there. Three 2⅞″ parts fit the 46½″ triple runs.
+    for row in [[130.5,9.25,2.875]]*2+[[130.5,9,2.875],[130.5,9]]+[[46.5]*3]*3+[[7.5]*5+[6.25]*5]:
+        rows.remove(row)
+    rows+=[[130.5,6.25,6.25]]*2+[[130.5,7.5]]*2+[[46.5]*3+[2.875]]*3
+    assert len(rows)==101 and max(map(cut_length,rows))<=144
+    assert Counter(sum(rows,[])+A_RECOVERY)==Counter(lengths)
+    return rows
+
+def _check_recovery(recess):
+    import surround
+    # Count the available cuts at their actual section, including each kerf.
+    [shelf]=recess.whole
+    assert 144-cut_length([p['length'] for p in shelf])==47.25
+    caps=sorted(p['length'] for p in surround.parts if p['source']=='B')
+    lips=sorted(p['length'] for p in surround.parts if p['source']=='C')
+    assert caps==[98.5,122.25] and lips==[98.5]*2+[122.25]*2
+    assert 144-cut_length([132,9.25])==2.5 and 144-cut_length([132,9])==2.75
+    assert 47.25-cut_length([7.5,35.25])==4.25
+    assert 144-cut_length([98.5,7.5,35.25])==2.375
+    assert 144-cut_length([122.25,7.5,6.25])==7.625
+    assert 144-cut_length([98.5,5.625]+[2]*9)==20.5
+    assert 2.25+KERF<=3.5 and 2*(1.5+KERF)<=3.5
 
 def stock_groups(parts, recess):
     import contacts
     contacts.check_frames(parts)
-    a,b,c=[],[],[]
+    _check_recovery(recess)
+    a,b,c,d=[],[],[],[]
     for key,kind,length,*coords in parts:
         if kind=='seam':
             continue
-        target = c if key in WIDE else b if key.endswith(('F','S')) and key not in ('W6F','W10F') else a
+        target = d if key in DEEP else c if key in WIDE else b if key.endswith(('F','S')) and key not in ('W6F','W10F') else a
         target.append(length)
     assert Counter(c)==Counter(x for row in C_PATTERNS for x in row)
     assert [144-cut_length(row) for row in C_PATTERNS]==[2,2,11.875,11.875,11.875,11.875]
-    return _pack(a,144),b,c
+    assert Counter(d)==Counter(sum(D_PATTERNS,[])+D_RECOVERY)
+    assert all(144-cut_length(row)==2.5 for row in D_PATTERNS)
+    return _wall_patterns(a),b,c

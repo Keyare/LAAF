@@ -28,7 +28,7 @@ const inspect=(()=>{
   const angle=ret&&!step?['Return','90° to front']:orientation(wall);
   if(kind==='closure')return desc(key+' · Sightline post',inch(len)+' high',[
    ['Stock','Full 1×4 blank'],['Bevel','30° along rear edge'],['Depths',deckData.sightlines.depths.slice(1).map(inch).join(' / ')]],
-   'Support both return skins. Scribe against '+(key==='W4F'?'W5':'W11')+' before cutting.','W13');
+   'Support both return skins. Scribe against bare '+(key==='W4F'?'W5':'W11')+' before cutting.','W13');
   const seam=kind==='seam',splice=kind==='backer';
   const atJoint=['stile','corner'].includes(kind)&&[36,108].find(z=>z===y||z===y1);
   const note=seam?'Centre both sheet edges on the 1½″ face at 96″.':splice?'Back the proposed joint at '+inch((y+y1)/2)+'. Confirm splice details before building.':atJoint?'Staggered joint at '+inch(atJoint)+'. See the 16″ backing piece.':checkFit(wall)||(key==='W8'&&y1===153?'One continuous rail on this panel. Fits a 12′ board.':kind==='toggle'?'Horizontal backing for the face skin.':kind==='rail'&&(y===96||y1===96)?'Rail at the 96″ sheet seam.':'');
@@ -36,7 +36,7 @@ const inspect=(()=>{
    ['Stock',seam?(depth<3.5?'2×4 ripped to ':'2×4 · ')+dims(1.5,depth):depth===3.5?'1×4 · '+dims(.75,depth):'1×4 ripped to '+dims(.75,depth)],
    o.userData.standard&&['Reusable flat',dims(48,o.userData.standard)],
    [up?'Upright centre':'Span',up?inch((x+x1)/2)+' from '+face.toLowerCase()+' start':inch(x)+' – '+inch(x1)],
-   [up?'Above floor':'Centre height',up?inch(y)+' – '+inch(y1):inch((y+y1)/2)],angle],(kind==='corner'?'One upright backs both faces. ':'')+note,front||ret?'F03 / W12':seam||splice||atJoint?'F08':wall==='W8'||wall.startsWith('M')?'F02':'F01')
+   [up?'Above floor':'Centre height',up?inch(y)+' – '+inch(y1):inch((y+y1)/2)],angle],(kind==='corner'?'One upright backs both faces. ':ret&&['W6','W10'].includes(wall)?'Fit to bare '+(wall==='W6'?'W7':'W9')+' before skinning. ':'')+note,front||ret?'F03 / W12':seam||splice||atJoint?'F08':wall==='W8'||wall.startsWith('M')?'F02':'F01')
  }
  function wallSkin(p){
   const blank=blanks.get(p.id),m=wallBy(p.wall),trim=blank.w!==p.w;
@@ -145,8 +145,15 @@ const inspect=(()=>{
    const [l,r]=trimRange(m.id,m.w),cut=Math.min(r,p.x+p.w)-Math.max(l,p.x);
    const record=wallSkin(p);
    if(cut<p.w-.001){
-    record.size=dims(cut,p.h);record.rows.push(['Gross blank',dims(p.w,p.h)]);
-    record.note='Fit to the pillar after framing. Trim '+inch(p.w-cut)+' from the '+(p.x<l?'left':'right')+' end.';record.sheet=p.wall.startsWith('M')?'W14':'W12'
+    const blank=blanks.get(p.id);
+    record.size=dims(cut,p.h);
+    if(!record.rows.some(row=>row[0]==='Gross blank'))record.rows.push(['Gross blank',dims(blank.w,blank.h)]);
+    const rear=m.id===7?p.x>=m.d+32:m.id===9&&p.x===0;
+    const angled=[5,11].includes(m.id),entry=[7,9].includes(m.id);
+    record.note=angled?'Scribe the outer skin at the bare bevelled post. Check the full-size fit.':
+     entry?(rear?'Stop ⅛″ from the W8 end.':'Stop 4⅜″ from the pillar end. Check backing at the trimmed edge.'):
+     'Fit after framing. Trim '+inch(blank.w-cut)+' from the '+(p.x<l?'left':'right')+' end.';
+    record.sheet=angled?'W13':entry||p.wall.startsWith('M')?'W14':'W12'
    }
    if(p.wall==='W8'&&deckData.surround.cutouts.some(([x,y,w,h])=>p.x<x+w&&p.x+p.w>x&&p.y<y+h&&p.y+p.h>y)){
     record.size+=' blank';record.note+=' Leave the column or mantel contact area bare. See W10–11.'

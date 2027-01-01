@@ -1,4 +1,4 @@
-"""Check LAAF study 13 without a browser, external packages, or PDF analysis."""
+"""Check LAAF study 14 without a browser, external packages, or PDF analysis."""
 from pathlib import Path
 import json
 import os
@@ -186,6 +186,13 @@ for wall,rows in frames.items():
         verify_flat(wall,rows)
 import recess,contacts,surround
 contacts.check_frames(pieces)
+for rec in contacts.members:
+    key=rec['cut'][0]
+    if key.endswith('S'):
+        check(rec['depth']==(2.25 if key in ('W6S','W10S') else 1.5),key+' side timber depth')
+# Mirrored entrance returns abut the flat before either 1/8-inch finish is fitted.
+check(123.75+.125+2.25==126+.125,'bare return plane')
+check(72.4375-.125-4.375==67.9375,'fitted W7/W9 skin width')
 # The 12 ft limit applies to each individual 1×4, including ripped stock.
 # H01 and the 96″ seam supports are separate 2×4s.
 members_1x4=[(length,wall,kind) for wall,kind,length,*coords in pieces if kind!='seam']
@@ -195,7 +202,7 @@ check(len(members_1x4)==474, '1x4 part count')
 longest,wall,part=max(members_1x4)
 check(longest<=144,f'{wall} {part} is {longest:g} inches and exceeds one 12 ft 1×4')
 print(f'Longest individual 1×4 including W8 is {wall} {part} at {longest:g} inches.')
-from stock08 import stock_groups, seam_patterns, cut_length, narrow_patterns
+from stock08 import stock_groups, seam_patterns, cut_length, narrow_patterns, A_RECOVERY, D_PATTERNS, DEEP, D_RECOVERY
 boards,narrow,wide=stock_groups(pieces,recess)
 seam_boards=seam_patterns(pieces)
 seams=[length for wall,kind,length,*_ in pieces if kind=='seam']
@@ -203,20 +210,21 @@ check(Counter(length for row in seam_boards for length in row)==Counter(r[2] for
 check(all(cut_length(row)<=96 for row in seam_boards),'2×4 seam stock including kerf')
 full_width=[length for wall,kind,length,*_ in pieces
             if (wall in ('W6F','W10F') or not wall.endswith(('F','S'))) and kind!='seam']
-check(Counter(length for row in boards for length in row)==Counter(full_width),'1×4 flat lengths')
+check(Counter(sum(boards,[])+A_RECOVERY)==Counter(full_width),'1×4 flat lengths')
 check(all(cut_length(row)<=144 for row in boards),'1×4 stock including kerf')
 bins=narrow_patterns(narrow)
-check(max(map(cut_length,bins))<=144 and Counter(sum(bins,[])+[35.25]*2)==Counter(narrow),'stock B and W06')
-check(max(144-cut_length(r) for r in boards)==74 and 9*2.125<=74,'A31 arch ties')
-check((len(pieces),len(full_width),len(narrow),len(wide))==(391,314,32,12),'frame takeoff')
-check((len(boards),len(bins))==(102,10),'boards and ripped strips')
+check(max(map(cut_length,bins))<=144 and Counter(sum(bins,[])+[5.625]*2)==Counter(narrow),'stock B and W11')
+check(Counter(sum(D_PATTERNS,[])+D_RECOVERY)==Counter(length for wall,kind,length,*_ in pieces if wall in DEEP and kind!='seam'),'stock D cuts and recovery')
+check(len(D_PATTERNS)==2 and max(map(cut_length,D_PATTERNS))<=144,'2¼-inch stock rip lengths')
+check((len(pieces),len(full_width),len(narrow),len(wide))==(391,314,22,12),'frame takeoff')
+check((len(boards),len(bins))==(101,8),'boards and ripped strips')
 check((len(seams),len(seam_boards))==(33,6),'21 flat and 12 recovered pillar seam rails')
 check(sum(p[1]=='toggle' for p in pieces)==142,'toggle count')
 check(sum(p[1]=='backer' for p in pieces)==23,'stile backer count')
 sched=read('flat-schedule.json')
 check(sched['totals']==dict(frames=25,standard=10,custom=15,customAtFloor=14,customOverhead=1),'F10 totals')
 print(f"Platform area {area:.3f} square feet, {len(skin)} blanks on sheets 1–30 and 37, {len(pieces)} frame parts.")
-print(f"Flat, mask and pillar stock: {len(boards)} + {(len(bins)+1)//2} + 6 boards of 1×4 and {len(seam_boards)} seam boards of 2×4.")
+print(f"Flat, mask and pillar stock: {len(boards)} + {(len(bins)+1)//2} + 6 + {len(D_PATTERNS)} boards of 1×4 and {len(seam_boards)} seam boards of 2×4.")
 print("Checked 24-inch rows, 33 seam supports, 23 backed staggered stiles, 6 pillar pairs of frames and W8 openings.")
 # Saved platform coordinates must agree with the rules, the viewer and the original trace.
 import platformlayout as plan
@@ -258,11 +266,14 @@ check({w:sorted(ranges) for w,ranges in units.items()}==platform_data['modules']
 check(Counter(design.walls[w][1] for w in units for _ in units[w])=={96:4,132:4,153:2},'ten standard frames')
 
 # The long and short edges of the continuous closure post and its ⅛″
-# skin should terminate on the same 30° face at the W4 / W12 sightlines.
+# skin terminate on parallel bare and finished faces at W4 / W12.
 sight=platform_data['sightlines']
 check(sight['bevel']==30 and len(sight['depths'])==3,'sightline bevel')
-for offset,depth in zip((0,.125,.875),sight['depths']):
-    check(abs(185.25+offset+(depth-2)*math.sqrt(3)-sight['tip'])<1e-6,'closure to angled flat')
+for offset,depth in zip((0,.125),sight['skinDepths']):
+    check(abs(185.25+offset+(depth-2)*math.sqrt(3)-sight['tip'])<1e-6,'reveal at finished angled face')
+for offset,depth in zip((.125,.875),sight['depths'][1:]):
+    check(abs(185.25+offset+(depth-2)*math.sqrt(3)-sight['tip']-.25)<1e-6,'bevel on bare angled flat')
+check(abs(sight['tip']-sight['trim']*math.sqrt(3)/2+.0625-185.375)<1e-6,'W5/W11 square skin edge at bevel')
 check(sight['depths'][0]<3.25 and sight['depths'][1]<3.5,'closure blank allowance')
 check(sorted((p['id'],p['w'],p['y'],p['h'],p['sheet']) for p in sight['skins'])==
       sorted((w+'R'+suffix,3.25,y,h,35 if suffix else sheet) for w,sheet in [('W4',32),('W12',33)]
@@ -440,7 +451,7 @@ check(all(recess.clear(b,[x,0,0,w,y,16]) for b in w8front+w8rear+[p['box'] for p
 check(all(recess.clear(a,b) for a,b in combinations(w8front+w8rear,2)),'W8 frame overlap')
 print("Checked three arcs, fascia, liners, 63 W8 rear parts, 13 rear skins, six sill planks and the door head.")
 html = (out/"Liars-Set-Walkthrough.html").read_text(encoding="utf8")
-check("markStandards" in html and "standardStatus" in html and "Study 13" in html, "standard flat highlight")
+check("markStandards" in html and "standardStatus" in html and "Study 14" in html, "standard flat highlight")
 check("Liars-Carpentry-Study.pdf" in html and "Option B" in html, "viewer to print link")
 for source in ("skins.json","deck.json","platform.json","layout.json"):
     check((work/source).read_text(encoding="utf8") in html, "outdated viewer data for "+source)

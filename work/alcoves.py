@@ -388,7 +388,7 @@ for stock,bins in [('1×4',r.whole), ('1½ rip',r.rips)]:
         runs.append([stock,qty,lengths(pattern),number(left)])
 table(36,358,546,[8,79,128,472],['STOCK','QTY','CUT LENGTHS IN ORDER','LEFT'],runs,
       min(22.6,246/(len(runs)+1)),11.3)
-paragraph(36,93,546,'Reserve the 47¼ in. remainder of the shelf board for B on F07. Count each shared rear post once, with the return. Set aside six boards for the twelve 1½″ rips.',11.3,steel,15.4)
+paragraph(36,93,546,'Keep the 47¼″ shelf drop for F07. Count each shared rear post once with the return. Set aside six boards for the twelve 1½″ rips.',11.3,steel,15.4)
 
 # Skin diagrams follow sheet coordinates, including the turned niche backs.
 label(619,651,'Skin layout   /   Four 48 × 96 sheets',14.5,ink,'b')

@@ -1,24 +1,28 @@
-# Liars at a Funeral · Study 12
+# Liars at a Funeral · Study 13
 
 Theatre NorthWest · Scenic design by Hans Saefkow · Directed by Joshua Beaudry
 
-[Walkthrough](https://keyare.github.io/LAAF/?v=12) · [46-page shop study](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=12) · [Standard flats](https://keyare.github.io/LAAF/Standard-Flats.pdf?v=12)
+[Walkthrough](https://keyare.github.io/LAAF/?v=13) · [46-page shop study](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=13) · [Standard flats](https://keyare.github.io/LAAF/Standard-Flats.pdf?v=13)
 
 For offline use, download [the HTML](outputs/Liars-Set-Walkthrough.html) and [the PDF](outputs/Liars-Carpentry-Study.pdf) into the same folder. Open the HTML directly in Edge or Chrome. The PDF uses 17 × 11 in. paper.
+
+## Four-sheet platform alternative
+
+In **Platform → 4 sheets → Plan**, C1 stays a full 4′ × 8′ riser with its short end against W8. Cut the curved centre of the nose from a 48″ × 18½″ D3 blank. Reuse a matching C1 and only three new sheets are needed for the deck. [P03, page 6](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=13#page=6) shows the cuts. P04–P08 cover the five-sheet frame only. Review support for the alternate seams and tips before use.
 
 ## Shared pillar corners and standard flats
 
 Press **F** or tap **Standards** beside Reset to turn pink highlighting on and off. The current view stays in place. Turn **Masking** on to include the four entrance masks. **Frames** shows the actual boards. **Skins** and **Dressed** show the exposed areas. The plan also marks the standard frames.
 
-[See F10, page 46](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=12#page=46) for the 10 standard and 15 custom wall and masking frames. Fourteen customs start at floor level and one spans the W8 opening. Count each entrance under its continuous rail as one frame. The six pillars and the alcove interiors and trim are separate. No remaining opening accepts an unchanged upright standard. Rotating a 4′ × 8′ flat into the head would require a 12″ extension, a ¼″ width adjustment and revised skin and mantel backing.
+[See F10, page 46](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=13#page=46) for the 10 standard and 15 custom wall and masking frames. Fourteen customs start at floor level and one spans the W8 opening. Count each entrance under its continuous rail as one frame. The six pillars and the alcove interiors and trim are separate. No remaining opening accepts an unchanged upright standard. Rotating a 4′ × 8′ flat into the head would require a 12″ extension, a ¼″ width adjustment and revised skin and mantel backing.
 
-[W12 on page 34](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=12#page=34) shows each corner at the skin seam. The cyan upright in the viewer serves both faces. The return uses its rear upright and the shared front post. Keep the original end stiles on the adjoining flats. Pillar rails meet the wall framing directly wherever the faces line up. The yellow infill stacks are gone. The angled flats still meet the triangular blocks and a solid backing post.
+[W12 on page 34](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=13#page=34) shows each corner at the skin seam. The cyan upright in the viewer serves both faces. The return uses its rear upright and the shared front post. Keep the original end stiles on the adjoining flats. Pillar rails meet the wall framing directly wherever the faces line up. The yellow infill stacks are gone. The angled flats still meet the triangular blocks and a solid backing post.
 
 Keep top and bottom rails. Fit one 2×4 piece centred at 96″ on each pillar front and one on the return or setback. Leave a 1½″ stapling face, ripping the depth only where needed. F03 shows the staggered 36″ and 108″ joints and 16″ backers proposed for the tall pillars. The narrow pillar faces omit intermediate toggles. Keep the 24″ grid on the flats.
 
 ## Mask joints from the dressed plan
 
-Use **Liars at a Funeral Pg 4 Plan View Dressed** for the four masking flats. The designer’s top view is on [W14, page 45](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=12#page=45). The joint dimensions and fittings are shop proposals. In the walkthrough, choose **Frames → Mask joints**. Select M1 through M4 and toggle **Fit skins** to see the covered edges.
+Use **Liars at a Funeral Pg 4 Plan View Dressed** for the four masking flats. The designer’s top view is on [W14, page 45](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=13#page=45). The joint dimensions and fittings are shop proposals. In the walkthrough, choose **Frames → Mask joints**. Select M1 through M4 and toggle **Fit skins** to see the covered edges.
 
 - M1 runs behind W3 and ends against the W4 setback. M4 mirrors it behind W13 to W12. Each 71″ frame leaves 3⅝″ of bare face for the entrance wall to meet. The upper setback continues behind the wall above the 96″ mask.
 - M2 and M3 are 55¾″ masks that butt against the backs of W7 and W9. Check the timber contacts at 24″, 48″ and 72″. Keep the openings at 32″.

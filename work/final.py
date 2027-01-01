@@ -190,7 +190,7 @@ def tab(x,y,w,cols,head,rows,hh=27,sz=12):
 box(0,724,1224,68,ink)
 lab(40,748,'THEATRE NORTHWEST     /     SCENIC CARPENTRY',13,'#9ed8cb','b')
 # W14, the masking support detail, is appended after these sheets.
-lab(1184,748,f'SCENIC STUDY 12      /      {total_pages+2} PAGES      /      FOR REVIEW ONLY',12,'#ffc894','b','r')
+lab(1184,748,f'SCENIC STUDY 13      /      {total_pages+2} PAGES      /      FOR REVIEW ONLY',12,'#ffc894','b','r')
 photo('house',0,392,1224,332)
 lab(40,337,'Liars at a Funeral',40,ink,'title')
 lab(40,309,'Scenic design by Hans Saefkow     /     Directed by Joshua Beaudry     /     Based on the 12 sheets dated 16 December 2026',13,steel)
@@ -741,7 +741,7 @@ standalone.add_page(PdfReader('intro.pdf').pages[3+frame_pages-1])
 standalone.add_metadata({'/Title':'Standard 48″ flats • Back views','/Author':'Theatre NorthWest scenic carpentry study'})
 standalone.write('../outputs/Standard-Flats.pdf')
 assert len(PdfReader('../outputs/Standard-Flats.pdf').pages)==1
-w.add_metadata({'/Title':'Liars at a Funeral • Study 12 • Option B • Structural review required','/Author':'Scenic study based on the design by Hans Saefkow for Theatre NorthWest'})
+w.add_metadata({'/Title':'Liars at a Funeral • Study 13 • Option B • Structural review required','/Author':'Scenic study based on the design by Hans Saefkow for Theatre NorthWest'})
 out='../outputs/Liars-Carpentry-Study.pdf'
 w.write(out)
 doc=PdfReader(out)

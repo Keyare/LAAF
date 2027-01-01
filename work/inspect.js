@@ -97,13 +97,18 @@ const inspect=(()=>{
  }
  function topPanel(id){
   const [x1,x2,d1,d2]=tops.get(id).userData.bounds;
-  const opt=/^[ABCD]/.test(id),swing=x2>67||x1< -67,mid=d2>96||swing;
+  const opt=/^[ABCD]/.test(id),tip=id==='D4'||id==='D5';
+  const swing=!tip&&(x2>67||x1< -67),mid=d2>96||swing&&!['D1','D2'].includes(id);
   const width=id.startsWith('N')?65:x2-x1,depth=Math.min(114.5,d2)-d1;
   const [a,b]=shopLayout.arcs;
-  const note=swing?'Side pivots are 47″ either side of centre and '+inch(a.centre[1])+' forward of W8. Check the trace.':
+  const note=id==='C1'?'Whole standard riser. Keep all four edges square. Place the 48″ end at W8.':
+    id==='D3'?'Sheet D. Centre the straight edge against C1. Swing from centreline '+inch(d1-b.centre[1])+' behind this seam. Check the full-size trace.':
+    tip?'D4 and D5 share this offcut from sheet D. Reverse D4. Check the narrow tips and joint backing.':
+    swing?'Side pivots are 47″ either side of centre and '+inch(a.centre[1])+' forward of W8. Check the trace.':
     mid?'The nose pivot is '+inch(-b.centre[1])+' behind W8 on centreline. Check the trace.':'Square edges. Full-size check before cutting.';
-  return desc(id+' · '+(opt?'Alternate top':'Deck top'),dims(width,depth)+(mid?' blank':''),[
+  return desc(id+' · '+(opt?'Alternate top':'Deck top'),tip?dims(47.875,23.75)+' shared blank':dims(width,depth)+(mid||swing?' blank':''),[
    ['Material','¾″ plywood'],['Back edge',inch(d1)+' from W8'],
+   id==='D3'&&['Centre depth',inch(Math.max(...poly.map(p=>p[1]))-d1)],
    swing&&['Side radius',inch(a.radius)],mid&&['Nose radius',inch(b.radius)]],note,opt?'P03':'P01–02')
  }
  function wrap(id){

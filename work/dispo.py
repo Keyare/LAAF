@@ -74,10 +74,16 @@ def outline(a,b,d0=0,d1=200):
    if (d-y)*(d-v)<0:allpts.append((x+(u-x)*(d-y)/(v-y),d))
  allpts.append(pts[-1]); q=[(x,min(y,d1)) for x,y in allpts if y>=d0]
  return [(q[0][0],d0)]+q+[(q[-1][0],d0)]
-parts={'A1':outline(-72,-24,0,96),'B1':outline(24,72,0,96),'C1':outline(-24,24,18.5),
- 'D1':outline(-84,-72),'D2':outline(72,84),'D3':outline(-24,24,0,18.5),'D4':outline(-72,-24,96),'D5':outline(24,72,96)}
+# P03 shares its clip windows with the walkthrough, including the uncut C1.
+windows=json.loads(Path('platform.json').read_text(encoding='utf8'))['fourSheet']
+parts={key:outline(*span) for key,span in windows.items()}
+assert windows['C1']==[-24,24,0,96]
+assert windows['D3']==[-24,24,96,114.5]
 mod={'M1':outline(-48,48,0,48),'M2':outline(-48,48,48,96),'L1':outline(-84,-48,0,96),'R1':outline(48,84,0,96),'N1':outline(-84,0,96),'N2':outline(0,84,96)}
 def area(p):return abs(sum((u-x)*(v+y)/2 for (x,y),(u,v) in zip(p,p[1:]+p[:1])))
+assert area(parts['C1'])==48*96
+assert all(96<=y<=114.5 for key in ('D3','D4','D5') for x,y in parts[key])
+assert max(y for x,y in parts['D3'])==max(y for x,y in P)
 sq=area(outline(-84,84))/144
 for items in (parts,mod):
  assert abs(sum(map(area,items.values()))/144-sq)<.001
@@ -166,8 +172,11 @@ def plan(x0,y0,k,option=1):
   lab(X(-83),Y(112),'120.5 sq ft   /   top only',10.2,steel,'b')
   lab(X(83),Y(112),'2 modules + 3 sheets',10.2,steel,'b','r')
  else:
-  for i,xx,d,t in [('A1',-48,38,'48″ × 96″'),('B1',48,38,'48″ × 96″'),('C1',-12,38,'48″ × 96″'),('D3',-12,8,'48″ × 18 1/2″')]:
+  for i,xx,d,t in [('A1',-48,38,'48″ × 96″ blank'),('B1',48,38,'48″ × 96″ blank'),('C1',-12,38,'48″ × 96″')]:
    lab(X(xx),Y(d),i,15,ink,'b','c');lab(X(xx),Y(d)-15,t,10.7,ink,'r','c')
+  lab(X(-12),Y(38)-29,'KEEP WHOLE',9.4,teal,'b','c')
+  lab(X(-10),Y(104),'D3',13,ink,'b','c')
+  lab(X(-21),Y(96)+6,'96″ from W8',9.6,teal,'b')
   for i,xx in [('D1',-78),('D2',78)]:
    lab(X(xx),Y(38),i,13,ink,'b','c');lab(X(xx),Y(38)-14,'12″',10,ink,'r','c')
   for i,xx in [('D4',-37),('D5',37)]:lab(X(xx),Y(103.3),i,12,ink,'b','c')
@@ -281,15 +290,19 @@ for ii,r in enumerate([('L1 and R1','2 at 96″ × 11 7/8″','4 at 96″ × 5 1
 para(636,191,548,'* Two full strips leave no trim allowance with two 1/8″ saw passes. Check suitability and orientation before counting any offcut toward framing.',11.2,steel,15.5)
 warn(636,66,548,85,'BEFORE RELEASE','Verify seams, support under the narrow tips, load paths, panel orientation, module connections and access with the qualified structural reviewer. Test the bend of the 1/8″ fascia against the confirmed template.')
 c.showPage()
-head(3,'Alternate  /  four sheets from fresh stock',legend)
+head(3,'Four-sheet alternative  /  keep C1 whole',legend)
 plan(327,600,3.045,2)
 ln(626,65,626,648,rule,.85)
 lab(658,644,'Sheet D   /   five pieces from one sheet',16.2,ink,'b')
 k=5.44
+# D3 uses the left 48″ of the 23¾″ strip. Show its full rough blank
+# under the traced shape and keep the later ⅛″ crosscut outside that blank.
 stock(658,597,k,{'D1':(parts,lambda x,y:(y,-x-72)),'D2':(parts,lambda x,y:(y,84-x+12.125)),
- 'D3':(parts,lambda x,y:(x+24,24.25+y)),'D4':(parts,lambda x,y:(48.125-24-x,24.25+y-96)),'D5':(parts,lambda x,y:(96-x+24,48-y+96))},
- [(24,6,'D1   /   96″ × 12″ blank',12),(24,18,'D2   /   96″ × 12″ blank',12),(24,33.5,'D3   /   48″ × 18 1/2″',12),(57,28.8,'D4',11),(87,43.5,'D5',11)])
-ext(658+48*k,597-42.75*k,658+48*k,597-48*k)
+ 'D3':(parts,lambda x,y:(x+24,24.25+y-seam)),'D4':(parts,lambda x,y:(48.125-24-x,24.25+y-96)),'D5':(parts,lambda x,y:(96-x+24,48-y+96))},
+ [(24,6,'D1   /   96″ × 12″ blank',12),(24,18,'D2   /   96″ × 12″ blank',12),(24,33.5,'D3   /   48″ × 18½″ blank',12),(57,28.8,'D4',11),(87,43.5,'D5',11)])
+for a,b,u,v in [(0,42.75,48,42.75),(0,24.25,0,42.75),(48,24.25,48,48)]:
+ ext(658+a*k,597-b*k,658+u*k,597-v*k)
+lab(658+24*k,597-45.9*k,'D3 blank limit shown dotted',10.5,steel,'b','c')
 xx=658+cv.s*k
 ext(658,597,658,624);ext(xx,597,xx,624)
 hdim(658,xx,620,frac(cv.s),10.8)
@@ -304,12 +317,14 @@ for u,v in [(24.125+48,24.25+cv.depth3(48)-96),(120-48,48-cv.depth3(48)+96)]:
 tagp(1050,400.5,frac(cv.R)+' radius',10.5,23)
 para(658,313,528,f'For D1 and D2, measure {frac(cv.s)} from the left. Place the centre 25″ past the inner long edge, above D1 or below D2 as shown. Lay out each strip separately.',10.7,red,14.1,'b')
 ln(658,281,1184,281,rule,.75)
-item(658,254,'01','Cut the outer strips and rear cap','Allow a 1/8″ kerf per pass. Rip two 12″ strips, leaving 23 3/4″. Crosscut 48″ from the remaining strip and rip it to 18 1/2″ for D3. Lay out D1 and D2 with the W8 end at left.',524)
-item(658,181,'02','Locate the nose centre before nesting D4 and D5',f'In assembly, measure 24″ in from each piece’s inner edge to reach centreline. Extend it {frac(seam-cv.c)} behind the 96″ seam. Swing the {frac(cv.R)} radius. Check the template against the trace, which reaches {frac(trace)} from centre at the seam.',524)
-para(658,96,524,'Transfer the template to opposite corners of the small blank. D4 begins at the upper left with its face reversed. D5 begins at the lower right.',11.3,teal,16.3,'b')
-lab(40,205,'A1 and B1   /   locate the side centres',15.5,ink,'b')
-para(40,180,555,f'Mark 23″ from each inner edge and {frac(cv.s)} from W8. Change radius at {frac(cv.tx)} from centreline and {frac(cv.td)} from W8. C1 starts 18 1/2″ from W8. Its centre lies {frac(18.5-cv.c)} behind that edge on centreline.',11.3,ink,16.2)
-warn(40,65,553,75,'94.1% TOP AREA USE   /   120.5 OF 128 SQ FT','Four sheets are the area minimum for one top layer. This excludes all framing, legs, fascia and finish. Resolve every seam and support with the structural reviewer before fabrication.')
+item(658,254,'01','Keep C1 square. Cut the nose from sheet D.',
+ 'Allow ⅛″ per cut. Rip two 12″ strips for D1 and D2. Crosscut 48″ from the 23¾″ remainder. The 48″ section yields the 18½″ deep D3 blank. Save the 47⅞″ × 23¾″ offcut for D4 and D5.',524)
+item(658,181,'02','Mark one continuous nose across D4, D3 and D5',
+ f'Centre D3 against C1. Mark its midpoint 24″ from either end. Extend the centreline {frac(seam-cv.c)} behind the straight seam to locate the pivot. Swing a {frac(cv.R)} radius. On the trace, D3 measures {frac(cv.h-seam)} at centre and {frac(depth(24)-seam)} at each end.',524)
+para(658,96,524,'Nest the two tips in opposite corners as shown. Reverse the face of D4. Verify the grain and both faces before cutting.',11.3,teal,16.3,'b')
+lab(40,205,'C1   /   48″ × 96″ standard riser',15.5,teal,'b')
+para(40,180,555,f'Centre the 48″ end against W8. Run the full 96″ toward the audience. On A1 and B1, mark each side centre 23″ from the inner edge and {frac(cv.s)} from W8. Change radius at {frac(cv.tx)} from centreline and {frac(cv.td)} from W8.',11.3,ink,16.2)
+warn(40,65,553,75,'94.1% TOP AREA USE   /   ALTERNATE DECK ONLY','With a matching C1 riser, allow three more sheets for the top. P04–08 cover the five-sheet option. Review the alternate framing, joint support and connections before use.')
 c.showPage()
 c.save()
 

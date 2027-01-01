@@ -1,4 +1,4 @@
-"""Study 12. Option B. Editable platform layout, in inches. No structural capacity is inferred."""
+"""Study 13. Option B. Editable platform layout, in inches. No structural capacity is inferred."""
 import json,math,recess,contacts,surround,sightlines
 from pathlib import Path
 here=Path(__file__).resolve().parent
@@ -166,7 +166,14 @@ bends=dict(jointLegs=['E01','E03','E07','E11','E13'],strips=strips,run=round(L,5
 sightlines.check(recess)
 standards=json.loads((here/'standards.json').read_text(encoding='utf8'))
 modules={"M1":[[0,48]],"M2":[[0,48]],"M3":[[7.75,55.75]],"M4":[[23,71]],"W1":[[0,48]],"W5":[[0,48]],"W11":[[16.125,64.125]],"W15":[[30.5,78.5]],"W8":[[-3.625,44.375],[207.625,255.625]]}
-data=dict(standards=standards,modules=modules,sightlines=sightlines.data,recess=recess.data,contacts=contacts.data,surround=surround.data,bends=bends,rise=rise,top=top,frame=frame,thickness=T,
+# P03 is a separate decking option only. Crop the source trace to each
+# [left, right, rear, front] window. Dimensions run downstage from W8.
+four_sheet={
+    'A1':[-72,-24,0,96], 'B1':[24,72,0,96], 'C1':[-24,24,0,96],
+    'D1':[-84,-72,0,96], 'D2':[72,84,0,96], 'D3':[-24,24,96,114.5],
+    'D4':[-72,-24,96,114.5], 'D5':[24,72,96,114.5]
+}
+data=dict(fourSheet=four_sheet,standards=standards,modules=modules,sightlines=sightlines.data,recess=recess.data,contacts=contacts.data,surround=surround.data,bends=bends,rise=rise,top=top,frame=frame,thickness=T,
           legs=legs,members=members,outline=out,option='B',status='Concept only. No load rating. Structural review required.')
 if __name__=='__main__':
     (here/'platform.json').write_bytes(json.dumps(data,indent=2).encode('utf8'))

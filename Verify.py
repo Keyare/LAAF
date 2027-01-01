@@ -1,4 +1,4 @@
-"""Check LAAF study 12 without a browser, external packages, or PDF analysis."""
+"""Check LAAF study 13 without a browser, external packages, or PDF analysis."""
 from pathlib import Path
 import json
 import os
@@ -342,6 +342,19 @@ print("Checked 31 profiles and 36 floor-to-deck legs including 19 corner, 4 inte
 geo=read("layout.json")
 check(len(geo["pages"])==4 and len(geo["arcs"])==3 and len(geo["angles"])==19,"layout keys")
 check(geo["angles"]==read("flatangles.json"),"stale angles")
+# P03 keeps the full central riser. The three nose pieces meet its downstage edge.
+alt=platform_data['fourSheet']
+check(alt['C1']==[-24,24,0,96] and alt['D3']==[-24,24,96,114.5] and len(alt)==8,'P03 C1 and D3')
+check(all(alt[k][2]==96 for k in ('D3','D4','D5')),'P03 straight nose seam')
+check(96<min(plan.on(curve,x) for x in (-24,24)) and max(y for x,y in curve)<114.5,'P03 D3 blank depth')
+# Test the opposite nesting of the tips at every breakpoint of both traced edges.
+saw=.125
+left=48+saw
+rem=48-2*(12+saw)
+def tip(x): return max(0,plan.on(curve,x)-96)
+tests={left,96}|{u for x,d in curve for u in (left-24-x,120-x) if left<=u<=96}
+check(rem>=18.5 and min(rem-tip(left-24-u)-tip(120-u) for u in tests)>saw,'P03 D4 D5 cut clearance')
+
 import curve3 as cv
 check(json.loads(json.dumps(cv.arcs))==geo["arcs"] and cv.err<=.684,"three-centre overlay")
 for a,b in zip(cv.arcs,cv.arcs[1:]):
@@ -427,7 +440,7 @@ check(all(recess.clear(b,[x,0,0,w,y,16]) for b in w8front+w8rear+[p['box'] for p
 check(all(recess.clear(a,b) for a,b in combinations(w8front+w8rear,2)),'W8 frame overlap')
 print("Checked three arcs, fascia, liners, 63 W8 rear parts, 13 rear skins, six sill planks and the door head.")
 html = (out/"Liars-Set-Walkthrough.html").read_text(encoding="utf8")
-check("markStandards" in html and "standardStatus" in html and "Study 12" in html, "standard flat highlight")
+check("markStandards" in html and "standardStatus" in html and "Study 13" in html, "standard flat highlight")
 check("Liars-Carpentry-Study.pdf" in html and "Option B" in html, "viewer to print link")
 for source in ("skins.json","deck.json","platform.json","layout.json"):
     check((work/source).read_text(encoding="utf8") in html, "outdated viewer data for "+source)

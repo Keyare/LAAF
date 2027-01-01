@@ -279,6 +279,52 @@ await p.screenshot({path:'check-Close.jpg',quality:92});
 await toggle('Centre joint');
 if(!await p.evaluate(()=>layer==='frame'&&rims.visible&&feet.visible&&!mod.visible&&ghostLines.visible&&!plan&&Math.abs(focus.x)<.001&&Math.abs(focus.z-US-104)<.001))throw Error('Nose support detail');
 await p.screenshot({path:'check-Centre.jpg',quality:92});
+async function checkFourSheetSwap(){
+ const switchTo=async label=>p.locator('#switches').getByText(label,{exact:true}).click({timeout:20000});
+ await switchTo('4 sheets');
+ await switchTo('Plan');
+ const result=await p.evaluate(()=>{
+  paint(); scene.updateMatrixWorld(true);
+  if(!plan||!altTop||!alt.visible||mod.visible||feet.visible||rims.visible)throw Error('Alternate deck and framing mixed');
+  const panels=Object.fromEntries(alt.children.map(g=>[g.userData.id,g.children[0]]));
+  if(Object.keys(panels).length!==8)throw Error('Panel count');
+  const footprint=mesh=>{
+   const a=mesh.geometry.attributes.position, pts=[];
+   for(let i=0;i<a.count;i++){
+    const point=new T.Vector3().fromBufferAttribute(a,i).applyMatrix4(mesh.matrixWorld);
+    const x=point.x,d=point.z-US;
+    if(!pts.some(p=>Math.abs(p[0]-x)<.0001&&Math.abs(p[1]-d)<.0001))pts.push([x,d])
+   }
+   return pts
+  };
+  const c=footprint(panels.C1),d=footprint(panels.D3);
+  for(const x of [-24,24])for(const y of [0,96])
+    if(!c.some(t=>Math.abs(t[0]-x)<.0001&&Math.abs(t[1]-y)<.0001))throw Error('C1 missing corner');
+  if(c.length!==4||Math.abs(Math.min(...d.map(t=>t[1]))-96)>.0001||Math.abs(Math.max(...d.map(t=>t[1]))-114.34275)>.0001)throw Error('C1 or D3 clipped incorrectly');
+  for(const id of ['D4','D3','D5'])if(Math.abs(Math.min(...footprint(panels[id]).map(t=>t[1]))-96)>.0001)throw Error(id+' seam');
+  return [c,d.length]
+ });
+ console.log('Whole 4 × 8 C1, curved D3, continuous 96″ seam',result);
+ await p.screenshot({path:'check-four-plan.jpg',quality:94});
+ for(const [id,x,d,re] of [['C1',-6,33,/48″ × 96″/],['D3',-6,108,/48″ × 18 1\/2″/],['D4',-32,104,/47 7\/8″ × 23 3\/4″/],['D5',32,104,/47 7\/8″ × 23 3\/4″/]]){
+  const coords=await p.evaluate(([x,d])=>{
+   const rect=can.getBoundingClientRect(),v=V(x,rise,US+d).project(cam);
+   return [rect.left+(v.x+1)*rect.width/2,rect.top+(1-v.y)*rect.height/2]
+  },[x,d]);
+  await p.mouse.move(...coords);await p.keyboard.down('i');
+  await p.waitForFunction(()=>$('inspectCard').hidden===false,null,{timeout:8000});
+  const txt=await p.locator('#inspectCard').innerText();
+  console.log(txt.split('\n').join(' '));
+  if(!txt.includes(id)||!re.test(txt)||(id==='C1'&&/radius/i.test(txt))||(id==='D3'&&!/Nose radius/i.test(txt)))throw Error('Alternate inspection '+txt);
+  await p.keyboard.up('i')
+ }
+ await switchTo('3D');
+ await switchTo('Explode');
+ await p.screenshot({path:'check-four-explode.jpg',quality:93});
+ await switchTo('5 sheets');
+ if(!await p.evaluate(()=>!altTop&&!exploded&&!plan&&!alt.visible&&mod.visible&&feet.visible&&rims.visible))throw Error('Did not restore Option B')
+}
+await checkFourSheetSwap();
 await p.locator('#switches').getByText('4 sheets',{exact:true}).click();
 await verifyStructure();
 await p.locator('[data-mode="deck"]').click();

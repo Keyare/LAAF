@@ -1,5 +1,13 @@
 # Liars at a Funeral · Study 14
 
+## 2 January 2027 · HOLD · audit only
+
+[Panel rules](AGENTS.md) · [Study 14 findings and tests](review/README.md) · [Assembly register](review/assemblies.md) · [Decisions](review/decisions.md) · [Actsafe and BC review](review/safety.md)
+
+Recreate the seven independent channels. Master Carpenter checks build and strike. Structural Reviewer doubles as Actsafe specialist and updates the law and hazard review. Scenic Carpenter checks skins, bends and sightlines. Materials checks actual stock and cutting. Independent Inspector starts blind on the latest HTML and PDFs, including inside and below with skins removed. Maverick challenges complexity. Historian protects decisions and regression evidence. Send no findings or designer explanation to the blind reviewer. Collect independent passes before comparison.
+
+Pin main and gh-pages. Run `node review/audit.cjs` on a trusted checkout and compare changes with the register. `--gate` must currently fail. No revision to the set, cutting authorization, occupied test or new release follows from this audit. Resolve the actor route, structural paths, restraint and fire/egress holds first. Report proposals before modifying. Require independent verification and qualified acceptance. Recheck changed parts and neighbours and rerun global safeguards after every edit. Previous study notes follow unchanged.
+
 [Walkthrough](https://keyare.github.io/LAAF/?v=14) · [46-page shop study](https://keyare.github.io/LAAF/Liars-Carpentry-Study.pdf?v=14) · [Standard flats](https://keyare.github.io/LAAF/Standard-Flats.pdf?v=14)
 
 Resume [Keyare/LAAF](https://github.com/Keyare/LAAF) from the live main branch. Check local edits and read [the shop decisions](docs/PROJECT.md) and [change guide](docs/CHANGE-GUIDE.md). Preserve the twelve source sheets. Use the saved geometry for edits.

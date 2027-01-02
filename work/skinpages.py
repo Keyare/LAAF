@@ -54,7 +54,7 @@ head(2,'Sheet assignments 01–19','⅛″ skin on 48″ × 96″ sheets with �
 unsplit(*slot(0))
 for j in range(11,20):cutcard(*slot(j-10),j)
 textblock(40,62,361,82,f'{len(sheets)} FACE SHEETS  /  {len(layout)} RECTANGULAR BLANKS',f'The blanks use {area:.2f} of {32*len(sheets)} ft² before shaping ({area/(32*len(sheets)):.1%}). Faces use sheets 1–30 and 37. Keep 31–36 for the wrap, alcoves, sightline returns and surround.')
-textblock(411,62,375,82,'W8   /   SAVE THE TWO COLUMN CUTOUTS','Shape the niches on W8G and W8C from sheets 13 and 17. Reserve each 9¼″ × 84″ column cutout for two 3½″ returns on drawing W11. Check the mantel relief before cutting.')
+textblock(411,62,375,82,'W8   /   SAVE THE TWO COLUMN CUTOUTS','Shape the niches on W8G and W8C from sheets 13 and 17. Reserve each 9¼″ × 84″ column cutout for two 3½″ × 75″ returns on drawing W11. Check the mantel relief before cutting.')
 textblock(796,62,388,82,'W5 AND W11   /   FIT AT THE PILLARS','Keep the 48″ frames. Scribe W5A and W11B to about 45¾″. Fit W5B and W11A at 16⅛″. Match the tops. See W09 for skin stops and W12 for outer pillars.',hot,gold)
 c.showPage()
 head(3,'Sheet assignments 20–28 and 37','An asterisk (*) marks a blank turned 90°. Read the gross width × height as hung. Amber dashes show trial trim lines. Check the finish direction.')
@@ -98,7 +98,7 @@ def pillar_page():
  lab(720,307,'S   7 7/8',10.8,ink,'b')
  lab(671,251,'Audience side',10,steel,'r','c')
  para(517,225,308,'Allow the full 8-inch front to cover the side edge. The 7 7/8-inch side butts behind it, leaving an 8-inch outer dimension with the 1/8-inch skin.',10.8,ink,14.7)
- para(517,170,308,'W6 and W10 extend 21 inches above the lower flats. Fit the extra return patches from 26 and 27 on site.',10.3,gold,13.6,'b')
+ para(517,170,308,'W6 and W10 extend 21 inches above the lower flats. Reserve patches on 26 and 27. Check the exposed backs on site before cutting.',10.3,gold,13.6,'b')
  # Offset corner. The side is a scribe allowance between two parallel faces.
  box(931,270,108,6,'#e0d5f1',ink,.8)
  box(1033,276,6,38,'#c6dae9',ink,.8)

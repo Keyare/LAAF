@@ -1,4 +1,4 @@
-"""Check LAAF study 14 without a browser, external packages, or PDF analysis."""
+"""Check LAAF study 15 without a browser, external packages, or PDF analysis."""
 from pathlib import Path
 import json
 import os
@@ -186,6 +186,7 @@ for wall,rows in frames.items():
         verify_flat(wall,rows)
 import recess,contacts,surround
 contacts.check_frames(pieces)
+surround.check_lands(pieces)
 for rec in contacts.members:
     key=rec['cut'][0]
     if key.endswith('S'):
@@ -292,8 +293,8 @@ for (s,x,y,w,h),(t,a,b,u,v) in combinations(shared,2):
 print('Checked ten standard frames, W4/W12 closure posts and skins, and shared sheets.')
 check(platform_data["outline"]==[[-84,0]]+curve+[[84,0]],"wrong deck trace")
 check((plan.frame,plan.T,plan.top)==(5.25,.75,.75),"shop build-up")
-check(len(plan.members)==31 and len(plan.legs)==36,"platform layout counts")
-check(len({r["id"] for r in plan.members+plan.legs})==67,"duplicate location key")
+check(len(plan.members)==32 and len(plan.legs)==36,"platform layout counts")
+check(len({r["id"] for r in plan.members+plan.legs})==68,"duplicate location key")
 def signed_area(points):
     return sum(x*v-d*u for (x,d),(u,v) in zip(points,points[1:]+points[:1]))/2
 def intersect(subject,clip):
@@ -325,8 +326,9 @@ ribs=[p for p in plan.members if p['kind']=='rib']
 check(sorted(p['a'][0] for p in ribs if p['length']==46.5)==[-24,-24,0,0,24,24],'central rib stations')
 check(sorted(p['a'][1] for p in ribs if p['length']==34.5)==[24,24,48,48],'wing rib stations')
 check(sum(p['kind']=='diagonal' for p in plan.members)==2,'two shoulder diagonals')
-web,=[p for p in plan.members if p['kind']=='joint']
-check(web['a']==[0,96.75] and web['b'][0]==0 and abs(web['b'][1]-min(d for x,d in plan.edge[6]['poly']))<.001,'centre support to E07')
+webs=[p for p in plan.members if p['kind']=='joint']
+check([p['a'] for p in webs]==[[-.375,96.75],[.375,96.75]],'paired centre webs')
+for web in webs: check(web['b'][0]==web['a'][0] and abs(web['b'][1]-min(d for x,d in plan.edge[6]['poly']))<.001,'centre support to E07')
 check(all(p['kind']=='joint' or max(d for x,d in p['poly'])<=96.75 for p in plan.members),'no nose rim or ribs')
 check([j['id'] for j in plan.legs if j['role']=='interior']==[f'J{i:02}' for i in range(1,20)],'19 corner legs')
 for j in plan.legs:
@@ -349,8 +351,10 @@ for j in plan.legs:
         check(math.dist(centre,plan.point(j['s']))<.03,j['id']+' wrap face')
 for a,b in combinations(plan.legs,2):
     check(intersect(a["poly"],b["poly"])<.0001,a['id']+" overlaps "+b['id'])
-print("Checked 31 profiles and 36 floor-to-deck legs including 19 corner, 4 interior and 13 perimeter posts.")
-geo=read("layout.json")
+print("Checked 32 profiles and 36 floor-to-deck legs including 19 corner, 4 interior and 13 perimeter posts.")
+geo=read('layout.json')
+check(dict(geo['doors'])=={'W3':22.125,'W7':25.0625,'W9':42.875,'W13':25.25},'G03 fitted offsets')
+check(all(r['modelFaceWidth']==72.4375 for r in geo['angles'] if r['id'] in ('W7','W9')),'W7/W9 widths')
 check(len(geo["pages"])==4 and len(geo["arcs"])==3 and len(geo["angles"])==19,"layout keys")
 check(geo["angles"]==read("flatangles.json"),"stale angles")
 # P03 keeps the full central riser. The three nose pieces meet its downstage edge.
@@ -451,9 +455,12 @@ check(all(recess.clear(b,[x,0,0,w,y,16]) for b in w8front+w8rear+[p['box'] for p
 check(all(recess.clear(a,b) for a,b in combinations(w8front+w8rear,2)),'W8 frame overlap')
 print("Checked three arcs, fascia, liners, 63 W8 rear parts, 13 rear skins, six sill planks and the door head.")
 html = (out/"Liars-Set-Walkthrough.html").read_text(encoding="utf8")
-check("markStandards" in html and "standardStatus" in html and "Study 14" in html, "standard flat highlight")
+check("markStandards" in html and "standardStatus" in html and "Study 15" in html, "standard flat highlight")
 check("Liars-Carpentry-Study.pdf" in html and "Option B" in html, "viewer to print link")
-for source in ("skins.json","deck.json","platform.json","layout.json"):
+check(len(read15:=json.loads((work/"backing.json").read_text(encoding="utf8")))==138 and len({b["id"] for b in read15})==138, "BK schedule")
+from collections import Counter
+check(Counter(t["kind"] for t in json.loads((work/"connections.json").read_text(encoding="utf8")))==dict(floor=40,tie=72,post=24,free=12,base=10,head=2,brace=8),"Connection symbol totals")
+for source in ("skins.json","deck.json","platform.json","layout.json","alternate15.json","backing.js","connections.js","inspect.js"):
     check((work/source).read_text(encoding="utf8") in html, "outdated viewer data for "+source)
 for name in ("Liars-Carpentry-Study.pdf","Standard-Flats.pdf"):
     check((out/name).read_bytes().startswith(b"%PDF-"), name)

@@ -187,8 +187,10 @@ def tab(x,y,w,cols,head,rows,hh=27,sz=12):
 box(0,724,1224,68,ink)
 lab(40,748,'THEATRE NORTHWEST     /     SCENIC CARPENTRY',13,'#9ed8cb','b')
 # W14, the masking support detail, is appended after these sheets.
-lab(1184,748,f'SCENIC STUDY 14      /      {total_pages+2} PAGES      /      FOR REVIEW ONLY',12,'#ffc894','b','r')
+lab(1184,748,f'SCENIC STUDY 15 DRAFT      /      {total_pages+9} PAGES      /      FOR REVIEW ONLY',12,'#ffc894','b','r')
 photo('house',0,392,1224,332)
+box(0,392,432,23,ink)
+lab(40,400,'SCENIC REFERENCE     /     FURNITURE POSITIONS PROVISIONAL',10,white,'b')
 lab(40,337,'Liars at a Funeral',40,ink,'title')
 lab(40,309,'Scenic design by Hans Saefkow     /     Directed by Joshua Beaudry     /     Based on the 12 sheets dated 16 December 2026',13,steel)
 ln(40,284,1184,284,rule)
@@ -198,11 +200,11 @@ for x,n,title,body in [
  (40,'07','¾ in. plywood sheets','Five for tops and one for framing if the P02 offcuts are usable. Allow one more for the B02 arch formers.'),
  (332,str(9+len(seam_boards)),'8 ft lengths of 2×4',f'Eight for the platform. One for the W8 door head and 16 triangular blocks on B03. Add {len(seam_boards)} for the wall seams. F07 uses drops for the 12 pillar seams.'),
  (624,str(skin_count+5+surround.data['sheets']),'⅛ in. skin sheets','1–30 and 37 for flats, masks and pillars. 31 for fascia, 32–35 for W8, liners and closures. Sheet N for the surround. Save offcuts for W13.'),
- (916,str(board_count+recess_boards+contacts.data['boards']+surround.data['boards']),'12 ft lengths of 1×4',f'{board_count} for flats and pillars, {recess_boards} for recesses, and 8 for the surround. Cut 18 arch ties from drops.')]:
+ (916,str(board_count+recess_boards+contacts.data['boards']+surround.data['boards']+10),'12 ft lengths of 1×4',f'{board_count} for flats and pillars, {recess_boards} for recesses, 8 for surround and 10 for backing. See C04.')]:
  lab(x,231,n,31,teal,'b');lab(x+fm.stringWidth(n,'b',31)+12,234,title,14,ink,'b')
  assert para(x,205,264,body,11.7,steel,15.5)>=141
 note(40,67,736,78,'ACTOR PLATFORM   /   STRUCTURAL DESIGN OPEN','The five actors and casket could total 1,900 lb before movement or deck weight. The surface plan gives no load rating. Hold the support design and hidden entrance for venue and engineering review.',True)
-lab(40,42,'F09 standards   /   F10 flat sizes   /   W14 mask joints. Mask braces and floor fixings excluded.',12.4,gold,'b')
+lab(40,42,'F09 standards   /   F10 flat sizes   /   C01–04 connections and backing   /   C05–07 alternate studies.',12.4,gold,'b')
 lab(805,137,'FIND A DRAWING',11,teal,'b')
 for i,t in enumerate(['A01–02    Platform section and actor route','P01–08    Deck, framing and 2×4 cross-ribs',section_names['layout'],section_names['walls'],section_names['skins'],'B01–03    Bent fascia, arch liners and stock',section_names['alcoves'],frame_title]):
     lab(805,121-12*i,t,10.5,ink)
@@ -210,7 +212,7 @@ lab(40,20,'PRELIMINARY MATERIAL ALLOWANCES    /    17 × 11 IN.    /    DO NOT S
 c.showPage()
 hdr('A01','Option B   /   Two 4 × 8 centre platforms','Place the long sides across the stage. Both centre tops stay whole. Align the rear edge of the first module with the face of W8.')
 photo('platform',40,343,658,307)
-lab(40,321,'Exploded view   /   Six tops over trial framing. See P04–08 for details.',11.8,steel,'b')
+lab(40,321,'Study 14 reference only. See P04–08 for the revised ends, paired webs and leg positions.',11.8,steel,'b')
 lab(728,627,'Section through a perimeter leg',18,ink,'b')
 lab(728,605,'9 in. trial rise    /    Confirm finished height and connections',11.5,gold,'b')
 # Section through a floor-to-deck post.
@@ -745,16 +747,19 @@ for name,_,_ in sections:
 add('intro',range(3,3+frame_pages),frame_title)
 add('maskplan',[0],'W14    Page 4 mask and wall joints')
 add('flat-schedule',[0],'F10    Standard and custom flat schedule')
+add('connections',range(4),'C01–04    Connection review and backing')
+add('alternate15',range(2),'C05–06    Alternate Q framework concept')
+add('nest15',[0],'C07    Optional 36-sheet trial')
 standalone=PdfWriter()
 standalone.add_page(PdfReader('intro.pdf').pages[3+frame_pages-1])
 standalone.add_metadata({'/Title':'Standard 48″ flats • Back views','/Author':'Theatre NorthWest scenic carpentry study'})
 standalone.write('../outputs/Standard-Flats.pdf')
 assert len(PdfReader('../outputs/Standard-Flats.pdf').pages)==1
-w.add_metadata({'/Title':'Liars at a Funeral • Study 14 • Option B • Structural review required','/Author':'Scenic study based on the design by Hans Saefkow for Theatre NorthWest'})
+w.add_metadata({'/Title':'Liars at a Funeral • Study 15 draft • Option B • Structural review required','/Author':'Scenic study based on the design by Hans Saefkow for Theatre NorthWest'})
 out='../outputs/Liars-Carpentry-Study.pdf'
 w.write(out)
 doc=PdfReader(out)
-assert len(doc.pages)==total_pages+2
+assert len(doc.pages)==total_pages+9
 print(len(doc.pages),'pages,',frame_pages,'framing sheets,',Path(out).stat().st_size,'bytes')
 
 

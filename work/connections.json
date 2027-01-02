@@ -1,0 +1,1514 @@
+[
+  {
+    "kind": "floor",
+    "key": "W1 / 1",
+    "wall": "W1",
+    "mate": "stage floor",
+    "x": -253.375,
+    "y": 0.375,
+    "d": 159.8125
+  },
+  {
+    "kind": "floor",
+    "key": "W1 / 10",
+    "wall": "W1",
+    "mate": "stage floor",
+    "x": -214.125,
+    "y": 0.375,
+    "d": 159.8125
+  },
+  {
+    "kind": "floor",
+    "key": "W3 / 19",
+    "wall": "W3",
+    "mate": "stage floor",
+    "x": -200.625,
+    "y": 0.375,
+    "d": 153.5625
+  },
+  {
+    "kind": "floor",
+    "key": "W3 / 28",
+    "wall": "W3",
+    "mate": "stage floor",
+    "x": -200.625,
+    "y": 0.375,
+    "d": 112.4375
+  },
+  {
+    "kind": "floor",
+    "key": "W5 / 39",
+    "wall": "W5",
+    "mate": "stage floor",
+    "x": -167.4368,
+    "y": 0.375,
+    "d": 94.1887
+  },
+  {
+    "kind": "floor",
+    "key": "W5 / 48",
+    "wall": "W5",
+    "mate": "stage floor",
+    "x": -139.6698,
+    "y": 0.375,
+    "d": 78.1575
+  },
+  {
+    "kind": "floor",
+    "key": "W7 / 57",
+    "wall": "W7",
+    "mate": "stage floor",
+    "x": -127.875,
+    "y": 0.375,
+    "d": 65.5938
+  },
+  {
+    "kind": "floor",
+    "key": "W7 / 71",
+    "wall": "W7",
+    "mate": "stage floor",
+    "x": -127.875,
+    "y": 0.375,
+    "d": 13.375
+  },
+  {
+    "kind": "floor",
+    "key": "W8 / 88",
+    "wall": "W8",
+    "mate": "stage floor",
+    "x": -105.625,
+    "y": 0.375,
+    "d": -1.875
+  },
+  {
+    "kind": "floor",
+    "key": "W8 / 102",
+    "wall": "W8",
+    "mate": "stage floor",
+    "x": -64.5625,
+    "y": 0.375,
+    "d": -1.875
+  },
+  {
+    "kind": "floor",
+    "key": "W8 / 124",
+    "wall": "W8",
+    "mate": "stage floor",
+    "x": 65.1875,
+    "y": 0.375,
+    "d": -1.875
+  },
+  {
+    "kind": "floor",
+    "key": "W8 / 151",
+    "wall": "W8",
+    "mate": "stage floor",
+    "x": 105.625,
+    "y": 0.375,
+    "d": -1.875
+  },
+  {
+    "kind": "floor",
+    "key": "W9 / 177",
+    "wall": "W9",
+    "mate": "stage floor",
+    "x": 127.875,
+    "y": 0.375,
+    "d": 13.375
+  },
+  {
+    "kind": "floor",
+    "key": "W9 / 191",
+    "wall": "W9",
+    "mate": "stage floor",
+    "x": 127.875,
+    "y": 0.375,
+    "d": 65.5938
+  },
+  {
+    "kind": "floor",
+    "key": "W11 / 208",
+    "wall": "W11",
+    "mate": "stage floor",
+    "x": 139.6698,
+    "y": 0.375,
+    "d": 78.1575
+  },
+  {
+    "kind": "floor",
+    "key": "W11 / 217",
+    "wall": "W11",
+    "mate": "stage floor",
+    "x": 167.4368,
+    "y": 0.375,
+    "d": 94.1887
+  },
+  {
+    "kind": "floor",
+    "key": "W13 / 226",
+    "wall": "W13",
+    "mate": "stage floor",
+    "x": 200.625,
+    "y": 0.375,
+    "d": 112.4375
+  },
+  {
+    "kind": "floor",
+    "key": "W13 / 235",
+    "wall": "W13",
+    "mate": "stage floor",
+    "x": 200.625,
+    "y": 0.375,
+    "d": 153.5625
+  },
+  {
+    "kind": "floor",
+    "key": "W15 / 246",
+    "wall": "W15",
+    "mate": "stage floor",
+    "x": 214.125,
+    "y": 0.375,
+    "d": 159.8125
+  },
+  {
+    "kind": "floor",
+    "key": "W15 / 255",
+    "wall": "W15",
+    "mate": "stage floor",
+    "x": 253.375,
+    "y": 0.375,
+    "d": 159.8125
+  },
+  {
+    "kind": "floor",
+    "key": "M1 / 264",
+    "wall": "M1",
+    "mate": "stage floor",
+    "x": -245.75,
+    "y": 0.375,
+    "d": 106.0625
+  },
+  {
+    "kind": "floor",
+    "key": "M1 / 271",
+    "wall": "M1",
+    "mate": "stage floor",
+    "x": -210.25,
+    "y": 0.375,
+    "d": 106.0625
+  },
+  {
+    "kind": "floor",
+    "key": "M2 / 278",
+    "wall": "M2",
+    "mate": "stage floor",
+    "x": -161.375,
+    "y": 0.375,
+    "d": 13.0125
+  },
+  {
+    "kind": "floor",
+    "key": "M2 / 285",
+    "wall": "M2",
+    "mate": "stage floor",
+    "x": -133.5,
+    "y": 0.375,
+    "d": 13.0125
+  },
+  {
+    "kind": "floor",
+    "key": "M3 / 292",
+    "wall": "M3",
+    "mate": "stage floor",
+    "x": 133.5,
+    "y": 0.375,
+    "d": 13.0125
+  },
+  {
+    "kind": "floor",
+    "key": "M3 / 299",
+    "wall": "M3",
+    "mate": "stage floor",
+    "x": 161.375,
+    "y": 0.375,
+    "d": 13.0125
+  },
+  {
+    "kind": "floor",
+    "key": "M4 / 306",
+    "wall": "M4",
+    "mate": "stage floor",
+    "x": 210.25,
+    "y": 0.375,
+    "d": 106.0625
+  },
+  {
+    "kind": "floor",
+    "key": "M4 / 313",
+    "wall": "M4",
+    "mate": "stage floor",
+    "x": 245.75,
+    "y": 0.375,
+    "d": 106.0625
+  },
+  {
+    "kind": "floor",
+    "key": "W2S / 324",
+    "wall": "W2",
+    "mate": "stage floor",
+    "x": -198.125,
+    "y": 0.375,
+    "d": 158.375
+  },
+  {
+    "kind": "floor",
+    "key": "W2F / 323",
+    "wall": "W2",
+    "mate": "stage floor",
+    "x": -201.3125,
+    "y": 0.375,
+    "d": 162.3125
+  },
+  {
+    "kind": "floor",
+    "key": "W4S / 336",
+    "wall": "W4",
+    "mate": "stage floor",
+    "x": -195.9375,
+    "y": 0.375,
+    "d": 107.0625
+  },
+  {
+    "kind": "floor",
+    "key": "W4F / 335",
+    "wall": "W4",
+    "mate": "stage floor",
+    "x": -189.25,
+    "y": 0.375,
+    "d": 108.8125
+  },
+  {
+    "kind": "tie",
+    "key": "W4 · block",
+    "wall": "W4",
+    "mate": "W5",
+    "x": -188.1901,
+    "y": 12,
+    "d": 106.2428
+  },
+  {
+    "kind": "tie",
+    "key": "W4 · block",
+    "wall": "W4",
+    "mate": "W5",
+    "x": -188.1901,
+    "y": 48,
+    "d": 106.2428
+  },
+  {
+    "kind": "tie",
+    "key": "W4 · block",
+    "wall": "W4",
+    "mate": "W5",
+    "x": -188.1901,
+    "y": 84,
+    "d": 106.2428
+  },
+  {
+    "kind": "tie",
+    "key": "W4 · block",
+    "wall": "W4",
+    "mate": "W5",
+    "x": -188.1901,
+    "y": 114,
+    "d": 106.2428
+  },
+  {
+    "kind": "floor",
+    "key": "W6S / 351",
+    "wall": "W6",
+    "mate": "stage floor",
+    "x": -125,
+    "y": 0.375,
+    "d": 70.125
+  },
+  {
+    "kind": "floor",
+    "key": "W6F / 350",
+    "wall": "W6",
+    "mate": "stage floor",
+    "x": -127.8125,
+    "y": 0.375,
+    "d": 74.0625
+  },
+  {
+    "kind": "tie",
+    "key": "W6 · block",
+    "wall": "W6",
+    "mate": "W5",
+    "x": -132.6562,
+    "y": 12,
+    "d": 74.1803
+  },
+  {
+    "kind": "tie",
+    "key": "W6 · block",
+    "wall": "W6",
+    "mate": "W5",
+    "x": -132.6562,
+    "y": 48,
+    "d": 74.1803
+  },
+  {
+    "kind": "tie",
+    "key": "W6 · block",
+    "wall": "W6",
+    "mate": "W5",
+    "x": -132.6562,
+    "y": 84,
+    "d": 74.1803
+  },
+  {
+    "kind": "tie",
+    "key": "W6 · block",
+    "wall": "W6",
+    "mate": "W5",
+    "x": -132.6562,
+    "y": 114,
+    "d": 74.1803
+  },
+  {
+    "kind": "floor",
+    "key": "W10S / 366",
+    "wall": "W10",
+    "mate": "stage floor",
+    "x": 125,
+    "y": 0.375,
+    "d": 70.125
+  },
+  {
+    "kind": "floor",
+    "key": "W10F / 365",
+    "wall": "W10",
+    "mate": "stage floor",
+    "x": 127.8125,
+    "y": 0.375,
+    "d": 74.0625
+  },
+  {
+    "kind": "tie",
+    "key": "W10 · block",
+    "wall": "W10",
+    "mate": "W11",
+    "x": 132.6563,
+    "y": 12,
+    "d": 74.1803
+  },
+  {
+    "kind": "tie",
+    "key": "W10 · block",
+    "wall": "W10",
+    "mate": "W11",
+    "x": 132.6563,
+    "y": 48,
+    "d": 74.1803
+  },
+  {
+    "kind": "tie",
+    "key": "W10 · block",
+    "wall": "W10",
+    "mate": "W11",
+    "x": 132.6563,
+    "y": 84,
+    "d": 74.1803
+  },
+  {
+    "kind": "tie",
+    "key": "W10 · block",
+    "wall": "W10",
+    "mate": "W11",
+    "x": 132.6563,
+    "y": 114,
+    "d": 74.1803
+  },
+  {
+    "kind": "floor",
+    "key": "W12S / 378",
+    "wall": "W12",
+    "mate": "stage floor",
+    "x": 195.9375,
+    "y": 0.375,
+    "d": 107.0625
+  },
+  {
+    "kind": "floor",
+    "key": "W12F / 377",
+    "wall": "W12",
+    "mate": "stage floor",
+    "x": 189.25,
+    "y": 0.375,
+    "d": 108.8125
+  },
+  {
+    "kind": "tie",
+    "key": "W12 · block",
+    "wall": "W12",
+    "mate": "W11",
+    "x": 188.1901,
+    "y": 12,
+    "d": 106.2428
+  },
+  {
+    "kind": "tie",
+    "key": "W12 · block",
+    "wall": "W12",
+    "mate": "W11",
+    "x": 188.1901,
+    "y": 48,
+    "d": 106.2428
+  },
+  {
+    "kind": "tie",
+    "key": "W12 · block",
+    "wall": "W12",
+    "mate": "W11",
+    "x": 188.1901,
+    "y": 84,
+    "d": 106.2428
+  },
+  {
+    "kind": "tie",
+    "key": "W12 · block",
+    "wall": "W12",
+    "mate": "W11",
+    "x": 188.1901,
+    "y": 114,
+    "d": 106.2428
+  },
+  {
+    "kind": "floor",
+    "key": "W14S / 387",
+    "wall": "W14",
+    "mate": "stage floor",
+    "x": 198.125,
+    "y": 0.375,
+    "d": 158.375
+  },
+  {
+    "kind": "floor",
+    "key": "W14F / 386",
+    "wall": "W14",
+    "mate": "stage floor",
+    "x": 201.3125,
+    "y": 0.375,
+    "d": 162.3125
+  },
+  {
+    "kind": "post",
+    "key": "J01",
+    "wall": "deck",
+    "mate": "floor / M1-01 + M1-03",
+    "x": -45.5,
+    "y": 1,
+    "d": 1.5
+  },
+  {
+    "kind": "post",
+    "key": "J02",
+    "wall": "deck",
+    "mate": "floor / M1-01 + M1-05",
+    "x": -26.5,
+    "y": 1,
+    "d": 1.5
+  },
+  {
+    "kind": "post",
+    "key": "J03",
+    "wall": "deck",
+    "mate": "floor / M1-01 + M1-06",
+    "x": 2.5,
+    "y": 1,
+    "d": 1.5
+  },
+  {
+    "kind": "post",
+    "key": "J04",
+    "wall": "deck",
+    "mate": "floor / M1-01 + M1-07",
+    "x": 26.5,
+    "y": 1,
+    "d": 1.5
+  },
+  {
+    "kind": "post",
+    "key": "J05",
+    "wall": "deck",
+    "mate": "floor / M1-01 + M1-04",
+    "x": 45.5,
+    "y": 1,
+    "d": 1.5
+  },
+  {
+    "kind": "post",
+    "key": "J06",
+    "wall": "deck",
+    "mate": "floor / M1-02 + M1-03",
+    "x": -45.5,
+    "y": 1,
+    "d": 46.5
+  },
+  {
+    "kind": "post",
+    "key": "J07",
+    "wall": "deck",
+    "mate": "floor / M2-01 + M2-05",
+    "x": -26.5,
+    "y": 1,
+    "d": 49.5
+  },
+  {
+    "kind": "post",
+    "key": "J08",
+    "wall": "deck",
+    "mate": "floor / M2-01 + M2-06",
+    "x": 2.5,
+    "y": 1,
+    "d": 49.5
+  },
+  {
+    "kind": "post",
+    "key": "J09",
+    "wall": "deck",
+    "mate": "floor / M2-01 + M2-07",
+    "x": 26.5,
+    "y": 1,
+    "d": 49.5
+  },
+  {
+    "kind": "post",
+    "key": "J10",
+    "wall": "deck",
+    "mate": "floor / M1-02 + M1-04",
+    "x": 45.5,
+    "y": 1,
+    "d": 46.5
+  },
+  {
+    "kind": "post",
+    "key": "J11",
+    "wall": "deck",
+    "mate": "floor / M2-02 + M2-03",
+    "x": -45.5,
+    "y": 1,
+    "d": 94.5
+  },
+  {
+    "kind": "post",
+    "key": "J12",
+    "wall": "deck",
+    "mate": "floor / M2-02 + M2-05",
+    "x": -26.5,
+    "y": 1,
+    "d": 94.5
+  },
+  {
+    "kind": "post",
+    "key": "J13",
+    "wall": "deck",
+    "mate": "floor / M2-02 + M2-06",
+    "x": 2.5,
+    "y": 1,
+    "d": 94.5
+  },
+  {
+    "kind": "post",
+    "key": "J14",
+    "wall": "deck",
+    "mate": "floor / M2-02 + M2-07",
+    "x": 26.5,
+    "y": 1,
+    "d": 94.5
+  },
+  {
+    "kind": "post",
+    "key": "J15",
+    "wall": "deck",
+    "mate": "floor / M2-02 + M2-04",
+    "x": 45.5,
+    "y": 1,
+    "d": 94.5
+  },
+  {
+    "kind": "post",
+    "key": "J16",
+    "wall": "deck",
+    "mate": "floor / L1-02 + L1-03",
+    "x": -81.5,
+    "y": 1,
+    "d": 1.5
+  },
+  {
+    "kind": "post",
+    "key": "J17",
+    "wall": "deck",
+    "mate": "floor / L1-02 + L1-05",
+    "x": -81.5,
+    "y": 1,
+    "d": 49.5
+  },
+  {
+    "kind": "post",
+    "key": "J18",
+    "wall": "deck",
+    "mate": "floor / R1-02 + R1-03",
+    "x": 81.5,
+    "y": 1,
+    "d": 1.5
+  },
+  {
+    "kind": "post",
+    "key": "J19",
+    "wall": "deck",
+    "mate": "floor / R1-02 + R1-05",
+    "x": 81.5,
+    "y": 1,
+    "d": 49.5
+  },
+  {
+    "kind": "post",
+    "key": "D01",
+    "wall": "deck",
+    "mate": "floor / L1-07",
+    "x": -66.1534,
+    "y": 1,
+    "d": 77.9222
+  },
+  {
+    "kind": "free",
+    "key": "D02",
+    "wall": "deck",
+    "mate": "floor / no side seat",
+    "x": -31,
+    "y": 1,
+    "d": 102.4
+  },
+  {
+    "kind": "free",
+    "key": "D03",
+    "wall": "deck",
+    "mate": "floor / no side seat",
+    "x": 31,
+    "y": 1,
+    "d": 102.4
+  },
+  {
+    "kind": "post",
+    "key": "D04",
+    "wall": "deck",
+    "mate": "floor / R1-07",
+    "x": 66.1534,
+    "y": 1,
+    "d": 77.9222
+  },
+  {
+    "kind": "post",
+    "key": "E01",
+    "wall": "deck",
+    "mate": "floor / L1-02",
+    "x": -82.2282,
+    "y": 1,
+    "d": 62.9237
+  },
+  {
+    "kind": "free",
+    "key": "E02",
+    "wall": "deck",
+    "mate": "floor / no side seat",
+    "x": -77.6643,
+    "y": 1,
+    "d": 79.1676
+  },
+  {
+    "kind": "free",
+    "key": "E03",
+    "wall": "deck",
+    "mate": "floor / no side seat",
+    "x": -66.325,
+    "y": 1,
+    "d": 92.2032
+  },
+  {
+    "kind": "free",
+    "key": "E04",
+    "wall": "deck",
+    "mate": "floor / no side seat",
+    "x": -48.7825,
+    "y": 1,
+    "d": 102.8459
+  },
+  {
+    "kind": "free",
+    "key": "E05",
+    "wall": "deck",
+    "mate": "floor / no side seat",
+    "x": -33.0582,
+    "y": 1,
+    "d": 108.3595
+  },
+  {
+    "kind": "free",
+    "key": "E06",
+    "wall": "deck",
+    "mate": "floor / no side seat",
+    "x": -17.2637,
+    "y": 1,
+    "d": 111.4574
+  },
+  {
+    "kind": "post",
+    "key": "E07",
+    "wall": "deck",
+    "mate": "floor / CL-01 + CL-02",
+    "x": 0,
+    "y": 1,
+    "d": 112.5783
+  },
+  {
+    "kind": "free",
+    "key": "E08",
+    "wall": "deck",
+    "mate": "floor / no side seat",
+    "x": 17.2642,
+    "y": 1,
+    "d": 111.4572
+  },
+  {
+    "kind": "free",
+    "key": "E09",
+    "wall": "deck",
+    "mate": "floor / no side seat",
+    "x": 33.061,
+    "y": 1,
+    "d": 108.3609
+  },
+  {
+    "kind": "free",
+    "key": "E10",
+    "wall": "deck",
+    "mate": "floor / no side seat",
+    "x": 48.784,
+    "y": 1,
+    "d": 102.844
+  },
+  {
+    "kind": "free",
+    "key": "E11",
+    "wall": "deck",
+    "mate": "floor / no side seat",
+    "x": 66.3251,
+    "y": 1,
+    "d": 92.2031
+  },
+  {
+    "kind": "free",
+    "key": "E12",
+    "wall": "deck",
+    "mate": "floor / no side seat",
+    "x": 77.6651,
+    "y": 1,
+    "d": 79.1648
+  },
+  {
+    "kind": "post",
+    "key": "E13",
+    "wall": "deck",
+    "mate": "floor / R1-02",
+    "x": 82.2271,
+    "y": 1,
+    "d": 62.9237
+  },
+  {
+    "kind": "base",
+    "key": "SR004",
+    "wall": "W8",
+    "mate": "W8 rear access",
+    "x": -52.125,
+    "y": 24,
+    "d": -0.125
+  },
+  {
+    "kind": "base",
+    "key": "SR005",
+    "wall": "W8",
+    "mate": "W8 rear access",
+    "x": -52.125,
+    "y": 48,
+    "d": -0.125
+  },
+  {
+    "kind": "base",
+    "key": "SR006",
+    "wall": "W8",
+    "mate": "W8 rear access",
+    "x": -52.125,
+    "y": 72,
+    "d": -0.125
+  },
+  {
+    "kind": "base",
+    "key": "SR021",
+    "wall": "W8",
+    "mate": "W8 rear access",
+    "x": 53.375,
+    "y": 24,
+    "d": -0.125
+  },
+  {
+    "kind": "base",
+    "key": "SR022",
+    "wall": "W8",
+    "mate": "W8 rear access",
+    "x": 53.375,
+    "y": 48,
+    "d": -0.125
+  },
+  {
+    "kind": "base",
+    "key": "SR023",
+    "wall": "W8",
+    "mate": "W8 rear access",
+    "x": 53.375,
+    "y": 72,
+    "d": -0.125
+  },
+  {
+    "kind": "base",
+    "key": "SR042",
+    "wall": "W8",
+    "mate": "W8 rear access",
+    "x": -23.375,
+    "y": 97,
+    "d": -0.125
+  },
+  {
+    "kind": "base",
+    "key": "SR046",
+    "wall": "W8",
+    "mate": "W8 rear access",
+    "x": 24.625,
+    "y": 97,
+    "d": -0.125
+  },
+  {
+    "kind": "base",
+    "key": "SR061",
+    "wall": "W8",
+    "mate": "W8 rear access",
+    "x": -23.375,
+    "y": 105,
+    "d": -0.125
+  },
+  {
+    "kind": "base",
+    "key": "SR067",
+    "wall": "W8",
+    "mate": "W8 rear access",
+    "x": 24.625,
+    "y": 105,
+    "d": -0.125
+  },
+  {
+    "kind": "head",
+    "key": "Head · left",
+    "wall": "W8",
+    "mate": "W8 support required",
+    "x": -47.5,
+    "y": 93,
+    "d": 0.125
+  },
+  {
+    "kind": "head",
+    "key": "Head · right",
+    "wall": "W8",
+    "mate": "W8 support required",
+    "x": 48.75,
+    "y": 93,
+    "d": 0.125
+  },
+  {
+    "kind": "tie",
+    "key": "W1 · unit joint",
+    "wall": "W1",
+    "mate": "W1",
+    "x": -229.375,
+    "y": 66,
+    "d": 159.8125
+  },
+  {
+    "kind": "tie",
+    "key": "W15 · unit joint",
+    "wall": "W15",
+    "mate": "W15",
+    "x": 229.375,
+    "y": 66,
+    "d": 159.8125
+  },
+  {
+    "kind": "tie",
+    "key": "W5 · unit joint",
+    "wall": "W5",
+    "mate": "W5",
+    "x": -146.6522,
+    "y": 66,
+    "d": 82.1887
+  },
+  {
+    "kind": "tie",
+    "key": "W11 · unit joint",
+    "wall": "W11",
+    "mate": "W11",
+    "x": 146.6522,
+    "y": 66,
+    "d": 82.1887
+  },
+  {
+    "kind": "tie",
+    "key": "W8 · unit joint",
+    "wall": "W8",
+    "mate": "W8",
+    "x": -81.625,
+    "y": 76.5,
+    "d": -1.875
+  },
+  {
+    "kind": "tie",
+    "key": "W8 · unit joint",
+    "wall": "W8",
+    "mate": "W8",
+    "x": 81.625,
+    "y": 76.5,
+    "d": -1.875
+  },
+  {
+    "kind": "tie",
+    "key": "W8 · unit joint",
+    "wall": "W8",
+    "mate": "head",
+    "x": -47.5,
+    "y": 120,
+    "d": -1.875
+  },
+  {
+    "kind": "tie",
+    "key": "W8 · unit joint",
+    "wall": "W8",
+    "mate": "head",
+    "x": 48.75,
+    "y": 120,
+    "d": -1.875
+  },
+  {
+    "kind": "tie",
+    "key": "W8 · unit joint",
+    "wall": "W8",
+    "mate": "W7",
+    "x": -126,
+    "y": 76.5,
+    "d": -1.875
+  },
+  {
+    "kind": "tie",
+    "key": "W8 · unit joint",
+    "wall": "W8",
+    "mate": "W9",
+    "x": 126,
+    "y": 76.5,
+    "d": -1.875
+  },
+  {
+    "kind": "tie",
+    "key": "M1 · unit joint",
+    "wall": "M1",
+    "mate": "M1",
+    "x": -221.75,
+    "y": 48,
+    "d": 106.0625
+  },
+  {
+    "kind": "tie",
+    "key": "M4 · unit joint",
+    "wall": "M4",
+    "mate": "M4",
+    "x": 221.75,
+    "y": 48,
+    "d": 106.0625
+  },
+  {
+    "kind": "tie",
+    "key": "M2 · unit joint",
+    "wall": "M2",
+    "mate": "M2",
+    "x": -137.375,
+    "y": 48,
+    "d": 13.0125
+  },
+  {
+    "kind": "tie",
+    "key": "M3 · unit joint",
+    "wall": "M3",
+    "mate": "M3",
+    "x": 137.375,
+    "y": 48,
+    "d": 13.0125
+  },
+  {
+    "kind": "tie",
+    "key": "M1 · 24″",
+    "wall": "M1",
+    "mate": "W4",
+    "x": -198.75,
+    "y": 24,
+    "d": 105.9375
+  },
+  {
+    "kind": "tie",
+    "key": "M1 · 48″",
+    "wall": "M1",
+    "mate": "W4",
+    "x": -198.75,
+    "y": 48,
+    "d": 105.9375
+  },
+  {
+    "kind": "tie",
+    "key": "M1 · 72″",
+    "wall": "M1",
+    "mate": "W4",
+    "x": -198.75,
+    "y": 72,
+    "d": 105.9375
+  },
+  {
+    "kind": "tie",
+    "key": "M4 · 24″",
+    "wall": "M4",
+    "mate": "W12",
+    "x": 198.75,
+    "y": 24,
+    "d": 105.9375
+  },
+  {
+    "kind": "tie",
+    "key": "M4 · 48″",
+    "wall": "M4",
+    "mate": "W12",
+    "x": 198.75,
+    "y": 48,
+    "d": 105.9375
+  },
+  {
+    "kind": "tie",
+    "key": "M4 · 72″",
+    "wall": "M4",
+    "mate": "W12",
+    "x": 198.75,
+    "y": 72,
+    "d": 105.9375
+  },
+  {
+    "kind": "tie",
+    "key": "M1 · 24″",
+    "wall": "M1",
+    "mate": "W3",
+    "x": -202.375,
+    "y": 24,
+    "d": 107.9375
+  },
+  {
+    "kind": "tie",
+    "key": "M1 · 48″",
+    "wall": "M1",
+    "mate": "W3",
+    "x": -202.375,
+    "y": 48,
+    "d": 107.9375
+  },
+  {
+    "kind": "tie",
+    "key": "M1 · 72″",
+    "wall": "M1",
+    "mate": "W3",
+    "x": -202.375,
+    "y": 72,
+    "d": 107.9375
+  },
+  {
+    "kind": "tie",
+    "key": "M4 · 24″",
+    "wall": "M4",
+    "mate": "W13",
+    "x": 202.375,
+    "y": 24,
+    "d": 107.9375
+  },
+  {
+    "kind": "tie",
+    "key": "M4 · 48″",
+    "wall": "M4",
+    "mate": "W13",
+    "x": 202.375,
+    "y": 48,
+    "d": 107.9375
+  },
+  {
+    "kind": "tie",
+    "key": "M4 · 72″",
+    "wall": "M4",
+    "mate": "W13",
+    "x": 202.375,
+    "y": 72,
+    "d": 107.9375
+  },
+  {
+    "kind": "tie",
+    "key": "M2 · 24″",
+    "wall": "M2",
+    "mate": "W7",
+    "x": -129.625,
+    "y": 24,
+    "d": 12.8875
+  },
+  {
+    "kind": "tie",
+    "key": "M2 · 48″",
+    "wall": "M2",
+    "mate": "W7",
+    "x": -129.625,
+    "y": 48,
+    "d": 12.8875
+  },
+  {
+    "kind": "tie",
+    "key": "M2 · 72″",
+    "wall": "M2",
+    "mate": "W7",
+    "x": -129.625,
+    "y": 72,
+    "d": 12.8875
+  },
+  {
+    "kind": "tie",
+    "key": "M3 · 24″",
+    "wall": "M3",
+    "mate": "W9",
+    "x": 129.625,
+    "y": 24,
+    "d": 12.8875
+  },
+  {
+    "kind": "tie",
+    "key": "M3 · 48″",
+    "wall": "M3",
+    "mate": "W9",
+    "x": 129.625,
+    "y": 48,
+    "d": 12.8875
+  },
+  {
+    "kind": "tie",
+    "key": "M3 · 72″",
+    "wall": "M3",
+    "mate": "W9",
+    "x": 129.625,
+    "y": 72,
+    "d": 12.8875
+  },
+  {
+    "kind": "tie",
+    "key": "W1 · return",
+    "wall": "W1",
+    "mate": "W2",
+    "x": -198.875,
+    "y": 0.375,
+    "d": 159.8125
+  },
+  {
+    "kind": "tie",
+    "key": "W1 · return",
+    "wall": "W1",
+    "mate": "W2",
+    "x": -198.875,
+    "y": 96,
+    "d": 159.8125
+  },
+  {
+    "kind": "tie",
+    "key": "W1 · return",
+    "wall": "W1",
+    "mate": "W2",
+    "x": -198.875,
+    "y": 131.625,
+    "d": 159.8125
+  },
+  {
+    "kind": "tie",
+    "key": "W15 · return",
+    "wall": "W15",
+    "mate": "W14",
+    "x": 198.875,
+    "y": 0.375,
+    "d": 159.8125
+  },
+  {
+    "kind": "tie",
+    "key": "W15 · return",
+    "wall": "W15",
+    "mate": "W14",
+    "x": 198.875,
+    "y": 96,
+    "d": 159.8125
+  },
+  {
+    "kind": "tie",
+    "key": "W15 · return",
+    "wall": "W15",
+    "mate": "W14",
+    "x": 198.875,
+    "y": 131.625,
+    "d": 159.8125
+  },
+  {
+    "kind": "tie",
+    "key": "W3 · return",
+    "wall": "W3",
+    "mate": "W2",
+    "x": -200.625,
+    "y": 0.375,
+    "d": 158.0625
+  },
+  {
+    "kind": "tie",
+    "key": "W3 · return",
+    "wall": "W3",
+    "mate": "W2",
+    "x": -200.625,
+    "y": 96,
+    "d": 158.0625
+  },
+  {
+    "kind": "tie",
+    "key": "W3 · return",
+    "wall": "W3",
+    "mate": "W2",
+    "x": -200.625,
+    "y": 131.625,
+    "d": 158.0625
+  },
+  {
+    "kind": "tie",
+    "key": "W13 · return",
+    "wall": "W13",
+    "mate": "W14",
+    "x": 200.625,
+    "y": 0.375,
+    "d": 158.0625
+  },
+  {
+    "kind": "tie",
+    "key": "W13 · return",
+    "wall": "W13",
+    "mate": "W14",
+    "x": 200.625,
+    "y": 96,
+    "d": 158.0625
+  },
+  {
+    "kind": "tie",
+    "key": "W13 · return",
+    "wall": "W13",
+    "mate": "W14",
+    "x": 200.625,
+    "y": 131.625,
+    "d": 158.0625
+  },
+  {
+    "kind": "tie",
+    "key": "W3 · return",
+    "wall": "W3",
+    "mate": "W4",
+    "x": -200.625,
+    "y": 0.375,
+    "d": 107.8125
+  },
+  {
+    "kind": "tie",
+    "key": "W3 · return",
+    "wall": "W3",
+    "mate": "W4",
+    "x": -200.625,
+    "y": 96,
+    "d": 107.8125
+  },
+  {
+    "kind": "tie",
+    "key": "W3 · return",
+    "wall": "W3",
+    "mate": "W4",
+    "x": -200.625,
+    "y": 131.625,
+    "d": 107.8125
+  },
+  {
+    "kind": "tie",
+    "key": "W13 · return",
+    "wall": "W13",
+    "mate": "W12",
+    "x": 200.625,
+    "y": 0.375,
+    "d": 107.8125
+  },
+  {
+    "kind": "tie",
+    "key": "W13 · return",
+    "wall": "W13",
+    "mate": "W12",
+    "x": 200.625,
+    "y": 96,
+    "d": 107.8125
+  },
+  {
+    "kind": "tie",
+    "key": "W13 · return",
+    "wall": "W13",
+    "mate": "W12",
+    "x": 200.625,
+    "y": 131.625,
+    "d": 107.8125
+  },
+  {
+    "kind": "tie",
+    "key": "W7 · return",
+    "wall": "W7",
+    "mate": "W6",
+    "x": -127.875,
+    "y": 0.375,
+    "d": 72.3125
+  },
+  {
+    "kind": "tie",
+    "key": "W7 · return",
+    "wall": "W7",
+    "mate": "W6",
+    "x": -127.875,
+    "y": 96,
+    "d": 72.3125
+  },
+  {
+    "kind": "tie",
+    "key": "W7 · return",
+    "wall": "W7",
+    "mate": "W6",
+    "x": -127.875,
+    "y": 152.625,
+    "d": 72.3125
+  },
+  {
+    "kind": "tie",
+    "key": "W9 · return",
+    "wall": "W9",
+    "mate": "W10",
+    "x": 127.875,
+    "y": 0.375,
+    "d": 72.3125
+  },
+  {
+    "kind": "tie",
+    "key": "W9 · return",
+    "wall": "W9",
+    "mate": "W10",
+    "x": 127.875,
+    "y": 96,
+    "d": 72.3125
+  },
+  {
+    "kind": "tie",
+    "key": "W9 · return",
+    "wall": "W9",
+    "mate": "W10",
+    "x": 127.875,
+    "y": 152.625,
+    "d": 72.3125
+  },
+  {
+    "kind": "brace",
+    "key": "W1 · survey",
+    "wall": "W1",
+    "mate": "30″ space trial only",
+    "x": -229.75,
+    "y": 0.25,
+    "d": 128.0625
+  },
+  {
+    "kind": "brace",
+    "key": "W15 · survey",
+    "wall": "W15",
+    "mate": "30″ space trial only",
+    "x": 229.75,
+    "y": 0.25,
+    "d": 128.0625
+  },
+  {
+    "kind": "brace",
+    "key": "W8 · survey",
+    "wall": "W8",
+    "mate": "30″ space trial only",
+    "x": -82,
+    "y": 0.25,
+    "d": -33.625
+  },
+  {
+    "kind": "brace",
+    "key": "W8 · survey",
+    "wall": "W8",
+    "mate": "30″ space trial only",
+    "x": 82,
+    "y": 0.25,
+    "d": -33.625
+  },
+  {
+    "kind": "brace",
+    "key": "M1 · survey",
+    "wall": "M1",
+    "mate": "30″ space trial only",
+    "x": -269.375,
+    "y": 0.25,
+    "d": 74.3125
+  },
+  {
+    "kind": "brace",
+    "key": "M4 · survey",
+    "wall": "M4",
+    "mate": "30″ space trial only",
+    "x": 269.375,
+    "y": 0.25,
+    "d": 74.3125
+  },
+  {
+    "kind": "brace",
+    "key": "M2 · survey",
+    "wall": "M2",
+    "mate": "30″ space trial only",
+    "x": -185,
+    "y": 0.25,
+    "d": -18.7375
+  },
+  {
+    "kind": "brace",
+    "key": "M3 · survey",
+    "wall": "M3",
+    "mate": "30″ space trial only",
+    "x": 185,
+    "y": 0.25,
+    "d": -18.7375
+  }
+]

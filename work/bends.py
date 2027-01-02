@@ -45,7 +45,7 @@ lab(40,27,'Scenic design by Hans Saefkow   /   Theatre NorthWest   /   16 Dec 20
 lab(1184,27,'Dimensions in inches    /    Trial rise    /    Do not scale',10,steel,'b','r')
 
 lab(40,639,'Option B   /   Wrap plan',16.5,ink,'b')
-for x,fill,stroke,t in [(292,ply,teal,'Frame'),(389,leg,gold,'2×4 post'),(484,skin,skin,'1/8″ skin'),(570,'#ce4a64',red,'Joint support')]:
+for x,fill,stroke,t in [(292,ply,teal,'Frame'),(389,leg,gold,'2×4 post'),(484,skin,skin,'1/8″ skin'),(570,'#ce4a64',red,'Twin webs')]:
     box(x,639,14,8,fill,stroke,.8);lab(x+20,639,t,10.7,steel,'b')
 dot(695,643,4.6,skin)
 lab(705,639,'Seam',10.7,steel,'b')
@@ -139,9 +139,9 @@ for z,depth,t,sub in [(8.625,4.35,'3/4″ curved deck','Sets the finished sweep.
     lab(990,b-23,sub,11.45,steel)
 lab(990,y-3,'Stage floor',11.45,steel)
 note(795,269,389,94,'01    /    FRAME AND DECK',
-     'Fit the curved plywood over the straight frame and shoulder diagonals. Check the full-size template against P01 and G01–02. See P05 for the centre support.')
+     'Fit the curved plywood over the straight frame and shoulder diagonals. Check the full-size template against P01 and G01–02. See P05 for the two centre webs.')
 note(795,153,389,106,'02    /    EDGE LEGS AND SKIN',
-     'Posts reach from stage floor to deck underside. Attach to the frame where possible. Test the bends and wrap the skin over the narrow faces and deck edge. Check the backing at each joint.')
+     'Check floor, frame and deck screws before closing. Test both staple lands at each joint. Air-staple to the narrow faces and deck edge. Remove F3 and F4 before separating the nose units.')
 note(795,65,389,78,'HOLD FOR STRUCTURAL REVIEW',
      'Confirm rise, post placement, bearing, attachments and bracing before construction. No load rating is established.',True)
 c.showPage();c.save()

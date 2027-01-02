@@ -1,4 +1,4 @@
-"""Study 14. Option B. Editable platform layout, in inches. No structural capacity is inferred."""
+"""Study 15 draft. Option B. Editable platform layout, in inches. No structural capacity is inferred."""
 import json,math,recess,contacts,surround,sightlines
 from pathlib import Path
 here=Path(__file__).resolve().parent
@@ -74,14 +74,34 @@ slope=(a2-a1)/(b2-b1)
 ex=T/2*math.hypot(1,slope)
 ey=ex/(-slope)
 diagonal=[(a1,b1-ey),(a2-ex,b2),(a2+ex,b2),(a1,b1+ey)]
+# The outboard cuts of the two abutting 5¼″ rails follow the survey
+# on their own side. Carry the kink in the trace into the wing cut.
+# Matching one edge only would leave a wedge unsupported at the seam.
+def tip_rail(unit,sign,inside,d):
+    points = curve if sign<0 else curve[::-1]
+    outer = lambda depth: sign*on(points,depth,1)
+    back,front=d-T/2,d+T/2
+    poly=[(inside,back),(outer(back),back)]
+    poly.extend((sign*x,y) for x,y in points if x*sign>0 and back<y<front)
+    poly.extend([(outer(front),front),(inside,front)])
+    add(unit,'rail',[inside,d],[outer(d),d],poly,sign,True)
+    # Compare the fitted tip to the original template at both edges
+    # and centre of the rail. All positions are before the bent skin.
+    for y in (back,d,front):
+        cut=on(members[-1]['poly'][1:-1],y,1)
+        assert abs(cut-sign*outer(y))<.0001, unit+' tip scribe'
+
 for sign,wing,nose in [(-1,'L1','N1'),(1,'R1','N2')]:
     add(wing,'rim',[48.375,0],[48.375,96],sign=sign)
     add(wing,'rim',[83.625,0],[83.625,spring-.75],sign=sign,fit=True)
     add(wing,'rail',[48.75,.375],[83.25,.375],sign=sign)
     for d in [24,48]:add(wing,'rib',[48.75,d],[83.25,d],sign=sign)
-    add(wing,'rail',[48.75,95.625],[64.25,95.625],sign=sign,fit=True)
+    tip_rail(wing,sign,48.75,95.625)
     add(wing,'diagonal',[a1,b1],[a2,b2],diagonal,sign,True)
-    add(nose,'rail',[0,96.375],[63.,96.375],sign=sign,fit=True)
+    tip_rail(nose,sign,0,96.375)
+    wing_face = members[-3]['poly'][-2]
+    nose_face = members[-1]['poly'][1]
+    assert wing_face == nose_face and wing_face[1]==96, 'Mismatched outer rail ends'
 
 # All legs extend from the stage to the underside of the deck. Positions,
 # materials and connections need structural review before cutting or loading.
@@ -151,10 +171,31 @@ for i,s in enumerate(edge_s):
     unit='L1' if i<3 else 'N1' if i<6 else 'N1/N2' if i==6 else 'N2' if i<10 else 'R1'
     support(edge,'E','edge',unit,legface(s),rise-top,1.5,3.5,s=round(s,5))
 legs.extend(edge)
-# One vertical web below the centre seam. It runs from the straight rail
-# to the rear face of E07. Check bearing and connection of both half sheets.
+# CL-01 under N1, CL-02 under N2. The seam falls on the joint
+# between the webs. The pair meets the full width of E07.
 frontpost=min(d for x,d in edge[6]['poly'])
-add('CL','joint',[0,96.75],[0,frontpost],fit=True)
+for x in (-T/2,T/2):
+    add('CL','joint',[x,96.75],[x,frontpost],fit=True)
+assert sorted(x for x,d in edge[6]['poly'] if d==frontpost)==[-T,T]
+assert all(q['height']==8.25 and q['bottom']==0 for q in members[-2:])
+
+# Test side contact over a line segment in plan. Edge contact candidates
+# locate the timber a carpenter can inspect. They imply no fastener.
+def _side_contact(foot,board):
+    tolerance=.0005
+    for (x,d),(u,v) in zip(foot,foot[1:]+foot[:1]):
+        span=math.hypot(u-x,v-d)
+        tx,td=(u-x)/span,(v-d)/span
+        positions=[(a-x)*tx+(b-d)*td for a,b in board
+                   if abs((a-x)*td-(b-d)*tx)<tolerance]
+        if len(positions)>=2 and min(span,max(positions))-max(0,min(positions))>tolerance:
+            return True
+    return False
+
+for leg in legs:
+    leg['sideSeats']=[m['id'] for m in members if _side_contact(leg['poly'],m['poly'])]
+    if 'corner' in leg:
+        assert set(leg['corner'])==set(leg['sideSeats']), leg['id']
 
 # Sheet 31. Four 9 in. long-grain bands leave a full-width end for two
 # cross-grain shoulder strips. The seams line up with E01/03/07/11/13.

@@ -38,9 +38,9 @@ $work = Join-Path $repo 'work'
 $runtime = Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies'
 $node = (Get-Command node.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
 Invoke-LAAFCommand $node @('-e',"if (Number(process.versions.node.split('.')[0]) < 20) throw Error('Node 20 or newer required')")
-$common = @('build.cjs','model.tpl','inspect.js','deck.json','layout.json','platform.json','skins.json','house.jpg')
-$study = @('package.json','package-lock.json','test.cjs','curve3.py','dispo.py','skinlayout.py','recess.py','bends.py','archbacks.py','bendstock.py','joinpage.py','pillarpage.py','contacts.py','contactpage.py','surround.py','surroundpage.py','alcoves.py',
-           'platformlayout.py','platform.py','layout.py','flatangles.json','recovery.py','skinpdf.py','skinpages.py','walls.py','stock08.py','sightlines.py','standards.json','plan4-detail.pdf','returnpage.py','flat_schedule.py','final.py')
+$common = @('build.cjs','model.tpl','inspect.js','backing.js','connections.js','alternate15.json','deck.json','layout.json','platform.json','skins.json','house.jpg')
+$study = @('alternate15.py','package.json','package-lock.json','test.cjs','curve3.py','dispo.py','skinlayout.py','recess.py','bends.py','archbacks.py','bendstock.py','joinpage.py','pillarpage.py','contacts.py','contactpage.py','surround.py','surroundpage.py','alcoves.py',
+           'platformlayout.py','platform.py','layout.py','flatangles.json','recovery.py','skinpdf.py','skinpages.py','walls.py','stock08.py','sightlines.py','standards.json','plan4-detail.pdf','returnpage.py','flat_schedule.py','connections.py','nest15.py','final.py')
 $inputs = $common
 if ($Target -ne 'Quick') {
     $inputs += $study
@@ -120,16 +120,17 @@ try {
         Invoke-LAAFCommand $PythonExe @('-B','work/skinlayout.py')
         Invoke-LAAFCommand $PythonExe @('-B','work/platformlayout.py')
         Invoke-LAAFCommand $PythonExe @('-B','work/layout.py')
+        Invoke-LAAFCommand $PythonExe @('-B','work/alternate15.py')
     }
     Invoke-LAAFCommand $node @('work/build.cjs')
     if ($Target -ne 'Quick') {
         Invoke-LAAFCommand $node @('work/test.cjs')
         # Refresh the offline poster after rendering the current house view.
         Invoke-LAAFCommand $node @('work/build.cjs')
-        foreach ($file in 'walls.py','dispo.py','skinpages.py','platform.py','recovery.py','bends.py','archbacks.py','bendstock.py','alcoves.py','flat_schedule.py','final.py') {
+        foreach ($file in 'walls.py','dispo.py','skinpages.py','platform.py','recovery.py','bends.py','archbacks.py','bendstock.py','alcoves.py','flat_schedule.py','connections.py','nest15.py','final.py') {
             Invoke-LAAFCommand $PythonExe @('-B',"work/$file")
         }
-        $deliver += @('outputs/Liars-Carpentry-Study.pdf','outputs/Standard-Flats.pdf','work/skins.json','work/sticks.json',
+        $deliver += @('outputs/Liars-Carpentry-Study.pdf','outputs/Standard-Flats.pdf','work/skins.json','work/sticks.json','work/backing.json','work/connections.json','work/connections.pdf','work/alternate15.json','work/alternate15.pdf','work/nest15.pdf',
                        'work/layout.pdf','work/layout.json','work/recovery.pdf','work/platform.pdf','work/platform.json','work/walls.pdf','work/deck.pdf','work/skins.pdf','work/intro.pdf','work/bends.pdf','work/archbacks.pdf','work/bendstock.pdf','work/alcoves.pdf','work/maskplan.pdf','work/flat-schedule.pdf','work/flat-schedule.json')
         foreach ($view in 'house','high','framing','platform','secret','entrance','seat','side','ui','mobile') {
             $deliver += "work/$view.jpg"

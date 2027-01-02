@@ -1,12 +1,14 @@
 const fs=require('fs'),path=require('path'),pw=require('playwright');process.chdir(__dirname);
-(async()=>{let b=await pw.chromium.launch({channel:'msedge',args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--no-first-run','--disable-dev-shm-usage']});try{
+(async()=>{let b=await pw.chromium.launch({...(process.env.LAAF_BROWSER?{executablePath:process.env.LAAF_BROWSER}:{channel:'msedge'}),args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--no-first-run','--disable-dev-shm-usage']});try{
 let p=await b.newPage({viewport:{width:1536,height:868}});p.on('pageerror',e=>console.log('ERROR',e));p.on('console',msg=>{if(msg.type()==='error'||msg.text().includes('CONTEXT'))console.log(msg.text().slice(0,200))});
 await p.goto(require('url').pathToFileURL(path.resolve('../outputs/Liars-Set-Walkthrough.html')).href);await p.waitForTimeout(500);
 if(!await p.evaluate(()=>document.querySelector('#studyPdf')?.getAttribute('href')==='Liars-Carpentry-Study.pdf'&&document.querySelector('#studyPdf')?.target==='_blank'&&document.querySelector('#review')?.innerText.includes('Structural review pending')))throw Error('Missing PDF link or review warning');
 await p.waitForTimeout(1200);
 await p.waitForFunction(()=>!renderer.getContext().isContextLost());
 await p.evaluate(()=>{size();paint()});
-await p.screenshot({path:'ui.jpg',quality:90});let data=await p.evaluate(()=>({sticks,walls:walls.length,objs:renderer.info.render.calls,views:Object.keys(views)}));console.log(data.walls,data.sticks.length,data.objs);fs.writeFileSync('sticks.json',JSON.stringify(data.sticks));
+await p.screenshot({path:'ui.jpg',quality:90});let data=await p.evaluate(()=>({sticks,backing,zones:connections.zones,walls:walls.length,objs:renderer.info.render.calls,views:Object.keys(views)}));console.log(data.walls,data.sticks.length,data.objs);fs.writeFileSync('sticks.json',JSON.stringify(data.sticks));
+fs.writeFileSync('backing.json',JSON.stringify(data.backing,null,2)+'\n');
+fs.writeFileSync('connections.json',JSON.stringify(data.zones,null,2)+'\n');
 for(let [k,s] of [['house',"go('aud')"],['high',"go('bird')"],['framing',"showMode('frame');$('number').checked=false;go('structure')"],['platform',"showMode('deck');exploded=true;update()"],['secret',"showMode('access')"],['entrance',"showMode('skin');isolate('W7')"],['seat',"$('eyeY').value='320';$('eyeZ').value='188';seatCheck(true)"],['side',"showMode('show');go('right')"]]){
 // Let the compositor present the new view, including on software-rendered runners.
 await p.evaluate(s=>{document.body.classList.add('clean');size();eval(s);paint()},s);
@@ -52,19 +54,19 @@ async function verifyStructure(){
   const list=[]; scene.traverseVisible(o=>{if(o.userData.part)list.push(o)});
   const ribs=list.filter(o=>deckData.members.some(m=>m.id===o.userData.part&&m.material==='2x4'));
   const kind=name=>list.filter(q=>q.userData.kind===name),role=name=>list.filter(q=>q.userData.role===name);
-  if(deckData.option!=='B'||kind('diagonal').length!==2||kind('joint').length!==1||kind('chord').length||role('edge').length!==13||role('post').length!==4||role('interior').length!==19)throw Error('Option B geometry');
+  if(deckData.option!=='B'||kind('diagonal').length!==2||kind('joint').length!==2||kind('chord').length||role('edge').length!==13||role('post').length!==4||role('interior').length!==19)throw Error('Option B geometry');
   const count=k=>{let n=0;scene.traverseVisible(q=>{if(q.userData[k])n++});return n};
   if(count('contact')!==0||count('surround')!==54||count('splice')||count('wedge')!==16)throw Error('Unexpected splice or missing triangular blocks');
-  let web=new T.Box3().setFromObject(kind('joint')[0]);
-  if(Math.abs(web.min.x+.375)>.001||Math.abs(web.max.x-.375)>.001||Math.abs(web.min.y)>.001||Math.abs(web.max.y-8.25)>.001||Math.abs(web.min.z-US-96.75)>.001)throw Error('Centre joint position');
+  for(const [i,obj] of kind('joint').entries()){let web=new T.Box3().setFromObject(obj);
+  if(Math.abs(web.min.x+.75-i*.75)>.001||Math.abs(web.max.x-i*.75)>.001||Math.abs(web.min.y)>.001||Math.abs(web.max.y-8.25)>.001||Math.abs(web.min.z-US-96.75)>.001)throw Error('Centre joint position');}
   if(![...role('post'),...role('edge'),...role('interior')].every(q=>{const box=new T.Box3().setFromObject(q);return Math.abs(box.min.y)<.001&&Math.abs(box.max.y-8.25)<.001}))throw Error('Post height');
   return [list.length, ribs.length, ribs.every(o=>{
     let box=new T.Box3().setFromObject(o);
     return Math.abs(box.min.y-4.75)<.001 && Math.abs(box.max.y-8.25)<.001;
   }), !shell.visible&&!mod.visible&&!alt.visible&&!fascia.visible && built.visible]
  });
- if(JSON.stringify(r)!==JSON.stringify([67,10,true,true]))throw Error('Frame view failed '+r);
- console.log('Frames: 20 plywood plus upright joint, 10 flush 2x4, 13 edge + 4 posts + 19 J');
+ if(JSON.stringify(r)!==JSON.stringify([68,10,true,true]))throw Error('Frame view failed '+r);
+ console.log('Frames: 20 plywood plus paired webs, 10 flush 2x4, 13 edge + 4 posts + 19 J');
 }
 await verifyStructure();
 // A single touching rail is not enough. Test front and return separately
@@ -277,7 +279,7 @@ await pickDetail('Surround');
 if((await seen('surround')).length!==54)throw Error('Surround frame missing');
 await p.screenshot({path:'check-mantel.jpg',quality:92});
 await pickDetail('Finished surround');
-if((await seen('surround')).length!==74)throw Error('Surround skin missing');
+if((await seen('surround')).length!==78)throw Error('Surround skin missing');
 await p.screenshot({path:'check-mantel-skin.jpg',quality:92});
 await pickDetail('Pot shelf');
 if(await boxCount()!==3||(await seen('sillFront')).length!==1)throw Error('Shelf');
@@ -392,11 +394,16 @@ async function checkFourSheetSwap(){
   if(!txt.includes(id)||!re.test(txt)||(id==='C1'&&/radius/i.test(txt))||(id==='D3'&&!/Nose radius/i.test(txt)))throw Error('Alternate inspection '+txt);
   await p.keyboard.up('i')
  }
+ const previousWrap=await p.evaluate(()=>skinOn);
+ await switchTo('Seam supports');
+ if(!await p.evaluate(()=>qFrame.visible&&qFrame.children.length===30&&!feet.visible&&!rims.visible&&!alt.visible&&!fascia.visible))throw Error('Q isolation');
+ await switchTo('Seam supports');
  await switchTo('3D');
  await switchTo('Explode');
  await p.screenshot({path:'check-four-explode.jpg',quality:93});
  await switchTo('5 sheets');
- if(!await p.evaluate(()=>!altTop&&!exploded&&!plan&&!alt.visible&&mod.visible&&feet.visible&&rims.visible))throw Error('Did not restore Option B')
+ if(!await p.evaluate(()=>!altTop&&!exploded&&!plan&&!alt.visible&&mod.visible&&feet.visible&&rims.visible))throw Error('Did not restore Option B');
+ if(await p.evaluate(()=>fascia.visible)!==previousWrap)throw Error('Fascia preference changed')
 }
 await checkFourSheetSwap();
 await p.locator('#switches').getByText('4 sheets',{exact:true}).click();
@@ -407,7 +414,7 @@ await p.locator('[data-mode="deck"]').click();
 for(const k of ['Framing','Plan','Legs','3D','4 sheets','5 sheets']){
  await p.locator('#switches').getByText(k,{exact:true}).click({timeout:20000});
  let [n,l,f,top,alt,plan]=await p.evaluate(()=>[rims.children.length,feet.children.length,layer,mod.visible,altTop,window.document.querySelector('#switches').textContent]);
- if(n!==31||l!==36||(k==='Legs'&&f!=='feet')||(k==='Framing'&&f!=='frame')||(k==='5 sheets'&&!top)||(k==='4 sheets'&&!alt))throw Error('Platform view failed '+k);
+ if(n!==32||l!==36||(k==='Legs'&&f!=='feet')||(k==='Framing'&&f!=='frame')||(k==='5 sheets'&&!top)||(k==='4 sheets'&&!alt))throw Error('Platform view failed '+k);
  if(k==='Legs'||k==='Plan')await p.screenshot({path:'check-'+k+'.jpg',quality:90});
 }
 await p.locator('[data-mode="show"]').click();

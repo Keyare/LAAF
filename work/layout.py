@@ -268,13 +268,16 @@ text(cx,cy+18,'Centre at 78 1/2″',11,gold,'b','c')
 across(cx-inner,cx+inner,381,cy+26,13)
 text(1075,233,'Peak at 85″',12,ink,'b')
 text(1075,254,'Sill at 38 3/4″',12,ink,'b')
-doors=[['W3',25],['W7',30.5],['W9',43],['W13',25.25]]
+# Keep the drawing and fitted origins separate. The viewer checks these against
+# the physical opening and trimRange at build time.
+entrances={'W3':(9,2.875),'W7':(13.4375,4.375),'W9':(27,.125),'W13':(9.25,0)}
+doors=[[name,left+half-trim] for name,(left,trim) in entrances.items()]
 table(40,414,557,[12,90,205,327,439],['FLAT','CENTRE OFFSET','CENTRE HEIGHT','LEFT PIN','RIGHT PIN'],[[k,inch(x),inch(75.75),inch(x-f),inch(x+f)] for k,x in doors],30)
 table(630,414,554,[13,117,231,351,449],['NICHE','CENTRE OFFSET','CENTRE HEIGHT','INNER RADIUS','TRIM RADIUS'],[[k,inch(x),inch(78.5),inch(6.5),inch(8.25)] for k,x in [('W8 left',56.5),('W8 right*',196.75)]],30)
 text(642,529,'* Right offset mirrors the nominal jamb gap. Check both walls of each recess.',11.4,steel)
 text(642,550,'The outer radius assumes a concentric 1 3/4″ casing as drawn on sheet 5.',11.4,steel)
-note(40,587,557,'ELLIPSE FROM TWO PINS',[
- 'Measure both pin positions from the left edge of the face at a height of 75 3/4″.',
+note(40,587,557,'ELLIPSE FROM TWO PINS    /    MARK BOTH AT 75 3/4″',[
+ 'Use the fitted left skin edge. On W7 the centre is 29 7/16″ from the bare left end.',
  f'Each pin is {inch(f)} from the centre. Keep the sum of the distances from the',
  'pencil to both pins at 32″ and trace the upper half. The profile gives an 8 1/2″',
  'rise. A single compass radius would change the head shape.'])
@@ -318,5 +321,5 @@ note(40,588,744,'PILLARS AND RETURNS',[
  'Use W01 to locate the flats and F03 to compare pillar frames.'])
 done()
 c.save()
-Path("layout.json").write_bytes(json.dumps(dict(pages=pages,angles=angles,arcs=arcs,doors=doors),ensure_ascii=False).encode("utf8"))
+Path("layout.json").write_bytes(json.dumps(dict(pages=pages,angles=angles,arcs=arcs,doors=doors,entrances=entrances),ensure_ascii=False).encode("utf8"))
 print('G01–04',len(arcs),'arcs. Max normal discrepancy',err)

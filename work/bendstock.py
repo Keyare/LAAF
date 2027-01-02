@@ -154,7 +154,7 @@ k = 3.75
 Y = 572
 for x,title,sub in [
     (40,'31    /    Platform fascia','⅛ in. skin    /    Four long-grain and two short-grain runs'),
-    (432,'35    /    Arch and niche liners','⅛ in. skin    /    Short grain    /    Shared with W06'),
+    (432,'35    /    Arch and niche liners','⅛ in. skin    /    Short grain    /    W06 + W13'),
     (824,'¾ in. plywood    /    Arch formers','B02    /    One extra sheet if suitable drops are unavailable')
 ]:
     label(x,635,title,16.1,ink,'b',width=360)
@@ -191,10 +191,22 @@ for i,tag in enumerate(['W3','W7','W9','W13','W8']):
         y=j*(h+kerf)
         liners.blank(x,y,3.5,h,sky if i<4 else oak)
         label(432+(x+1.75)*k+3.3,Y-(y+h/2)*k,f'{tag}   /   {h} × 3½',10.1,ink,'b','c',90)
+# W13 closure tops use the next two crossgrain bands from the
+# SAME sheet. W06/W13 show the long edge vertically.
+closures=[q for q in p.sightlines.skins if q['sheet']==35]
+assert [q['id'] for q in closures]==['W4RT','W12RT']
+reserved=at+5*(3.5+kerf)
+for q in closures:
+    x,y,w,h=q['sy'],q['sx'],q['w'],q['h']
+    assert q['rotated'] and (x,y,w,h)==(reserved,0,3.25,36)
+    liners.blank(x,y,w,h,ply)
+    label(432+(x+w/2)*k+3.3,Y-(y+h/2)*k,q['id']+'   /   36 × 3¼',10.1,ink,'b','c',90)
+    reserved+=w+kerf
 liners.border()
-assert len(liners.parts)==10 and length-at-5*(3.5+kerf)==29.375
-label(432+81.3125*k,489,'Keep',11.6,steel,'b','c')
-label(432+81.3125*k,470,'48 × 29⅜',11.6,steel,'b','c')
+assert len(liners.parts)==12 and length-reserved==22.625
+end_mid=432+(reserved+length)*k/2
+label(end_mid,489,'Keep',11.6,steel,'b','c')
+label(end_mid,470,'48 × 22⅝',11.6,steel,'b','c')
 
 formers=Sheet(824,Y,k)
 for row,door in enumerate(('W3','W7','W9','W13')):
@@ -263,8 +275,8 @@ paragraph(752,232,426,'Each head takes three ¾ × 1½ × 2″ ties. From each 4
 paragraph(752,172,426,'Check the face grain and test the tightest part of each bend with a sample from the actual stock before cutting the liners.',11.6,ink,16)
 callout(40,61,673,60,'P06 AND P08    /    HOLD LEG CUTS AND ATTACHMENTS',
         'Confirm rise and bearing for 36 legs at 8¼″. Boards 04 and 05 give three each, then 06–08 give 11, 11 and 8.',True,11.1)
-callout(748,61,436,60,'W06    /    SHARED STOCK',
-        'Count sheet 35 once. Its liners use the return offcut.',True,11.1)
+callout(748,61,436,60,'W06 AND W13    /    SHARED STOCK',
+        'Reserve W4RT and W12RT on sheet 35 after the liners.',True,11.1)
 c.showPage()
 c.save()
 print('B03 checked 4 long runs, 2 cross-grain shoulders, 6 cross-grain liners, 12 formers, H01,',blocks,'corner blocks and',len(legs),'trial full-height legs.')

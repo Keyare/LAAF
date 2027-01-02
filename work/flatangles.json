@@ -165,8 +165,9 @@
       ]
     ],
     "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
-    "modelFaceWidth": 73.5,
-    "fitCheck": "Traced edge 73.55 in. Model width 73.5 in. Verify jamb, return or overlap allowances."
+    "modelFaceWidth": 72.4375,
+    "fitCheck": "Trial frame 72 7/16 in. Finished skin 67 15/16 in. Keep source elevation separate.",
+    "elevationWidth": 73.5
   },
   {
     "id": "W8",
@@ -212,8 +213,9 @@
       ]
     ],
     "sampleRole": "Axis reference in inches from W8 face centre. Vector endpoints may include wall overlap or only part of a face. Use written elevations for lengths.",
-    "modelFaceWidth": 73.25,
-    "fitCheck": "Traced edge 73.456 in. Model width 73.25 in. Verify jamb, return or overlap allowances."
+    "modelFaceWidth": 72.4375,
+    "fitCheck": "Trial frame 72 7/16 in. Finished skin 67 15/16 in. Keep source elevation separate.",
+    "elevationWidth": 73.25
   },
   {
     "id": "W10",

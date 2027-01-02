@@ -1,6 +1,6 @@
 # Liars at a Funeral · Theatre NorthWest
 
-The Main Designer coordinates independent review. Start from the live project revision, read [FAST-RESUME](FAST-RESUME.md) and [the decision index](review/decisions.md), and preserve Brad’s directions, [project notes](docs/PROJECT.md), [change guide](docs/CHANGE-GUIDE.md), original plans, shop templates and open holds. Keep studies, confirmed decisions and field approvals distinct. No video. No changes to the design or publication as part of an audit. Report first. Study 14 is on [HOLD](review/README.md).
+The Main Designer coordinates independent review. Start from the live project revision, read [FAST-RESUME](FAST-RESUME.md) and [the decision index](review/decisions.md), and preserve Brad’s directions, [project notes](docs/PROJECT.md), [change guide](docs/CHANGE-GUIDE.md), original plans, shop templates and open holds. Keep studies, confirmed decisions and field approvals distinct. No video. No changes to the design or publication as part of an audit. Report first. [Study 15 draft](review/STUDY-15.md) remains on HOLD. Compare to the [Study 14 review](review/README.md). Maintain the deferred access geometry and D13–15. Check the draft branch separately from main and Pages.
 
 ## Standing panel
 

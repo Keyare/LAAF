@@ -1,4 +1,4 @@
-// Study 14 measurement harness. Use ONLY on trusted local project code.
+// Study 15 measurement harness. Use ONLY on trusted local project code.
 // It executes the HTML library and builders. It does not start a browser.
 // See README.md for scope, limits, review holds and commands.
 
@@ -8,7 +8,7 @@ function model(html){
   const cut=(a,b)=>{let i=page.indexOf(a),j=page.indexOf(b,i+1);if(i<0||j<0)throw Error('Scene boundary moved. Inspect '+a);return page.slice(i,j)};
   const code=cut('const T=THREE','if(location.protocol')+cut('const group=','function tex(')+'function tex(){return new T.Texture()}\n'+cut('let seed=', 'let maskJoint=');
   const lib=library.split('</script>')[0];
-  const execute=new Function('document','exports','module','window','globalThis','tools','load','store','notify','text','console',lib+'\n;const THREE=exports;\n'+code+'\nscene.updateMatrixWorld(true);return {T,aZone,walls,built,deckOnly,mod,alt,rims,feet,fascia,props,coffin,table,easel,sticks,deckData,cuts,shopLayout,trimRange,scene,poly,US};');
+  const execute=new Function('document','exports','module','window','globalThis','tools','load','store','notify','text','console',lib+'\n;const THREE=exports;\n'+code+'\nscene.updateMatrixWorld(true);return {T,aZone,backing,qFrame,qStudy,walls,built,deckOnly,mod,alt,rims,feet,fascia,props,coffin,table,easel,sticks,deckData,cuts,shopLayout,trimRange,scene,poly,US};');
   return execute({getElementById:()=>({})},{},{},undefined,{},undefined,undefined,undefined,undefined,undefined,{warn(){},error(){},log(){}});
 }
 
@@ -28,7 +28,7 @@ function audit(r){
   const pts=Array.from({length:p.count},(_,i)=>new T.Vector3().fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld).toArray());
   const bb=new T.Box3().setFromPoints(pts.map(a=>new T.Vector3(...a)));
   const low=bb.min.toArray(),high=bb.max.toArray();
-  const id=s?s[0]+'/'+s[1]+'/'+(k+1):u.part||u.deckPiece||u.fascia||u.recess||u.surround||u.pillarSkin||u.closureSkin||
+  const id=s?s[0]+'/'+s[1]+'/'+(k+1):u.backing?.id||u.qStudy?.id||u.part||u.deckPiece||u.fascia||u.recess||u.surround||u.pillarSkin||u.closureSkin||
    (u.arch?group+'/arch'+u.arch.x+'/'+u.back+(u.arch.u??u.arch.z??''):u.wedge?u.wedge+'/block'+u.y:group+'/'+layer+n);
   const prism=(o.geometry.type==='BoxGeometry'&&pts.every(v=>Math.min(Math.abs(v[1]-low[1]),Math.abs(v[1]-high[1]))<e))||!!(u.wedge||u.profile||u.closureSkin||u.part);
   const name=byId[id]?id+'#'+(n+1):id;
@@ -46,6 +46,7 @@ function audit(r){
   scan(m.frames,m.key,'frame');scan(m.skins,m.key,'skin');scan(m.beauty,m.key,'finish')
  }
  for(const [k,layer] of [['rims','frame'],['feet','frame'],['mod','deck'],['alt','alternative'],['fascia','wrap']])scan(r[k],'platform',layer);
+ scan(r.qFrame,'platform','alternative');
  r.props.children.forEach((q,n)=>scan(q,names[n]||'prop'+n,'prop'));
  // Separating axes for convex upright prisms only. A point or
  // line in common does not give face bearing. No implied fasteners.
@@ -68,7 +69,7 @@ function audit(r){
   const edge=p=>span(p.filter(([u,w])=>Math.abs(u*x+w*z-v)<=2*e),along);
   return overlap(edge(a.poly),edge(b.poly))>e?1:0
  }
- const clashes=[],touches=[],exceptions=[],primary=parts.filter(p=>p.prism&&!['finish','prop'].includes(p.layer));
+ const clashes=[],touches=[],exceptions=[],primary=parts.filter(p=>p.prism&&!['finish','prop','alternative'].includes(p.layer));
  for(let i=0;i<primary.length;i++)for(let j=0;j<i;j++){
    let a=primary[i],b=primary[j],v=hit(a,b);if(!v)continue;
    const key=v===1?'contacts':'clashes';a[key].push(b.name);b[key].push(a.name);
@@ -124,6 +125,7 @@ function audit(r){
  const seams=[];
  for(const pair of [r.mod,r.alt]){
   const layout=pair===r.mod?'deck':'alternative';
+  const seatList=layout==='deck'?framing:r.qStudy.members.map(m=>byId[m.id]);
   const panels=pair.children.map(q=>[q.userData.id,q.children[0].userData.bounds]);
   for(const [a,m] of panels)for(const [b,n] of panels)for(const i of [0,2]){
    if(m[i+1]!==n[i])continue;
@@ -134,7 +136,7 @@ function audit(r){
     const ps=[-.125,.125].map(d=>i===0?[m[1]+d,r.US+t]:[t,r.US+m[3]+d]);
     if(!ps.every(([x,z],k)=>contains(byId[k?b:a].poly,x,z)))continue;
     samples++;
-    const under=ps.map(([x,z])=>framing.filter(q=>contains(q.poly,x,z)));
+    const under=ps.map(([x,z])=>seatList.filter(q=>contains(q.poly,x,z)));
     for(const q of under.flat())seats.add(q.name);
     if(under.some(v=>!v.length))misses++
    }
@@ -182,11 +184,63 @@ function family({name:n,layer:l,group:g}){
  }
  return /^W(3|7|9|13)$/.test(g)?'ENTRY':'FLAT'
 }
+function checkBacking(r,a){
+ let misses=[],n=0,seen=0;
+for(const m of r.walls.filter(m=>!m.pillar)){
+ let face=r.sticks.filter(([w])=>w===m.key).map(([,,,x,y,a,b])=>[x,y,a,b]),
+ rear=m.key==='W8'?r.deckData.recess.frames.filter(k=>k.face==='back').map(({box:[x,y,,w,h]})=>[x,y,x+w,y+h]):[];
+ for(const p of r.backing.filter(p=>p.wall===m.key))(p.role==='rear'?rear:face).push([p.x,p.y,p.x+p.w,p.y+p.h]);
+ const edge=(x,y,X,Y,rearOnly=false)=>{
+  let total=Math.max(Math.abs(X-x),Math.abs(Y-y)),K=Math.ceil(total*16);
+  for(let i=0;i<K;i++){
+   const a=x+(X-x)*(i+.5)/K,b=y+(Y-y)*(i+.5)/K;
+   n++;
+   if(!(rearOnly?rear:face).some(([lo,bm,hi,tp])=>a>=lo&&a<=hi&&b>=bm&&b<=tp))misses.push([m.key,a,b])
+  }
+ };
+ for(let z of [1/16,1/4]){
+  const [l,h]=r.trimRange(m.id,m.w);
+  for(const x of [l+z,h-z])edge(x,0,x,m.h);
+  if(m.d!=null)for(const x of [m.d+z,m.d-z,m.d+32-z,m.d+32+z])edge(x,86.25,x,m.h);
+  if(m.key==='W8'){
+   for(const x of [69.25-z,184+z])edge(x,9,x,93);
+   for(const x of [65.5-z,187.75+z])edge(x,93,x,101);
+   for(const x of [77.375-z,175.875+z])edge(x,101,x,109);
+   edge(69.25,9-z,78.5,9-z);edge(174.75,9-z,184,9-z);
+   edge(65.5,93-z,69.25,93-z);edge(184,93-z,187.75,93-z);
+   edge(65.5,101+z,77.375,101+z);edge(175.875,101+z,187.75,101+z);
+   edge(77.375,109+z,175.875,109+z);
+   for(const k of r.deckData.recess.skins.filter(k=>k.face==='back')){
+    const [x,y,,w,h]=k.box;
+    for(const c of [x+z,x+w-z])edge(c,y,c,y+h,true)
+   }
+  }
+ }
+}
+for(const p of r.backing){
+ const s=a.byId[p.id].contacts.filter(c=>a.byId[c].layer==='frame');
+ if(s.length<2)misses.push([p.id,s]);
+ else seen++;
+}
+return {sites:n,contactPairs:seen,misses:misses.length,example:misses.slice(0,5)}
+}
+
 function review(r,a,pages){
  const {summary:s,parts,byId:b}=a;
  const check=(ok,t)=>{if(!ok)s.exceptions.push(t)};
+ s.backing=checkBacking(r,a);
+ check(!s.backing.misses&&s.backing.contactPairs===138,'Backing edge or contact');
+ for(const layout of ['deck','alternative']){
+  const rows=s.seams.filter(x=>x.layout===layout);
+  check(rows.length===(layout==='deck'?10:9)&&rows.every(x=>x.samples>0&&!x.misses),'Seam checks '+layout)
+ }
+ for(const leg of r.deckData.legs){
+  const actual=b[leg.id].contacts.filter(x=>r.deckData.members.some(m=>m.id===x));
+  check(actual.sort().join()===leg.sideSeats.slice().sort().join(),'Side seat '+leg.id)
+ }
  check(parts.length===Object.keys(b).length,'Non-unique mesh key');
- check(pages.length===46&&pages[13].includes('G03')&&pages[45].includes('F10'),'Re-index shop pages');
+ check(pages.length===53&&pages[13].includes('G03')&&pages[45].includes('F10')&&pages[10].includes('P08')&&
+  pages.slice(46).every((x,i)=>x.includes('C0'+(i+1))),'Re-index shop pages');
  // Only trust this PDF extractor on the known ReportLab page structure.
  for(const d of s.doors){
   const label=pages[13].split('\n'+d.wall+'\n')[1]?.split('″')[0];
@@ -221,12 +275,14 @@ function review(r,a,pages){
   for(const y of [60,110])if(y>p.y&&y<p.y+p.h){
    for(const pos of ['L','R']){
     const x=pos==='L'?p.x+1/16:p.x+p.w-1/16;
-    if(!r.sticks.some(([k,t,len,x0,y0,x1,y1])=>k===m.key&&t!=='backer'&&x>x0&&x<x1&&y>y0&&y<y1))
+    if(!r.sticks.some(([k,t,len,x0,y0,x1,y1])=>k===m.key&&t!=='backer'&&x>x0&&x<x1&&y>y0&&y<y1)&&!r.backing.some(q=>q.wall===m.key&&q.role!=='rear'&&q.x<x&&q.x+q.w>x&&q.y<y&&q.y+q.h>y))
      s.edgeProbes.push([p.id,pos,y])
    }
   }
  }
- s.mantelLand=r.sticks.filter(([k,t,len,x,y,u,v])=>k==='W8'&&x<126&&u>126&&y<=109&&v>=109);
+ s.mantelLand=r.backing.filter(p=>p.role==='mantel'&&p.y===109);
+ check(s.mantelLand.length===3,'109 inch land');
+ check(!s.otherFrameGroups.some(g=>g.length===2&&g[0].startsWith('SR')),'Isolated column base pair');
  s.route.casketNear=Math.min(...parts.filter(q=>q.group==='casket'&&q.low[1]<s.route.top&&q.high[1]>0).map(q=>q.low[2]))-r.US;
  s.route.liner=b.FH.low[1];
  s.route.guideToProp=s.route.casketNear-s.route.endD;
@@ -337,11 +393,11 @@ function run(read,args,write){
  const pdf=read('outputs/Liars-Carpentry-Study.pdf','latin1');
  const s=review(r,a,pdfText(decode(pdf)));
  const csv=register(a);
- for(const [file,data] of Object.entries({layout:r.shopLayout,platform:r.deckData,sticks:r.sticks,skins:r.cuts})){
+ for(const [file,data] of Object.entries({layout:r.shopLayout,platform:r.deckData,sticks:r.sticks,skins:r.cuts,backing:r.backing,alternate15:r.qStudy})){
   if(JSON.stringify(JSON.parse(read('work/'+file+'.json')))!==JSON.stringify(data))s.exceptions.push(file+' differs from viewer');
  }
- const changed=read('review/components.csv').replace(/\r\n/g,'\n')!==csv;
  if(args.includes('--csv')){console.log(csv.trimEnd());return 0}
+ const changed=read('review/components15.csv').replace(/\r\n/g,'\n')!==csv;
  if(args.includes('--views')) for(let i=0;i<views.length;i++){
   const v={...views[i],free:s.free};
   write('laaf-review-'+(i+1)+'.png',png(project(r,v,960, i===4?510:420)).split(',')[1])

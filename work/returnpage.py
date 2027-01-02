@@ -89,7 +89,7 @@ def masks_page():
      (36,'M1 and M4    /    Outer returns',
         'Run each 71″ mask behind W3 or W13. Butt the end into W4 or W12. Leave the last 3⅝″ of mask face bare at the joint. Fit the upper setback over the entrance wall. The mask ends and 24″ rows meet the wall frame.'),
      (428,'M2 and M3    /    Inner returns',
-        'Butt each 55¾″ mask against the back of W7 or W9. Line up the 24″, 48″ and 72″ rows for fastening. Keep 32″ clear across each doorway. Verify the upstage position and backstage passage with the installed trim.'),
+        'Butt each 55¾″ mask against the back of W7 or W9. Line up the 24″, 48″ and 72″ rows for fastening. 32″ rough gives 31¾″ at the lined spring. Confirm the required clear width with trim.'),
      (820,'W8    /    Full width behind both walls',
         'Keep 252″ visible. Extend the frame 3⅝″ behind each end for 259¼″ overall. The two outside frames are 48″ wide and show 44⅜″ of skin each. Fit W7 and W9 between W8 and the full-depth W6 and W10 fronts.')]:
         label(x,257,title,14,ink,'b')

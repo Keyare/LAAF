@@ -279,7 +279,7 @@ label((leg_end+right)/2, floor+8,'Stage floor',11.5,steel,'b','c')
 label(774, 286, 'All 19 J legs   /   floor to underside of deck', 14.5, ink, 'b')
 paragraph(774, 264, 403, 'Seat each leg inside its frame corner. The 3½″ side meets the cross member and the 1½″ side meets the rib or rim running downstage. See P06 for all locations.', 11.7, steel, 16.8)
 callout(774, 65, 410, 130, 'HOLD THE LEG ORDER',
-        'All post lengths assume the 9 in. trial rise. Confirm height, grade, blocking, attachments and bracing with the structural reviewer before cutting. Check the occupied casket, actors and movement.', True)
+        'Trial 9″ rise. Check floor screws and connections to deck and framing where available. Confirm grade, bracing, edge distances and occupied loads with the structural reviewer before cutting.', True)
 c.showPage()
 c.save()
 print(f'P08: {len(ribs)} ribs, {len(legs)} legs, {len(runs)+len(extra)} boards total. Tails allow {reused} trial E or D posts.')

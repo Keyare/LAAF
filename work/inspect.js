@@ -47,7 +47,7 @@ const inspect=(()=>{
     trim&&['Gross blank',dims(blank.w,blank.h)],
     ['Bottom edge',inch(p.y)+' above floor'],
     p.face==='side'?['Return','90° to front']:orientation(p.wall),
-    arch&&['Opening','32″ wide · 84¼″ crown'],
+    arch&&['Rough opening','32″ wide · 84¼″ crown'],arch&&['Lined spring','31¾″ · check clear width'],
     niche&&['Niche','13″ wide · 6½″ radius']],
     arch?'Half ellipse. Spring at 75¾″, rise 8½″. Bend the liner across the grain.':
     niche?'Spring at 78½″. Sill at 38¾″. Leave the top open for lighting.':checkFit(p.wall),
@@ -84,7 +84,7 @@ const inspect=(()=>{
    return desc(id+' · '+({interior:'Corner leg',edge:'Edge leg',post:'Inner post'})[p.role],inch(p.height)+' high',[
     ['Stock','2×4 · '+dims(p.w,p.l)],['Centre',side(p.x)],['From W8',inch(p.d)+' forward'],
     [isEdge?'Skin face':'Wide face',deg(p.angle)+' to W8'],p.corner&&['Inside corner',p.corner.join(' + ')]],
-    isEdge?(jointIds.includes(id)?'Skin joint. ':'')+'Narrow face follows the bend. Full height to underside of deck.':'From floor to underside of deck. Check bearing and fixings.','P06 / P08')
+    isEdge?(jointIds.includes(id)?'Skin joint. ':'')+'Narrow face follows the bend. Check floor screw and deck restraint before wrapping.':'Check floor screw access, deck restraint and side attachment where available.','P06 / P08')
   }
   const diagonal=p.kind==='diagonal',rib=p.kind==='rib',angle=Math.atan2(Math.abs(p.b[1]-p.a[1]),Math.abs(p.b[0]-p.a[0]))*180/pi;
   return desc(id+' · '+({rib:'Cross-rib',diagonal:'Shoulder diagonal',rail:'Platform rail',rim:'Straight rim',joint:'Centre support'})[p.kind],
@@ -121,6 +121,16 @@ const inspect=(()=>{
  function resolve({object:o,point:q}){
   const u=o.userData;
 
+  if(u.qStudy){
+   const p=u.qStudy;
+   return desc(p.id+' · '+p.unit+' · '+p.kind,dims(p.length,p.width,p.height),[['Material',p.material],['Layer','Four sheets only']],'Concept only. Fit trace ends. Support and restraint review outstanding.','C05–06')
+  }
+  if(u.backing){
+   const p=u.backing;
+   return desc(p.wall+' · '+p.id+' · '+p.role+' backing',dims(p.w,p.h,p.t),[
+    ['From left',inch(p.x)],['Above floor',inch(p.y)],['Depth from face',inch(p.d)]],
+    'Screw backing to timber before skinning. Check pneumatic staple land and tool access.','C03')
+  }
   if(u.surround){
    const p=deckData.surround.parts.find(a=>a.id===u.surround),[x,y,d,w,h,t]=p.box;
    const unit={L:'Left column',R:'Right column',M1:'Lower mantel',M2:'Upper mantel'}[p.unit];

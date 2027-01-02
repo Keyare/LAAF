@@ -280,10 +280,10 @@ item(307,226,'02','Finish the wing tips',f'The nose centre lies {frac(-cv.c)} le
 item(307,127,'03','Check the nose blanks',f'At the seam, mark {frac(swing)} from centreline. The original trace reaches {frac(trace)}. Verify on a template before trimming.',292)
 ln(610,70,610,352,rule,.8)
 lab(636,343,'Save these offcuts',17,ink,'b')
-lab(636,322,'Option B uses 5 1/4″ rails and an 8 1/4″ centre support. Check grade and size.',11.4,steel)
+lab(636,322,'Use 5¼″ rails and two 8¼″ centre webs for Option B. Check grade and size.',11.4,steel)
 box(636,286,548,24,ink)
 for xx,t in [(646,'SOURCE'),(765,'OFFCUT STOCK'),(962,'POSSIBLE YIELD')]:lab(xx,294,t,10.6,white,'b')
-for ii,r in enumerate([('L1 and R1','2 at 96″ × 11 7/8″','4 at 96″ × 5 1/4″'),('Nose rip','1 at 96″ × 10 3/4″','2 at 96″ × 5 1/4″  *'),('Nose ends','2 at 30 7/8″ × 18 1/2″','Reserve one end for CL-01')]):
+for ii,r in enumerate([('L1 and R1','2 at 96″ × 11 7/8″','4 at 96″ × 5 1/4″'),('Nose rip','1 at 96″ × 10 3/4″','2 at 96″ × 5 1/4″  *'),('Nose ends','2 at 30 7/8″ × 18 1/2″','One end for CL-01 and CL-02')]):
  yy=266-ii*25
  if ii%2==0:box(636,yy-7,548,25,mist)
  for xx,t in zip([646,765,962],r):lab(xx,yy,t,11.2,ink)

@@ -16,6 +16,7 @@ Baseline [8fc6da7](https://github.com/Keyare/LAAF/tree/8fc6da7e26da03e83bbc1a46a
 | D10 W8 | Five distinct continuous top rails, 96¼″ head with 120/144″ rows. Audience sees lining, bent arches, shared rear corners, few shelf boards, independent surround. | No decorative splice plates on short rails, duplicated back corner stiles or visible rear framing. Check access and real seam support. No credit for unsupported skins carrying pots. |
 | D11 performer | Five actors 120–320 lb, casket up to 300 lb, separate concealed casket entrance. Proposed 2×4 wall hinge head. | Confirm occupied weight, actor distribution, movement, swing and rescue. No assumption of a sixth person or a functioning door. |
 | D12 audit | Independent seven-role panel, decision record, unverified items remain open, safety blocks release. | No geometry or publishing as part of review. Verify independently before closure. |
+| D13 platform legs · 2 January 2027 | Brad confirmed “Legs can be screwed to the floor.” Floor screws are an available option for platform legs. Extends D04/D05 at b8c26e3. No change to the rimless nose or wall anchorage. | Consider first for D02–03, E02–06 and E08–12 before adding wood. Check actual floor layers, permitted fixing zones and depth, base restraint, deck connection, tool access and removal before fascia. Track floor fixings separately from frame contact. C02/C03 remain open pending verified details and qualified review. |
 
 ## Historian flags
 
